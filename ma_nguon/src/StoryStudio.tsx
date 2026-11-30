@@ -1,0 +1,195 @@
+import React from 'react';
+import InteractiveLabStory from './InteractiveLabStory';
+import { LabStorySpec } from './lessonSpecTypes';
+import { LESSONS_M2_M4 } from './lessonsM2M4';
+import { LESSONS_M5_M6 } from './lessonsM5M6';
+import ML01Story from './ML01Story';
+import ML02Story from './ML02Story';
+import ML03Story from './ML03Story';
+import ML04Story from './ML04Story';
+import ML05Story from './ML05Story';
+import ML06Story from './ML06Story';
+import ML23Story from './ML23Story';
+import { LessonCode, STORY_LESSONS, StoryLessonMeta } from './StoryShell';
+
+const ALL_LAB_SPECS: Record<string, LabStorySpec> = {
+  ...LESSONS_M2_M4,
+  ...LESSONS_M5_M6,
+};
+
+const FLAGSHIP_SUMMARY: Partial<Record<LessonCode, { focus: string; visual: string }>> = {
+  ml01: {
+    focus: 'Biểu diễn mẫu dữ liệu thành vector đặc trưng & ma trận X shape (n, d)',
+    visual: 'Phòng trọ isometric 3D tương tác, máy quét 4 phòng & cắt hàng/cột X',
+  },
+  ml02: {
+    focus: 'Trừ tâm (X − μ), phương sai mẫu đường chéo & dấu hiệp phương sai',
+    visual: 'Biểu đồ 4 góc phần tư kéo trực tiếp + ma trận hiệp phương sai C 2×2',
+  },
+  ml03: {
+    focus: 'Chuẩn hóa [0, 1], bẫy ngoại lai Min–Max vs Z-score, Train vs Test & chống Data Leakage',
+    visual: 'Thanh đóng góp 2 căn nhà, thước [0..1], tách Train/Test thực hành & thí nghiệm rò rỉ',
+  },
+  ml04: {
+    focus: 'Đường hồi quy ŷ = ax + b, residual e, hình vuông sai số & hàm lồi MSE',
+    visual: 'Kéo đường thẳng & đồ thị chữ U E(a) kèm thanh bình phương sai số từng nhà',
+  },
+  ml05: {
+    focus: 'Gradient Descent: đi ngược độ dốc theo bước nhảy α (hội tụ vs phân kỳ)',
+    visual: 'Viên bi lăn trên thung lũng E(θ), tiếp tuyến độ dốc & công thức bước kế tiếp',
+  },
+  ml06: {
+    focus: 'So sánh Batch GD, SGD từng mẫu & Mini-batch kèm xáo trộn (permutation)',
+    visual: '6 thẻ nhà có số đo thực tế + bản đồ đường đi hội tụ tới đáy ★',
+  },
+  ml23: {
+    focus: 'Vòng lặp Lloyd K-Means (Gán cụm → Dời tâm), SSE & cực tiểu địa phương',
+    visual: 'Bản đồ phân cụm kéo trực tiếp 2 tâm, vệt dời tâm & kiểm tra cụm rỗng',
+  },
+};
+
+function getLessonSummary(code: LessonCode): { focus: string; visual: string } {
+  const custom = FLAGSHIP_SUMMARY[code];
+  if (custom) return custom;
+  const spec = ALL_LAB_SPECS[code];
+  if (spec) {
+    return {
+      focus: spec.playSolvedTitle,
+      visual: spec.stageTitle,
+    };
+  }
+  return { focus: 'Khái niệm Machine Learning cốt lõi', visual: 'Mô phỏng tương tác 4 chặng' };
+}
+
+export function parseDemoLesson(search: string, hash = ''): LessonCode | null {
+  const fromQuery = new URLSearchParams(search).get('demo')?.toLowerCase();
+  const fromHash = hash.replace(/^#/, '').toLowerCase();
+  const param = fromQuery || fromHash;
+  if (param && /^ml(0[1-9]|1\d|2[0-8])$/.test(param)) {
+    return param as LessonCode;
+  }
+  return null;
+}
+
+export function StoryCatalog({
+  onOpen,
+  onOpenDarkProto,
+}: {
+  onOpen: (code: LessonCode) => void;
+  onOpenDarkProto?: () => void;
+}) {
+  const groupedModules: { name: string; items: StoryLessonMeta[] }[] = [];
+  STORY_LESSONS.forEach((l) => {
+    const existing = groupedModules.find((g) => g.name === l.module);
+    if (existing) {
+      existing.items.push(l);
+    } else {
+      groupedModules.push({ name: l.module, items: [l] });
+    }
+  });
+
+  return (
+    <div className="qm-shell">
+      <header className="qm-bar">
+        <div className="qm-brand">
+          <span className="qm-brand-dot">ML</span>
+          <span>Khóa học Machine Learning tương tác (ML01 – ML28)</span>
+        </div>
+        {onOpenDarkProto && (
+          <div className="qm-hud">
+            <button type="button" className="qm-exit" onClick={onOpenDarkProto}>
+              Xem thử bản K-Means cũ →
+            </button>
+          </div>
+        )}
+      </header>
+      <main className="qm-wrap">
+        <p className="qm-context">
+          <b>LỘ TRÌNH 28 BÀI · 6 CHƯƠNG</b>
+          <span>
+            Mỗi bài đi qua 4 chặng: <b>1. Chuyện &amp; Kiểm tra câu đoán</b> → <b>2. Làm trực quan</b> →{' '}
+            <b>3. Chốt quy tắc &amp; Tóm tắt</b> → <b>4. Ghép thẻ ghi nhớ</b>. Dạy kiến thức nền trước rồi mới hỏi!
+          </span>
+        </p>
+
+        <div className="qm-cat-modules">
+          {groupedModules.map((mod) => (
+            <section key={mod.name} className="qm-cat-mod">
+              <div className="qm-cat-mod-head">
+                <h2>{mod.name}</h2>
+                <span>{mod.items.length} bài tương tác</span>
+              </div>
+
+              <div className="qm-cat-grid">
+                {mod.items.map((l) => {
+                  const meta = getLessonSummary(l.code);
+                  const isFlagship = Boolean(FLAGSHIP_SUMMARY[l.code]);
+                  return (
+                    <article key={l.code} className="qm-cat-card">
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                        <span
+                          style={{
+                            background: isFlagship ? 'var(--accent)' : 'var(--brand)',
+                            color: '#fff',
+                            fontWeight: 800,
+                            fontSize: 13,
+                            padding: '3px 10px',
+                            borderRadius: 8,
+                          }}
+                        >
+                          {l.badge}
+                        </span>
+                        <span style={{ fontSize: 12.5, color: 'var(--ink-2)', fontWeight: 600 }}>
+                          {isFlagship ? '★ Chuyên sâu' : '4 chặng · Mô phỏng'}
+                        </span>
+                      </div>
+                      <h3 style={{ margin: 0, fontSize: 18.5, lineHeight: 1.3 }}>{l.title}</h3>
+                      <p style={{ margin: 0, fontSize: 14.5, color: 'var(--ink-2)' }}>
+                        <b>Trọng tâm:</b> {meta.focus}
+                      </p>
+                      <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-3)', flex: 1 }}>
+                        <b>Minh họa:</b> {meta.visual}
+                      </p>
+                      <button
+                        type="button"
+                        className="qm-btn primary"
+                        style={{ flex: 'none', width: '100%', textAlign: 'center', marginTop: 4 }}
+                        onClick={() => onOpen(l.code)}
+                      >
+                        Mở bài {l.badge} →
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default function StoryStudio({
+  lesson,
+  onSelectLesson,
+  back,
+}: {
+  lesson: LessonCode;
+  onSelectLesson: (code: LessonCode) => void;
+  back: () => void;
+}) {
+  if (lesson === 'ml01') return <ML01Story back={back} onSelectLesson={onSelectLesson} />;
+  if (lesson === 'ml02') return <ML02Story back={back} onSelectLesson={onSelectLesson} />;
+  if (lesson === 'ml03') return <ML03Story back={back} onSelectLesson={onSelectLesson} />;
+  if (lesson === 'ml04') return <ML04Story back={back} onSelectLesson={onSelectLesson} />;
+  if (lesson === 'ml05') return <ML05Story back={back} onSelectLesson={onSelectLesson} />;
+  if (lesson === 'ml06') return <ML06Story back={back} onSelectLesson={onSelectLesson} />;
+  if (lesson === 'ml23') return <ML23Story back={back} onSelectLesson={onSelectLesson} />;
+
+  const spec = ALL_LAB_SPECS[lesson];
+  if (spec) {
+    return <InteractiveLabStory spec={spec} back={back} onSelectLesson={onSelectLesson} />;
+  }
+  return <ML01Story back={back} onSelectLesson={onSelectLesson} />;
+}

@@ -1,26 +1,31 @@
-# Demo giao diện Machine Learning
+# Demo Khóa Học Machine Learning Tương Tác (ML01 – ML28)
 
-Bản thử nghiệm độc lập để xem 28 bài ML; không kết nối backend hay database. Một số bài còn là bản nháp, chưa có chạy Python, chấm điểm hoặc lưu tiến độ.
+Bản web tương tác 28 bài học Machine Learning theo phong cách trực quan 4 chặng (**1. Chuyện & Câu đoán → 2. Mô phỏng tương tác → 3. Chốt quy tắc kéo thả → 4. Ghép thẻ ghi nhớ**). Không cần backend hay database.
 
-## Chạy bản có sẵn
+## Xem bản Deploy Online (GitHub Pages)
+- Link demo trực tuyến: **https://doancongminh23bi14287.github.io/test-ui-clone-/**
+- Mở thẳng một bài cụ thể bằng query hoặc hash, ví dụ:
+  - Bài ML03 mới (Chuẩn hóa & Data Leakage): `?demo=ml03` hoặc `#ml03`
+  - Bài ML01 – ML28: `?demo=ml01` .. `?demo=ml28`
 
-Cần Python 3. Clone hoặc tải ZIP của repository, sau đó trong terminal:
+## Điểm nổi bật trong bản cập nhật mới
+- **Đủ lộ trình 28 bài (`ML01`–`ML28`)** chia theo 6 chương học, điều hướng gọn bằng danh sách chọn bài trên thanh trên cùng.
+- **Sửa sư phạm bài `ML03`:** Giảng kỹ khái niệm **Train vs Test** và **bẫy ngoại lai** trước khi kiểm tra **Data Leakage** (không hỏi trước khi dạy).
+- **Phản hồi & Tóm tắt tức thì (`StepSolveCard`):** Sau khi kiểm tra câu đoán, hoàn thành mô phỏng hoặc chốt quy tắc đều có khung tóm tắt trực quan vấn đề vừa giải quyết.
+- **Kho bài giảng 28 thư mục:** Xem nội dung chi tiết từng bài tại [`lessons/`](./lessons) và [`NOI_DUNG_28_BAI_ML.md`](./NOI_DUNG_28_BAI_ML.md), hoặc tải file chạy offline 1 chạm [`MO_XEM_NGAY_ML_Tuong_Tac.html`](./MO_XEM_NGAY_ML_Tuong_Tac.html).
 
+## Chạy bản có sẵn (`ban_chay_san`)
 ```bash
 cd ban_chay_san
 python3 -m http.server 5178 --bind 127.0.0.1
 ```
+Mở `http://127.0.0.1:5178`.
 
-Trên Windows thay `python3` bằng `py`. Mở http://127.0.0.1:5178 và bấm **Xem 28 bài ML**. Nhấn Ctrl+C để dừng.
-
-## Chạy mã nguồn
-
+## Chạy mã nguồn (`ma_nguon`)
 Cần Node.js 20.19+ hoặc 22.12+:
-
 ```bash
 cd ma_nguon
 npm ci
 npm run dev -- --host 127.0.0.1 --port 5178
 ```
-
-Lần đầu cài gói cần Internet. Hình mô phỏng theo chủ đề; một số câu trắc nghiệm có hình riêng theo dữ kiện.
+Mở `http://127.0.0.1:5178` (hoặc `http://127.0.0.1:5178/?demo=ml03`).
