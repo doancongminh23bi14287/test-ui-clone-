@@ -80,9 +80,12 @@ export function parseDemoLesson(search: string, hash = ''): CatalogSelection | n
   const param = fromQuery || fromHash;
   if (
     param &&
-    (param === 'mini_llm' || /^ml(0[1-9]|1\d|2[0-8])$/.test(param) || /^rev_m[1-6]$/.test(param))
+    (param === 'mini_llm' ||
+      param === 'workshop' ||
+      /^ml(0[1-9]|1\d|2[0-8])$/.test(param) ||
+      /^rev_m[1-6]$/.test(param))
   ) {
-    return param as CatalogSelection;
+    return (param === 'workshop' ? 'mini_llm' : param) as CatalogSelection;
   }
   return null;
 }
@@ -130,15 +133,15 @@ export function StoryCatalog({
 
         <div className="qm-capstone-hero">
           <div className="qm-capstone-copy">
-            <span className="qm-eyebrow">🚀 Dự án đầu ra khóa học</span>
-            <h2>Xưởng Mini-LLM: Từ Vector &amp; Đạo hàm → Mô hình Ngôn ngữ Nhỏ</h2>
+            <span className="qm-eyebrow">🚀 Xưởng Thực Hành An Toàn (Chạy 100% trên trình duyệt · Không tốn GPU/Server)</span>
+            <h2>Xưởng ML &amp; Mini-LLM: Linear, Forest, MLP → Mini-LLM</h2>
             <p>
-              Ghép toàn bộ 28 bài ML lại thành 1 mô hình dự đoán từ tiếp theo: xem <b>Token Embedding</b>, kéo{' '}
-              <b>Temperature → Softmax</b> và bấm <b>Chạy 1 bước Backprop + Gradient Descent</b>!
+              Chọn đúng mô hình theo bài toán (đoán số, xác suất %, gom nhóm hay sinh chữ), xem <b>Sơ đồ kiến trúc</b>, tự tay{' '}
+              <b>Setup &amp; Normalize → Compile → Train → Chữa lỗi khi Fail</b>!
             </p>
           </div>
           <button type="button" className="qm-btn primary" onClick={() => onOpen('mini_llm')}>
-            🚀 Mở Xưởng Mini-LLM →
+            🚀 Mở Xưởng ML &amp; Mini-LLM →
           </button>
         </div>
 

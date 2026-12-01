@@ -1,218 +1,495 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CharacterAvatar } from './ML01Iso';
 import { LessonCode, RichText, StepSolveCard } from './StoryShell';
+import {
+  ActivationChoice,
+  DatasetPresetId,
+  FAILURE_TRAPS,
+  FailureTrap,
+  LossChoice,
+  MODEL_CATALOG as MODELS,
+  ModelCatalogItem,
+  SimResult,
+  TASK_GOALS,
+  TaskGoalId,
+  WorkshopModelId,
+  evaluateCompileHealth,
+  simulateModelTraining,
+} from './workshopEngine';
 
 interface MiniLLMCapstoneProps {
   back: () => void;
   onSelectLesson: (code: LessonCode) => void;
 }
 
-type CapstoneTab = 'tok' | 'softmax' | 'train' | 'loop';
+type WorkshopStep = 'diagram' | 'dataset' | 'compile' | 'train' | 'debug';
 
-interface CandidateItem {
-  word: string;
-  vec: [number, number];
-  dx: number;
-  dy: number;
-  baseLogit: number;
-}
-
-interface PromptScenario {
-  id: string;
-  label: string;
-  tokens: string[];
-  tokenIds: number[];
-  contextVec: [number, number];
-  candidates: CandidateItem[];
-}
-
-const PROMPTS: PromptScenario[] = [
-  {
-    id: 'weather',
-    label: 'Hôm nay trời rất ___',
-    tokens: ['Hôm', 'nay', 'trời', 'rất'],
-    tokenIds: [12, 45, 88, 31],
-    contextVec: [1.45, 1.25],
-    candidates: [
-      { word: 'đẹp', vec: [1.15, 0.72], dx: 12, dy: 14, baseLogit: 2.2 },
-      { word: 'nắng', vec: [1.65, 0.15], dx: 12, dy: 5, baseLogit: 1.5 },
-      { word: 'mát', vec: [0.45, 0.95], dx: -44, dy: -6, baseLogit: 1.0 },
-      { word: 'mưa', vec: [0.35, -0.75], dx: 12, dy: 5, baseLogit: 0.2 },
-      { word: 'toán', vec: [-1.4, -1.2], dx: 12, dy: 5, baseLogit: -1.6 },
-    ],
-  },
-  {
-    id: 'math',
-    label: 'Em học môn Toán thật ___',
-    tokens: ['Em', 'học', 'môn', 'Toán', 'thật'],
-    tokenIds: [7, 29, 64, 91, 33],
-    contextVec: [1.4, -1.1],
-    candidates: [
-      { word: 'vui', vec: [1.1, -0.65], dx: 12, dy: -6, baseLogit: 2.1 },
-      { word: 'hay', vec: [1.55, -0.15], dx: 12, dy: 4, baseLogit: 1.6 },
-      { word: 'dễ', vec: [0.45, -1.15], dx: -36, dy: 14, baseLogit: 0.9 },
-      { word: 'khó', vec: [-0.45, -0.8], dx: -42, dy: 5, baseLogit: 0.3 },
-      { word: 'mưa', vec: [-1.5, 1.2], dx: 12, dy: 5, baseLogit: -1.8 },
-    ],
-  },
-  {
-    id: 'cat',
-    label: 'Con mèo đang ngủ trên ___',
-    tokens: ['Con', 'mèo', 'đang', 'ngủ', 'trên'],
-    tokenIds: [15, 72, 19, 54, 41],
-    contextVec: [-1.35, 1.25],
-    candidates: [
-      { word: 'ghế', vec: [-1.05, 0.72], dx: 12, dy: 12, baseLogit: 2.0 },
-      { word: 'nệm', vec: [-1.6, 0.2], dx: -46, dy: 5, baseLogit: 1.4 },
-      { word: 'bàn', vec: [-0.45, 0.95], dx: 12, dy: -4, baseLogit: 0.9 },
-      { word: 'mái', vec: [-0.35, -0.55], dx: 12, dy: 5, baseLogit: 0.1 },
-      { word: 'đạo hàm', vec: [1.35, -1.2], dx: 12, dy: 5, baseLogit: -1.9 },
-    ],
-  },
-  {
-    id: 'ai',
-    label: 'Tối ưu mạng bằng Gradient ___',
-    tokens: ['Tối', 'ưu', 'mạng', 'bằng', 'Gradient'],
-    tokenIds: [84, 85, 62, 18, 99],
-    contextVec: [-1.4, -1.0],
-    candidates: [
-      { word: 'Descent', vec: [-1.05, -0.5], dx: 12, dy: -6, baseLogit: 2.4 },
-      { word: 'Clip', vec: [-1.65, -0.15], dx: -44, dy: 4, baseLogit: 1.1 },
-      { word: 'Step', vec: [-0.45, -1.15], dx: 12, dy: 6, baseLogit: 0.6 },
-      { word: 'Flow', vec: [0.35, -0.45], dx: 12, dy: 4, baseLogit: -0.1 },
-      { word: 'nắng', vec: [1.35, 1.15], dx: 12, dy: 5, baseLogit: -2.0 },
-    ],
-  },
+const LOSS_OPTIONS: { id: LossChoice; label: string; desc: string }[] = [
+  { id: 'mse', label: 'MSE (Bình phương sai số)', desc: 'Dùng cho đoán số thật (Linear, Đa thức)' },
+  { id: 'bce', label: 'Cross-Entropy (−ln p)', desc: 'Dùng cho Xác suất % & Mini-LLM' },
+  { id: 'gini', label: 'Gini Impurity', desc: 'Dùng cho Cây quyết định / Random Forest' },
+  { id: 'sse', label: 'SSE Nội cụm', desc: 'Dùng cho K-Means không nhãn' },
 ];
 
-interface BlueprintNode {
-  id: string;
-  title: string;
-  lessons: LessonCode[];
-  plain: string;
-  codeHint: string;
-}
-
-const BLUEPRINT: BlueprintNode[] = [
-  {
-    id: 'data',
-    title: '1. Chia Train / Validation & Chuẩn hóa sạch',
-    lessons: ['ml03', 'ml13', 'ml28'],
-    plain: 'Tách 90% văn bản làm Train (học), 10% làm Validation (thi thử) trước mọi thao tác để không dính Data Leakage.',
-    codeHint: 'split(corpus) → train_tokens, val_tokens',
-  },
-  {
-    id: 'embed',
-    title: '2. Tokenize & Bảng Embedding Vector',
-    lessons: ['ml01', 'ml02', 'ml25'],
-    plain: 'Đổi mỗi chữ/từ thành vector số (nhiều cột đặc trưng); từ cùng ngữ cảnh nằm gần nhau trên bản đồ.',
-    codeHint: 'x = Embed[token_id]  # shape (d,)',
-  },
-  {
-    id: 'forward',
-    title: '3. Khối Forward: Linear (Xw+b) & Phi tuyến ReLU',
-    lessons: ['ml07', 'ml19', 'ml20', 'ml21'],
-    plain: 'Nhân ma trận + bias, xen hàm bẻ cong ReLU/GELU giữa các tầng để gom nghĩa cả câu thành vector ngữ cảnh h.',
-    codeHint: 'h = ReLU(W₁x + b₁) → logits = W₂h + b₂',
-  },
-  {
-    id: 'softmax',
-    title: '4. Softmax & Nhiệt độ (Temperature T)',
-    lessons: ['ml09'],
-    plain: 'Chia điểm thô (logits) cho T rồi chuẩn hóa thành % xác suất; T nhỏ chọn từ chắc nhất, T lớn viết đa dạng.',
-    codeHint: 'p = softmax(logits / T)  # tổng = 100%',
-  },
-  {
-    id: 'loss',
-    title: '5. Đo lỗi bằng Cross-Entropy −ln(p_đúng)',
-    lessons: ['ml04', 'ml10', 'ml14'],
-    plain: 'Chỉ nhìn xác suất mô hình dành cho từ đúng thật: nếu p thấp mà tự tin sai, điểm phạt −ln(p) tăng vọt!',
-    codeHint: 'loss = -ln(p[target_id])  # Perplexity = exp(loss)',
-  },
-  {
-    id: 'train',
-    title: '6. Backprop + Gradient Descent + Weight Decay',
-    lessons: ['ml05', 'ml06', 'ml18', 'ml22'],
-    plain: 'Lần ngược Chain Rule tìm độ dốc cho từng trọng số rồi bước xuống đáy theo Mini-batch, kèm phạt L2 chống học vẹt.',
-    codeHint: 'loss.backward(); optimizer.step() # (AdamW)',
-  },
+const ACT_OPTIONS: { id: ActivationChoice; label: string }[] = [
+  { id: 'none', label: 'Không kích hoạt (Tuyến tính)' },
+  { id: 'sigmoid', label: 'Sigmoid σ(z)' },
+  { id: 'relu', label: 'ReLU max(0, z)' },
+  { id: 'softmax', label: 'Softmax(z / T)' },
 ];
 
-function computeSoftmax(logits: number[], temp: number): number[] {
-  const safeT = Math.max(0.15, temp);
-  const scaled = logits.map((z) => z / safeT);
-  const maxZ = Math.max(...scaled);
-  const exps = scaled.map((v) => Math.exp(v - maxZ));
-  const sum = exps.reduce((a, b) => a + b, 0);
-  return exps.map((e) => e / sum);
+const CLUSTER_COLORS = ['#0f766e', '#d97706', '#2563eb', '#9333ea', '#dc2626'];
+
+function ModelArchitectureDiagram({ model }: { model: ModelCatalogItem }) {
+  const boxW = 148;
+  const gap = 20;
+  return (
+    <svg
+      viewBox="0 0 676 142"
+      className="qm-svg"
+      role="img"
+      aria-label={`Sơ đồ luồng xử lý của ${model.name}`}
+    >
+      {model.diagramSteps.map((st, idx) => {
+        const x = 12 + idx * (boxW + gap);
+        const fill = st.accent ? 'var(--accent-soft)' : 'var(--surface)';
+        const stroke = st.accent ? 'var(--accent)' : 'var(--edge)';
+        return (
+          <g key={st.title}>
+            <rect
+              x={x}
+              y="20"
+              width={boxW}
+              height="96"
+              rx="14"
+              fill={fill}
+              stroke={stroke}
+              strokeWidth={st.accent ? '2.4' : '1.8'}
+            />
+            <text
+              x={x + boxW / 2}
+              y="48"
+              textAnchor="middle"
+              fontSize="12.5"
+              fontWeight="800"
+              fill="var(--brand)"
+            >
+              Bước {idx + 1}
+            </text>
+            <text
+              x={x + boxW / 2}
+              y="72"
+              textAnchor="middle"
+              fontSize="13.5"
+              fontWeight="800"
+              fill="var(--ink)"
+            >
+              {st.title}
+            </text>
+            <text
+              x={x + boxW / 2}
+              y="96"
+              textAnchor="middle"
+              fontSize="11.5"
+              fontWeight="600"
+              fill="var(--ink-2)"
+            >
+              {st.detail}
+            </text>
+            {idx < model.diagramSteps.length - 1 && (
+              <g>
+                <line
+                  x1={x + boxW + 4}
+                  y1="68"
+                  x2={x + boxW + gap - 8}
+                  y2="68"
+                  stroke="var(--brand)"
+                  strokeWidth="2.5"
+                />
+                <polygon
+                  points={`${x + boxW + gap - 10},62 ${x + boxW + gap - 2},68 ${x + boxW + gap - 10},74`}
+                  fill="var(--brand)"
+                />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function DualLossPlot({ history }: { history: { epoch: number; train: number; val: number }[] }) {
+  const maxL = Math.max(1.2, ...history.flatMap((h) => [h.train, h.val]));
+  const maxEp = Math.max(1, history[history.length - 1]?.epoch || 1);
+  const toX = (ep: number) => 56 + (ep / maxEp) * 540;
+  const toY = (v: number) => 145 - Math.min(maxL, v) * (112 / maxL);
+
+  const trainPts = history.map((h) => `${toX(h.epoch)},${toY(h.train)}`).join(' ');
+  const valPts = history.map((h) => `${toX(h.epoch)},${toY(h.val)}`).join(' ');
+
+  return (
+    <svg viewBox="0 0 640 172" className="qm-svg" role="img" aria-label="Đồ thị Train Loss vs Validation Loss">
+      <line x1="56" y1="145" x2="605" y2="145" stroke="var(--line)" strokeWidth="1.5" />
+      <line x1="56" y1="24" x2="56" y2="145" stroke="var(--line)" strokeWidth="1.5" />
+      <text x="10" y="34" className="qm-tick-label">
+        {maxL.toFixed(1)}
+      </text>
+      <text x="20" y="145" className="qm-tick-label">
+        0
+      </text>
+      <text x="515" y="164" className="qm-tick-label">
+        Epoch 0 → {maxEp}
+      </text>
+
+      {history.length > 1 && (
+        <>
+          <polyline fill="none" stroke="var(--brand)" strokeWidth="3" points={trainPts} />
+          <polyline
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="3"
+            strokeDasharray="6 4"
+            points={valPts}
+          />
+        </>
+      )}
+
+      {history.map((h, i) => (
+        <g key={i}>
+          <circle cx={toX(h.epoch)} cy={toY(h.train)} r="4" fill="var(--brand)" />
+          <circle cx={toX(h.epoch)} cy={toY(h.val)} r="4" fill="var(--accent)" />
+        </g>
+      ))}
+
+      <rect x="350" y="12" width="12" height="4" fill="var(--brand)" />
+      <text x="368" y="18" className="qm-tick-label">
+        Train Loss
+      </text>
+      <rect x="466" y="12" width="12" height="4" fill="var(--accent)" />
+      <text x="484" y="18" className="qm-tick-label">
+        Val Loss (Đề thi thử)
+      </text>
+    </svg>
+  );
+}
+
+function ModelStageVisual({ sim, modelId }: { sim: SimResult; modelId: WorkshopModelId }) {
+  if (sim.regressionPlot) {
+    const { xLabel, yLabel, xMin, xMax, yMin, yMax, points, curve } = sim.regressionPlot;
+    const px = (x: number) => 66 + ((x - xMin) / Math.max(1e-6, xMax - xMin)) * 520;
+    const py = (y: number) => 205 - ((y - yMin) / Math.max(1e-6, yMax - yMin)) * 165;
+    const clipY = (y: number) => Math.max(22, Math.min(212, py(y)));
+    const pathD = curve.map((c, i) => `${i === 0 ? 'M' : 'L'}${px(c.x).toFixed(1)},${clipY(c.y).toFixed(1)}`).join(' ');
+
+    return (
+      <svg viewBox="0 0 640 236" className="qm-svg" role="img" aria-label={`Đồ thị hồi quy ${modelId}`}>
+        <line x1="66" y1="205" x2="590" y2="205" stroke="var(--line)" strokeWidth="1.5" />
+        <line x1="66" y1="30" x2="66" y2="205" stroke="var(--line)" strokeWidth="1.5" />
+        <text x="585" y="226" textAnchor="end" className="qm-tick-label">
+          {xLabel}
+        </text>
+        <text x="12" y="32" className="qm-tick-label">
+          {yLabel}
+        </text>
+
+        <path d={pathD} fill="none" stroke="var(--brand)" strokeWidth="3.5" />
+
+        {points.map((pt, idx) => (
+          <g key={idx}>
+            <circle
+              cx={px(pt.x)}
+              cy={py(pt.y)}
+              r={pt.isOutlier ? 8 : 6}
+              fill={pt.isOutlier ? 'var(--bad)' : pt.isVal ? 'var(--surface)' : 'var(--brand)'}
+              stroke={pt.isVal ? 'var(--accent)' : 'var(--surface)'}
+              strokeWidth={pt.isVal ? '3' : '2'}
+            />
+          </g>
+        ))}
+
+        <circle cx="388" cy="18" r="5" fill="var(--brand)" />
+        <text x="398" y="22" className="qm-tick-label">
+          Train
+        </text>
+        <circle cx="456" cy="18" r="5" fill="var(--surface)" stroke="var(--accent)" strokeWidth="2.5" />
+        <text x="466" y="22" className="qm-tick-label">
+          Validation
+        </text>
+      </svg>
+    );
+  }
+
+  if (sim.grid2DPlot) {
+    const { xLabel, yLabel, points, cells, centroids, knnLinks } = sim.grid2DPlot;
+    const mapX = (x: number) => 70 + x * 490;
+    const mapY = (y: number) => 205 - y * 170;
+    const cellW = 490 / 16 + 0.6;
+    const cellH = 170 / 16 + 0.6;
+
+    return (
+      <svg viewBox="0 0 640 236" className="qm-svg" role="img" aria-label={`Bản đồ phân tách 2D ${modelId}`}>
+        {cells.map((c, idx) => {
+          const isKmeans = modelId === 'kmeans';
+          const fill = isKmeans
+            ? CLUSTER_COLORS[Math.min(4, Math.round(c.prob * 2))]
+            : c.prob >= 0.5
+              ? '#0f766e'
+              : '#d97706';
+          const op = isKmeans ? 0.14 : 0.08 + Math.abs(c.prob - 0.5) * 0.45;
+          return (
+            <rect
+              key={idx}
+              x={mapX(c.x) - cellW / 2}
+              y={mapY(c.y) - cellH / 2}
+              width={cellW}
+              height={cellH}
+              fill={fill}
+              opacity={op}
+            />
+          );
+        })}
+
+        <line x1="70" y1="205" x2="565" y2="205" stroke="var(--edge)" strokeWidth="1.5" />
+        <line x1="70" y1="32" x2="70" y2="205" stroke="var(--edge)" strokeWidth="1.5" />
+        <text x="560" y="226" textAnchor="end" className="qm-tick-label">
+          {xLabel}
+        </text>
+        <text x="12" y="34" className="qm-tick-label">
+          {yLabel}
+        </text>
+
+        {knnLinks?.map((lk, i) => (
+          <line
+            key={i}
+            x1={mapX(lk.qx)}
+            y1={mapY(lk.qy)}
+            x2={mapX(lk.nx)}
+            y2={mapY(lk.ny)}
+            stroke="var(--ink)"
+            strokeWidth="1.8"
+            strokeDasharray="4 3"
+          />
+        ))}
+
+        {points.map((pt, i) => {
+          const fill =
+            modelId === 'kmeans'
+              ? CLUSTER_COLORS[pt.label % CLUSTER_COLORS.length]
+              : pt.label === 1
+                ? 'var(--brand)'
+                : 'var(--accent)';
+          return (
+            <circle
+              key={i}
+              cx={mapX(pt.x)}
+              cy={mapY(pt.y)}
+              r={pt.isOutlier ? 8 : pt.isVal ? 7 : 6}
+              fill={fill}
+              stroke={pt.isOutlier ? 'var(--bad)' : pt.isVal ? 'var(--ink)' : 'var(--surface)'}
+              strokeWidth={pt.isVal || pt.isOutlier ? '2.6' : '2'}
+            />
+          );
+        })}
+
+        {centroids?.map((ct, i) => (
+          <g key={i}>
+            <polygon
+              points={`${mapX(ct.x)},${mapY(ct.y) - 10} ${mapX(ct.x) + 10},${mapY(ct.y)} ${mapX(ct.x)},${mapY(ct.y) + 10} ${mapX(ct.x) - 10},${mapY(ct.y)}`}
+              fill={CLUSTER_COLORS[ct.colorIdx % CLUSTER_COLORS.length]}
+              stroke="#fff"
+              strokeWidth="2.5"
+            />
+          </g>
+        ))}
+      </svg>
+    );
+  }
+
+  if (sim.llmPlot) {
+    return (
+      <div>
+        <div className="qm-token-row" style={{ marginBottom: 10 }}>
+          {sim.llmPlot.tokens.map((tk, idx) => (
+            <span key={idx} className="qm-token-pill on">
+              &quot;{tk}&quot; → #{sim.llmPlot!.tokenIds[idx]}
+            </span>
+          ))}
+          <span className="qm-token-pill">
+            → Chọn: <b>{sim.llmPlot.pickedWord}</b>
+          </span>
+        </div>
+        <svg viewBox="0 0 640 218" className="qm-svg" role="img" aria-label="Phân phối xác suất Softmax Mini-LLM">
+          {sim.llmPlot.candidates.map((cand, i) => {
+            const barW = Math.max(8, cand.prob * 370);
+            const y = 16 + i * 39;
+            const isTarget = i === 0;
+            return (
+              <g key={cand.word}>
+                <text x="14" y={y + 18} className="qm-pt-label">
+                  {cand.word}
+                </text>
+                <text x="98" y={y + 18} className="qm-tick-label">
+                  z={cand.baseLogit.toFixed(1)}
+                </text>
+                <rect
+                  x="162"
+                  y={y + 2}
+                  width={barW}
+                  height="22"
+                  rx="6"
+                  fill={isTarget ? 'var(--ok)' : i === 4 ? 'var(--bad)' : 'var(--brand)'}
+                  opacity={isTarget ? 0.95 : 0.72}
+                />
+                <text x={170 + barW} y={y + 18} className="qm-pt-label">
+                  {(cand.prob * 100).toFixed(1)}%
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  return null;
 }
 
 export default function MiniLLMCapstone({ back, onSelectLesson }: MiniLLMCapstoneProps) {
-  const [tab, setTab] = useState<CapstoneTab>('tok');
-  const [promptIdx, setPromptIdx] = useState(0);
-  const [temp, setTemp] = useState(0.8);
+  const [goalFilter, setGoalFilter] = useState<TaskGoalId>('all');
+  const [modelId, setModelId] = useState<WorkshopModelId>('linear');
+  const [step, setStep] = useState<WorkshopStep>('diagram');
+  const [pickerExpanded, setPickerExpanded] = useState<boolean>(true);
 
-  // Tab 3 interactive training state
-  const [wTarget, setWTarget] = useState(-0.6);
-  const [lr, setLr] = useState(0.7);
-  const [weightDecay, setWeightDecay] = useState(0.05);
-  const [history, setHistory] = useState<{ step: number; loss: number; prob: number; w: number }[]>([
-    { step: 0, loss: 2.34, prob: 0.096, w: -0.6 },
-  ]);
+  const changeStep = (nextStep: WorkshopStep) => {
+    setStep(nextStep);
+    setPickerExpanded(nextStep === 'diagram');
+  };
 
-  // Tab 4 selected stage
-  const [activeNode, setActiveNode] = useState<string>('data');
-  const [checkPicked, setCheckPicked] = useState<number | null>(null);
+  // Interactive Setup & Compile config
+  const [datasetPreset, setDatasetPreset] = useState<DatasetPresetId>('clean');
+  const [normalize, setNormalize] = useState(true);
+  const [splitTrainVal, setSplitTrainVal] = useState(true);
+  const [loss, setLoss] = useState<LossChoice>('mse');
+  const [activation, setActivation] = useState<ActivationChoice>('none');
+  const [lr, setLr] = useState(0.25);
+  const [reg, setReg] = useState(0);
+  const [kOrDepth, setKOrDepth] = useState(1);
+  const [temp, setTemp] = useState(1.0);
+  const [epochs, setEpochs] = useState(0);
+  const [activeTrap, setActiveTrap] = useState<FailureTrap | null>(null);
 
-  const scenario = PROMPTS[promptIdx];
+  const model = useMemo(() => MODELS.find((m) => m.id === modelId) ?? MODELS[0], [modelId]);
+  const filteredModels = useMemo(
+    () => (goalFilter === 'all' ? MODELS : MODELS.filter((m) => m.goalTags.includes(goalFilter))),
+    [goalFilter],
+  );
 
-  const softmaxProbs = useMemo(() => {
-    const logits = scenario.candidates.map((c) => c.baseLogit);
-    return computeSoftmax(logits, temp);
-  }, [scenario, temp]);
+  const selectModel = (nextId: WorkshopModelId) => {
+    const next = MODELS.find((m) => m.id === nextId) ?? MODELS[0];
+    setModelId(next.id);
+    setDatasetPreset('clean');
+    setNormalize(true);
+    setSplitTrainVal(true);
+    setLoss(next.defaultLoss);
+    setActivation(next.defaultActivation);
+    setLr(next.defaultLr);
+    setReg(next.defaultReg);
+    setKOrDepth(next.defaultKOrDepth);
+    setTemp(next.defaultTemp);
+    setEpochs(0);
+    setActiveTrap(null);
+  };
 
-  const topCandidateIdx = useMemo(() => {
-    let best = 0;
-    for (let i = 1; i < softmaxProbs.length; i++) {
-      if (softmaxProbs[i] > softmaxProbs[best]) best = i;
+  useEffect(() => {
+    if (!filteredModels.some((m) => m.id === modelId) && filteredModels.length > 0) {
+      selectModel(filteredModels[0].id);
     }
-    return best;
-  }, [softmaxProbs]);
+  }, [goalFilter]);
 
-  // Tab 3 exact 1-weight softmax + Cross-Entropy + Weight Decay simulation
-  // Logit of true word = 2.0 * wTarget; competing words fixed at [0.8, 0.4, -0.3]
-  const trainMetrics = useMemo(() => {
-    const zTrue = 2.0 * wTarget;
-    const logits = [zTrue, 0.8, 0.4, -0.3];
-    const probs = computeSoftmax(logits, 1.0);
-    const pTrue = Math.max(1e-6, probs[0]);
-    const ceLoss = -Math.log(pTrue);
-    const totalObj = ceLoss + 0.5 * weightDecay * wTarget * wTarget;
-    // d(ceLoss)/d(zTrue) = pTrue - 1; d(zTrue)/d(wTarget) = 2
-    const grad = 2.0 * (pTrue - 1.0) + weightDecay * wTarget;
-    const ppl = Math.exp(ceLoss);
-    return { pTrue, ceLoss, totalObj, grad, ppl, probs };
-  }, [wTarget, weightDecay]);
+  const compileIssues = useMemo(
+    () =>
+      evaluateCompileHealth(model, {
+        normalize,
+        splitTrainVal,
+        loss,
+        activation,
+        lr,
+        kOrDepth,
+        temp,
+        datasetPreset,
+      }),
+    [model, normalize, splitTrainVal, loss, activation, lr, kOrDepth, temp, datasetPreset],
+  );
 
-  const runTrainStep = () => {
-    const nextW = Number(Math.max(-2.5, Math.min(3.5, wTarget - lr * trainMetrics.grad)).toFixed(3));
-    const zNext = 2.0 * nextW;
-    const nextProbs = computeSoftmax([zNext, 0.8, 0.4, -0.3], 1.0);
-    const nextP = Math.max(1e-6, nextProbs[0]);
-    const nextLoss = -Math.log(nextP);
-    setWTarget(nextW);
-    setHistory((prev) => [
-      ...prev.slice(-11),
-      { step: prev[prev.length - 1].step + 1, loss: nextLoss, prob: nextP, w: nextW },
-    ]);
+  const sim = useMemo(
+    () =>
+      simulateModelTraining(modelId, {
+        datasetPreset,
+        normalize,
+        splitTrainVal,
+        loss,
+        activation,
+        lr,
+        reg,
+        kOrDepth,
+        temp,
+        epochs,
+      }),
+    [modelId, datasetPreset, normalize, splitTrainVal, loss, activation, lr, reg, kOrDepth, temp, epochs],
+  );
+
+  const loadTrap = (trap: FailureTrap) => {
+    setModelId(trap.modelId);
+    setDatasetPreset(trap.setup.datasetPreset);
+    setNormalize(trap.setup.normalize);
+    setSplitTrainVal(trap.setup.splitTrainVal);
+    setLoss(trap.setup.loss);
+    setActivation(trap.setup.activation);
+    setLr(trap.setup.lr);
+    setReg(trap.setup.reg);
+    setKOrDepth(trap.setup.kOrDepth);
+    setTemp(trap.setup.temp);
+    setEpochs(trap.setup.epochsToRun);
+    setActiveTrap(trap);
   };
 
-  const resetTraining = () => {
-    setWTarget(-0.6);
-    setHistory([{ step: 0, loss: 2.34, prob: 0.096, w: -0.6 }]);
+  const applySmartFix = () => {
+    if (activeTrap && activeTrap.modelId === modelId) {
+      const f = activeTrap.recommendedFix;
+      if (f.datasetPreset !== undefined) setDatasetPreset(f.datasetPreset);
+      if (f.normalize !== undefined) setNormalize(f.normalize);
+      if (f.splitTrainVal !== undefined) setSplitTrainVal(f.splitTrainVal);
+      if (f.loss !== undefined) setLoss(f.loss);
+      if (f.activation !== undefined) setActivation(f.activation);
+      if (f.lr !== undefined) setLr(f.lr);
+      if (f.reg !== undefined) setReg(f.reg);
+      if (f.kOrDepth !== undefined) setKOrDepth(f.kOrDepth);
+      if (f.temp !== undefined) setTemp(f.temp);
+      setEpochs(modelId === 'kmeans' ? 6 : modelId === 'knn' ? 4 : 12);
+      return;
+    }
+    // Generic smart fix for current custom failure
+    setNormalize(true);
+    setSplitTrainVal(true);
+    setLoss(model.defaultLoss);
+    setActivation(model.defaultActivation);
+    setLr(model.defaultLr);
+    setReg(Math.max(0.05, model.defaultReg));
+    setKOrDepth(model.defaultKOrDepth);
+    setTemp(model.defaultTemp);
+    if (datasetPreset === 'unscaled') setDatasetPreset('clean');
+    setEpochs(modelId === 'kmeans' ? 6 : 12);
   };
 
-  const selectedNode = BLUEPRINT.find((n) => n.id === activeNode) ?? BLUEPRINT[0];
+  const paramControl = (() => {
+    if (modelId === 'poly_ridge') return { label: 'Bậc đa thức d (ML08)', min: 1, max: 5, step: 1, val: kOrDepth };
+    if (modelId === 'logistic') return { label: 'Ngưỡng Threshold ×10 (t = ' + (kOrDepth / 10).toFixed(1) + ')', min: 2, max: 8, step: 1, val: kOrDepth };
+    if (modelId === 'knn') return { label: 'Số hàng xóm k (ML12)', min: 1, max: 7, step: 2, val: kOrDepth };
+    if (modelId === 'forest') return { label: 'Độ sâu cây max_depth (ML26)', min: 1, max: 4, step: 1, val: kOrDepth };
+    if (modelId === 'kmeans') return { label: 'Số cụm k (ML23)', min: 1, max: 5, step: 1, val: kOrDepth };
+    return null;
+  })();
 
   return (
     <div className="qm-shell">
@@ -221,10 +498,14 @@ export default function MiniLLMCapstone({ back, onSelectLesson }: MiniLLMCapston
           <button type="button" className="qm-exit" onClick={back}>
             ← Danh mục 28 bài
           </button>
-          <span className="qm-brand-dot">LLM</span>
-          <span>Xưởng Mini-LLM · Áp dụng 28 bài ML vào mô hình ngôn ngữ nhỏ</span>
+          <span className="qm-brand-dot">LAB</span>
+          <span>Xưởng Thực Hành ML &amp; Mini-LLM · Từ Dữ liệu → Compile → Train → Gỡ lỗi</span>
         </div>
         <div className="qm-hud">
+          <span className="qm-hud-i" title="Chạy tức thì trên trình duyệt của bạn, không tải model nặng lên server">
+            <small>Môi trường</small>
+            <b>⚡ 100% Trình duyệt · 0 tải Server</b>
+          </span>
           <button type="button" className="qm-rev-btn" onClick={() => onSelectLesson('ml28')}>
             Về bài cuối ML28
           </button>
@@ -233,49 +514,83 @@ export default function MiniLLMCapstone({ back, onSelectLesson }: MiniLLMCapston
 
       <main className="qm-wrap">
         <p className="qm-context">
-          <b>DỰ ÁN ĐẦU RA · TỪ TOÁN CẤP 3 → MINI-LLM TỰ CHẠY</b>
+          <b>PHÒNG THÍ NGHIỆM AN TOÀN CHO HỌC SINH</b>
           <span>
-            Mỗi mô hình ngôn ngữ nhỏ (từ 10 nghìn tới vài triệu tham số) chỉ lắp ghép đúng các mảnh bạn đã học ở ML01–ML28. Chuyển qua{' '}
-            <b>4 tab thực hành</b> bên dưới để chạm tay vào từng bánh răng!
+            Thử nghiệm thoải mái <b>8 mô hình ML → Mini-LLM</b> ngay trong trình duyệt (~1ms/bước, không cần GPU hay tải bộ weights nặng). Quan sát trọn vẹn <b>Setup &amp; Normalize → Compile → Training → Sửa lỗi khi Fail!</b>
           </span>
         </p>
 
-        <div className="qm-subtabs" role="tablist" aria-label="4 bước trong Mini-LLM" style={{ marginBottom: 14 }}>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'tok'}
-            className={`qm-subtab ${tab === 'tok' ? 'on' : ''}`}
-            onClick={() => setTab('tok')}
-          >
-            1. Token &amp; Vector
+        {/* Interactive Model Advisor + Selector */}
+        <section className="qm-ws-panel" aria-label="Bộ chọn bài toán và mô hình">
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <b style={{ fontSize: 13.5, color: 'var(--brand)', textTransform: 'uppercase' }}>
+              🎯 Bước 0 · {pickerExpanded ? 'Em muốn giải bài toán nào? (Chọn mục tiêu để gợi ý Model)' : `Đang chạy: ${model.name}`}
+            </b>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 13, color: 'var(--ink-2)' }}>
+                <b>{model.badge}</b> · {model.outputType}
+              </span>
+              <button
+                type="button"
+                className="qm-subtab"
+                onClick={() => setPickerExpanded((v) => !v)}
+              >
+                {pickerExpanded ? 'Thu gọn danh sách ▴' : 'Đổi 8 model / Mục tiêu ▾'}
+              </button>
+            </div>
+          </div>
+
+          {pickerExpanded && (
+            <>
+              <div className="qm-subtabs" role="group" aria-label="Mục tiêu bài toán">
+                {TASK_GOALS.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    className={`qm-subtab ${goalFilter === g.id ? 'on' : ''}`}
+                    title={g.desc}
+                    onClick={() => setGoalFilter(g.id)}
+                  >
+                    {g.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="qm-model-grid">
+                {filteredModels.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    aria-pressed={modelId === m.id}
+                    className={`qm-model-btn ${modelId === m.id ? 'on' : ''}`}
+                    onClick={() => selectModel(m.id)}
+                  >
+                    <small>{m.badge}</small>
+                    <strong>{m.name}</strong>
+                    <span>{m.primaryUse}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+
+        {/* 5-Stage Workshop Navigation */}
+        <div className="qm-subtabs" role="tablist" aria-label="5 chặng thực hành model" style={{ marginBottom: 14 }}>
+          <button type="button" role="tab" aria-selected={step === 'diagram'} className={`qm-subtab ${step === 'diagram' ? 'on' : ''}`} onClick={() => changeStep('diagram')}>
+            1. Sơ đồ &amp; Khi nào dùng
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'softmax'}
-            className={`qm-subtab ${tab === 'softmax' ? 'on' : ''}`}
-            onClick={() => setTab('softmax')}
-          >
-            2. Softmax &amp; Nhiệt độ
+          <button type="button" role="tab" aria-selected={step === 'dataset'} className={`qm-subtab ${step === 'dataset' ? 'on' : ''}`} onClick={() => changeStep('dataset')}>
+            2. Setup &amp; Normalize
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'train'}
-            className={`qm-subtab ${tab === 'train' ? 'on' : ''}`}
-            onClick={() => setTab('train')}
-          >
-            3. Loss &amp; Học 1 bước
+          <button type="button" role="tab" aria-selected={step === 'compile'} className={`qm-subtab ${step === 'compile' ? 'on' : ''}`} onClick={() => changeStep('compile')}>
+            3. Compile Model
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'loop'}
-            className={`qm-subtab ${tab === 'loop' ? 'on' : ''}`}
-            onClick={() => setTab('loop')}
-          >
-            4. Lộ trình tự dựng
+          <button type="button" role="tab" aria-selected={step === 'train'} className={`qm-subtab ${step === 'train' ? 'on' : ''}`} onClick={() => changeStep('train')}>
+            4. Chạy Training ({epochs} bước)
+          </button>
+          <button type="button" role="tab" aria-selected={step === 'debug'} className={`qm-subtab ${step === 'debug' ? 'on' : ''}`} onClick={() => changeStep('debug')}>
+            5. 🚨 Nếu Fail thì sửa gì?
           </button>
         </div>
 
@@ -284,266 +599,191 @@ export default function MiniLLMCapstone({ back, onSelectLesson }: MiniLLMCapston
             <div className="qm-stage">
               <div className="qm-stage-top">
                 <h2>
-                  {tab === 'tok' && 'Bước 1 · Biến chữ thành Token & Bản đồ Vector 2D (ML01, ML12, ML25)'}
-                  {tab === 'softmax' && 'Bước 2 · Từ điểm Logits → Xác suất Softmax(z / T) (ML09, ML19–21)'}
-                  {tab === 'train' && 'Bước 3 · Cross-Entropy Loss & Backprop chỉnh trọng số (ML05, ML10, ML18, ML22)'}
-                  {tab === 'loop' && 'Bước 4 · Bản thiết kế Mini-LLM hoàn chỉnh không rò rỉ (ML03, ML13, ML28)'}
+                  {step === 'diagram' && `1. Kiến trúc bên trong: ${model.name}`}
+                  {step === 'dataset' && `2. Setup Dữ liệu, Tách Train/Val & Normalize (${model.name})`}
+                  {step === 'compile' && `3. Lắp ráp Compile trước khi bấm Train (${model.name})`}
+                  {step === 'train' && `4. Theo dõi Training & So sánh Train vs Validation (${model.name})`}
+                  {step === 'debug' && `5. Phòng Cấp Cứu Lỗi: Chẩn đoán & Sửa từ FAIL → PASS`}
                 </h2>
               </div>
 
-              {tab === 'tok' && (
+              {step === 'diagram' && (
                 <>
-                  <div className="qm-token-row">
-                    {scenario.tokens.map((tok, i) => (
-                      <span key={i} className="qm-token-pill on">
-                        &quot;{tok}&quot; → #{scenario.tokenIds[i]}
+                  <ModelArchitectureDiagram model={model} />
+
+                  <div className="qm-diff-grid">
+                    <div className="qm-teach-box">
+                      <b>✅ Dùng model này cho việc gì?</b>
+                      <span>{model.whenToUse}</span>
+                      <small style={{ color: 'var(--brand)', fontWeight: 700, marginTop: 4 }}>
+                        Đầu ra chuẩn: {model.outputType}
+                      </small>
+                    </div>
+                    <div className="qm-health-item warn">
+                      <b>⚠️ Khắc tinh / Khi nào KHÔNG nên dùng?</b>
+                      <span>{model.whenNotToUse}</span>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                    <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--ink-2)' }}>Bài học gốc liên quan:</span>
+                    {model.lessonRefs.map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        className="qm-rev-btn"
+                        onClick={() => onSelectLesson(code as LessonCode)}
+                      >
+                        Ôn {code.toUpperCase()} →
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {step === 'dataset' && (
+                <>
+                  <div className="qm-diff-grid">
+                    <div className="qm-health-item ok">
+                      <b>Trước khi đưa vào Model ({datasetPreset === 'unscaled' ? 'Lệch đơn vị gốc!' : 'Thô'})</b>
+                      <span>
+                        {modelId === 'forest'
+                          ? 'Cây quyết định chỉ so mốc x ≤ t nên giữ nguyên thứ tự dù đơn vị lớn hay nhỏ.'
+                          : normalize
+                            ? 'Giá trị ban đầu (ví dụ: Diện tích 20..100m² hoặc 1000m² vs 3 tầng) chênh nhau hàng chục tới hàng trăm lần.'
+                            : '⚠️ ĐANG TẮT NORMALIZE: cột số to (x ~ 100) sẽ đè bẹp cột số nhỏ (y ~ 3), làm Gradient nổ hoặc Pytago lệch hướng!'}
                       </span>
-                    ))}
-                    <span className="qm-token-pill">___ = Từ cần đoán</span>
+                    </div>
+                    <div className={`qm-health-item ${splitTrainVal && (normalize || !model.supportsNormalize) ? 'ok' : 'error'}`}>
+                      <b>Sau Setup hiện tại</b>
+                      <span>
+                        • Tập dữ liệu: <b>{splitTrainVal ? 'Đã tách 70% Train / 30% Val (Sạch!)' : '❌ Chưa tách Val (Dính Data Leakage!)'}</b>
+                        <br />• Co giãn thước đo: <b>{normalize || !model.supportsNormalize ? 'Đã đưa về [0, 1] cân bằng (fit chỉ trên Train)' : '❌ Giữ nguyên thang lệch!'}</b>
+                      </span>
+                    </div>
                   </div>
-
-                  <svg viewBox="0 0 640 280" className="qm-svg" role="img" aria-label="Bản đồ vector từ vựng 2D">
-                    <line x1="60" y1="140" x2="600" y2="140" stroke="var(--line)" strokeWidth="1.5" />
-                    <line x1="330" y1="20" x2="330" y2="260" stroke="var(--line)" strokeWidth="1.5" />
-                    <text x="596" y="156" textAnchor="end" className="qm-tick-label">Chiếu PCA 1</text>
-                    <text x="338" y="34" className="qm-tick-label">Chiếu PCA 2</text>
-
-                    {/* Context query star */}
-                    {(() => {
-                      const cx = 330 + scenario.contextVec[0] * 110;
-                      const cy = 140 - scenario.contextVec[1] * 60;
-                      return (
-                        <g>
-                          {scenario.candidates.map((cand, idx) => {
-                            const x = 330 + cand.vec[0] * 110;
-                            const y = 140 - cand.vec[1] * 60;
-                            const isBest = idx === 0;
-                            return (
-                              <g key={cand.word}>
-                                <line
-                                  x1={cx}
-                                  y1={cy}
-                                  x2={x}
-                                  y2={y}
-                                  stroke={isBest ? 'var(--ok)' : 'var(--line)'}
-                                  strokeDasharray={isBest ? 'none' : '4 4'}
-                                  strokeWidth={isBest ? '2.5' : '1.4'}
-                                />
-                                <circle
-                                  cx={x}
-                                  cy={y}
-                                  r={isBest ? 8 : 6}
-                                  fill={isBest ? 'var(--ok)' : idx === 4 ? 'var(--bad)' : 'var(--brand)'}
-                                  stroke="var(--surface)"
-                                  strokeWidth="2"
-                                />
-                                <text x={x + cand.dx} y={y + cand.dy} className="qm-pt-label">
-                                  {cand.word}
-                                </text>
-                              </g>
-                            );
-                          })}
-                          <circle cx={cx} cy={cy} r="10" fill="var(--accent)" stroke="var(--surface)" strokeWidth="2.5" />
-                          <text
-                            x={cx}
-                            y={scenario.contextVec[1] >= 0 ? cy - 16 : cy + 24}
-                            textAnchor="middle"
-                            className="qm-pt-label"
-                          >
-                            ★ Ngữ cảnh câu
-                          </text>
-                        </g>
-                      );
-                    })()}
-                  </svg>
-
-                  <p className="qm-stage-note">
-                    Giống hệt <b>ML01 &amp; ML25</b>: mỗi từ là 1 tọa độ vector. Từ hợp nghĩa (<code>{scenario.candidates[0].word}</code>) nằm sát chấm ★ nhất nên có tích vô hướng cao nhất!
-                  </p>
+                  <ModelStageVisual sim={sim} modelId={modelId} />
                 </>
               )}
 
-              {tab === 'softmax' && (
+              {step === 'compile' && (
                 <>
-                  <svg viewBox="0 0 640 275" className="qm-svg" role="img" aria-label="Biểu đồ xác suất Softmax theo Temperature">
-                    {scenario.candidates.map((cand, i) => {
-                      const p = softmaxProbs[i];
-                      const barW = Math.max(6, p * 390);
-                      const y = 32 + i * 48;
-                      const isTop = i === topCandidateIdx;
-                      return (
-                        <g key={cand.word}>
-                          <text x="16" y={y + 20} className="qm-pt-label">
-                            {cand.word}
-                          </text>
-                          <text x="108" y={y + 20} className="qm-tick-label">
-                            z={cand.baseLogit.toFixed(1)}
-                          </text>
-                          <rect
-                            x="170"
-                            y={y + 2}
-                            width={barW}
-                            height="26"
-                            rx="7"
-                            fill={isTop ? 'var(--ok)' : 'var(--brand)'}
-                            opacity={isTop ? 0.95 : 0.72}
-                          />
-                          <text x={178 + barW} y={y + 20} className="qm-pt-label">
-                            {(p * 100).toFixed(1)}%
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-
-                  <div className="qm-stat-row">
-                    <div className="qm-stat-tile">
-                      <small>Từ sáng giá nhất</small>
-                      <strong>&quot;{scenario.candidates[topCandidateIdx].word}&quot;</strong>
-                    </div>
-                    <div className="qm-stat-tile">
-                      <small>Xác suất top-1</small>
-                      <strong>{(softmaxProbs[topCandidateIdx] * 100).toFixed(1)}%</strong>
-                    </div>
-                    <div className="qm-stat-tile">
-                      <small>Độ tự tin (Temperature T)</small>
-                      <strong>{temp.toFixed(2)}</strong>
-                    </div>
-                  </div>
-                  <p className="qm-stage-note">
-                    Tổng xác suất cả 5 từ luôn bằng <b>100%</b>. Hạ <b>T → 0.2</b> làm mô hình dồn hết vào đáp án an toàn nhất; tăng <b>T → 1.8</b> chia đều cơ hội để viết sáng tạo hơn!
-                  </p>
-                </>
-              )}
-
-              {tab === 'train' && (
-                <>
-                  <svg viewBox="0 0 640 250" className="qm-svg" role="img" aria-label="Đồ thị giảm Loss Cross-Entropy theo từng bước học">
-                    <line x1="64" y1="205" x2="600" y2="205" stroke="var(--line)" strokeWidth="1.5" />
-                    <line x1="64" y1="25" x2="64" y2="205" stroke="var(--line)" strokeWidth="1.5" />
-                    <text x="10" y="34" className="qm-tick-label">Loss 3.5</text>
-                    <text x="18" y="205" className="qm-tick-label">0.0</text>
-                    <text x="480" y="230" className="qm-tick-label">Bước học (step)</text>
-
-                    {history.length > 1 && (
-                      <polyline
-                        fill="none"
-                        stroke="var(--brand)"
-                        strokeWidth="3.5"
-                        points={history
-                          .map((pt, idx) => {
-                            const x = 80 + (idx / Math.max(1, history.length - 1)) * 490;
-                            const y = 205 - Math.min(3.5, pt.loss) * (175 / 3.5);
-                            return `${x},${y}`;
-                          })
-                          .join(' ')}
-                      />
-                    )}
-                    {history.map((pt, idx) => {
-                      const x =
-                        history.length === 1
-                          ? 140
-                          : 80 + (idx / Math.max(1, history.length - 1)) * 490;
-                      const y = 205 - Math.min(3.5, pt.loss) * (175 / 3.5);
-                      return (
-                        <g key={pt.step}>
-                          <circle cx={x} cy={y} r="6.5" fill={idx === history.length - 1 ? 'var(--ok)' : 'var(--brand)'} />
-                          <text x={x - 10} y={y - 12} className="qm-tick-label">
-                            {pt.loss.toFixed(2)}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-
-                  <div className="qm-stat-row">
-                    <div className="qm-stat-tile">
-                      <small>P(từ đúng)</small>
-                      <strong>{(trainMetrics.pTrue * 100).toFixed(1)}%</strong>
-                    </div>
-                    <div className="qm-stat-tile">
-                      <small>Cross-Entropy Loss</small>
-                      <strong>{trainMetrics.ceLoss.toFixed(3)}</strong>
-                    </div>
-                    <div className="qm-stat-tile">
-                      <small>Gradient ∂L/∂w</small>
-                      <strong>{trainMetrics.grad.toFixed(3)}</strong>
-                    </div>
-                    <div className="qm-stat-tile">
-                      <small>Perplexity (độ bối rối)</small>
-                      <strong>{trainMetrics.ppl.toFixed(2)}</strong>
-                    </div>
-                  </div>
-                  <p className="qm-stage-note">
-                    Bấm <b>&quot;⚡ Chạy 1 bước học (Backprop + GD)&quot;</b> bên phải để thấy trọng số tự dịch theo hướng ngược độ dốc <code>w ← w − α·grad</code> kéo Loss tụt dần về đáy!
-                  </p>
-                </>
-              )}
-
-              {tab === 'loop' && (
-                <>
-                  <div className="qm-token-row" style={{ marginBottom: 8 }}>
-                    {BLUEPRINT.map((node) => (
-                      <button
-                        key={node.id}
-                        type="button"
-                        className={`qm-token-pill ${activeNode === node.id ? 'on' : ''}`}
-                        onClick={() => setActiveNode(node.id)}
-                      >
-                        {node.title.split(':')[0]}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="qm-teach-box">
-                    <b>{selectedNode.title}</b>
-                    <span>{selectedNode.plain}</span>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
-                      {selectedNode.lessons.map((lc) => (
-                        <button
-                          key={lc}
-                          type="button"
-                          className="qm-rev-btn"
-                          onClick={() => onSelectLesson(lc)}
-                        >
-                          Ôn lại {lc.toUpperCase()} →
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
                   <div className="qm-formula-box">
-                    <small>Dòng lệnh cốt lõi ở bước này</small>
-                    <strong>{selectedNode.codeHint}</strong>
+                    <small>Phiếu Model Compile (giống PyTorch / Keras rút gọn cho học sinh)</small>
+                    <strong>
+                      model.compile(type=&quot;{model.id}&quot;, activation=&quot;{activation}&quot;, loss=&quot;{loss}&quot;, lr={lr.toFixed(2)}, reg_λ={reg.toFixed(2)}
+                      {model.id === 'mini_llm' ? `, T=${temp.toFixed(1)}` : ''})
+                    </strong>
                   </div>
 
-                  <p className="qm-stage-note">
-                    <b>Kiểm tra nhanh trước khi code Mini-LLM:</b> Với 1 dự án Mini-LLM nhỏ của học sinh (như chatbot thơ lục bát hay giải thích SGK), bước nào PHẢI làm đầu tiên để đánh giá trung thực?
+                  <b style={{ fontSize: 13.5, color: 'var(--brand)', textTransform: 'uppercase' }}>
+                    🩺 Kiểm tra sức khỏe Compile trước khi chạy:
+                  </b>
+                  <div className="qm-health-list">
+                    {compileIssues.map((iss, i) => (
+                      <div key={i} className={`qm-health-item ${iss.level}`}>
+                        <b>
+                          {iss.level === 'ok' ? '✅ ' : iss.level === 'warn' ? '⚠️ ' : '❌ '}
+                          {iss.title}
+                        </b>
+                        <span>{iss.detail}</span>
+                        {iss.fixHint && <small style={{ fontWeight: 700 }}>💡 Gợi ý sửa: {iss.fixHint}</small>}
+                      </div>
+                    ))}
+                  </div>
+
+                  <ModelArchitectureDiagram model={model} />
+                </>
+              )}
+
+              {step === 'train' && (
+                <>
+                  <div className={`qm-status-banner ${sim.status}`}>
+                    <span>{sim.statusLabel}</span>
+                    <small style={{ fontWeight: 600 }}>Epoch {sim.epoch} · {model.badge}</small>
+                  </div>
+
+                  <ModelStageVisual sim={sim} modelId={modelId} />
+
+                  <DualLossPlot history={sim.lossHistory} />
+
+                  <div className="qm-stat-row">
+                    <div className="qm-stat-tile">
+                      <small>Train Loss</small>
+                      <strong>{sim.trainLoss.toFixed(3)}</strong>
+                    </div>
+                    <div className="qm-stat-tile">
+                      <small>Validation Loss</small>
+                      <strong>{sim.valLoss.toFixed(3)}</strong>
+                    </div>
+                    <div className="qm-stat-tile">
+                      <small>{sim.primaryMetricLabel}</small>
+                      <strong>{sim.primaryMetricValue}</strong>
+                    </div>
+                    <div className="qm-stat-tile">
+                      <small>{sim.secondaryMetricLabel}</small>
+                      <strong>{sim.secondaryMetricValue}</strong>
+                    </div>
+                  </div>
+
+                  {sim.diagnosis && (
+                    <StepSolveCard
+                      tone={sim.status === 'diverge' ? 'warn' : 'info'}
+                      badge="🩺 Bác sĩ Model gợi ý sửa lỗi"
+                      title={sim.statusLabel}
+                      summary={`${sim.diagnosis} **Cách sửa:** ${sim.fixActionText}`}
+                    />
+                  )}
+                </>
+              )}
+
+              {step === 'debug' && (
+                <>
+                  <p className="qm-stage-note" style={{ marginTop: 0 }}>
+                    Bấm thử một trong <b>5 ca FAIL kinh điển</b> bên dưới để xem mô hình gãy ra sao, hiểu vì sao gãy, rồi tự bấm nút sửa để cứu mô hình thành <b>PASS</b>!
                   </p>
-                  <div className="qm-options">
-                    {[
-                      'Tách Train / Validation ngay từ đầu, chỉ fit scaler & weights trên Train',
-                      'Cho máy học hết 100% văn bản rồi lấy chính văn bản đó chấm điểm 10/10',
-                      'Vặn Temperature = 5.0 lúc đang tính Gradient Backprop',
-                    ].map((opt, i) => (
+
+                  <div className="qm-model-grid">
+                    {FAILURE_TRAPS.map((tr) => (
                       <button
-                        key={i}
+                        key={tr.id}
                         type="button"
-                        className={`qm-option ${checkPicked !== null ? (i === 0 ? 'good' : checkPicked === i ? 'bad' : '') : ''}`}
-                        aria-checked={checkPicked === i}
-                        onClick={() => setCheckPicked(i)}
+                        className={`qm-model-btn ${activeTrap?.id === tr.id ? 'on' : ''}`}
+                        onClick={() => loadTrap(tr)}
                       >
-                        <span className="qm-letter">{'ABC'[i]}</span>
-                        <span>{opt}</span>
+                        <small>{tr.symptomBadge}</small>
+                        <strong>{tr.title}</strong>
                       </button>
                     ))}
                   </div>
-                  {checkPicked !== null && (
+
+                  <div className={`qm-status-banner ${sim.status}`}>
+                    <span>Trạng thái hiện tại ({model.name}): {sim.statusLabel}</span>
+                    <small>Train: {sim.trainLoss.toFixed(2)} · Val: {sim.valLoss.toFixed(2)}</small>
+                  </div>
+
+                  <ModelStageVisual sim={sim} modelId={modelId} />
+
+                  {activeTrap ? (
                     <StepSolveCard
-                      tone={checkPicked === 0 ? 'good' : 'info'}
-                      badge={checkPicked === 0 ? '✓ Sẵn sàng build!' : '💡 Nhớ bài ML03 & ML28'}
-                      title={checkPicked === 0 ? 'Chuẩn tư duy kỹ sư AI!' : 'Đáp án A: Tách Train/Val trước'}
-                      summary="Tách riêng tập Validation/Test ngay từ đầu giúp bạn phát hiện **học vẹt (Overfitting)** thật sự thay vì tự lừa mình bằng điểm 10/10 giả tạo."
+                      tone={sim.status === 'good' ? 'good' : 'warn'}
+                      badge={sim.status === 'good' ? '✅ Đã sửa thành công!' : activeTrap.symptomBadge}
+                      title={activeTrap.title}
+                      summary={`**Nguyên nhân gốc:** ${activeTrap.whyFailed} — **Cách xử lý (${activeTrap.lessonRef.toUpperCase()}):** ${activeTrap.howToFix}`}
+                    />
+                  ) : sim.diagnosis ? (
+                    <StepSolveCard
+                      tone="warn"
+                      badge="🔍 Đang có vấn đề"
+                      title={sim.statusLabel}
+                      summary={`${sim.diagnosis} **Hướng xử lý:** ${sim.fixActionText}`}
+                    />
+                  ) : (
+                    <StepSolveCard
+                      tone="good"
+                      badge="✅ Đang chạy ổn"
+                      title="Cấu hình hiện tại chưa bị Fail!"
+                      summary="Hãy bấm thử 1 trong **5 Bẫy Fail ở trên** hoặc thử tắt Normalize / tăng Learning rate lên 2.5 rồi Train để quan sát cách model hỏng và tự sửa."
                     />
                   )}
                 </>
@@ -551,29 +791,27 @@ export default function MiniLLMCapstone({ back, onSelectLesson }: MiniLLMCapston
             </div>
           </div>
 
+          {/* Right Companion Coach + Interactive Controls */}
           <aside className="qm-side">
             <div className="qm-talk" aria-live="polite">
               <div className="qm-bubble who-linh">
                 <span className="qm-face">
-                  <CharacterAvatar who="linh" mood="happy" />
+                  <CharacterAvatar who="linh" mood={sim.status === 'diverge' ? 'think' : 'happy'} />
                 </span>
                 <div className="qm-say">
-                  <b className="qm-name">
-                    {tab === 'tok' && 'Linh · Embedding = ML01 nhiều chiều'}
-                    {tab === 'softmax' && 'Linh · Softmax biến điểm thô thành %'}
-                    {tab === 'train' && 'Linh · Backprop + Gradient Descent = Tự học'}
-                    {tab === 'loop' && 'Linh · Ghép 28 bài thành 1 Mini-LLM'}
-                  </b>
+                  <b className="qm-name">Linh · Kỹ sư hướng dẫn AI</b>
                   <p>
                     <RichText
                       text={
-                        tab === 'tok'
-                          ? 'Máy không hiểu mặt chữ — ta đổi từng mảnh từ thành [[vector số|llm_token]] giống bài **ML01** rồi đo độ gần như **ML12**.'
-                          : tab === 'softmax'
-                            ? 'Hàm [[Softmax|softmax]] nâng cấp Sigmoid (**ML09**) cho hàng nghìn từ; chỉnh **Temperature `T`** để quyết định độ chắc chắn.'
-                            : tab === 'train'
-                              ? 'Lúc mới khởi tạo, trọng số ngẫu nhiên nên xác suất từ đúng rất thấp (`Loss` cao). Bấm nút học để xem [[Chain Rule|backprop]] và [[GD|gd]] sửa trọng số!'
-                              : 'Bấm vào 6 khối kiến trúc bên trái để xem mỗi bước tương ứng bài **ML** nào và nhảy tới ôn lại ngay lập tức.'
+                        step === 'diagram'
+                          ? `Mỗi mô hình giỏi một việc khác nhau! Xem **sơ đồ 4 bước** bên trái để hiểu đường đi của dữ liệu trong **${model.name}** rồi bấm sang **Bước 2**.`
+                          : step === 'dataset'
+                            ? `Trước khi huấn luyện phải dọn dữ liệu: bật [[chia Train/Validation|train_test]] và [[chuẩn hóa Min–Max|minmax]] để thước đo cân bằng.`
+                            : step === 'compile'
+                              ? `Ở bước **Compile**, nhớ chọn đúng hàm Loss cho mục tiêu (số thật dùng **MSE**, xác suất/% & Mini-LLM dùng **[[Cross-Entropy|bce]]**).`
+                              : step === 'train'
+                                ? `Nhìn hai đường **Train Loss** và **Val Loss** chạy cùng nhau: hai đường cùng tụt là học giỏi; Train tụt mà Val vọt lên là [[Overfitting|overfit]]!`
+                                : `Gặp lỗi khi Train không phải là thất bại — đó là tín hiệu quý giá! Đọc triệu chứng (nổ số, học vẹt, kẹt phẳng) rồi sửa đúng 1 tham số và thử lại.`
                       }
                     />
                   </p>
@@ -582,108 +820,186 @@ export default function MiniLLMCapstone({ back, onSelectLesson }: MiniLLMCapston
             </div>
 
             <div className="qm-ctl">
-              {(tab === 'tok' || tab === 'softmax') && (
-                <div className="qm-teach-box">
-                  <b>Chọn câu ví dụ (Prompt)</b>
-                  <div className="qm-options">
-                    {PROMPTS.map((pr, i) => (
-                      <button
-                        key={pr.id}
-                        type="button"
-                        className="qm-option"
-                        aria-checked={promptIdx === i}
-                        onClick={() => setPromptIdx(i)}
-                      >
-                        <span className="qm-letter">{i + 1}</span>
-                        <span>{pr.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {tab === 'softmax' && (
+              {step === 'dataset' && (
                 <>
-                  <div className="qm-slider-card">
-                    <div className="qm-slider-head">
-                      <span>Temperature T</span>
-                      <output>{temp.toFixed(2)}</output>
+                  <div className="qm-teach-box">
+                    <b>Chọn kịch bản dữ liệu thử nghiệm</b>
+                    <div className="qm-subtabs">
+                      <button type="button" className={`qm-subtab ${datasetPreset === 'clean' ? 'on' : ''}`} onClick={() => setDatasetPreset('clean')}>
+                        1. Sạch chuẩn
+                      </button>
+                      <button type="button" className={`qm-subtab ${datasetPreset === 'outlier' ? 'on' : ''}`} onClick={() => setDatasetPreset('outlier')}>
+                        2. Có Outlier nhiễu
+                      </button>
+                      <button type="button" className={`qm-subtab ${datasetPreset === 'unscaled' ? 'on' : ''}`} onClick={() => setDatasetPreset('unscaled')}>
+                        3. Đơn vị lệch pha
+                      </button>
                     </div>
-                    <input
-                      type="range"
-                      min={0.2}
-                      max={1.8}
-                      step={0.1}
-                      value={temp}
-                      aria-label="Temperature T"
-                      onChange={(e) => setTemp(Number(e.target.value))}
-                    />
                   </div>
                   <div className="qm-subtabs">
-                    <button type="button" className="qm-subtab" onClick={() => setTemp(0.2)}>
-                      T = 0.2 (Chắc chắn)
+                    <button type="button" className={`qm-subtab ${normalize ? 'on' : ''}`} onClick={() => setNormalize((v) => !v)}>
+                      {normalize ? '✓ Đang bật Normalize [0,1]' : '❌ Đang TẮT Normalize'}
                     </button>
-                    <button type="button" className="qm-subtab" onClick={() => setTemp(1.6)}>
-                      T = 1.6 (Sáng tạo)
+                    <button type="button" className={`qm-subtab ${splitTrainVal ? 'on' : ''}`} onClick={() => setSplitTrainVal((v) => !v)}>
+                      {splitTrainVal ? '✓ Đã tách Train / Val' : '❌ Quên tách Val'}
                     </button>
                   </div>
                 </>
               )}
 
-              {tab === 'train' && (
+              {step === 'compile' && (
                 <>
-                  <div className="qm-slider-card">
-                    <div className="qm-slider-head">
-                      <span>Learning rate α</span>
-                      <output>{lr.toFixed(2)}</output>
+                  <div className="qm-teach-box">
+                    <b>1. Chọn hàm Loss (Thước đo sai số)</b>
+                    <div className="qm-options">
+                      {LOSS_OPTIONS.map((opt, idx) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          className="qm-option"
+                          aria-checked={loss === opt.id}
+                          onClick={() => setLoss(opt.id)}
+                        >
+                          <span className="qm-letter">{idx + 1}</span>
+                          <span>{opt.label}</span>
+                        </button>
+                      ))}
                     </div>
-                    <input
-                      type="range"
-                      min={0.1}
-                      max={1.5}
-                      step={0.1}
-                      value={lr}
-                      aria-label="Learning rate alpha"
-                      onChange={(e) => setLr(Number(e.target.value))}
-                    />
                   </div>
 
-                  <div className="qm-slider-card">
-                    <div className="qm-slider-head">
-                      <span>Weight Decay λ (ML18)</span>
-                      <output>{weightDecay.toFixed(2)}</output>
+                  <div className="qm-teach-box">
+                    <b>2. Hàm kích hoạt (Activation)</b>
+                    <div className="qm-subtabs">
+                      {ACT_OPTIONS.map((a) => (
+                        <button key={a.id} type="button" className={`qm-subtab ${activation === a.id ? 'on' : ''}`} onClick={() => setActivation(a.id)}>
+                          {a.label}
+                        </button>
+                      ))}
                     </div>
-                    <input
-                      type="range"
-                      min={0}
-                      max={0.2}
-                      step={0.05}
-                      value={weightDecay}
-                      aria-label="Weight Decay lambda"
-                      onChange={(e) => setWeightDecay(Number(e.target.value))}
-                    />
                   </div>
+                </>
+              )}
+
+              {(step === 'compile' || step === 'train' || step === 'debug') && (
+                <>
+                  {modelId !== 'knn' && modelId !== 'forest' && modelId !== 'kmeans' && (
+                    <div className="qm-slider-card">
+                      <div className="qm-slider-head">
+                        <span>Learning rate α (ML05)</span>
+                        <output>{lr.toFixed(2)}</output>
+                      </div>
+                      <input type="range" min={0.05} max={2.8} step={0.05} value={lr} aria-label="Learning rate alpha" onChange={(e) => setLr(Number(e.target.value))} />
+                    </div>
+                  )}
+
+                  {(modelId === 'linear' || modelId === 'poly_ridge' || modelId === 'logistic' || modelId === 'mlp' || modelId === 'mini_llm') && (
+                    <div className="qm-slider-card">
+                      <div className="qm-slider-head">
+                        <span>Phạt Ridge L2 / Weight Decay λ (ML18)</span>
+                        <output>{reg.toFixed(2)}</output>
+                      </div>
+                      <input type="range" min={0} max={3.0} step={0.05} value={reg} aria-label="Regularization lambda" onChange={(e) => setReg(Number(e.target.value))} />
+                    </div>
+                  )}
+
+                  {paramControl && (
+                    <div className="qm-slider-card">
+                      <div className="qm-slider-head">
+                        <span>{paramControl.label}</span>
+                        <output>{paramControl.val}</output>
+                      </div>
+                      <input
+                        type="range"
+                        min={paramControl.min}
+                        max={paramControl.max}
+                        step={paramControl.step}
+                        value={paramControl.val}
+                        aria-label={paramControl.label}
+                        onChange={(e) => setKOrDepth(Number(e.target.value))}
+                      />
+                    </div>
+                  )}
+
+                  {modelId === 'forest' && (
+                    <div className="qm-slider-card">
+                      <div className="qm-slider-head">
+                        <span>Số cây trong Rừng n_trees (ML27)</span>
+                        <output>{Math.round(temp)}</output>
+                      </div>
+                      <input type="range" min={1} max={5} step={1} value={Math.round(temp)} aria-label="So cay trong rung" onChange={(e) => setTemp(Number(e.target.value))} />
+                    </div>
+                  )}
+
+                  {modelId === 'mini_llm' && (
+                    <div className="qm-slider-card">
+                      <div className="qm-slider-head">
+                        <span>Temperature T (Độ sáng tạo Softmax)</span>
+                        <output>{temp.toFixed(1)}</output>
+                      </div>
+                      <input type="range" min={0.2} max={2.8} step={0.1} value={temp} aria-label="Temperature T" onChange={(e) => setTemp(Number(e.target.value))} />
+                    </div>
+                  )}
                 </>
               )}
 
               <div className="qm-teach-box">
-                <b>🤖 Từ đây code Mini-LLM thật thế nào?</b>
+                <b>📚 Tư duy nhanh</b>
                 <span>
-                  <RichText text="Chỉ cần ~120 dòng Python (`PyTorch` hoặc `NumPy`): `Tokenize → Embedding → MLP/Attention (ReLU) → Softmax → CrossEntropy (−ln p) → backward() → AdamW`. Mọi phần toán lõi bạn đã học đủ cả!" />
+                  <RichText text="Không cần GPU đắt tiền để học bản chất: 90% lỗi của kỹ sư AI ngoài đời cũng chính là **quên Normalize, chọn sai Loss, Learning rate quá lớn, hoặc Overfitting do thiếu tập Validation**!" />
                 </span>
               </div>
             </div>
 
-            {tab === 'train' && (
-              <div className="qm-acts">
-                <button type="button" className="qm-btn primary" onClick={runTrainStep}>
-                  ⚡ Chạy 1 bước học (Backprop + GD)
+            <div className="qm-acts">
+              {step === 'diagram' && (
+                <button type="button" className="qm-btn primary" onClick={() => changeStep('dataset')}>
+                  Sang Bước 2: Setup &amp; Normalize →
                 </button>
-                <button type="button" className="qm-btn ghost" onClick={resetTraining}>
-                  ↺ Đặt lại trọng số ban đầu (w = −0.6)
+              )}
+              {step === 'dataset' && (
+                <button type="button" className="qm-btn primary" onClick={() => changeStep('compile')}>
+                  Sang Bước 3: Compile Model →
                 </button>
-              </div>
-            )}
+              )}
+              {step === 'compile' && (
+                <button
+                  type="button"
+                  className="qm-btn primary"
+                  onClick={() => {
+                    changeStep('train');
+                    setEpochs((e) => (e === 0 ? 1 : e));
+                  }}
+                >
+                  🚀 Compile xong → Sang Chạy Training!
+                </button>
+              )}
+              {step === 'train' && (
+                <>
+                  <button type="button" className="qm-btn primary" onClick={() => setEpochs((e) => Math.min(25, e + 10))}>
+                    ▶ Auto-Train (+10 bước)
+                  </button>
+                  <button type="button" className="qm-btn ghost" onClick={() => setEpochs((e) => Math.min(25, e + 1))}>
+                    +1 Epoch
+                  </button>
+                  <button type="button" className="qm-btn ghost" onClick={() => setEpochs(0)}>
+                    ↺ Reset Epoch 0
+                  </button>
+                  <button type="button" className="qm-btn ghost" onClick={() => changeStep('debug')}>
+                    🚨 Thử Bẫy Lỗi &amp; Cách Sửa →
+                  </button>
+                </>
+              )}
+              {step === 'debug' && (
+                <>
+                  <button type="button" className="qm-btn primary" onClick={applySmartFix}>
+                    🩺 Áp dụng cách sửa gợi ý &amp; Train lại!
+                  </button>
+                  <button type="button" className="qm-btn ghost" onClick={() => changeStep('train')}>
+                    Xem biểu đồ Train chi tiết →
+                  </button>
+                </>
+              )}
+            </div>
           </aside>
         </section>
       </main>

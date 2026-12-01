@@ -2678,3 +2678,131 @@
   color: #fff;
   border-color: var(--brand);
 }
+
+.qm-ws-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--edge);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.qm-svg {
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qm-model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.qm-model-btn {
+  text-align: left;
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 11px;
+  display: grid;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.qm-model-btn.on {
+  border-color: var(--edge);
+  background: var(--accent-soft);
+  box-shadow: 2px 3px 0 var(--drop);
+}
+
+.qm-model-btn small {
+  font: 700 11.5px/1.2 var(--mono);
+  color: var(--brand);
+}
+
+.qm-model-btn strong {
+  font: 700 14px/1.25 var(--body);
+  color: var(--ink);
+}
+
+.qm-model-btn span {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+.qm-health-list {
+  display: grid;
+  gap: 8px;
+}
+
+.qm-health-item {
+  border-radius: 12px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.4;
+  display: grid;
+  gap: 3px;
+}
+
+.qm-health-item.error {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.qm-health-item.warn {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.qm-health-item.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.qm-status-banner {
+  border-radius: 12px;
+  padding: 10px 13px;
+  border: 1.5px solid var(--edge);
+  font-weight: 700;
+  font-size: 14.5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.qm-status-banner.good {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.qm-status-banner.diverge {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.qm-status-banner.overfit,
+.qm-status-banner.underfit,
+.qm-status-banner.warning {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.qm-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .qm-diff-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

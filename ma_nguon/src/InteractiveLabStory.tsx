@@ -1417,7 +1417,7 @@ export default function InteractiveLabStory({
       <>
         {spec.code === 'ml28' && onOpenCapstone && (
           <button type="button" className="qm-btn primary" onClick={onOpenCapstone}>
-            🚀 Mở Xưởng Mini-LLM →
+            🚀 Mở Xưởng ML &amp; Mini-LLM →
           </button>
         )}
         <button
