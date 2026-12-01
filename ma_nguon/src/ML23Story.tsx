@@ -453,7 +453,7 @@ export default function ML23Story({
     return completed
       ? { who: 'linh', mood: 'wow', text: 'Tuyệt vời! Bạn đã tự chạy vòng Lloyd và thấy tận mắt bẫy cực tiểu địa phương.' }
       : { who: 'linh', mood: 'think', text: 'Ghép 3 khái niệm vừa dùng trước khi chốt bài nhé.' };
-  }, [talkOverride, phase, beat, completed]);
+  }, [talkOverride, phase, beat, completed, playMode, elbowK]);
 
   const activeElbow = ELBOW_SERIES[elbowK - 1] || ELBOW_SERIES[0];
   const maxInertia = ELBOW_SERIES[0].inertia || 1;
@@ -467,7 +467,10 @@ export default function ML23Story({
             role="tab"
             aria-selected={playMode === 'lloyd'}
             className={`qm-subtab ${playMode === 'lloyd' ? 'on' : ''}`}
-            onClick={() => setPlayMode('lloyd')}
+            onClick={() => {
+              setPlayMode('lloyd');
+              setTalkOverride(null);
+            }}
           >
             1. Vòng Lloyd &amp; Tâm lệch (k=2)
           </button>
@@ -476,7 +479,10 @@ export default function ML23Story({
             role="tab"
             aria-selected={playMode === 'elbow'}
             className={`qm-subtab ${playMode === 'elbow' ? 'on' : ''}`}
-            onClick={() => setPlayMode('elbow')}
+            onClick={() => {
+              setPlayMode('elbow');
+              setTalkOverride(null);
+            }}
           >
             2. Chọn k (Elbow Inertia)
           </button>
