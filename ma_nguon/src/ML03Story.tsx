@@ -8,6 +8,7 @@ import {
   PredictCheckControls,
   RecallMatch,
   RecallPair,
+  RichText,
   StepSolveCard,
   StoryFrame,
   StoryPhase,
@@ -988,6 +989,12 @@ export default function ML03Story({
             <small>Công thức &amp; Quy tắc cốt lõi</small>
             <strong>x′ = (x − min_train) / (max_train − min_train) · Chỉ fit() trên Train!</strong>
           </div>
+          <div className="qm-teach-box">
+            <b>🤖 Ứng dụng vào Mini-LLM của bạn</b>
+            <span>
+              <RichText text="Khi bạn dạy Mini-LLM tự luyện đề kiểm tra: không bao giờ để [[đề thi (Test)|leakage]] lọt vào tập ôn (Train) hay dùng thống kê tập Test để chuẩn hóa trước!" />
+            </span>
+          </div>
         </div>
       )}
     </>
@@ -995,6 +1002,15 @@ export default function ML03Story({
 
   const controlsNode = (
     <>
+      {phase === 'intro' && (
+        <div className="qm-teach-box">
+          <b>💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3)</b>
+          <span>
+            <RichText text="Hãy tưởng tượng 1 cột đo bằng **cm (20..100)** và cột kia đo bằng **số phòng (1..5)** — không quy về [[cùng thang [0, 1]|minmax]] thì con số to sẽ nuốt chửng số nhỏ." />
+          </span>
+        </div>
+      )}
+
       {phase === 'intro' && beat < 2 && (
         <div className="qm-beatdots" aria-hidden="true">
           {[0, 1, 2].map((i) => (

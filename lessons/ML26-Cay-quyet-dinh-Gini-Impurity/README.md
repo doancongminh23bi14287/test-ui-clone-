@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Bốn mẫu x=[1,2,3,4], nhãn [0,0,1,1]. Bên trái nhận x≤ngưỡng.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Cây quyết định giống trò chơi **đoán 20 câu hỏi Có/Không** (`x ≤ mốc?`): ở mỗi nút, nó chọn vết cắt nào tách hai giỏ con **sạch sẽ / thuần 1 nhãn nhất** (**độ hỗn tạp Gini** thấp nhất)!
 - **Nhịp 1 (Linh (Quản lý)):** Khác với hồi quy vẽ đường chéo hay K-Means tính khoảng cách, **Cây quyết định (Decision Tree)** hỏi từng câu **cắt trục vuông góc** dạng *"x ≤ t đúng hay sai?"* để chia rổ dữ liệu làm nhánh Trái và nhánh Phải.
   - *Ghi chú hình ảnh:* Mỗi nút trong cây chọn 1 đặc trưng và 1 ngưỡng chia tốt nhất.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Làm sao cây biết ngưỡng `t` nào chia đẹp nhất? Nó đo **độ hỗn tạp Gini**: một giỏ pha trộn 50% nhãn `0` và 50% nhãn `1` có **`Gini = 0.5`** (rất lẫn lộn); còn giỏ chỉ chứa toàn một nhãn duy nhất có **`Gini = 0`** (thuần khiết tuyệt đối)! Cây chọn ngưỡng làm **mức giảm Gini** lớn nhất.
@@ -43,3 +44,5 @@
 - **Gộp nhiều cây -> Forest:** Một cây yếu và dễ rung lắc khi đổi dữ liệu, nên bài sau ta ghép cả rừng cây!
 
 > **Độ hỗn tạp Gini:** `Gini(S) = 1 − Σ pₖ² · ΔGini = Gini(cha) − Σ (nᵢ/n)·Gini(conᵢ)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Trong hệ thống **Mini-LLM thực tế**, Decision Tree thường đứng ở bước định tuyến (`Router`): hỏi nhanh các điều kiện `if/else` xem nên gọi công cụ tính toán hay gọi LLM trả lời.

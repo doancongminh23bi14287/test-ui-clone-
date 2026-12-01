@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Bảng loss minh họa đã có: bậc [1,2,5], train [8,3,1], validation [9,4,12]. Không huấn luyện trong mẫu này.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Nhìn 2 đường **Train vs Validation** như so điểm làm bài ở nhà và thi thử: ở nhà `1` lỗi mà thi thử `12` lỗi là **học vẹt (**Overfit**)**; cả hai cùng cao là **chưa hiểu bài (Underfit)**!
 - **Nhịp 1 (Linh (Quản lý)):** Mình thử 3 mô hình **Bậc 1, Bậc 2, Bậc 5**. Mô hình Bậc 5 có **Train Loss chỉ còn `1`** — thấp nhất luôn! Vậy mình chọn ngay Bậc 5 đúng không?
   - *Ghi chú hình ảnh:* Cẩn thận: Train Loss thấp chưa chắc là mô hình tốt nhất trên dữ liệu chưa thấy.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Khoan đã! Nhìn thêm **Validation Loss** kìa:
@@ -45,4 +46,6 @@
 - **Chữa Underfit vs Overfit:** Underfit cần tăng độ phức tạp/thêm đặc trưng; Overfit cần thêm dữ liệu, giảm bậc hoặc thêm chính quy hóa.
 - **Giữ nguyên Test cuối:** Dùng Validation để chọn bậc/siêu tham số, không nhìn Test nhiều lần để điều chỉnh.
 
-> **Nguyên tắc chọn cấu hình mô hình:** `Chọn cấu hình* = argmin Validation_Loss`
+> **Nguyên tắc chọn cấu hình mô hình:** `Chọn cấu hình* = (điểm có Validation Loss thấp nhất)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Đây chính là la bàn khi bạn fine-tune **Mini-LLM**: luôn vẽ 2 đường `Train Loss` và `Val Loss` song song; thấy `Val Loss` bắt đầu nhích lên thì dừng lưu bản tốt nhất (`Early Stopping`)!

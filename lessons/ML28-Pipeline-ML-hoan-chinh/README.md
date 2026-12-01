@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Train diện tích [40,60,80], giá [820,1180,1620]. Model dùng least squares có bias sau Z-score train. Căn test rộng 50, giá 1.050 triệu.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Hãy nhớ quy tắc sống còn của cả khóa học: chia **Train / Test** ngay bước 1, chỉ bấm `học (fit)` trên tập Train, còn tập Test giữ nguyên để chấm điểm **đúng 1 lần cuối cùng**!
 - **Nhịp 1 (Linh (Quản lý)):** Đi suốt 27 bài, đây là lúc lắp **toàn bộ các mảnh ghép thành một Pipeline công nghiệp hoàn chỉnh**: từ chia dữ liệu, **chuẩn hóa thước đo** tránh **Data Leakage**, huấn luyện mô hình, tới kiểm chứng trên dữ liệu chưa từng biết.
   - *Ghi chú hình ảnh:* Sai thứ tự ở một bước đầu có thể làm hỏng cả kết quả đánh giá phía sau.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Quy tắc vàng của cả khóa học gói gọn trong một dòng code chuẩn (`sklearn.pipeline.Pipeline`): **`split` xong mới `fit(X_train, y_train)`** — tức **Mean/SD chuẩn hóa và trọng số hồi quy chỉ học từ Train (`A, B, C`)**; tuyệt đối không nhìn dữ liệu Test (`D`) để chỉnh mô hình hay chọn cấu hình!
@@ -43,3 +44,5 @@
 - **Chặng tiếp theo:** Bạn đã sẵn sàng áp dụng toàn bộ 28 khái niệm nền tảng này vào dự án thực tế với scikit-learn hoặc PyTorch!
 
 > **Chuẩn thực thi Pipeline:** `pipe.fit(X_train, y_train) → ŷ_test = pipe.predict(X_test)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Xin chúc mừng! Bạn đã có đủ cả bộ khung xây **Mini-LLM** thực tế: tách Train/Test sạch sẽ (`ML03/13/28`), **vector token** (`ML01/25`), tầng nơ-ron + `ReLU` (`ML19–21`), **Softmax** + **Cross-Entropy** (`ML09–11`), và vòng lặp `Backprop` + `Gradient Descent / AdamW` (`ML05/06/18/22`). Bấm **"🚀 Mở Xưởng Mini-LLM"** ở cột phải để lắp ghép trực tiếp!

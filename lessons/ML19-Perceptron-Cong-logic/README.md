@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Bốn đầu vào nhị phân [0,0],[0,1],[1,0],[1,1]. Điểm z=x₁+x₂+b, nhãn 1 nếu z≥0.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Hãy tưởng tượng một máy chấm điểm `z = x₁ + x₂ + b`: nếu đủ điểm (`z ≥ 0`) thì bật đèn `1`. Kéo **ngưỡng dịch b** giống hệt việc nhấc hoặc hạ thanh xà ngang chia mặt phẳng bằng **1 đường thẳng**!
 - **Nhịp 1 (Linh (Quản lý)):** Một nơron nhân tạo (**Perceptron**) đầu tiên chỉ làm đúng hai việc: nhân từng đầu vào `x₁, x₂` với trọng số `w₁, w₂` cộng ngưỡng dịch **Bias** (`b`) thành **`z = x₁ + x₂ + b`**, rồi kiểm tra xem **`z ≥ 0`** hay không để bật nhãn `1`!
   - *Ghi chú hình ảnh:* z ≥ 0 tạo thành một đường thẳng phân chia trên mặt phẳng (x₁, x₂).
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Thay vì thay đổi độ nghiêng, chỉ cần dịch **`b`** là ta đổi được luôn phép toán logic! Nếu `b = −1.5`, chỉ điểm `(1, 1)` mới vượt `z ≥ 0` (**cổng AND**); nếu `b = −0.5`, mọi điểm có ít nhất một số `1` đều vượt (**cổng OR**). Tuy vậy một đường thẳng không bao giờ tách nổi **XOR** (`(0,1),(1,0)` riêng với `(0,0),(1,1)`).
@@ -43,3 +44,5 @@
 - **Lý do cần Deep Learning:** Xếp nhiều tầng tuyến tính liên tiếp vẫn chỉ là tuyến tính; phải kẹp thêm hàm kích hoạt phi tuyến giữa các tầng.
 
 > **Quy tắc Perceptron:** `ŷ = 1[w₁x₁ + w₂x₂ + b ≥ 0]`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Mỗi **tế bào nơ-ron** bên trong tầng ẩn của **Mini-LLM** mở đầu bằng đúng phép tổng trọng số `wᵀx + b` này — ghép hàng nghìn nơ-ron + kích hoạt phi tuyến mới xử lý nổi ngôn ngữ!

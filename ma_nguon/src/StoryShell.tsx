@@ -115,6 +115,80 @@ export const GLOSSARY: Record<string, { title: string; body: string; ref?: Lesso
     body: 'Tập các cây trong Random Forest chưa từng nhìn thấy mẫu xᵢ khi bốc Bootstrap, dùng chấm kiểm định miễn phí cho xᵢ.',
     ref: 'ml27',
   },
+  matrix: {
+    title: 'Ma trận dữ liệu & Công thức trực tiếp (OLS)',
+    body: 'Gom toàn bộ các hàng dữ liệu vào 1 bảng số (ma trận X) rồi giải 1 phát tìm trọng số tối ưu mà không cần dò từng bước.',
+    ref: 'ml07',
+  },
+  mae_rmse: {
+    title: 'MAE & RMSE (Thước đo độ lệch)',
+    body: 'MAE là trung bình độ lệch tuyệt đối |y − ŷ| (dễ đọc theo đúng đơn vị thật); RMSE phóng to sai số cực lớn vì có bình phương trước khi lấy căn.',
+    ref: 'ml14',
+  },
+  ridge: {
+    title: 'Phạt Ridge L2 (Thu gọn trọng số)',
+    body: 'Cộng thêm hình phạt λ∑wⱼ² vào hàm loss để ép các trọng số đừng phình quá to, giảm học vẹt khi dữ liệu ít hoặc nhiễu.',
+    ref: 'ml18',
+  },
+  newton: {
+    title: 'Phương pháp Newton–Raphson (Chỉnh bước thông minh)',
+    body: 'Thay vì bước đều như Gradient Descent, ở nơi dốc thoải thì sải bước rộng và ở vùng cong gắt thì rón rén bước nhỏ nhờ độ cong bậc 2 (Hessian).',
+    ref: 'ml11',
+  },
+  hessian: {
+    title: 'Độ cong bậc hai (Hessian)',
+    body: 'Giống như đo xem cái thung lũng đang dẹt hay đang hẹp: giúp biết nên bước dài hay bước ngắn để khỏi nhảy vọt qua đáy.',
+    ref: 'ml11',
+  },
+  bce: {
+    title: 'Loss phân loại nhị phân (Cross-Entropy −ln p)',
+    body: 'Nếu nhãn đúng là 1 mà mô hình đoán xác suất p càng gần 0 thì điểm phạt −ln(p) tăng vọt lên vô cực — trừng phạt rất nặng việc đoán chắc nịch mà sai.',
+    ref: 'ml10',
+  },
+  multiclass: {
+    title: 'One-vs-All & Softmax đa lớp',
+    body: 'Biến bài toán nhiều nhãn thành các bộ chấm điểm cạnh tranh nhau rồi chia tỉ lệ để tổng xác suất các lớp luôn bằng 100%.',
+    ref: 'ml09',
+  },
+  train_test: {
+    title: 'Chia Train / Validation / Test',
+    body: 'Train giống bài tập ở nhà để học, Validation là đề thi thử để chỉnh nút mô hình, còn Test là kỳ thi thật chỉ mở đúng 1 lần cuối.',
+    ref: 'ml13',
+  },
+  fpr_tpr: {
+    title: 'TPR (Bắt trúng thật) & FPR (Báo động nhầm)',
+    body: 'TPR là tỉ lệ ca dương tính thật được bắt trúng; FPR là tỉ lệ ca âm tính lành tính bị báo nhầm thành dương.',
+    ref: 'ml16',
+  },
+  precision_recall: {
+    title: 'Precision (Độ chắc tay) & Recall (Độ vét sạch)',
+    body: 'Precision: trong những ca máy báo Dương, bao nhiêu % là Dương thật? Recall: trong toàn bộ ca Dương thật, máy bắt được bao nhiêu %?',
+    ref: 'ml15',
+  },
+  pca: {
+    title: 'PCA & Trục phương sai chính',
+    body: 'Xoay hệ trục tọa độ về hướng các điểm trải dài rõ nhất (giữ nhiều thông tin nhất) để nén từ nhiều cột xuống 1–2 trục gọn gàng.',
+    ref: 'ml25',
+  },
+  softmax: {
+    title: 'Hàm Softmax & Temperature',
+    body: 'Chuyển điểm thô (logits) của hàng vạn từ trong LLM thành phân phối xác suất cộng lại bằng 1; Temperature thấp làm câu trả lời chắc chắn, cao làm câu trả lời sáng tạo hơn.',
+    ref: 'ml09',
+  },
+  forward: {
+    title: 'Forward Pass (Lan truyền thẳng)',
+    body: 'Cho đầu vào đi tuần tự qua từng tầng tính toán (từ trái sang phải) để tính ra dự đoán cuối cùng ŷ.',
+    ref: 'ml21',
+  },
+  llm_token: {
+    title: 'Token & Embedding trong LLM',
+    body: 'Mỗi mảnh từ (token) được đổi thành một dãy số (vector tọa độ giống các cột đặc trưng x₁, x₂) để mô hình tính điểm và dự đoán từ tiếp theo.',
+  },
+  weight_decay: {
+    title: 'Weight Decay / Regularization',
+    body: 'Kìm trọng số trong mạng nơ-ron và LLM không cho học thuộc lòng văn bản mẫu, giúp mô hình khái quát hóa khi gặp câu hỏi mới.',
+    ref: 'ml08',
+  },
 };
 
 function GlossaryChip({ label, gKey }: { label: string; gKey: string }) {
@@ -145,7 +219,7 @@ function GlossaryChip({ label, gKey }: { label: string; gKey: string }) {
   );
 }
 
-/** Render inline bold (**text**), inline code (`text`), and glossary chips ([[label|key]]). */
+/** Render inline bold (**text**), italic (*text*), inline code (`text`), and glossary chips ([[label|key]]). */
 export function RichText({ text }: { text: string }) {
   const renderCodeAndGloss = (chunk: string) => {
     const sub = chunk.split(/(`[^`]+`|\[\[[^\]]+\]\])/g);
@@ -161,12 +235,15 @@ export function RichText({ text }: { text: string }) {
       return <React.Fragment key={j}>{s}</React.Fragment>;
     });
   };
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[\[[^\]]+\]\])/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[\[[^\]]+\]\])/g);
   return (
     <>
       {parts.map((part, i) => {
         if (part.startsWith('**') && part.endsWith('**')) {
           return <b key={i}>{renderCodeAndGloss(part.slice(2, -2))}</b>;
+        }
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+          return <em key={i}>{renderCodeAndGloss(part.slice(1, -1))}</em>;
         }
         if (part.startsWith('`') && part.endsWith('`')) {
           return <code key={i}>{part.slice(1, -1)}</code>;
@@ -788,7 +865,9 @@ export function VerdictBox({
     return (
       <div className="qm-verdict">
         <b>Kiểm chứng từ mô phỏng</b>
-        <p>{truthText}</p>
+        <p>
+          <RichText text={truthText} />
+        </p>
       </div>
     );
   }
@@ -797,7 +876,7 @@ export function VerdictBox({
     <div className={`qm-verdict ${ok ? 'ok' : 'no'}`}>
       <b>{ok ? '✓ Bạn đoán đúng ngay từ đầu!' : '↺ Câu đoán lúc đầu chưa đúng'}</b>
       <p>
-        Lúc đầu bạn chọn: <i>"{pickedText}"</i>. {truthText}
+        Lúc đầu bạn chọn: <i>&quot;{pickedText}&quot;</i>. <RichText text={truthText} />
       </p>
     </div>
   );

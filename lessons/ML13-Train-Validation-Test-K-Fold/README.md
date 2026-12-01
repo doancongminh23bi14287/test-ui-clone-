@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Sáu mẫu đánh số 0–5; K=3. Mỗi fold giữ hai mẫu làm validation, bốn mẫu còn lại train.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Hãy tách 3 giỏ như lúc ôn thi: **Train** là sách bài tập hàng ngày, **Validation** là đề thi thử để chỉnh cách học, còn **Test 🔒** là đề thi thật khóa tủ tới phút cuối!
 - **Nhịp 1 (Linh (Quản lý)):** Hồi bài ML03 ta đã cất kín **Tập Test 🔒** làm đề thi cuối. Nhưng khi muốn thử nhiều mô hình khác nhau (ví dụ chọn `k = 1, 3, 5` trong k-NN hay bậc `1, 2, 5` của đa thức), mình lấy đâu ra điểm để so sánh mà **không chạm vào Test**?
   - *Ghi chú hình ảnh:* Nếu thử đi thử lại nhiều cấu hình rồi chọn theo điểm Test, ta lại vô tình làm lộ thông tin Test.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Ta trích một phần từ dữ liệu học gọi là **Tập Validation (thi thử)**! Còn khi dữ liệu ít, ta dùng **K-Fold Cross-Validation**: chia Train thành `K` phần bằng nhau, xoay vòng mỗi lượt lấy 1 phần làm Validation và `K−1` phần còn lại để học.
@@ -43,3 +44,5 @@
 - **LOOCV là trường hợp K = N:** Mỗi lượt chừa đúng 1 mẫu làm Validation, rất chính xác khi dữ liệu siêu nhỏ.
 
 > **Nguyên tắc K-Fold Cross-Validation:** `Mỗi fold: Train_k ∩ Val_k = ∅ · Fit tiền xử lý riêng trên Train_k`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Khi train **Mini-LLM** trên tập truyện hoặc tài liệu của riêng bạn, hãy tách 10% làm `Validation` để canh chừng lúc mô hình học thuộc lòng (`Val Loss` tăng lại là **tránh rò rỉ/dừng đúng lúc**).

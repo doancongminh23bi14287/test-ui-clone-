@@ -8,6 +8,7 @@ import {
   PredictCheckControls,
   RecallMatch,
   RecallPair,
+  RichText,
   StepSolveCard,
   StoryFrame,
   StoryPhase,
@@ -924,6 +925,12 @@ export default function ML23Story({
             <small>Chỉ số đánh giá nội cụm</small>
             <strong>SSE = Σ || xᵢ − tâm của cụm(xᵢ) ||²</strong>
           </div>
+          <div className="qm-teach-box">
+            <b>🤖 Ứng dụng vào Mini-LLM của bạn</b>
+            <span>
+              <RichText text="Khi nâng cấp **Mini-LLM** với kho tài liệu hỏi đáp (`RAG`), bạn có thể dùng K-Means + [[Inertia/Elbow|inertia]] để gom hàng nghìn đoạn văn bản thành từng chủ đề gọn gàng." />
+            </span>
+          </div>
         </div>
       )}
     </>
@@ -931,6 +938,15 @@ export default function ML23Story({
 
   const controlsNode = (
     <>
+      {phase === 'intro' && (
+        <div className="qm-teach-box">
+          <b>💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3)</b>
+          <span>
+            <RichText text="Hãy tưởng tượng đặt 2–3 trạm phát Wi-Fi trong bản đồ: **Bước 1** mỗi nhà bắt sóng trạm gần nhất; **Bước 2** dời trạm ra đúng trung điểm các ngôi nhà trong nhóm." />
+          </span>
+        </div>
+      )}
+
       {phase === 'intro' && beat < 2 && (
         <div className="qm-beatdots" aria-hidden="true">
           {[0, 1, 2].map((i) => (

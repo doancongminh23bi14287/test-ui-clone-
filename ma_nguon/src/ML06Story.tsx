@@ -8,6 +8,7 @@ import {
   PredictCheckControls,
   RecallMatch,
   RecallPair,
+  RichText,
   StepSolveCard,
   StoryFrame,
   StoryPhase,
@@ -505,6 +506,12 @@ export default function ML06Story({
             <small>Số bước trong 1 lượt (epoch)</small>
             <strong>Số bước = làm tròn lên (N / kích thước batch)</strong>
           </div>
+          <div className="qm-teach-box">
+            <b>🤖 Ứng dụng vào Mini-LLM của bạn</b>
+            <span>
+              <RichText text="Khi train **Mini-LLM**, tham số `batch_size` (ví dụ 16 hay 64 câu/lần) và bước **xáo trộn dữ liệu (`shuffle`)** mỗi lượt đọc sách xuất phát trực tiếp từ đây." />
+            </span>
+          </div>
         </div>
       )}
     </>
@@ -512,6 +519,15 @@ export default function ML06Story({
 
   const controlsNode = (
     <>
+      {phase === 'intro' && (
+        <div className="qm-teach-box">
+          <b>💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3)</b>
+          <span>
+            <RichText text="Chờ đọc hết cả thư viện 10.000 câu mới sửa lỗi 1 lần thì quá ì ạch (`Batch`); đọc 1 câu sửa 1 lần lại dễ lắc lư (`SGD`) — học theo **từng xấp nhỏ (`Mini-batch`)** là cân bằng nhất." />
+          </span>
+        </div>
+      )}
+
       {phase === 'intro' && beat < 2 && (
         <div className="qm-beatdots" aria-hidden="true">
           {[0, 1, 2].map((i) => (

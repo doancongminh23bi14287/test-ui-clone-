@@ -8,6 +8,7 @@ import {
   PredictCheckControls,
   RecallMatch,
   RecallPair,
+  RichText,
   StepSolveCard,
   StoryFrame,
   StoryPhase,
@@ -468,6 +469,12 @@ export default function ML05Story({
             <small>Quy tắc cập nhật Gradient Descent</small>
             <strong>θ mới = θ cũ − α · gradient</strong>
           </div>
+          <div className="qm-teach-box">
+            <b>🤖 Ứng dụng vào Mini-LLM của bạn</b>
+            <span>
+              <RichText text="Trái tim huấn luyện mọi **Mini-LLM** (SGD hay AdamW) đều chính là [[Gradient Descent|gd]]: lặp đi lặp lại bước chỉnh trọng số để tụt xuống đáy hàm Loss." />
+            </span>
+          </div>
         </div>
       )}
     </>
@@ -475,6 +482,15 @@ export default function ML05Story({
 
   const controlsNode = (
     <>
+      {phase === 'intro' && (
+        <div className="qm-teach-box">
+          <b>💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3)</b>
+          <span>
+            <RichText text="Đứng bịt mắt trên sườn parabol: thấy dốc nghiêng bên phải (`+`) thì bước sang **trái** (`−`), và chọn độ dài bước `α` vừa phải để khỏi nhảy vọt sang bờ kia!" />
+          </span>
+        </div>
+      )}
+
       {phase === 'intro' && beat < 2 && (
         <div className="qm-beatdots" aria-hidden="true">
           {[0, 1, 2].map((i) => (

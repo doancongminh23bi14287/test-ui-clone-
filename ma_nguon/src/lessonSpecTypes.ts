@@ -8,11 +8,20 @@ export interface LabPreset {
   reaction: string;
 }
 
+export interface QuickCalcSpec {
+  prompt: string;
+  options: string[];
+  correct: number;
+  feedback: string;
+}
+
 export interface LabStorySpec {
   code: LessonCode;
   labCode: string; // e.g., 'ML07'
   title: string;
   stageTitle: string;
+  warmupHint?: string;
+  quickCalc?: QuickCalcSpec;
   introBeats: [
     { who: 'linh' | 'ban'; text: string; note: string },
     { who: 'linh' | 'ban'; text: string; note: string },
@@ -36,5 +45,6 @@ export interface LabStorySpec {
   takeaways: { title: string; body: string }[];
   formulaLabel: string;
   formulaText: string;
+  llmBridge?: string;
   nextCode: LessonCode;
 }

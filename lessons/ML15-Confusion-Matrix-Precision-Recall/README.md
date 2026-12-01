@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Bốn xác suất [0,2;0,4;0,6;0,8], nhãn thật [0,1,0,1]. Dương nghĩa là bán trong tháng.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Mẹo nhớ siêu nhanh: **Precision** hỏi *"Trong số máy BÁO ĐỘNG, trúng thật bao nhiêu?"*; còn **Recall** hỏi *"Trong toàn bộ CA THẬT, máy bắt được bao nhiêu?"*
 - **Nhịp 1 (Linh (Quản lý)):** Trong bài toán phân loại (như phát hiện email rác hay chẩn đoán bệnh), chỉ đếm tỷ lệ đoán đúng chung chung (**Accuracy**) có thể đánh lừa! Ví dụ 99% dân khỏe mạnh: cứ đoán "ai cũng khỏe" đã đúng 99% mà lại bỏ sót hết người bệnh!
   - *Ghi chú hình ảnh:* Ta cần mổ xẻ 4 ô của Ma trận nhầm lẫn (TP, FP, FN, TN).
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Hai chỉ số quan trọng nhất trả lời 2 câu hỏi khác nhau:
@@ -45,3 +46,5 @@
 - **Ngưỡng điều chỉnh cân bằng:** Đổi threshold giúp xoay trục ưu tiên Precision hay Recall theo bài toán.
 
 > **Precision, Recall & F1-score:** `P = TP/(TP+FP) · R = TP/(TP+FN) · F1 = 2PR/(P+R)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Khi gắn bộ lọc an toàn (`Guardrail`) cho **Mini-LLM** phát hiện câu hỏi độc hại, bạn cũng chỉnh ngưỡng để cân bằng **Precision** (tránh chặn nhầm người dùng thường) và **Recall** (không bỏ sót nội dung xấu)!

@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Ba điểm vị trí [0,4,7] có nhãn [1,0,1]. Query là vị trí của hồ sơ mới.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Dùng đúng **định lý Pytago** (`khoảng cách = √(Δx² + Δy²)`) để tìm `k` hàng xóm gần điểm mới nhất, rồi bầu theo phe đa số — nhớ **chuẩn hóa thang đo** trước!
 - **Nhịp 1 (Linh (Quản lý)):** Có thuật toán nào **không cần luyện tham số `w, b` trước**, cứ có nhà mới tới là nhìn xem mấy căn láng giềng sát vách thuộc loại nào rồi quyết theo số đông không?
   - *Ghi chú hình ảnh:* Thuật toán dựa trên khoảng cách gọi là k-Nearest Neighbors (k-NN).
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Đó chính là **k-NN**! Ta đo **khoảng cách Euclid** từ điểm mới (`Query`) tới mọi điểm đã biết, chọn **`k` hàng xóm gần nhất** rồi cho chúng **bỏ phiếu theo đa số**!
@@ -43,3 +44,5 @@
 - **Nhạy với đơn vị & số chiều:** Luôn chuẩn hóa (fit trên Train!) trước khi tính khoảng cách Euclid.
 
 > **Khoảng cách Euclid & Biểu quyết k-NN:** `d(x, q) = √Σ(xⱼ − qⱼ)² · Chọn nhãn đa số trong k láng giềng`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Tư duy "tìm `k` vector gần nhất" chính là cốt lõi của hệ thống **RAG (tìm tài liệu thông minh)**: khi bạn hỏi Mini-LLM kiến thức riêng, nó tìm `k` đoạn văn bản gần câu hỏi nhất để đọc trước khi trả lời!

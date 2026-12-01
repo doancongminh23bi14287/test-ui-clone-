@@ -5,9 +5,11 @@
 - **Bối cảnh thực tế:** Căn A [40 m²,2 phòng], B [60,3], C [80,3]. Model giả lập: 20×diện tích + trọng_số_phòng×phòng + bias.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
-- **Nhịp 1 (Linh (Quản lý)):** Định giá nhà chỉ nhìn mỗi **Diện tích** thì chưa đủ — cùng `60 m²`, nhà **3 phòng** đắt hơn nhà **1 phòng**! Ta cần ghép nhiều đặc trưng vào **`ŷ = Xw + b`**.
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Giống hàm bậc nhất lớp 9–10 `y = ax + b`, nay ta ghép thêm cột mới: `Giá = w₁·Diện tích + w₂·Số phòng + b`. Hệ số `w` nhân riêng vào từng cột, còn **bias b** nâng giá nền chung cho mọi căn.
+- **⚡ Nháp 10 giây:** Cho công thức `ŷ = 20·(Diện tích) + 100·(Phòng) + 500`. Nếu tăng **thêm 1 phòng** (giữ nguyên diện tích), giá dự đoán cộng thêm bao nhiêu? → *Đáp án:* **+100 triệu** (Cột Số phòng nhân với trọng số `100`, nên thêm 1 phòng giúp giá cộng thêm đúng **`100 triệu`**!)
+- **Nhịp 1 (Linh (Quản lý)):** Định giá nhà chỉ nhìn mỗi **Diện tích** thì chưa đủ — cùng `60 m²`, nhà **3 phòng** đắt hơn nhà **1 phòng**! Ta cần ghép nhiều cột đặc trưng vào **`ŷ = Xw + b`**.
   - *Ghi chú hình ảnh:* Mỗi cột đặc trưng có một trọng số w riêng; cộng thêm bias b làm giá nền chung.
-- **Nhịp 2 (Bạn (Trợ lý ML)):** Thay vì lặp Gradient Descent từng bước, với bảng nhỏ ta giải thẳng phương trình pháp tuyến **Normal Equations (`θ* = (X̃ᵀX̃)⁻¹X̃ᵀy`)** bằng `solve` hoặc `lstsq` để tìm một phát ra đáy luôn!
+- **Nhịp 2 (Bạn (Trợ lý ML)):** Thay vì dò từng bước như Gradient Descent, với bảng nhỏ ta dùng **công thức giải thẳng trên bảng số** (Normal Equations) qua `solve` hoặc `lstsq` để tìm một phát ra ngay bộ `(w, b)` tốt nhất!
   - *Ghi chú hình ảnh:* Thay đổi trọng số phòng và bias bên cạnh để quan sát sự khác nhau giữa nhân cột và dịch đều.
 
 ### Câu hỏi kiểm tra trực giác (Sau khi đã giảng khái niệm)
@@ -42,4 +44,6 @@
 - **Bias vs Weight:** w quyết định độ nhạy theo từng đặc trưng; b nâng hoặc hạ mặt bằng dự đoán chung.
 - **Giải nghiệm giải tích:** Normal Equations giải trực tiếp không cần learning rate, nhưng tốn kém khi số đặc trưng d rất lớn.
 
-> **Mô hình tuyến tính đa biến:** `ŷ = Xw + b · θ* = argmin ‖X̃θ − y‖²`
+> **Mô hình tuyến tính đa biến:** `ŷ = w₁x₁ + w₂x₂ + … + b · (giải 1 phát bằng lstsq)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Mỗi tầng tuyến tính (`Linear Layer: Xw + b`) bên trong **Mini-LLM** thực chất làm đúng phép nhân nhiều cột đầu vào với ma trận trọng số rồi cộng thêm **bias b** như vậy!

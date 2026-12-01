@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Bốn hồ sơ có logit [-2,0,1,2]. Sigmoid đổi logit thành xác suất bán trong tháng.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Hàm **Sigmoid** giống một chiếc phễu: dù điểm thô `z` âm `-100` hay dương `+100`, qua hàm đều biến thành **xác suất `0% → 100%`** (ngay mốc `z = 0` ứng với `50%`).
 - **Nhịp 1 (Linh (Quản lý)):** Từ dự đoán **giá nhà**, giờ mình muốn dự đoán **Có / Không** (ví dụ: nhà này **Có bán được trong tháng không?**). Điểm số tuyến tính `z = Xw + b` có thể chạy từ `-∞` tới `+∞` nên chưa phải xác suất!
   - *Ghi chú hình ảnh:* Xác suất luôn phải nằm gọn trong khoảng từ 0 đến 1 (0% đến 100%).
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Hàm **Sigmoid `σ(z) = 1 / (1 + e⁻ᶻ)`** ép mọi điểm `z` thành xác suất mượt nằm giữa `0` và `1`. Sau đó ta đặt một **ngưỡng (threshold `t`)**: hễ `p ≥ t` thì chốt nhãn `1`!
@@ -43,3 +44,5 @@
 - **Tách biệt rõ hai bước:** Đổi threshold không làm mô hình dự đoán lại, chỉ đổi cách ta ra quyết định.
 
 > **Hàm Sigmoid & Quy tắc gán nhãn:** `σ(z) = 1 / (1 + e⁻ᶻ) · Nhãn = 1 nếu σ(z) ≥ t`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Trong **Mini-LLM**, người anh em nhiều lựa chọn của Sigmoid chính là **Softmax**: biến điểm thô của hàng vạn từ trong từ điển thành % xác suất để chọn ra từ tiếp theo.

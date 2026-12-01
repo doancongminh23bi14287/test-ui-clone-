@@ -5,6 +5,8 @@
 - **Bối cảnh thực tế:** Một hồ sơ có nhãn thật y=1: căn nhà đã bán được. Bạn điều chỉnh xác suất dự đoán.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Chỉ cần nhớ quy tắc chấm điểm phạt khi nhãn thật là `1`: đoán gần `100%` bị phạt gần `0`; đoán tự tin sai gần `0%` thì điểm phạt `−ln(p)` vọt lên cực lớn!
+- **⚡ Nháp 10 giây:** Biết `−ln(0.5) ≈ 0.69` và `−ln(0.1) ≈ 2.30`. Với ca có nhãn thật `y = 1`, khi xác suất máy đoán tụt từ `0.5` xuống `0.1`, điểm phạt **BCE** đổi thế nào? → *Đáp án:* **Tăng vọt hơn gấp 3 lần (0.69 → 2.30)** (Càng đoán sai một cách chắc nịch (`p` nhỏ sát 0), hàm `−ln(p)` phạt càng gắt để buộc máy phải sửa sai ngay!)
 - **Nhịp 1 (Linh (Quản lý)):** Với dự đoán xác suất `0..1`, tại sao không dùng bình phương sai số `(p − y)²` như hồi quy mà lại phải dùng **Cross-Entropy (`−ln(p)`)**?
   - *Ghi chú hình ảnh:* Khi xác suất dự đoán gần 0 cho một ca có nhãn thật y = 1, mức phạt phải tăng cực gắt.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Vì đường cong **`−ln(p)`** tạo hàm lồi đẹp cho xác suất và **phạt cực nặng khi mô hình tự tin sai** (ví dụ nhà thực tế ĐÃ BÁN `y=1` nhưng mô hình lại đoán chắc nịch xác suất `p = 0.01`)!
@@ -43,3 +45,5 @@
 - **Không dùng nhãn sau ngưỡng:** Nếu truyền 0/1 sau threshold vào BCE, ta mất hoàn toàn thông tin độ tự tin và đạo hàm.
 
 > **Binary Cross-Entropy Loss:** `BCE = −mean[y·ln(p) + (1−y)·ln(1−p)]`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** **Cross-Entropy (`−ln p`)** chính là hàm phạt mặc định để **huấn luyện mọi Mini-LLM**: mỗi khi mô hình gán xác suất thấp cho từ đúng tiếp theo, điểm phạt `−ln(p)` lập tức kéo trọng số sửa lại!

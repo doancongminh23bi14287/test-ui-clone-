@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Mạng nhỏ: h=ReLU(x−1), ŷ=3h+2. Một mẫu đi lần lượt qua hai tầng.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Làm **Forward Pass** chẳng khác nào bài **thay số từng bước**: có `x`, thế vào tính `z`, đưa qua van `ReLU(z)` thành `h`, rồi thay `h` vào tầng cuối là ra đáp số `ŷ`!
 - **Nhịp 1 (Linh (Quản lý)):** Một mạng nhiều tầng thực chất là **dây chuyền lắp ráp các hàm số lồng nhau**: đầu vào **`x`** đi qua tầng ẩn thành **`z = x − 1`**, qua cổng **`h = ReLU(z)`**, rồi tầng cuối nhân trọng số cộng bias ra **`ŷ = 3h + 2`**.
   - *Ghi chú hình ảnh:* Forward pass là quá trình đẩy dữ liệu đi một chiều từ trái (đầu vào) sang phải (dự đoán).
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Thử theo dõi xem chuyện gì xảy ra khi cánh cửa **`ReLU`** đóng (`x < 1`) so với khi cánh cửa mở (`x > 1`): lúc `h = 0`, tầng sau vẫn không về 0 vì còn **bias `+ 2`** đỡ ở đầu ra!
@@ -43,3 +44,5 @@
 - **Forward chưa học gì:** Forward Pass mới chỉ đưa ra dự đoán `ŷ`, chưa hề cập nhật trọng số `w`.
 
 > **Lan truyền thẳng 2 tầng:** `z = W₁x + b₁ · h = ReLU(z) · ŷ = W₂h + b₂`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Mỗi khi bạn gõ prompt cho **Mini-LLM** trả lời: máy thực hiện đúng **1 lượt Forward Pass** từ **token đầu vào** đi xuyên qua các tầng mạng để tính ra điểm số chọn từ tiếp theo!

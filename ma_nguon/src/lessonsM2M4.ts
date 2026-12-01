@@ -6,15 +6,24 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML07',
     title: 'Hồi quy đa biến & Normal Equations',
     stageTitle: 'Mô hình nhiều đặc trưng: ŷ = Xw + b',
+    warmupHint:
+      'Giống hàm bậc nhất lớp 9–10 `y = ax + b`, nay ta ghép thêm cột mới: `Giá = w₁·Diện tích + w₂·Số phòng + b`. Hệ số `w` nhân riêng vào từng cột, còn [[bias b|bias]] nâng giá nền chung cho mọi căn.',
+    quickCalc: {
+      prompt:
+        'Cho công thức `ŷ = 20·(Diện tích) + 100·(Phòng) + 500`. Nếu tăng **thêm 1 phòng** (giữ nguyên diện tích), giá dự đoán cộng thêm bao nhiêu?',
+      options: ['+100 triệu', '+500 triệu', '+20 triệu'],
+      correct: 0,
+      feedback: 'Cột Số phòng nhân với trọng số `100`, nên thêm 1 phòng giúp giá cộng thêm đúng **`100 triệu`**!',
+    },
     introBeats: [
       {
         who: 'linh',
-        text: 'Định giá nhà chỉ nhìn mỗi **Diện tích** thì chưa đủ — cùng `60 m²`, nhà **3 phòng** đắt hơn nhà **1 phòng**! Ta cần ghép nhiều đặc trưng vào **`ŷ = Xw + b`**.',
+        text: 'Định giá nhà chỉ nhìn mỗi **Diện tích** thì chưa đủ — cùng `60 m²`, nhà **3 phòng** đắt hơn nhà **1 phòng**! Ta cần ghép nhiều cột đặc trưng vào **`ŷ = Xw + b`**.',
         note: 'Mỗi cột đặc trưng có một trọng số w riêng; cộng thêm bias b làm giá nền chung.',
       },
       {
         who: 'ban',
-        text: 'Thay vì lặp Gradient Descent từng bước, với bảng nhỏ ta giải thẳng phương trình pháp tuyến **Normal Equations (`θ* = (X̃ᵀX̃)⁻¹X̃ᵀy`)** bằng `solve` hoặc `lstsq` để tìm một phát ra đáy luôn!',
+        text: 'Thay vì dò từng bước như Gradient Descent, với bảng nhỏ ta dùng [[công thức giải thẳng trên bảng số|matrix]] (Normal Equations) qua `solve` hoặc `lstsq` để tìm một phát ra ngay bộ `(w, b)` tốt nhất!',
         note: 'Thay đổi trọng số phòng và bias bên cạnh để quan sát sự khác nhau giữa nhân cột và dịch đều.',
       },
     ],
@@ -71,7 +80,9 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
       { title: 'Giải nghiệm giải tích', body: 'Normal Equations giải trực tiếp không cần learning rate, nhưng tốn kém khi số đặc trưng d rất lớn.' },
     ],
     formulaLabel: 'Mô hình tuyến tính đa biến',
-    formulaText: 'ŷ = Xw + b · θ* = argmin ‖X̃θ − y‖²',
+    formulaText: 'ŷ = w₁x₁ + w₂x₂ + … + b · (giải 1 phát bằng lstsq)',
+    llmBridge:
+      'Mỗi tầng tuyến tính (`Linear Layer: Xw + b`) bên trong **Mini-LLM** thực chất làm đúng phép nhân nhiều cột đầu vào với ma trận trọng số rồi cộng thêm [[bias b|bias]] như vậy!',
     nextCode: 'ml08',
   },
 
@@ -80,6 +91,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML08',
     title: 'Đặc trưng đa thức & Overfitting',
     stageTitle: 'Mở rộng đặc trưng phi tuyến: φ(x) = [1, x, x²]',
+    warmupHint:
+      'Giống parabol `y = ax² + bx + c` học ở Toán lớp 10: ta giữ nguyên bộ máy tính đường thẳng, chỉ tạo thêm **1 cột mới `x²`** từ `x` là máy vẽ được đường cong ngay!',
     introBeats: [
       {
         who: 'linh',
@@ -146,6 +159,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Mở rộng đặc trưng đa thức bậc d',
     formulaText: 'φ(x) = [1, x, x², …, xᵈ]',
+    llmBridge:
+      'Tương tự, **Mini-LLM** dùng tầng `MLP` mở rộng đặc trưng để hiểu ngữ cảnh phi tuyến phức tạp, nhưng phải kìm bằng [[Weight Decay|weight_decay]] kẻo [[học vẹt (overfitting)|overfit]] câu mẫu!',
     nextCode: 'ml09',
   },
 
@@ -154,6 +169,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML09',
     title: 'Sigmoid & Ngưỡng phân loại',
     stageTitle: 'Biến điểm z thành xác suất σ(z) ∈ (0, 1)',
+    warmupHint:
+      'Hàm [[Sigmoid|sigmoid]] giống một chiếc phễu: dù điểm thô `z` âm `-100` hay dương `+100`, qua hàm đều biến thành **xác suất `0% → 100%`** (ngay mốc `z = 0` ứng với `50%`).',
     introBeats: [
       {
         who: 'linh',
@@ -220,6 +237,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Hàm Sigmoid & Quy tắc gán nhãn',
     formulaText: 'σ(z) = 1 / (1 + e⁻ᶻ) · Nhãn = 1 nếu σ(z) ≥ t',
+    llmBridge:
+      'Trong **Mini-LLM**, người anh em nhiều lựa chọn của Sigmoid chính là [[Softmax|softmax]]: biến điểm thô của hàng vạn từ trong từ điển thành % xác suất để chọn ra từ tiếp theo.',
     nextCode: 'ml10',
   },
 
@@ -228,6 +247,15 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML10',
     title: 'Binary Cross-Entropy (BCE)',
     stageTitle: 'Hàm phạt logarit cho bài toán phân loại: −ln(p)',
+    warmupHint:
+      'Chỉ cần nhớ quy tắc chấm điểm phạt khi nhãn thật là `1`: đoán gần `100%` bị phạt gần `0`; đoán tự tin sai gần `0%` thì điểm phạt `−ln(p)` vọt lên cực lớn!',
+    quickCalc: {
+      prompt:
+        'Biết `−ln(0.5) ≈ 0.69` và `−ln(0.1) ≈ 2.30`. Với ca có nhãn thật `y = 1`, khi xác suất máy đoán tụt từ `0.5` xuống `0.1`, điểm phạt [[BCE|bce]] đổi thế nào?',
+      options: ['Tăng vọt hơn gấp 3 lần (0.69 → 2.30)', 'Giảm dần về 0', 'Giữ nguyên không đổi'],
+      correct: 0,
+      feedback: 'Càng đoán sai một cách chắc nịch (`p` nhỏ sát 0), hàm `−ln(p)` phạt càng gắt để buộc máy phải sửa sai ngay!',
+    },
     introBeats: [
       {
         who: 'linh',
@@ -294,6 +322,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Binary Cross-Entropy Loss',
     formulaText: 'BCE = −mean[y·ln(p) + (1−y)·ln(1−p)]',
+    llmBridge:
+      '**Cross-Entropy (`−ln p`)** chính là hàm phạt mặc định để **huấn luyện mọi Mini-LLM**: mỗi khi mô hình gán xác suất thấp cho từ đúng tiếp theo, điểm phạt `−ln(p)` lập tức kéo trọng số sửa lại!',
     nextCode: 'ml11',
   },
 
@@ -301,7 +331,16 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     code: 'ml11',
     labCode: 'ML11',
     title: 'Phương pháp Newton & Hessian',
-    stageTitle: 'Dùng độ cong Hessian để nhảy thẳng về đáy: w_mới = w − g/H',
+    stageTitle: 'Dùng độ cong Hessian để tự chỉnh bước: w_mới = w − g/H',
+    warmupHint:
+      'Nếu [[Gradient Descent|gd]] sải bước đều đặn theo độ dốc `g`, thì [[phương pháp Newton|newton]] nhìn thêm **độ rộng của đáy bát (`H`)**: bát càng hẹp và cong gắt, bước nhảy `g / H` tự thu gọn lại cho vừa!',
+    quickCalc: {
+      prompt:
+        'Tính nhẩm bước Newton `bước = g / H`: nếu độ dốc đang là `g = 6` và độ cong của thung lũng là `H = 3`, bước nhảy bằng bao nhiêu?',
+      options: ['bước = 2', 'bước = 18', 'bước = 0.5'],
+      correct: 0,
+      feedback: 'Lấy độ dốc chia độ cong: `6 / 3 = 2`. Nơi nào bát hẹp hơn (`H` to hơn), bước nhảy tự thu nhỏ lại!',
+    },
     introBeats: [
       {
         who: 'linh',
@@ -310,8 +349,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
       },
       {
         who: 'ban',
-        text: 'Có! **Phương pháp Newton** đo thêm đạo hàm bậc 2 — gọi là **độ cong Hessian `H`** — rồi chia độ dốc cho độ cong: **`w_mới = w − g / H`** (nhiều chiều giải hệ `Hs = g`). Thung lũng càng dốc đứng, bước nhảy tự động thu ngắn lại!',
-        note: 'Trên hàm bậc hai thuần túy, Newton nhảy đúng 1 bước về ngay đáy.',
+        text: 'Có! **Phương pháp Newton** đo thêm [[độ cong bậc hai (Hessian `H`)|hessian]] rồi chia độ dốc cho độ cong: **`w_mới = w − g / H`**. Thung lũng càng hẹp (`H` càng lớn), bước nhảy tự động thu ngắn lại!',
+        note: 'Trên hàm parabol chuẩn, Newton nhảy đúng 1 bước về ngay đáy.',
       },
     ],
     predictQuestion: 'Trong công thức Newton `w_mới = w − g / H`, khi độ cong **`H` tăng lớn (thung lũng rất hẹp và dốc)** mà giữ nguyên `g`, kích thước bước nhảy `|g/H|` sẽ ra sao?',
@@ -366,8 +405,10 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
       { title: 'Giới hạn ở Deep Learning', body: 'Với mạng hàng triệu tham số, lưu ma trận Hessian d×d là bất khả thi nên ta quay lại SGD/Adam.' },
       { title: 'Damping an toàn', body: 'Thêm λI giúp hướng bước đi luôn giảm loss ngay cả khi độ cong không lý tưởng.' },
     ],
-    formulaLabel: 'Bước cập nhật Newton (có damping)',
-    formulaText: '(H + λI) s = g · w_mới = w − s',
+    formulaLabel: 'Bước cập nhật Newton (có damping ổn định)',
+    formulaText: '(H + λI) s = g · w_mới = w − s  (1 biến: g / H)',
+    llmBridge:
+      'Trong **Mini-LLM** có hàng triệu trọng số, lập bảng độ cong `H` rất tốn bộ nhớ; vì thế bộ tối ưu **AdamW** dùng cho LLM học theo ý tưởng "tự điều chỉnh bước theo độ gập ghềnh" nhưng nhẹ hơn rất nhiều!',
     nextCode: 'ml12',
   },
 
@@ -376,6 +417,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML12',
     title: 'Phân loại k-NN (Láng giềng gần nhất)',
     stageTitle: 'Gần mực thì đen: Bỏ phiếu từ k điểm gần nhất',
+    warmupHint:
+      'Dùng đúng **định lý Pytago** (`khoảng cách = √(Δx² + Δy²)`) để tìm `k` hàng xóm gần điểm mới nhất, rồi bầu theo phe đa số — nhớ [[chuẩn hóa thang đo|minmax]] trước!',
     introBeats: [
       {
         who: 'linh',
@@ -442,6 +485,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Khoảng cách Euclid & Biểu quyết k-NN',
     formulaText: 'd(x, q) = √Σ(xⱼ − qⱼ)² · Chọn nhãn đa số trong k láng giềng',
+    llmBridge:
+      'Tư duy "tìm `k` vector gần nhất" chính là cốt lõi của hệ thống **RAG (tìm tài liệu thông minh)**: khi bạn hỏi Mini-LLM kiến thức riêng, nó tìm `k` đoạn văn bản gần câu hỏi nhất để đọc trước khi trả lời!',
     nextCode: 'ml13',
   },
 
@@ -450,6 +495,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML13',
     title: 'Train / Validation / Test & K-Fold',
     stageTitle: 'Luân phiên kiểm định K-Fold (không đụng tập Test)',
+    warmupHint:
+      'Hãy tách 3 giỏ như lúc ôn thi: [[Train|train_test]] là sách bài tập hàng ngày, **Validation** là đề thi thử để chỉnh cách học, còn **Test 🔒** là đề thi thật khóa tủ tới phút cuối!',
     introBeats: [
       {
         who: 'linh',
@@ -516,6 +563,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Nguyên tắc K-Fold Cross-Validation',
     formulaText: 'Mỗi fold: Train_k ∩ Val_k = ∅ · Fit tiền xử lý riêng trên Train_k',
+    llmBridge:
+      'Khi train **Mini-LLM** trên tập truyện hoặc tài liệu của riêng bạn, hãy tách 10% làm `Validation` để canh chừng lúc mô hình học thuộc lòng (`Val Loss` tăng lại là [[tránh rò rỉ/dừng đúng lúc|leakage]]).',
     nextCode: 'ml14',
   },
 
@@ -524,6 +573,15 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML14',
     title: 'MAE, MSE, RMSE & R²',
     stageTitle: 'Đo độ lệch dự đoán giá nhà bằng các thước sai số khác nhau',
+    warmupHint:
+      '[[MAE|mae_rmse]] tính trung bình các độ lệch dương `|đoán − thật|`; còn **RMSE** bình phương sai số rồi mới lấy căn nên **1 lỗi đoán trượt rất xa** sẽ làm `RMSE` vọt cao hơn hẳn `MAE`!',
+    quickCalc: {
+      prompt:
+        'Có 2 căn nhà bị đoán lệch lần lượt `0` và `10 triệu`. Nhẩm nhanh `MAE = (0+10)/2` và `RMSE = √((0² + 10²)/2) = √50`: số nào lớn hơn?',
+      options: ['RMSE ≈ 7.07 > MAE = 5', 'MAE = 5 > RMSE', 'Cả hai đều bằng 5'],
+      correct: 0,
+      feedback: 'Hễ sai số giữa các mẫu không đều (có ca lệch hẳn `10`), `RMSE` luôn lớn hơn `MAE` vì bình phương phóng to lỗi lớn!',
+    },
     introBeats: [
       {
         who: 'linh',
@@ -590,6 +648,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Ba thước đo sai số hồi quy',
     formulaText: 'MAE = mean(|y−ŷ|) · RMSE = √mean((y−ŷ)²) · R² = 1 − SSE/SST',
+    llmBridge:
+      'Nếu hồi quy dùng `RMSE` để đọc lỗi dễ hiểu, thì với **Mini-LLM** người ta đổi `Cross-Entropy Loss` sang **`Perplexity = e^Loss`** để biết trung bình máy đang phân vân giữa bao nhiêu từ!',
     nextCode: 'ml15',
   },
 
@@ -598,6 +658,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML15',
     title: 'Confusion Matrix, Precision & Recall',
     stageTitle: 'Ma trận nhầm lẫn 2×2: Báo nhầm (FP) vs Bỏ sót (FN)',
+    warmupHint:
+      'Mẹo nhớ siêu nhanh: [[Precision|precision_recall]] hỏi *"Trong số máy BÁO ĐỘNG, trúng thật bao nhiêu?"*; còn [[Recall|precision_recall]] hỏi *"Trong toàn bộ CA THẬT, máy bắt được bao nhiêu?"*',
     introBeats: [
       {
         who: 'linh',
@@ -664,6 +726,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Precision, Recall & F1-score',
     formulaText: 'P = TP/(TP+FP) · R = TP/(TP+FN) · F1 = 2PR/(P+R)',
+    llmBridge:
+      'Khi gắn bộ lọc an toàn (`Guardrail`) cho **Mini-LLM** phát hiện câu hỏi độc hại, bạn cũng chỉnh ngưỡng để cân bằng **Precision** (tránh chặn nhầm người dùng thường) và **Recall** (không bỏ sót nội dung xấu)!',
     nextCode: 'ml16',
   },
 
@@ -671,7 +735,16 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     code: 'ml16',
     labCode: 'ML16',
     title: 'Đường cong ROC & AUC',
-    stageTitle: 'Toàn cảnh mọi ngưỡng: TPR (trục dọc) vs FPR (trục ngang)',
+    stageTitle: 'Toàn cảnh mọi ngưỡng: TPR (bắt đúng) vs FPR (báo nhầm)',
+    warmupHint:
+      'Hãy tưởng tượng hạ thanh chắn kiểm tra từ trên xuống: [[TPR|fpr_tpr]] là % ca thật bắt được, [[FPR|fpr_tpr]] là % ca vô tội bị giữ nhầm — đường [[ROC|roc]] nối tất cả mọi nấc ngưỡng lại!',
+    quickCalc: {
+      prompt:
+        'Nếu ta đặt ngưỡng bằng `0.0` (máy báo Dương cho TẤT CẢ mọi người), tọa độ `(FPR, TPR)` trên biểu đồ ROC nằm ở góc nào?',
+      options: ['(1, 1) — bắt đủ 100% ca thật nhưng báo nhầm 100% ca âm', '(0, 0) — không báo ai', '(0, 1) — góc hoàn hảo'],
+      correct: 0,
+      feedback: 'Gán nhãn 1 hết đồng nghĩa bắt hết ca dương (`TPR = 1`), nhưng cũng báo nhầm sạch ca âm (`FPR = 1`) → góc `(1, 1)`!',
+    },
     introBeats: [
       {
         who: 'linh',
@@ -738,6 +811,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Tọa độ điểm trên ROC',
     formulaText: 'TPR = TP/(TP+FN) · FPR = FP/(FP+TN)',
+    llmBridge:
+      'Khi bạn luyện một bộ phân loại câu hỏi (vd: hỏi bài vs tán gẫu) chạy trước **Mini-LLM**, dùng `AUC` để chọn mô hình xếp hạng giỏi nhất rồi mới chọn ngưỡng cắt cụ thể!',
     nextCode: 'ml17',
   },
 
@@ -746,6 +821,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML17',
     title: 'Chẩn đoán Underfitting & Overfitting',
     stageTitle: 'So sánh đường cong Train Loss vs Validation Loss theo độ phức tạp',
+    warmupHint:
+      'Nhìn 2 đường [[Train vs Validation|train_test]] như so điểm làm bài ở nhà và thi thử: ở nhà `1` lỗi mà thi thử `12` lỗi là **học vẹt ([[Overfit|overfit]])**; cả hai cùng cao là **chưa hiểu bài (Underfit)**!',
     introBeats: [
       {
         who: 'linh',
@@ -811,7 +888,9 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
       { title: 'Giữ nguyên Test cuối', body: 'Dùng Validation để chọn bậc/siêu tham số, không nhìn Test nhiều lần để điều chỉnh.' },
     ],
     formulaLabel: 'Nguyên tắc chọn cấu hình mô hình',
-    formulaText: 'Chọn cấu hình* = argmin Validation_Loss',
+    formulaText: 'Chọn cấu hình* = (điểm có Validation Loss thấp nhất)',
+    llmBridge:
+      'Đây chính là la bàn khi bạn fine-tune **Mini-LLM**: luôn vẽ 2 đường `Train Loss` và `Val Loss` song song; thấy `Val Loss` bắt đầu nhích lên thì dừng lưu bản tốt nhất (`Early Stopping`)!',
     nextCode: 'ml18',
   },
 
@@ -820,6 +899,15 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     labCode: 'ML18',
     title: 'Ridge (L2) & Shrinkage',
     stageTitle: 'Thêm phạt λw² để co nhỏ trọng số chống Overfitting',
+    warmupHint:
+      'Coi `λ` như **thuế đánh vào độ to của trọng số**: thuế càng cao, máy càng ngại giữ trọng số `w` quá lớn nên [[co gọn trọng số (Ridge L2)|ridge]] lại cho đường dự đoán mượt mà (riêng `bias b` được miễn thuế!).',
+    quickCalc: {
+      prompt:
+        'Nếu tổng phạt là `Sai số + λ·w²` và ta vặn thuế `λ` lên cực lớn (`λ = 100`), trọng số `w` buộc phải chạy về gần con số nào?',
+      options: ['Co nhỏ dần về gần 0', 'Tăng vọt lên 100', 'Giữ nguyên không đổi'],
+      correct: 0,
+      feedback: 'Vì `100·w²` quá đắt đỏ, máy buộc phải hạ **`w` về gần `0`** (hiệu ứng Shrinkage) để tổng phạt nhỏ xuống!',
+    },
     introBeats: [
       {
         who: 'linh',
@@ -886,6 +974,8 @@ export const LESSONS_M2_M4: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Hàm mục tiêu Ridge Regression',
     formulaText: 'Objective = SSE + λ Σ wⱼ²  (không phạt bias b)',
+    llmBridge:
+      'Chữ **`W`** trong trình tối ưu **`AdamW`** nổi tiếng của mọi LLM (bao gồm **Mini-LLM**) chính là [[Weight Decay / phạt L2|weight_decay]]: luôn âm thầm kéo nhẹ các trọng số lớn về vừa phải!',
     nextCode: 'ml19',
   },
 };

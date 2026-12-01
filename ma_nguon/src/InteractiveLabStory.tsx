@@ -4,6 +4,7 @@ import { LabStorySpec } from './lessonSpecTypes';
 import {
   ClozeChallenge,
   LessonCode,
+  McqGroup,
   MissionItem,
   PredictActions,
   PredictCheckControls,
@@ -20,6 +21,7 @@ interface InteractiveLabStoryProps {
   spec: LabStorySpec;
   back: () => void;
   onSelectLesson: (code: LessonCode) => void;
+  onOpenCapstone?: () => void;
 }
 
 function fmtNum(v: unknown): string {
@@ -764,7 +766,12 @@ function LabGraphVisual({
   );
 }
 
-export default function InteractiveLabStory({ spec, back, onSelectLesson }: InteractiveLabStoryProps) {
+export default function InteractiveLabStory({
+  spec,
+  back,
+  onSelectLesson,
+  onOpenCapstone,
+}: InteractiveLabStoryProps) {
   const lab = useMemo(() => labs.find((l) => l.code === spec.labCode), [spec.labCode]);
 
   const initialParams = useMemo(() => {
@@ -779,6 +786,7 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
   const [beat, setBeat] = useState(0);
   const [guess, setGuess] = useState<number | null>(null);
   const [guessChecked, setGuessChecked] = useState(false);
+  const [quickGuess, setQuickGuess] = useState<number | null>(null);
 
   const [params, setParams] = useState<Record<string, number>>(initialParams);
   const [usedPresets, setUsedPresets] = useState<string[]>([]);
@@ -805,6 +813,7 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
     setBeat(0);
     setGuess(null);
     setGuessChecked(false);
+    setQuickGuess(null);
     setParams(initialParams);
     setUsedPresets([]);
     setUsedSlider(false);
@@ -878,6 +887,7 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
     setBeat(0);
     setGuess(null);
     setGuessChecked(false);
+    setQuickGuess(null);
     setParams(initialParams);
     setUsedPresets([]);
     setUsedSlider(false);
@@ -1002,6 +1012,14 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
             <small>{spec.formulaLabel}</small>
             <strong>{spec.formulaText}</strong>
           </div>
+          {spec.llmBridge && (
+            <div className="qm-teach-box">
+              <b>🤖 Ứng dụng vào Mini-LLM của bạn</b>
+              <span>
+                <RichText text={spec.llmBridge} />
+              </span>
+            </div>
+          )}
         </div>
       );
     }
@@ -1211,16 +1229,58 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
   // Right sidebar interactive controls
   const controls = (() => {
     if (phase === 'intro') {
-      if (beat < 2) return undefined;
+      const hintBox = spec.warmupHint ? (
+        <div className="qm-teach-box">
+          <b>💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3)</b>
+          <span>
+            <RichText text={spec.warmupHint} />
+          </span>
+        </div>
+      ) : null;
+
+      if (beat < 2) {
+        if (!hintBox && !(beat === 1 && spec.quickCalc)) return undefined;
+        return (
+          <>
+            {hintBox}
+            {beat === 1 && spec.quickCalc && (
+              <div className="qm-quick-calc">
+                <span className="qm-eyebrow">⚡ Nháp 10 giây</span>
+                <p className="qm-quick-prompt">
+                  <RichText text={spec.quickCalc.prompt} />
+                </p>
+                <McqGroup
+                  label="Tính nhẩm nhanh"
+                  options={spec.quickCalc.options}
+                  selected={quickGuess}
+                  onSelect={(i) => setQuickGuess(i)}
+                  correctIndex={quickGuess !== null ? spec.quickCalc.correct : null}
+                />
+                {quickGuess !== null && (
+                  <StepSolveCard
+                    tone={quickGuess === spec.quickCalc.correct ? 'good' : 'info'}
+                    badge={quickGuess === spec.quickCalc.correct ? '✓ Chuẩn rồi!' : '💡 Nháp nhanh'}
+                    title={spec.quickCalc.options[spec.quickCalc.correct]}
+                    summary={spec.quickCalc.feedback}
+                  />
+                )}
+              </div>
+            )}
+          </>
+        );
+      }
       return (
-        <PredictCheckControls
-          options={spec.predictOptions}
-          selected={guess}
-          checked={guessChecked}
-          correctIndex={spec.predictCorrect}
-          truthSummary={spec.predictTruth}
-          onSelect={(i) => setGuess(i)}
-        />
+        <>
+          {hintBox}
+          <PredictCheckControls
+            options={spec.predictOptions}
+            selected={guess}
+            checked={guessChecked}
+            correctIndex={spec.predictCorrect}
+            truthSummary={spec.predictTruth}
+            onSelect={(i) => setGuess(i)}
+          />
+        </>
       );
     }
 
@@ -1355,9 +1415,14 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
     // debrief
     return (
       <>
+        {spec.code === 'ml28' && onOpenCapstone && (
+          <button type="button" className="qm-btn primary" onClick={onOpenCapstone}>
+            🚀 Mở Xưởng Mini-LLM →
+          </button>
+        )}
         <button
           type="button"
-          className="qm-btn primary"
+          className={spec.code === 'ml28' && onOpenCapstone ? 'qm-btn ghost' : 'qm-btn primary'}
           onClick={() => onSelectLesson(spec.nextCode)}
         >
           Bài tiếp theo ({spec.nextCode.toUpperCase()}) →

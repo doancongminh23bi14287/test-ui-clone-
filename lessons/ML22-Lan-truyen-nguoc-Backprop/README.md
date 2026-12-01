@@ -5,9 +5,11 @@
 - **Bối cảnh thực tế:** Ví dụ quy tắc chuỗi tuyến tính: x=2, h=w₁x, ŷ=w₂h, y=0, L=ŷ²/2. Đây là bước đệm trước sigmoid/BCE.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
-- **Nhịp 1 (Linh (Quản lý)):** Khi mạng đoán sai tạo ra loss `L`, làm sao quy trách nhiệm để sửa cả trọng số ở tầng đầu **`w₁`** lẫn tầng cuối **`w₂`**? Ta không đoán mò — ta đi **ngược từ cuối `L` về đầu** bằng **Quy tắc dây chuyền (Chain Rule)**!
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Đừng sợ ký hiệu `∂L/∂w₁`: nó chỉ hỏi *"Nếu nhích nhẹ `w₁` thêm 1 chút thì Lỗi `L` thay đổi mấy phần?"* Vì `w₁` phải đi qua cổng `w₂` ở phía sau, mức ảnh hưởng cứ **nhân nối tiếp nhau như 2 bánh răng xích**!
+- **⚡ Nháp 10 giây:** Nhẩm hiệu ứng dây chuyền `x = 2 → h = w₁·x → ŷ = w₂·h`: đang có `x = 2, w₁ = 1, w₂ = 3`. Nếu nhích `w₁` thêm `0.1` làm `h` tăng `0.2`, thì đầu ra `ŷ = 3·h` tăng bao nhiêu? → *Đáp án:* **+0.6 (độ nhạy dây chuyền = 3×2 = 6)** (Mắt xích đầu nhân `x = 2`, mắt xích sau nhân `w₂ = 3` nên độ nhạy tổng cộng là `3 × 2 = 6` — chính là **Chain Rule**!)
+- **Nhịp 1 (Linh (Quản lý)):** Khi mạng đoán sai tạo ra loss `L`, làm sao quy trách nhiệm để sửa cả trọng số ở tầng đầu **`w₁`** lẫn tầng cuối **`w₂`**? Ta không đoán mò — ta lần **ngược từ cuối `L` về đầu** bằng **Quy tắc dây chuyền (**Chain Rule**)**!
   - *Ghi chú hình ảnh:* Mỗi mắt xích nhân thêm độ nhạy cục bộ của chính nó dọc đường quay về.
-- **Nhịp 2 (Bạn (Trợ lý ML)):** Ở sơ đồ `x=2 → h=w₁x → ŷ=w₂h → L=(ŷ−0)²/2`: lỗi tại `L` truyền về **`w₂`** qua `∂L/∂w₂ = ŷ·h`, rồi đi tiếp qua cổng **`w₂`** về **`w₁`** qua `∂L/∂w₁ = ŷ·w₂·x`! Lưu ý: **Backprop chỉ tính ra gradient chứ chưa tự sửa trọng số** — Optimizer mới là bước cập nhật sau đó.
+- **Nhịp 2 (Bạn (Trợ lý ML)):** Trong dây chuyền `x=2 → h=w₁x → ŷ=w₂h → L=(ŷ−0)²/2`: độ nhạy của **`w₂`** là **`ŷ · h`**, còn muốn quay tiếp về **`w₁`** thì nhân thêm mắt xích **`w₂`** qua **`ŷ · w₂ · x`**! Nhớ là **Backprop chỉ tính ra độ dốc để sửa** — còn **Gradient Descent / Optimizer** mới trực tiếp cập nhật trọng số.
   - *Ghi chú hình ảnh:* Thử kéo w₁ hoặc đặt w₂ = 0 để xem gradient chảy ngược qua từng mắt xích.
 
 ### Câu hỏi kiểm tra trực giác (Sau khi đã giảng khái niệm)
@@ -18,7 +20,7 @@
 - **Giải thích tức thì (StepSolveCard):** Vì đường về **`w₁`** phải đi qua mắt xích nhân **`w₂`**, hễ `w₂ = 0` thì cả `ŷ = 0` lẫn tích dây chuyền về `w₁` đều triệt tiêu về **`0`**!
 
 ## Chặng 2 · Thí nghiệm tương tác
-- **Sân khấu mô phỏng:** Chain Rule: x=2 → h=w₁x → ŷ=w₂h → L=ŷ²/2
+- **Sân khấu mô phỏng:** Hiệu ứng mắt xích (Chain Rule): x=2 → h=w₁x → ŷ=w₂h → L=ŷ²/2
 - **Hướng dẫn thao tác:** Thử hai cấu hình: kéo **`w₁ = 1.5, w₂ = 1`** để thấy gradient tầng sau tăng theo `h`, và đặt **`w₂ = 0`** để thấy dòng truyền ngược bị chặn.
 - **Kịch bản `1. Tăng w₁ lên 1.5 (w₂ = 1)`:** Tăng w₁ lên 1.5 để quan sát gradient
   - *Phản hồi mô phỏng:* Khi `w₁ = 1.5`, `h = 3`, `ŷ = 3`: **`∂L/∂w₁ = 6`** và **`∂L/∂w₂ = 9`**. Một thay đổi ở tầng sớm kéo dây chuyền làm cả loss lẫn hai gradient tăng mạnh!
@@ -42,4 +44,6 @@
 - **Rủi ro Gradient triệt tiêu:** Nhân quá nhiều mắt xích nhỏ (<1) hoặc bằng 0 làm gradient teo tóp khi về tới tầng đầu.
 - **Tách bạch 2 bước:** Bước 1: `backward()` tìm gradient; Bước 2: `step()` cập nhật `w ← w − η·grad`.
 
-> **Quy tắc dây chuyền 2 tầng:** `∂L/∂w₂ = (∂L/∂ŷ)·h · ∂L/∂w₁ = (∂L/∂ŷ)·w₂·x`
+> **Quy tắc dây chuyền 2 tầng:** `Độ nhạy w₂ = (độ nhạy ŷ)·h · Độ nhạy w₁ = (độ nhạy ŷ)·w₂·x  (ký hiệu: ∂L/∂w)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Lệnh **`loss.backward()`** trong **Mini-LLM** chạy đúng thuật toán **Backpropagation** này để phân chia trách nhiệm lỗi cho từng ma trận trọng số trong suốt quá trình huấn luyện!

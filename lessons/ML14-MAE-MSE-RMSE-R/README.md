@@ -5,6 +5,8 @@
 - **Bối cảnh thực tế:** Hai giá thật [100,140] triệu; dự đoán căn A giữ 110, bạn chỉnh dự đoán căn B.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** **MAE** tính trung bình các độ lệch dương `|đoán − thật|`; còn **RMSE** bình phương sai số rồi mới lấy căn nên **1 lỗi đoán trượt rất xa** sẽ làm `RMSE` vọt cao hơn hẳn `MAE`!
+- **⚡ Nháp 10 giây:** Có 2 căn nhà bị đoán lệch lần lượt `0` và `10 triệu`. Nhẩm nhanh `MAE = (0+10)/2` và `RMSE = √((0² + 10²)/2) = √50`: số nào lớn hơn? → *Đáp án:* **RMSE ≈ 7.07 > MAE = 5** (Hễ sai số giữa các mẫu không đều (có ca lệch hẳn `10`), `RMSE` luôn lớn hơn `MAE` vì bình phương phóng to lỗi lớn!)
 - **Nhịp 1 (Linh (Quản lý)):** Mình có 2 căn nhà thật giá `100` và `140 triệu`. Mô hình đoán căn A `110` (lệch `10`). Giờ nếu căn B cũng lệch ít hay bị lệch cực nặng (`40 triệu`), các thước đo **MAE, MSE, RMSE** phản ứng có giống nhau không?
   - *Ghi chú hình ảnh:* MAE lấy trung bình trị tuyệt đối; MSE bình phương sai số lên trước khi lấy trung bình.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Khác biệt rất lớn! **MAE** coi mỗi `1 triệu` lệch giá trị như nhau; còn **MSE / RMSE** bình phương sai số trước nên **phạt cực nặng những ca sai số lớn** (outlier), đồng thời **`RMSE = √MSE`** đưa đơn vị trở về lại `triệu` giống `MAE`!
@@ -43,3 +45,5 @@
 - **R² không bị chặn dưới ở 0:** Trên tập test lạ hoặc mô hình kém, R² hoàn toàn có thể mang giá trị âm.
 
 > **Ba thước đo sai số hồi quy:** `MAE = mean(|y−ŷ|) · RMSE = √mean((y−ŷ)²) · R² = 1 − SSE/SST`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Nếu hồi quy dùng `RMSE` để đọc lỗi dễ hiểu, thì với **Mini-LLM** người ta đổi `Cross-Entropy Loss` sang **`Perplexity = e^Loss`** để biết trung bình máy đang phân vân giữa bao nhiêu từ!

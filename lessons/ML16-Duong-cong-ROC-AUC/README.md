@@ -5,6 +5,8 @@
 - **Bối cảnh thực tế:** Nhãn thật [1,0,1,0], score [0,9;0,7;0,6;0,2]. Hai lớp có hai mẫu mỗi lớp.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Hãy tưởng tượng hạ thanh chắn kiểm tra từ trên xuống: **TPR** là % ca thật bắt được, **FPR** là % ca vô tội bị giữ nhầm — đường **ROC** nối tất cả mọi nấc ngưỡng lại!
+- **⚡ Nháp 10 giây:** Nếu ta đặt ngưỡng bằng `0.0` (máy báo Dương cho TẤT CẢ mọi người), tọa độ `(FPR, TPR)` trên biểu đồ ROC nằm ở góc nào? → *Đáp án:* **(1, 1) — bắt đủ 100% ca thật nhưng báo nhầm 100% ca âm** (Gán nhãn 1 hết đồng nghĩa bắt hết ca dương (`TPR = 1`), nhưng cũng báo nhầm sạch ca âm (`FPR = 1`) → góc `(1, 1)`!)
 - **Nhịp 1 (Linh (Quản lý)):** Ở bài trước, mỗi ngưỡng `threshold` cho một cặp tỷ lệ đúng/nhầm khác nhau. Làm sao đánh giá **bản thân bộ chấm điểm của mô hình có giỏi phân biệt hai lớp không** trên MỌI ngưỡng cùng lúc?
   - *Ghi chú hình ảnh:* Ta cần vẽ đồ thị nối các cặp (FPR, TPR) khi quét threshold từ 1 xuống 0.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Đó là **đường cong ROC**! Trục dọc là **TPR** (tỷ lệ bắt đúng dương thật = Recall), trục ngang là **FPR** (tỷ lệ báo nhầm âm thật). Đường càng ôm sát **góc trên-trái `(0, 1)`** (diện tích **AUC** gần `1.0`), mô hình càng tách bạch hai lớp xuất sắc!
@@ -18,7 +20,7 @@
 - **Giải thích tức thì (StepSolveCard):** Ta muốn **TPR cao nhất (`1`)** và **FPR thấp nhất (`0`)**, tức là góc **trên-trái `(0, 1)`**!
 
 ## Chặng 2 · Thí nghiệm tương tác
-- **Sân khấu mô phỏng:** Toàn cảnh mọi ngưỡng: TPR (trục dọc) vs FPR (trục ngang)
+- **Sân khấu mô phỏng:** Toàn cảnh mọi ngưỡng: TPR (bắt đúng) vs FPR (báo nhầm)
 - **Hướng dẫn thao tác:** Kéo **Threshold `t`** từ `0.95` hạ dần xuống `0.15` để thấy chấm tím trượt dọc theo đường ROC từ gốc `(0,0)` tới `(1,1)`!
 - **Kịch bản `1. Ngưỡng cao (t = 0.80)`:** Thử ngưỡng cao t ≥ 0.75 (nằm ở vùng FPR = 0)
   - *Phản hồi mô phỏng:* Ở `t = 0.80`, chưa có ca âm nào bị báo nhầm (`FPR = 0`) nhưng mới bắt được nửa số ca dương (`TPR = 0.5`).
@@ -43,3 +45,5 @@
 - **So sánh đa mô hình:** Đường ROC nào nằm hẳn phía trên-trái hơn sẽ cho AUC lớn hơn.
 
 > **Tọa độ điểm trên ROC:** `TPR = TP/(TP+FN) · FPR = FP/(FP+TN)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Khi bạn luyện một bộ phân loại câu hỏi (vd: hỏi bài vs tán gẫu) chạy trước **Mini-LLM**, dùng `AUC` để chọn mô hình xếp hạng giỏi nhất rồi mới chọn ngưỡng cắt cụ thể!

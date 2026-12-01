@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Đầu vào x là diện tích đã quy đổi theo đơn vị minh họa. Model ŷ=1+x+c×x².
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Giống parabol `y = ax² + bx + c` học ở Toán lớp 10: ta giữ nguyên bộ máy tính đường thẳng, chỉ tạo thêm **1 cột mới `x²`** từ `x` là máy vẽ được đường cong ngay!
 - **Nhịp 1 (Linh (Quản lý)):** Đôi khi giá trị thực tế **uốn cong** chứ không đi thẳng! Nếu chỉ dùng `x`, mô hình tuyến tính đành chịu bó tay trước đường cong.
   - *Ghi chú hình ảnh:* Khi mối quan hệ có dạng cong, một đường thẳng sẽ bị thiếu độ khớp (underfit).
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Mẹo rất hay: ta tạo thêm cột **`x²`** từ chính `x` (`φ(x) = [1, x, x²]`). Mô hình vẫn tuyến tính theo **trọng số**, nhưng đồ thị theo `x` uốn cong mượt mà! Dù vậy, nâng bậc quá cao (`x⁵, x¹⁰`) dễ học vẹt nhiễu (**overfitting**).
@@ -43,3 +44,5 @@
 - **Kiểm chứng ngoài mẫu:** Luôn kiểm tra độ cong tối ưu bằng tập Validation độc lập.
 
 > **Mở rộng đặc trưng đa thức bậc d:** `φ(x) = [1, x, x², …, xᵈ]`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Tương tự, **Mini-LLM** dùng tầng `MLP` mở rộng đặc trưng để hiểu ngữ cảnh phi tuyến phức tạp, nhưng phải kìm bằng **Weight Decay** kẻo **học vẹt (overfitting)** câu mẫu!

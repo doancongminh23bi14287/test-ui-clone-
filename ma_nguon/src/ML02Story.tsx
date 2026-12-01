@@ -8,6 +8,7 @@ import {
   PredictCheckControls,
   RecallMatch,
   RecallPair,
+  RichText,
   StepSolveCard,
   StoryFrame,
   StoryPhase,
@@ -558,6 +559,12 @@ export default function ML02Story({
             <small>Công thức hiệp phương sai mẫu</small>
             <strong>Cov(x, y) = Σ(xᵢ − μₓ)(yᵢ − μᵧ) / (n − 1)</strong>
           </div>
+          <div className="qm-teach-box">
+            <b>🤖 Ứng dụng vào Mini-LLM của bạn</b>
+            <span>
+              <RichText text="Cơ chế **Attention** trong Mini-LLM cũng đo xem 2 [[vector từ|llm_token]] có liên quan cùng chiều với nhau không bằng phép nhân từng cặp tọa độ tương tự như vậy." />
+            </span>
+          </div>
         </div>
       )}
     </>
@@ -565,6 +572,15 @@ export default function ML02Story({
 
   const controlsNode = (
     <>
+      {phase === 'intro' && (
+        <div className="qm-teach-box">
+          <b>💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3)</b>
+          <span>
+            <RichText text="Lấy từng điểm trừ đi **trung bình** để xem ai đang trên (`+`) hay dưới (`−`) mức trung bình. Hai cột cùng tăng thì tích `(+)×(+)` mang dấu dương!" />
+          </span>
+        </div>
+      )}
+
       {phase === 'intro' && beat < 2 && (
         <div className="qm-beatdots" aria-hidden="true">
           {[0, 1, 2].map((i) => (

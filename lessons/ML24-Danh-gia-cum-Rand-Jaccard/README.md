@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Phân hoạch A=[0,0,1]. Bạn chọn phân hoạch B để so từng cặp mẫu.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Đừng so tên số `"Cụm 0"` hay `"Cụm 1"` vì tên chỉ là nhãn dán đổi được! Hãy bốc từng **cặp 2 điểm `(i, j)`** rồi hỏi: *"Cả hai cách chia có đồng ý hai điểm này chung nhà hay khác nhà không?"*
 - **Nhịp 1 (Linh (Quản lý)):** Trong bài toán **không nhãn** như K-Means (`ML23`), máy có thể gọi nhóm A là **Cụm 0** còn một thuật toán khác gọi đúng nhóm đó là **Cụm 1**. Nếu dùng Accuracy so thẳng nhãn số `[0,0,1]` với `[1,1,0]`, điểm sẽ thành `0%` oan ức!
   - *Ghi chú hình ảnh:* Tên số cụm (0, 1, 2) hoàn toàn tùy ý — chỉ cấu trúc gom nhóm mới quan trọng.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Giải pháp rất khéo: ta xét mọi **cặp điểm `(i, j)`** xem cả hai phân hoạch có đồng thuận *"cùng cụm hay khác cụm"* không! **Chỉ số Rand** đếm tỉ lệ cặp đồng thuận trên tổng số cặp; còn **Jaccard** chặt hơn khi chỉ chia trên các cặp cùng cụm ít nhất ở một phía (bỏ qua cặp khác-cụm hiển nhiên).
@@ -43,3 +44,5 @@
 - **Bước tiếp theo:** Trong thực tế dùng thêm Adjusted Rand Index (ARI) để trừ đi mức trùng hợp ngẫu nhiên.
 
 > **Rand Index theo cặp:** `Rand = (TP_cặp + TN_cặp) / C(N, 2)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Khi bạn gom nhóm hàng nghìn đoạn tài liệu theo chủ đề để nạp vào bộ nhớ **Mini-LLM (`RAG`)**, `Rand / Jaccard` giúp kiểm chứng độ ổn định của các chủ đề bất chấp tên số thứ tự cụm.

@@ -6,6 +6,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     labCode: 'ML19',
     title: 'Perceptron & cổng logic',
     stageTitle: 'Một nơron tính z = w₁x₁ + w₂x₂ + b rồi cắt ngưỡng z ≥ 0',
+    warmupHint:
+      'Hãy tưởng tượng một máy chấm điểm `z = x₁ + x₂ + b`: nếu đủ điểm (`z ≥ 0`) thì bật đèn `1`. Kéo [[ngưỡng dịch b|bias]] giống hệt việc nhấc hoặc hạ thanh xà ngang chia mặt phẳng bằng **1 đường thẳng**!',
     introBeats: [
       {
         who: 'linh',
@@ -72,6 +74,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Quy tắc Perceptron',
     formulaText: 'ŷ = 1[w₁x₁ + w₂x₂ + b ≥ 0]',
+    llmBridge:
+      'Mỗi **tế bào nơ-ron** bên trong tầng ẩn của **Mini-LLM** mở đầu bằng đúng phép tổng trọng số `wᵀx + b` này — ghép hàng nghìn nơ-ron + kích hoạt phi tuyến mới xử lý nổi ngôn ngữ!',
     nextCode: 'ml20',
   },
 
@@ -80,6 +84,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     labCode: 'ML20',
     title: 'Hàm kích hoạt ReLU',
     stageTitle: 'Phi tuyến đơn giản nhất: ReLU(z) = max(0, z)',
+    warmupHint:
+      'Hàm [[ReLU|relu]] hoạt động như **chiếc van một chiều**: số âm bị khóa về `0`, số dương cho đi qua giữ nguyên (`z`) — chính cú gập khúc tại `0` giúp mạng nơ-ron uốn cong được đường dự đoán!',
     introBeats: [
       {
         who: 'linh',
@@ -145,7 +151,9 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
       { title: 'Chú ý vùng chết', body: 'Nếu nơron luôn nhận z < 0 cho mọi dữ liệu (dying ReLU), độ dốc = 0 khiến trọng số ngừng cập nhật.' },
     ],
     formulaLabel: 'Hàm kích hoạt ReLU',
-    formulaText: 'ReLU(z) = max(0, z) · d/dz = 1 (z > 0), 0 (z < 0)',
+    formulaText: 'ReLU(z) = max(0, z) · độ dốc = 1 (z > 0), 0 (z < 0)',
+    llmBridge:
+      'Giữa hai lớp nhân ma trận trong mỗi khối Transformer của **Mini-LLM**, tầng `MLP` luôn kẹp một hàm bẻ cong như [[ReLU|relu]] hoặc `GELU` để mô hình hiểu được ngữ nghĩa phi tuyến phức tạp.',
     nextCode: 'ml21',
   },
 
@@ -154,6 +162,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     labCode: 'ML21',
     title: 'Mạng truyền thẳng (Forward Pass)',
     stageTitle: 'Dòng tín hiệu: x → z = x−1 → h = ReLU(z) → ŷ = 3h + 2',
+    warmupHint:
+      'Làm [[Forward Pass|forward]] chẳng khác nào bài **thay số từng bước**: có `x`, thế vào tính `z`, đưa qua van `ReLU(z)` thành `h`, rồi thay `h` vào tầng cuối là ra đáp số `ŷ`!',
     introBeats: [
       {
         who: 'linh',
@@ -220,6 +230,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Lan truyền thẳng 2 tầng',
     formulaText: 'z = W₁x + b₁ · h = ReLU(z) · ŷ = W₂h + b₂',
+    llmBridge:
+      'Mỗi khi bạn gõ prompt cho **Mini-LLM** trả lời: máy thực hiện đúng **1 lượt Forward Pass** từ [[token đầu vào|llm_token]] đi xuyên qua các tầng mạng để tính ra điểm số chọn từ tiếp theo!',
     nextCode: 'ml22',
   },
 
@@ -227,16 +239,25 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     code: 'ml22',
     labCode: 'ML22',
     title: 'Lan truyền ngược (Backpropagation)',
-    stageTitle: 'Chain Rule: x=2 → h=w₁x → ŷ=w₂h → L=ŷ²/2',
+    stageTitle: 'Hiệu ứng mắt xích (Chain Rule): x=2 → h=w₁x → ŷ=w₂h → L=ŷ²/2',
+    warmupHint:
+      'Đừng sợ ký hiệu `∂L/∂w₁`: nó chỉ hỏi *"Nếu nhích nhẹ `w₁` thêm 1 chút thì Lỗi `L` thay đổi mấy phần?"* Vì `w₁` phải đi qua cổng `w₂` ở phía sau, mức ảnh hưởng cứ **nhân nối tiếp nhau như 2 bánh răng xích**!',
+    quickCalc: {
+      prompt:
+        'Nhẩm hiệu ứng dây chuyền `x = 2 → h = w₁·x → ŷ = w₂·h`: đang có `x = 2, w₁ = 1, w₂ = 3`. Nếu nhích `w₁` thêm `0.1` làm `h` tăng `0.2`, thì đầu ra `ŷ = 3·h` tăng bao nhiêu?',
+      options: ['+0.6 (độ nhạy dây chuyền = 3×2 = 6)', '+0.2 (bánh răng w₂ không ảnh hưởng)', '0 (đầu ra đứng yên)'],
+      correct: 0,
+      feedback: 'Mắt xích đầu nhân `x = 2`, mắt xích sau nhân `w₂ = 3` nên độ nhạy tổng cộng là `3 × 2 = 6` — chính là [[Chain Rule|backprop]]!',
+    },
     introBeats: [
       {
         who: 'linh',
-        text: 'Khi mạng đoán sai tạo ra loss `L`, làm sao quy trách nhiệm để sửa cả trọng số ở tầng đầu **`w₁`** lẫn tầng cuối **`w₂`**? Ta không đoán mò — ta đi **ngược từ cuối `L` về đầu** bằng **Quy tắc dây chuyền (Chain Rule)**!',
+        text: 'Khi mạng đoán sai tạo ra loss `L`, làm sao quy trách nhiệm để sửa cả trọng số ở tầng đầu **`w₁`** lẫn tầng cuối **`w₂`**? Ta không đoán mò — ta lần **ngược từ cuối `L` về đầu** bằng **Quy tắc dây chuyền ([[Chain Rule|backprop]])**!',
         note: 'Mỗi mắt xích nhân thêm độ nhạy cục bộ của chính nó dọc đường quay về.',
       },
       {
         who: 'ban',
-        text: 'Ở sơ đồ `x=2 → h=w₁x → ŷ=w₂h → L=(ŷ−0)²/2`: lỗi tại `L` truyền về **`w₂`** qua `∂L/∂w₂ = ŷ·h`, rồi đi tiếp qua cổng **`w₂`** về **`w₁`** qua `∂L/∂w₁ = ŷ·w₂·x`! Lưu ý: **Backprop chỉ tính ra gradient chứ chưa tự sửa trọng số** — Optimizer mới là bước cập nhật sau đó.',
+        text: 'Trong dây chuyền `x=2 → h=w₁x → ŷ=w₂h → L=(ŷ−0)²/2`: độ nhạy của **`w₂`** là **`ŷ · h`**, còn muốn quay tiếp về **`w₁`** thì nhân thêm mắt xích **`w₂`** qua **`ŷ · w₂ · x`**! Nhớ là **Backprop chỉ tính ra độ dốc để sửa** — còn [[Gradient Descent / Optimizer|gd]] mới trực tiếp cập nhật trọng số.',
         note: 'Thử kéo w₁ hoặc đặt w₂ = 0 để xem gradient chảy ngược qua từng mắt xích.',
       },
     ],
@@ -293,7 +314,9 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
       { title: 'Tách bạch 2 bước', body: 'Bước 1: `backward()` tìm gradient; Bước 2: `step()` cập nhật `w ← w − η·grad`.' },
     ],
     formulaLabel: 'Quy tắc dây chuyền 2 tầng',
-    formulaText: '∂L/∂w₂ = (∂L/∂ŷ)·h · ∂L/∂w₁ = (∂L/∂ŷ)·w₂·x',
+    formulaText: 'Độ nhạy w₂ = (độ nhạy ŷ)·h · Độ nhạy w₁ = (độ nhạy ŷ)·w₂·x  (ký hiệu: ∂L/∂w)',
+    llmBridge:
+      'Lệnh **`loss.backward()`** trong **Mini-LLM** chạy đúng thuật toán [[Backpropagation|backprop]] này để phân chia trách nhiệm lỗi cho từng ma trận trọng số trong suốt quá trình huấn luyện!',
     nextCode: 'ml23',
   },
 
@@ -302,6 +325,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     labCode: 'ML24',
     title: 'Đánh giá phân cụm (Rand & Jaccard)',
     stageTitle: 'So cặp điểm "cùng cụm / khác cụm" thay vì so tên số cụm',
+    warmupHint:
+      'Đừng so tên số `"Cụm 0"` hay `"Cụm 1"` vì tên chỉ là nhãn dán đổi được! Hãy bốc từng **cặp 2 điểm `(i, j)`** rồi hỏi: *"Cả hai cách chia có đồng ý hai điểm này chung nhà hay khác nhà không?"*',
     introBeats: [
       {
         who: 'linh',
@@ -368,6 +393,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Rand Index theo cặp',
     formulaText: 'Rand = (TP_cặp + TN_cặp) / C(N, 2)',
+    llmBridge:
+      'Khi bạn gom nhóm hàng nghìn đoạn tài liệu theo chủ đề để nạp vào bộ nhớ **Mini-LLM (`RAG`)**, `Rand / Jaccard` giúp kiểm chứng độ ổn định của các chủ đề bất chấp tên số thứ tự cụm.',
     nextCode: 'ml25',
   },
 
@@ -376,6 +403,15 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     labCode: 'ML25',
     title: 'PCA & Giảm chiều dữ liệu',
     stageTitle: 'Xoay trục mới đi qua hướng trải dài nhất của đám điểm',
+    warmupHint:
+      'Hãy tưởng tượng chiếu bóng cả đám điểm lên **1 cây thước thẳng** xoay góc bất kỳ: [[PCA|pca]] tìm góc xoay sao cho các điểm trải rộng nhất (ít bị chiếu đè lên nhau nhất) và đoạn chiếu nét đứt ngắn nhất!',
+    quickCalc: {
+      prompt:
+        'Nếu 3 điểm `(-1,-1), (0,0), (1,1)` nằm đúng trên đường chéo `x₂ = x₁`, khi xoay cây thước chiếu trùng góc **`45°`**, tổng độ dài đoạn nét đứt bị rơi rớt là bao nhiêu?',
+      options: ['Bằng 0 (giữ nguyên 100% thông tin)', 'Tăng rất lớn (mất hết)', 'Bằng 1'],
+      correct: 0,
+      feedback: 'Các điểm nằm ngay trên thước `45°` nên bóng chiếu trùng khít điểm gốc (`SSE = 0`) — nén 2 cột còn 1 cột mà không mất gì!',
+    },
     introBeats: [
       {
         who: 'linh',
@@ -440,8 +476,10 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
       { title: 'Fit PCA chỉ trên Train', body: 'Tâm trung bình và ma trận xoay PCA cũng phải học ở Train rồi mới chiếu Test (`ML03/ML28`).' },
       { title: 'Không dùng nhãn y', body: 'PCA là học không giám sát — trục trải dài nhất chưa chắc là trục phân lớp tốt nhất.' },
     ],
-    formulaLabel: 'Mục tiêu PCA',
-    formulaText: 'max ‖Xw‖² s.t. ‖w‖ = 1 ⇔ min ‖X − Xwwᵀ‖²',
+    formulaLabel: 'Mục tiêu PCA (Trực giác nén chiều)',
+    formulaText: 'Giữ phương sai dọc trục lớn nhất ⇔ Đoạn chiếu vuông góc mất ít nhất (min SSE)',
+    llmBridge:
+      'Mỗi từ trong **Mini-LLM** có tới `64..768` tọa độ số không thể vẽ lên giấy — người ta dùng [[PCA|pca]] để chiếu gọn các vector `Embedding` về 2 chiều và quan sát bản đồ các từ đồng nghĩa!',
     nextCode: 'ml26',
   },
 
@@ -450,6 +488,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     labCode: 'ML26',
     title: 'Cây quyết định & Độ hỗn tạp Gini',
     stageTitle: 'Chọn ngưỡng chia t sao cho hai nhánh "thuần khiết" nhất',
+    warmupHint:
+      'Cây quyết định giống trò chơi **đoán 20 câu hỏi Có/Không** (`x ≤ mốc?`): ở mỗi nút, nó chọn vết cắt nào tách hai giỏ con **sạch sẽ / thuần 1 nhãn nhất** ([[độ hỗn tạp Gini|gini]] thấp nhất)!',
     introBeats: [
       {
         who: 'linh',
@@ -516,6 +556,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Độ hỗn tạp Gini',
     formulaText: 'Gini(S) = 1 − Σ pₖ² · ΔGini = Gini(cha) − Σ (nᵢ/n)·Gini(conᵢ)',
+    llmBridge:
+      'Trong hệ thống **Mini-LLM thực tế**, Decision Tree thường đứng ở bước định tuyến (`Router`): hỏi nhanh các điều kiện `if/else` xem nên gọi công cụ tính toán hay gọi LLM trả lời.',
     nextCode: 'ml27',
   },
 
@@ -524,6 +566,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     labCode: 'ML27',
     title: 'Random Forest & Đánh giá OOB',
     stageTitle: 'Mỗi cây học trên túi Bootstrap khác nhau → kiểm thử chéo miễn phí',
+    warmupHint:
+      'Thay vì tin 1 cái cây dễ thiên vị, ta hỏi **100 cây (Random Forest)** mỗi cây học từ 1 túi dữ liệu bốc ngẫu nhiên khác nhau! Mẫu nào **không lọt vào túi của cây nào** thì chính cây ấy làm giám khảo [[OOB|oob]] chấm công bằng!',
     introBeats: [
       {
         who: 'linh',
@@ -598,6 +642,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     labCode: 'ML28',
     title: 'Pipeline End-to-End chuẩn thực tế',
     stageTitle: 'Khép kín quy trình: Split → Fit Scaler & Model trên Train → Đánh giá Test đúng 1 lần',
+    warmupHint:
+      'Hãy nhớ quy tắc sống còn của cả khóa học: chia [[Train / Test|train_test]] ngay bước 1, chỉ bấm `học (fit)` trên tập Train, còn tập Test giữ nguyên để chấm điểm **đúng 1 lần cuối cùng**!',
     introBeats: [
       {
         who: 'linh',
@@ -664,6 +710,8 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     ],
     formulaLabel: 'Chuẩn thực thi Pipeline',
     formulaText: 'pipe.fit(X_train, y_train) → ŷ_test = pipe.predict(X_test)',
+    llmBridge:
+      'Xin chúc mừng! Bạn đã có đủ cả bộ khung xây **Mini-LLM** thực tế: tách Train/Test sạch sẽ (`ML03/13/28`), [[vector token|llm_token]] (`ML01/25`), tầng nơ-ron + `ReLU` (`ML19–21`), [[Softmax|softmax]] + [[Cross-Entropy|bce]] (`ML09–11`), và vòng lặp `Backprop` + `Gradient Descent / AdamW` (`ML05/06/18/22`). Bấm **"🚀 Mở Xưởng Mini-LLM"** ở cột phải để lắp ghép trực tiếp!',
     nextCode: 'ml01',
   },
 };

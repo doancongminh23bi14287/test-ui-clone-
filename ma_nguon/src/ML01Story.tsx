@@ -8,6 +8,7 @@ import {
   PredictCheckControls,
   RecallMatch,
   RecallPair,
+  RichText,
   StepSolveCard,
   StoryFrame,
   StoryPhase,
@@ -1013,6 +1014,13 @@ export default function ML01Story({
             <strong>Shape X = (n mẫu, d đặc trưng)</strong>
           </div>
 
+          <div className="qm-teach-box">
+            <b>🤖 Ứng dụng vào Mini-LLM của bạn</b>
+            <span>
+              <RichText text="Mọi [[token chữ|llm_token]] trong Mini-LLM đều được đổi thành 1 dãy số (Embedding vector) giống hệt bảng đặc trưng này trước khi đưa vào mạng tính toán." />
+            </span>
+          </div>
+
           <p className="qm-disclaimer">
             Dữ liệu phòng là ví dụ mô phỏng cách biểu diễn; thực tế cần thêm nhiều đặc trưng hơn.
           </p>
@@ -1023,6 +1031,15 @@ export default function ML01Story({
 
   const controlsNode = (
     <>
+      {phase === 'intro' && (
+        <div className="qm-teach-box">
+          <b>💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3)</b>
+          <span>
+            <RichText text="Hãy coi mỗi căn phòng (hay mỗi câu văn) như 1 dòng trong bảng Excel gồm các cột Có/Không `(1 / 0)` — chỉ đếm tổng đồ vật sẽ làm mất sạch thông tin món nào đang có." />
+          </span>
+        </div>
+      )}
+
       {phase === 'intro' && beat < 3 && (
         <div className="qm-beatdots" aria-hidden="true">
           {[0, 1, 2, 3].map((i) => (

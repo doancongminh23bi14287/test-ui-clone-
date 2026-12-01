@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Một tín hiệu z đi qua activation h=max(0,z). Ở đây chưa phải một mạng hoàn chỉnh.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Hàm **ReLU** hoạt động như **chiếc van một chiều**: số âm bị khóa về `0`, số dương cho đi qua giữ nguyên (`z`) — chính cú gập khúc tại `0` giúp mạng nơ-ron uốn cong được đường dự đoán!
 - **Nhịp 1 (Linh (Quản lý)):** Nếu xếp 10 tầng toàn phép nhân ma trận `Wx + b` mà không có bước bẻ cong ở giữa, cả 10 tầng gộp lại cũng chỉ thu về đúng **1 phép tuyến tính duy nhất**! Ta cần một **hàm kích hoạt phi tuyến** đứng chốt giữa các tầng.
   - *Ghi chú hình ảnh:* Thiếu phi tuyến thì mạng 100 tầng cũng chỉ mạnh ngang 1 tầng.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Hàm phổ biến nhất hiện nay là **ReLU (`max(0, z)`)**: nếu `z ≤ 0`, nơron trả thẳng **`0`** (độ dốc cũng bằng `0`); nếu `z > 0`, nó cho tín hiệu đi qua nguyên vẹn **`h = z`** với độ dốc đều đặn bằng **`1`** — cực nhanh và không bị tắt dần độ dốc ở vùng dương như Sigmoid!
@@ -42,4 +43,6 @@
 - **Thưa tự nhiên:** Các nơron nhận z ≤ 0 cho đầu ra 0 thực sự, giúp biểu diễn gọn nhẹ.
 - **Chú ý vùng chết:** Nếu nơron luôn nhận z < 0 cho mọi dữ liệu (dying ReLU), độ dốc = 0 khiến trọng số ngừng cập nhật.
 
-> **Hàm kích hoạt ReLU:** `ReLU(z) = max(0, z) · d/dz = 1 (z > 0), 0 (z < 0)`
+> **Hàm kích hoạt ReLU:** `ReLU(z) = max(0, z) · độ dốc = 1 (z > 0), 0 (z < 0)`
+
+- **🤖 Ứng dụng vào Mini-LLM của bạn:** Giữa hai lớp nhân ma trận trong mỗi khối Transformer của **Mini-LLM**, tầng `MLP` luôn kẹp một hàm bẻ cong như **ReLU** hoặc `GELU` để mô hình hiểu được ngữ nghĩa phi tuyến phức tạp.

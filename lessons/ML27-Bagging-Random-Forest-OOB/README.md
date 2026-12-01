@@ -5,6 +5,7 @@
 - **Bối cảnh thực tế:** Ba cây đã huấn luyện riêng có phiếu cho mẫu i là [1,0,1]. Bạn chọn cây nào đã thấy i trong bootstrap.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
+- **💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3):** Thay vì tin 1 cái cây dễ thiên vị, ta hỏi **100 cây (Random Forest)** mỗi cây học từ 1 túi dữ liệu bốc ngẫu nhiên khác nhau! Mẫu nào **không lọt vào túi của cây nào** thì chính cây ấy làm giám khảo **OOB** chấm công bằng!
 - **Nhịp 1 (Linh (Quản lý)):** Một cây đơn lẻ dễ học vẹt dữ liệu nhiễu. **Random Forest** giải quyết bằng cách trồng hàng trăm cây khác nhau: mỗi cây được cấp một **tập Bootstrap** (bốc ngẫu nhiên có hoàn lại `N` mẫu từ tập Train) và một tập con đặc trưng ngẫu nhiên, rồi cùng **bỏ phiếu đa số**.
   - *Ghi chú hình ảnh:* Bốc có hoàn lại khiến trung bình mỗi cây chỉ thấy khoảng 63.2% số mẫu riêng biệt.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Phần thú vị cực hay: khoảng **37% mẫu không lọt vào túi Bootstrap của cây nào đó** được gọi là **Out-Of-Bag (OOB)** đối với chính cây ấy! Để chấm thử mẫu `i` hoàn toàn công bằng, ta **chỉ lấy phiếu từ các cây chưa từng nhìn thấy mẫu `i`**!

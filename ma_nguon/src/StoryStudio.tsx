@@ -4,6 +4,7 @@ import InteractiveLabStory from './InteractiveLabStory';
 import { LabStorySpec } from './lessonSpecTypes';
 import { LESSONS_M2_M4 } from './lessonsM2M4';
 import { LESSONS_M5_M6 } from './lessonsM5M6';
+import MiniLLMCapstone from './MiniLLMCapstone';
 import ML01Story from './ML01Story';
 import ML02Story from './ML02Story';
 import ML03Story from './ML03Story';
@@ -62,7 +63,7 @@ function getLessonSummary(code: LessonCode): { focus: string; visual: string } {
   return { focus: 'Khái niệm Machine Learning cốt lõi', visual: 'Mô phỏng tương tác 4 chặng' };
 }
 
-export type CatalogSelection = LessonCode | ReviewId;
+export type CatalogSelection = LessonCode | ReviewId | 'mini_llm';
 
 const MODULE_REVIEW_MAP: Record<string, ReviewId> = {
   'M1 · Dữ liệu & Tiền xử lý': 'rev_m1',
@@ -77,7 +78,10 @@ export function parseDemoLesson(search: string, hash = ''): CatalogSelection | n
   const fromQuery = new URLSearchParams(search).get('demo')?.toLowerCase();
   const fromHash = hash.replace(/^#/, '').toLowerCase();
   const param = fromQuery || fromHash;
-  if (param && (/^ml(0[1-9]|1\d|2[0-8])$/.test(param) || /^rev_m[1-6]$/.test(param))) {
+  if (
+    param &&
+    (param === 'mini_llm' || /^ml(0[1-9]|1\d|2[0-8])$/.test(param) || /^rev_m[1-6]$/.test(param))
+  ) {
     return param as CatalogSelection;
   }
   return null;
@@ -119,10 +123,24 @@ export function StoryCatalog({
         <p className="qm-context">
           <b>LỘ TRÌNH 28 BÀI · 6 CHƯƠNG</b>
           <span>
-            Mỗi bài đi qua 4 chặng: <b>1. Chuyện &amp; Kiểm tra câu đoán</b> → <b>2. Làm trực quan</b> →{' '}
-            <b>3. Chốt quy tắc &amp; Tóm tắt</b> → <b>4. Ghép thẻ ghi nhớ</b>, kèm <b>Ôn tập tổng hợp cuối mỗi chương</b>.
+            Thiết kế cho học sinh THPT: mỗi bài bắt đầu bằng <b>💡 Gợi ý mở đầu</b> → <b>1. Chuyện &amp; Đoán</b> →{' '}
+            <b>2. Làm trực quan</b> → <b>3. Chốt quy tắc</b> → <b>4. Ghép thẻ &amp; Cầu nối 🤖 Mini-LLM</b>.
           </span>
         </p>
+
+        <div className="qm-capstone-hero">
+          <div className="qm-capstone-copy">
+            <span className="qm-eyebrow">🚀 Dự án đầu ra khóa học</span>
+            <h2>Xưởng Mini-LLM: Từ Vector &amp; Đạo hàm → Mô hình Ngôn ngữ Nhỏ</h2>
+            <p>
+              Ghép toàn bộ 28 bài ML lại thành 1 mô hình dự đoán từ tiếp theo: xem <b>Token Embedding</b>, kéo{' '}
+              <b>Temperature → Softmax</b> và bấm <b>Chạy 1 bước Backprop + Gradient Descent</b>!
+            </p>
+          </div>
+          <button type="button" className="qm-btn primary" onClick={() => onOpen('mini_llm')}>
+            🚀 Mở Xưởng Mini-LLM →
+          </button>
+        </div>
 
         <div className="qm-cat-modules">
           {groupedModules.map((mod) => {
@@ -205,6 +223,9 @@ export default function StoryStudio({
   onSelectLesson: (code: CatalogSelection) => void;
   back: () => void;
 }) {
+  if (lesson === 'mini_llm') {
+    return <MiniLLMCapstone back={back} onSelectLesson={onSelectLesson} />;
+  }
   if (lesson.startsWith('rev_m')) {
     const revSpec = CHAPTER_REVIEWS[lesson as ReviewId];
     if (revSpec) {
@@ -221,7 +242,14 @@ export default function StoryStudio({
 
   const spec = ALL_LAB_SPECS[lesson];
   if (spec) {
-    return <InteractiveLabStory spec={spec} back={back} onSelectLesson={onSelectLesson} />;
+    return (
+      <InteractiveLabStory
+        spec={spec}
+        back={back}
+        onSelectLesson={onSelectLesson}
+        onOpenCapstone={() => onSelectLesson('mini_llm')}
+      />
+    );
   }
   return <ML01Story back={back} onSelectLesson={onSelectLesson} />;
 }

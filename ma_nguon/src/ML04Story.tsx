@@ -8,6 +8,7 @@ import {
   PredictCheckControls,
   RecallMatch,
   RecallPair,
+  RichText,
   StepSolveCard,
   StoryFrame,
   StoryPhase,
@@ -560,6 +561,12 @@ export default function ML04Story({
             <small>Hàm mất mát bình phương</small>
             <strong>E = (1 / 2m) Σ (ŷᵢ − yᵢ)²</strong>
           </div>
+          <div className="qm-teach-box">
+            <b>🤖 Ứng dụng vào Mini-LLM của bạn</b>
+            <span>
+              <RichText text="Dù Mini-LLM dùng `Cross-Entropy` thay cho MSE, tư duy y hệt: gom toàn bộ sai số đoán từ tiếp theo thành **1 điểm Loss duy nhất** để mô hình biết mình giỏi hay dở." />
+            </span>
+          </div>
         </div>
       )}
     </>
@@ -567,6 +574,15 @@ export default function ML04Story({
 
   const controlsNode = (
     <>
+      {phase === 'intro' && (
+        <div className="qm-teach-box">
+          <b>💡 Gợi ý mở đầu (Dễ hiểu như toán cấp 3)</b>
+          <span>
+            <RichText text="Độ lệch `đoán − thật` lúc âm lúc dương dễ triệt tiêu nhau. Bình phương `e²` vừa biến mọi lỗi thành số **dương**, vừa phạt rất nặng cú đoán trượt xa." />
+          </span>
+        </div>
+      )}
+
       {phase === 'intro' && beat < 2 && (
         <div className="qm-beatdots" aria-hidden="true">
           {[0, 1, 2].map((i) => (
