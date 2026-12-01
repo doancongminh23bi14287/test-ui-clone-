@@ -1,4 +1,5 @@
 import React from 'react';
+import ChapterReview, { CHAPTER_REVIEWS, ReviewId } from './ChapterReview';
 import InteractiveLabStory from './InteractiveLabStory';
 import { LabStorySpec } from './lessonSpecTypes';
 import { LESSONS_M2_M4 } from './lessonsM2M4';
@@ -61,12 +62,23 @@ function getLessonSummary(code: LessonCode): { focus: string; visual: string } {
   return { focus: 'Khái niệm Machine Learning cốt lõi', visual: 'Mô phỏng tương tác 4 chặng' };
 }
 
-export function parseDemoLesson(search: string, hash = ''): LessonCode | null {
+export type CatalogSelection = LessonCode | ReviewId;
+
+const MODULE_REVIEW_MAP: Record<string, ReviewId> = {
+  'M1 · Dữ liệu & Tiền xử lý': 'rev_m1',
+  'M2 · Hồi quy & Tối ưu hóa': 'rev_m2',
+  'M3 · Phân loại & Tối ưu bậc 2': 'rev_m3',
+  'M4 · Đánh giá & Chính quy hóa': 'rev_m4',
+  'M5 · Mạng Nơ-ron (Neural Nets)': 'rev_m5',
+  'M6 · Không giám sát, Cây & Pipeline': 'rev_m6',
+};
+
+export function parseDemoLesson(search: string, hash = ''): CatalogSelection | null {
   const fromQuery = new URLSearchParams(search).get('demo')?.toLowerCase();
   const fromHash = hash.replace(/^#/, '').toLowerCase();
   const param = fromQuery || fromHash;
-  if (param && /^ml(0[1-9]|1\d|2[0-8])$/.test(param)) {
-    return param as LessonCode;
+  if (param && (/^ml(0[1-9]|1\d|2[0-8])$/.test(param) || /^rev_m[1-6]$/.test(param))) {
+    return param as CatalogSelection;
   }
   return null;
 }
@@ -75,7 +87,7 @@ export function StoryCatalog({
   onOpen,
   onOpenDarkProto,
 }: {
-  onOpen: (code: LessonCode) => void;
+  onOpen: (code: CatalogSelection) => void;
   onOpenDarkProto?: () => void;
 }) {
   const groupedModules: { name: string; items: StoryLessonMeta[] }[] = [];
@@ -108,17 +120,30 @@ export function StoryCatalog({
           <b>LỘ TRÌNH 28 BÀI · 6 CHƯƠNG</b>
           <span>
             Mỗi bài đi qua 4 chặng: <b>1. Chuyện &amp; Kiểm tra câu đoán</b> → <b>2. Làm trực quan</b> →{' '}
-            <b>3. Chốt quy tắc &amp; Tóm tắt</b> → <b>4. Ghép thẻ ghi nhớ</b>. Dạy kiến thức nền trước rồi mới hỏi!
+            <b>3. Chốt quy tắc &amp; Tóm tắt</b> → <b>4. Ghép thẻ ghi nhớ</b>, kèm <b>Ôn tập tổng hợp cuối mỗi chương</b>.
           </span>
         </p>
 
         <div className="qm-cat-modules">
-          {groupedModules.map((mod) => (
-            <section key={mod.name} className="qm-cat-mod">
-              <div className="qm-cat-mod-head">
-                <h2>{mod.name}</h2>
-                <span>{mod.items.length} bài tương tác</span>
-              </div>
+          {groupedModules.map((mod) => {
+            const revId = MODULE_REVIEW_MAP[mod.name];
+            return (
+              <section key={mod.name} className="qm-cat-mod">
+                <div className="qm-cat-mod-head">
+                  <h2>{mod.name}</h2>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    <span>{mod.items.length} bài tương tác</span>
+                    {revId && (
+                      <button
+                        type="button"
+                        className="qm-rev-btn"
+                        onClick={() => onOpen(revId)}
+                      >
+                        ★ Ôn tập Chương →
+                      </button>
+                    )}
+                  </div>
+                </div>
 
               <div className="qm-cat-grid">
                 {mod.items.map((l) => {
@@ -163,7 +188,8 @@ export function StoryCatalog({
                 })}
               </div>
             </section>
-          ))}
+            );
+          })}
         </div>
       </main>
     </div>
@@ -175,10 +201,16 @@ export default function StoryStudio({
   onSelectLesson,
   back,
 }: {
-  lesson: LessonCode;
-  onSelectLesson: (code: LessonCode) => void;
+  lesson: CatalogSelection;
+  onSelectLesson: (code: CatalogSelection) => void;
   back: () => void;
 }) {
+  if (lesson.startsWith('rev_m')) {
+    const revSpec = CHAPTER_REVIEWS[lesson as ReviewId];
+    if (revSpec) {
+      return <ChapterReview spec={revSpec} back={back} onSelectLesson={onSelectLesson} />;
+    }
+  }
   if (lesson === 'ml01') return <ML01Story back={back} onSelectLesson={onSelectLesson} />;
   if (lesson === 'ml02') return <ML02Story back={back} onSelectLesson={onSelectLesson} />;
   if (lesson === 'ml03') return <ML03Story back={back} onSelectLesson={onSelectLesson} />;

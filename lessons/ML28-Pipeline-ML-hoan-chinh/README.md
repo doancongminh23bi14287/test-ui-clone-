@@ -5,7 +5,7 @@
 - **Bối cảnh thực tế:** Train diện tích [40,60,80], giá [820,1180,1620]. Model dùng least squares có bias sau Z-score train. Căn test rộng 50, giá 1.050 triệu.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
-- **Nhịp 1 (Linh (Quản lý)):** Đi suốt 27 bài, đây là lúc lắp **toàn bộ các mảnh ghép thành một Pipeline công nghiệp hoàn chỉnh**: từ chia dữ liệu, chuẩn hóa thước đo (`ML03`), huấn luyện mô hình (`ML04/07`), tới kiểm chứng trên dữ liệu chưa từng biết.
+- **Nhịp 1 (Linh (Quản lý)):** Đi suốt 27 bài, đây là lúc lắp **toàn bộ các mảnh ghép thành một Pipeline công nghiệp hoàn chỉnh**: từ chia dữ liệu, **chuẩn hóa thước đo** tránh **Data Leakage**, huấn luyện mô hình, tới kiểm chứng trên dữ liệu chưa từng biết.
   - *Ghi chú hình ảnh:* Sai thứ tự ở một bước đầu có thể làm hỏng cả kết quả đánh giá phía sau.
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Quy tắc vàng của cả khóa học gói gọn trong một dòng code chuẩn (`sklearn.pipeline.Pipeline`): **`split` xong mới `fit(X_train, y_train)`** — tức **Mean/SD chuẩn hóa và trọng số hồi quy chỉ học từ Train (`A, B, C`)**; tuyệt đối không nhìn dữ liệu Test (`D`) để chỉnh mô hình hay chọn cấu hình!
   - *Ghi chú hình ảnh:* Thử kéo giá căn Train C bên cạnh: mọi thứ tính từ Train, sau đó Test D mới dùng nguyên thước cũ để chấm.

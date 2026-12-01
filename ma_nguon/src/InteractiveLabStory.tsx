@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { labs } from './atelier-models.js';
 import { LabStorySpec } from './lessonSpecTypes';
 import {
@@ -13,6 +13,7 @@ import {
   StoryFrame,
   StoryPhase,
   VerdictBox,
+  clientToSvg,
 } from './StoryShell';
 
 interface InteractiveLabStoryProps {
@@ -44,16 +45,97 @@ function makeTicks(min: number, max: number, count = 4): number[] {
   return out;
 }
 
+function computePositiveHalfPlanePolygon(
+  minX: number,
+  maxX: number,
+  minY: number,
+  maxY: number,
+  b: number,
+): [number, number][] {
+  // Clip half-plane x + y + b >= 0 against rectangle [minX,maxX] x [minY,maxY] (Sutherland-Hodgman)
+  let poly: [number, number][] = [
+    [minX, minY],
+    [maxX, minY],
+    [maxX, maxY],
+    [minX, maxY],
+  ];
+  const inside = ([x, y]: [number, number]) => x + y + b >= 0;
+  const intersect = (p1: [number, number], p2: [number, number]): [number, number] => {
+    const f1 = p1[0] + p1[1] + b;
+    const f2 = p2[0] + p2[1] + b;
+    const t = f1 / (f1 - f2);
+    return [p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])];
+  };
+  const out: [number, number][] = [];
+  for (let i = 0; i < poly.length; i++) {
+    const cur = poly[i];
+    const prev = poly[(i + poly.length - 1) % poly.length];
+    const cIn = inside(cur);
+    const pIn = inside(prev);
+    if (cIn) {
+      if (!pIn) out.push(intersect(prev, cur));
+      out.push(cur);
+    } else if (pIn) {
+      out.push(intersect(prev, cur));
+    }
+  }
+  return out;
+}
+
+function getRealisticNoiseCloud(code: LessonCode): { x: number; y: number; color?: string }[] {
+  const pts: { x: number; y: number; color?: string }[] = [];
+  // Deterministic pseudo-random helper so clouds remain stable
+  const pseudo = (seed: number) => {
+    const s = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  };
+  if (code === 'ml25') {
+    for (let i = 0; i < 34; i++) {
+      const t = -1.15 + (i / 33) * 2.3;
+      const n = (pseudo(i + 1) - 0.5) * 0.34;
+      pts.push({ x: t - n * 0.4, y: t + n * 0.4 });
+    }
+  } else if (code === 'ml18') {
+    for (let i = 0; i < 32; i++) {
+      const x = -1.2 + (i / 31) * 2.4;
+      const y = 3 + 2 * x + (pseudo(i + 5) - 0.5) * 1.1;
+      pts.push({ x, y });
+    }
+  } else if (code === 'ml12') {
+    for (let i = 0; i < 24; i++) {
+      const cls = i % 2;
+      const base = cls === 0 ? 3.5 : i < 12 ? 0.8 : 7.0;
+      const x = Math.max(0.1, Math.min(7.9, base + (pseudo(i + 11) - 0.5) * 1.6));
+      pts.push({ x, y: cls === 0 ? 0.08 + pseudo(i + 30) * 0.12 : 0.82 + pseudo(i + 40) * 0.14 });
+    }
+  } else if (code === 'ml08') {
+    for (let i = 0; i < 30; i++) {
+      const x = 0.2 + (i / 29) * 3.6;
+      const y = 1 + 0.45 * x * x + (pseudo(i + 20) - 0.5) * 0.8;
+      pts.push({ x, y });
+    }
+  }
+  return pts;
+}
+
 function LabGraphVisual({
   spec,
   graph,
   params,
+  interactivePca,
+  onAngleDrag,
+  showCloud,
 }: {
   spec: LabStorySpec;
   graph: any;
   params: Record<string, number>;
+  interactivePca?: boolean;
+  onAngleDrag?: (angleDeg: number) => void;
+  showCloud?: boolean;
 }) {
   const clipId = useId().replace(/:/g, '');
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [draggingPca, setDraggingPca] = useState(false);
 
   if (!graph) return null;
 
@@ -98,6 +180,16 @@ function LabGraphVisual({
             </g>
           );
         })}
+
+        <line
+          x1={padL}
+          y1={ty}
+          x2={W - padR}
+          y2={ty}
+          stroke="var(--brand)"
+          strokeWidth="2.4"
+          strokeDasharray="6 4"
+        />
 
         {values.map((v, i) => {
           const clamped = Math.max(0, Math.min(1, v));
@@ -147,15 +239,6 @@ function LabGraphVisual({
           );
         })}
 
-        <line
-          x1={padL}
-          y1={ty}
-          x2={W - padR}
-          y2={ty}
-          stroke="var(--brand)"
-          strokeWidth="2.4"
-          strokeDasharray="6 4"
-        />
         <rect
           x={padL + 8}
           y={Math.max(4, ty - 25)}
@@ -362,6 +445,28 @@ function LabGraphVisual({
   // For ML17 model selection: highlight the selected candidate index i (1-based)
   const selectedIdx = spec.code === 'ml17' && typeof params.i === 'number' ? params.i - 1 : -1;
 
+  // ML19 shaded half-plane (x1 + x2 + b >= 0)
+  const halfPlanePoly =
+    spec.code === 'ml19'
+      ? computePositiveHalfPlanePolygon(minX, maxX, minY, maxY, params.b ?? -1.5)
+      : [];
+
+  // Optional seeded cloud of extra sample points
+  const cloudPts = showCloud ? getRealisticNoiseCloud(spec.code) : [];
+
+  const handleSvgPointer = (clientX: number, clientY: number) => {
+    if (!interactivePca || !onAngleDrag || !svgRef.current) return;
+    const pt = clientToSvg(svgRef.current, clientX, clientY, W, H);
+    const vx = minX + ((pt.x - padL) / plotW) * (maxX - minX);
+    const vy = minY + ((padT + plotH - pt.y) / plotH) * (maxY - minY);
+    if (Math.hypot(vx, vy) < 0.15) return;
+    let deg = Math.round((Math.atan2(vy, vx) * 180) / Math.PI);
+    if (deg < -45) deg += 180;
+    if (deg > 135) deg -= 180;
+    deg = Math.max(0, Math.min(90, deg));
+    onAngleDrag(deg);
+  };
+
   return (
     <div className="qm-chart-wrap">
       {(graph.pointLegend || graph.curveLegend) && (
@@ -380,10 +485,24 @@ function LabGraphVisual({
       )}
 
       <svg
-        className="qm-chart-svg"
+        ref={svgRef}
+        className={`qm-chart-svg ${interactivePca ? 'is-interactive' : ''}`}
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={`Đồ thị ${spec.title}`}
+        onPointerDown={(e) => {
+          if (interactivePca) {
+            setDraggingPca(true);
+            handleSvgPointer(e.clientX, e.clientY);
+          }
+        }}
+        onPointerMove={(e) => {
+          if (draggingPca && interactivePca) {
+            handleSvgPointer(e.clientX, e.clientY);
+          }
+        }}
+        onPointerUp={() => setDraggingPca(false)}
+        onPointerCancel={() => setDraggingPca(false)}
       >
         <defs>
           <clipPath id={clipId}>
@@ -467,6 +586,35 @@ function LabGraphVisual({
         )}
 
         <g clipPath={`url(#${clipId})`}>
+          {spec.code === 'ml19' && (
+            <>
+              <rect
+                x={sx(minX)}
+                y={sy(maxY)}
+                width={sx(maxX) - sx(minX)}
+                height={sy(minY) - sy(maxY)}
+                fill="rgba(214, 90, 34, 0.11)"
+              />
+              {halfPlanePoly.length >= 3 && (
+                <polygon
+                  points={halfPlanePoly.map(([px, py]) => `${sx(px).toFixed(1)},${sy(py).toFixed(1)}`).join(' ')}
+                  fill="rgba(29, 111, 92, 0.15)"
+                />
+              )}
+            </>
+          )}
+
+          {cloudPts.map((cp, idx) => (
+            <circle
+              key={`cld-${idx}`}
+              cx={sx(cp.x)}
+              cy={sy(cp.y)}
+              r="3.8"
+              fill={cp.color || 'var(--brand)'}
+              opacity="0.38"
+            />
+          ))}
+
           {graph.unit && (
             <line
               x1={sx(0)}
@@ -534,6 +682,29 @@ function LabGraphVisual({
 
           {curvePath && (
             <path d={curvePath} fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
+          )}
+
+          {interactivePca && rawCurve.length === 2 && (
+            <>
+              <circle
+                cx={sx(rawCurve[1].x)}
+                cy={sy(rawCurve[1].y)}
+                r="8"
+                fill="var(--surface)"
+                stroke="var(--accent)"
+                strokeWidth="3"
+                className="qm-drag-pt"
+              />
+              <circle
+                cx={sx(rawCurve[0].x)}
+                cy={sy(rawCurve[0].y)}
+                r="6.5"
+                fill="var(--surface)"
+                stroke="var(--accent)"
+                strokeWidth="2.5"
+                className="qm-drag-pt"
+              />
+            </>
           )}
 
           {graph.pointLegend &&
@@ -621,6 +792,13 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
   const [matched, setMatched] = useState<number[]>([]);
   const [slips, setSlips] = useState(0);
 
+  // Brilliant-inspired UI helpers: collapsible table, cloud view, ML19 Decision Box state
+  const [showTable, setShowTable] = useState(false);
+  const [showCloud, setShowCloud] = useState(false);
+  const [dboxX1, setDboxX1] = useState<0 | 1>(1);
+  const [dboxX2, setDboxX2] = useState<0 | 1>(0);
+  const [triedXorFail, setTriedXorFail] = useState(false);
+
   // Reset full state whenever switching to another lesson code
   useEffect(() => {
     setPhase('intro');
@@ -636,6 +814,11 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
     setClozeShake(false);
     setMatched([]);
     setSlips(0);
+    setShowTable(false);
+    setShowCloud(false);
+    setDboxX1(1);
+    setDboxX2(0);
+    setTriedXorFail(false);
   }, [spec.code, initialParams, spec.cloze.answers.length]);
 
   const result = useMemo(() => {
@@ -866,14 +1049,100 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
     }
 
     // Story & Play stages both show the live visual model so learners see real data right away!
+    const supportsCloud = ['ml08', 'ml12', 'ml18', 'ml25'].includes(spec.code);
+    const curBias19 = params.b ?? -1.5;
+    const z19 = dboxX1 + dboxX2 + curBias19;
+    const ledOn = z19 >= 0;
+
     return (
       <>
         <div className="qm-stage-top">
           <b>{spec.stageTitle}</b>
-          <span className="qm-count">{spec.labCode}</span>
+          <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+            {supportsCloud && (
+              <button
+                type="button"
+                className={`qm-morph-step ${showCloud ? 'on' : ''}`}
+                onClick={() => setShowCloud((v) => !v)}
+              >
+                {showCloud ? '✓ Dữ liệu thực tế' : '+ Đám điểm thực tế'}
+              </button>
+            )}
+            <span className="qm-count">{spec.labCode}</span>
+          </div>
         </div>
 
-        <LabGraphVisual spec={spec} graph={result.graph} params={params} />
+        {phase === 'play' && spec.code === 'ml25' && (
+          <span className="qm-drag-hint">✋ Kéo trực tiếp đầu trục màu cam trên đồ thị để xoay góc PCA!</span>
+        )}
+
+        <LabGraphVisual
+          spec={spec}
+          graph={result.graph}
+          params={params}
+          interactivePca={phase === 'play' && spec.code === 'ml25'}
+          onAngleDrag={(deg) => handleSlider('angle', deg)}
+          showCloud={showCloud}
+        />
+
+        {phase === 'play' && spec.code === 'ml19' && (
+          <div className="qm-dbox">
+            <div className="qm-dbox-top">
+              <b>🔌 Hộp Quyết Định (Decision Box)</b>
+              <span className={`qm-dbox-led ${ledOn ? 'is-lit' : ''}`}>
+                {ledOn ? '💡 ĐÈN BẬT (ŷ = 1)' : '○ ĐÈN TẮT (ŷ = 0)'} · z = {fmtNum(z19)}
+              </span>
+            </div>
+            <div className="qm-dbox-controls">
+              <button
+                type="button"
+                className={`qm-dbox-sw ${dboxX1 === 1 ? 'on' : ''}`}
+                onClick={() => setDboxX1((v) => (v === 1 ? 0 : 1))}
+              >
+                x₁: {dboxX1 === 1 ? 'BẬT (1)' : 'TẮT (0)'}
+              </button>
+              <button
+                type="button"
+                className={`qm-dbox-sw ${dboxX2 === 1 ? 'on' : ''}`}
+                onClick={() => setDboxX2((v) => (v === 1 ? 0 : 1))}
+              >
+                x₂: {dboxX2 === 1 ? 'BẬT (1)' : 'TẮT (0)'}
+              </button>
+              <div className="qm-dbox-bias">
+                <span>Bias b = {fmtNum(curBias19)}</span>
+                <button
+                  type="button"
+                  aria-label="Giảm Bias b"
+                  onClick={() => handleSlider('b', Math.max(-2.5, Number((curBias19 - 0.5).toFixed(1))))}
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  aria-label="Tăng Bias b"
+                  onClick={() => handleSlider('b', Math.min(0.5, Number((curBias19 + 0.5).toFixed(1))))}
+                >
+                  +
+                </button>
+              </div>
+              <button
+                type="button"
+                className="qm-rev-btn"
+                onClick={() => setTriedXorFail((v) => !v)}
+              >
+                {triedXorFail ? 'Ẩn thử thách XOR' : '⚡ Thử giải XOR với 1 hộp!'}
+              </button>
+            </div>
+            {triedXorFail && (
+              <StepSolveCard
+                tone="warn"
+                badge="💡 Phát hiện giới hạn"
+                title="1 Hộp Quyết Định (1 đường thẳng) KHÔNG giải nổi XOR!"
+                summary="Vì `(0,1)` và `(1,0)` có tổng `x₁+x₂ = 1`, còn `(1,1)` có tổng `2 > 1`: hễ bạn hạ bias để bật `(0,1)` và `(1,0)` thì `(1,1)` càng vượt ngưỡng mạnh hơn (`1` luôn)! Cần ghép nhiều nơron qua tầng ẩn (ML21)."
+              />
+            )}
+          </div>
+        )}
 
         {result.stats && result.stats.length > 0 && (
           <div className="qm-stat-row">
@@ -887,30 +1156,44 @@ export default function InteractiveLabStory({ spec, back, onSelectLesson }: Inte
         )}
 
         {result.rows && result.rows.length > 0 && (
-          <div className="qm-mini-table-wrap">
-            <table className="qm-mini-table">
-              <thead>
-                <tr>
-                  {result.headers.map((h, i) => (
-                    <th key={i}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {result.rows.slice(0, 6).map((row, rIdx) => (
-                  <tr key={rIdx}>
-                    {row.map((cell, cIdx) => (
-                      <td key={cIdx}>{fmtNum(cell)}</td>
+          <>
+            <button
+              type="button"
+              className="qm-table-toggle"
+              onClick={() => setShowTable((v) => !v)}
+              aria-expanded={showTable}
+            >
+              {showTable
+                ? '▲ Thu gọn bảng số từng mẫu'
+                : `📋 Xem bảng số từng mẫu (${result.rows.length} dòng) ▾`}
+            </button>
+            {showTable && (
+              <div className="qm-mini-table-wrap">
+                <table className="qm-mini-table">
+                  <thead>
+                    <tr>
+                      {result.headers.map((h, i) => (
+                        <th key={i}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.rows.slice(0, 6).map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td key={cIdx}>{fmtNum(cell)}</td>
+                        ))}
+                      </tr>
                     ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
         )}
 
         <p className="qm-stage-note">
-          {phase === 'intro' && beat < 2 ? spec.introBeats[beat].note : result.text}
+          <RichText text={phase === 'intro' && beat < 2 ? spec.introBeats[beat].note : result.text} />
         </p>
 
         {phase === 'play' && playDone && (

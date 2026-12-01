@@ -1,5 +1,4 @@
-import StoryStudio, { StoryCatalog, parseDemoLesson } from './StoryStudio';
-import { LessonCode } from './StoryShell';
+import StoryStudio, { CatalogSelection, StoryCatalog, parseDemoLesson } from './StoryStudio';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
@@ -55,7 +54,7 @@ const centers = [
 const colors = ['#ef9c56', '#b3a3df', '#cb9e73'];
 
 function App() {
-  const [storyLesson, setStoryLesson] = useState<LessonCode | null>(() =>
+  const [storyLesson, setStoryLesson] = useState<CatalogSelection | null>(() =>
     parseDemoLesson(location.search, location.hash),
   );
   const [showDarkProto, setShowDarkProto] = useState(false);
@@ -66,7 +65,7 @@ function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const selectStory = (code: LessonCode) => {
+  const selectStory = (code: CatalogSelection) => {
     setStoryLesson(code);
     setShowDarkProto(false);
     history.replaceState(null, '', `${location.pathname}?demo=${code}`);

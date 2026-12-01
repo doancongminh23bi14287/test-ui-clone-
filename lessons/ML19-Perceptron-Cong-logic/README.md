@@ -5,7 +5,7 @@
 - **Bối cảnh thực tế:** Bốn đầu vào nhị phân [0,0],[0,1],[1,0],[1,1]. Điểm z=x₁+x₂+b, nhãn 1 nếu z≥0.
 
 ## Chặng 1 · Chuyện & Dạy trực quan trước
-- **Nhịp 1 (Linh (Quản lý)):** Một nơron nhân tạo (**Perceptron**) đầu tiên chỉ làm đúng hai việc: nhân từng đầu vào `x₁, x₂` với trọng số `w₁, w₂` cộng ngưỡng dịch **`b`** thành **`z = x₁ + x₂ + b`**, rồi kiểm tra xem **`z ≥ 0`** hay không để bật nhãn `1`!
+- **Nhịp 1 (Linh (Quản lý)):** Một nơron nhân tạo (**Perceptron**) đầu tiên chỉ làm đúng hai việc: nhân từng đầu vào `x₁, x₂` với trọng số `w₁, w₂` cộng ngưỡng dịch **Bias** (`b`) thành **`z = x₁ + x₂ + b`**, rồi kiểm tra xem **`z ≥ 0`** hay không để bật nhãn `1`!
   - *Ghi chú hình ảnh:* z ≥ 0 tạo thành một đường thẳng phân chia trên mặt phẳng (x₁, x₂).
 - **Nhịp 2 (Bạn (Trợ lý ML)):** Thay vì thay đổi độ nghiêng, chỉ cần dịch **`b`** là ta đổi được luôn phép toán logic! Nếu `b = −1.5`, chỉ điểm `(1, 1)` mới vượt `z ≥ 0` (**cổng AND**); nếu `b = −0.5`, mọi điểm có ít nhất một số `1` đều vượt (**cổng OR**). Tuy vậy một đường thẳng không bao giờ tách nổi **XOR** (`(0,1),(1,0)` riêng với `(0,0),(1,1)`).
   - *Ghi chú hình ảnh:* Kéo Bias b bên cạnh để xem đường phân cách dịch chuyển cắt qua 4 góc của bảng chân trị.

@@ -65,9 +65,10 @@ export default function ML03Story({
   const [normOn, setNormOn] = useState(false);
   const [triedCompare, setTriedCompare] = useState(false);
 
-  // Tab 1: Ruler (Min-Max vs Z-score + Outlier)
+  // Tab 1: Ruler (Min-Max vs Z-score + Outlier + 3-step Brilliant Morph)
   const [scaleMode, setScaleMode] = useState<ScaleMode>('minmax');
   const [hasOutlier, setHasOutlier] = useState(false);
+  const [morphStep, setMorphStep] = useState<0 | 1 | 2>(2);
   const [probeX, setProbeX] = useState(60);
   const [dragProbe, setDragProbe] = useState(false);
   const rulerRef = useRef<SVGSVGElement | null>(null);
@@ -112,8 +113,12 @@ export default function ML03Story({
   const maxT = hasOutlier ? 400 : 100;
   const meanT = hasOutlier ? 120 : 60;
   const stdT = hasOutlier ? 141.4 : 28.3;
-  const calcScaled = (x: number) =>
-    scaleMode === 'minmax' ? (x - minT) / (maxT - minT) : (x - meanT) / stdT;
+  const calcScaled = (x: number) => {
+    if (scaleMode === 'zscore') return (x - meanT) / stdT;
+    if (morphStep === 0) return x;
+    if (morphStep === 1) return x - minT;
+    return (x - minT) / (maxT - minT);
+  };
 
   // Tab 3 Leakage math
   const isLeaked = leakMode === 'leaked';
@@ -273,7 +278,14 @@ export default function ML03Story({
   const RH = 265;
   const rxRaw = (v: number) => 60 + ((v - 20) / (maxT - 20)) * 480;
   const rxScaled = (s: number) => {
-    const [lo, hi] = scaleMode === 'minmax' ? [0, 1] : [-1.8, 2.2];
+    const [lo, hi] =
+      scaleMode === 'zscore'
+        ? [-1.8, 2.2]
+        : morphStep === 0
+          ? [minT, maxT]
+          : morphStep === 1
+            ? [0, maxT - minT]
+            : [0, 1];
     const cl = Math.max(lo, Math.min(hi, s));
     return 60 + ((cl - lo) / (hi - lo)) * 480;
   };
@@ -517,18 +529,74 @@ export default function ML03Story({
 
   // Tab 1 Visual: Clean Ruler
   const rawTicks = hasOutlier ? [20, 80, 400] : [20, 40, 60, 80, 100];
-  const scaledTicks = scaleMode === 'minmax' ? [0, 0.25, 0.5, 0.75, 1] : [-1.5, -0.5, 0, 1, 2];
+  const scaledTicks =
+    scaleMode === 'zscore'
+      ? [-1.5, -0.5, 0, 1, 2]
+      : morphStep === 0
+        ? hasOutlier
+          ? [20, 200, 400]
+          : [20, 40, 60, 80, 100]
+        : morphStep === 1
+          ? hasOutlier
+            ? [0, 190, 380]
+            : [0, 20, 40, 60, 80]
+          : [0, 0.25, 0.5, 0.75, 1];
 
   const rulerVisual = (
     <>
       <div className="qm-stage-top">
         <b>
           {scaleMode === 'minmax'
-            ? 'Thước Min–Max: Nén mọi số vào đoạn [0 .. 1]'
+            ? 'Thước Min–Max: Tự dựng công thức trong 2 bước'
             : 'Thước Z-score: Đưa về trung bình μ = 0, độ lệch chuẩn σ = 1'}
         </b>
         <span className="qm-shape-pill">{hasOutlier ? '⚠ Có ngoại lai 400 m²' : '20 .. 100 m²'}</span>
       </div>
+
+      {scaleMode === 'minmax' && (
+        <div className="qm-morph-bar" role="group" aria-label="Các bước biến đổi Min-Max">
+          <div className="qm-morph-dots">
+            {[
+              { s: 0 as const, label: '1. Dữ liệu gốc x' },
+              { s: 1 as const, label: '2. Trừ min (x − min)' },
+              { s: 2 as const, label: '3. Chia độ rộng → [0, 1]' },
+            ].map((it) => (
+              <button
+                key={it.s}
+                type="button"
+                className={`qm-morph-step ${morphStep === it.s ? 'on' : ''}`}
+                onClick={() => {
+                  setMorphStep(it.s);
+                  setTriedRuler(true);
+                }}
+              >
+                {it.label}
+              </button>
+            ))}
+          </div>
+          <div style={{ display: 'flex', gap: 5 }}>
+            <button
+              type="button"
+              className="qm-ep-pill"
+              disabled={morphStep === 0}
+              onClick={() => setMorphStep((s) => (s > 0 ? ((s - 1) as 0 | 1 | 2) : 0))}
+            >
+              ◀
+            </button>
+            <button
+              type="button"
+              className="qm-ep-pill"
+              disabled={morphStep === 2}
+              onClick={() => {
+                setMorphStep((s) => (s < 2 ? ((s + 1) as 0 | 1 | 2) : 2));
+                setTriedRuler(true);
+              }}
+            >
+              ▶
+            </button>
+          </div>
+        </div>
+      )}
 
       {phase === 'play' && (
         <span className="qm-drag-hint">✋ Kéo chấm cam x trên thước để xem điểm số co giãn trực tiếp</span>
@@ -579,17 +647,27 @@ export default function ML03Story({
         <line x1={probeRawX} y1="62" x2={probeRawX} y2="92" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="4 3" />
         <rect x="85" y="92" width="430" height="32" rx="10" fill="var(--surface)" stroke="var(--line)" strokeWidth="1.5" />
         <text x="300" y="113" textAnchor="middle" className="qm-tick-label">
-          {scaleMode === 'minmax'
-            ? `(${probeX} − ${minT}) / (${maxT} − ${minT}) = ${probeScaledVal.toFixed(2)}`
-            : `(${probeX} − ${meanT}) / ${stdT} = ${probeScaledVal.toFixed(2)}`}
+          {scaleMode === 'zscore'
+            ? `(${probeX} − ${meanT}) / ${stdT} = ${probeScaledVal.toFixed(2)}`
+            : morphStep === 0
+              ? `Giá trị gốc x = ${probeX} m² (chưa co giãn)`
+              : morphStep === 1
+                ? `Trừ min để mốc nhỏ về 0: ${probeX} − ${minT} = ${probeScaledVal.toFixed(0)}`
+                : `(${probeX} − ${minT}) / (${maxT} − ${minT}) = ${probeScaledVal.toFixed(2)}`}
         </text>
         <line x1={probeScaledX} y1="124" x2={probeScaledX} y2="168" stroke="var(--accent)" strokeWidth="2.5" strokeDasharray="4 3" />
 
         <text x="60" y="148" className="qm-axis-label">
-          2. Thước sau chuẩn hóa
+          {scaleMode === 'zscore'
+            ? '2. Thước Z-score'
+            : morphStep === 0
+              ? '2. Trước biến đổi (còn ở [20..max])'
+              : morphStep === 1
+                ? `2. Sau bước trừ min: [0 .. ${maxT - minT}]`
+                : '2. Sau chia độ rộng: gọn trong [0 .. 1]'}
         </text>
 
-        {hasOutlier && scaleMode === 'minmax' && (
+        {hasOutlier && scaleMode === 'minmax' && morphStep === 2 && (
           <g>
             <rect
               x={rxScaled(0) - 4}

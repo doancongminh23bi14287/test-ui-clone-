@@ -71,6 +71,85 @@ const RECALL_PAIRS: RecallPair[] = [
   { id: 2, term: 'SSE', meaning: 'Tổng bình phương khoảng cách từ các điểm tới tâm cụm của nó' },
 ];
 
+const CLUSTER_COLORS = ['#6e4bc4', '#d65a22', '#1d6f5c', '#2b7de9', '#b8860b'];
+
+const ELBOW_POINTS: { x: number; y: number }[] = (() => {
+  const centers: [number, number][] = [
+    [2.2, 2.3],
+    [7.8, 2.4],
+    [4.9, 7.9],
+  ];
+  const out: { x: number; y: number }[] = [];
+  for (let c = 0; c < centers.length; c++) {
+    for (let j = 0; j < 10; j++) {
+      const s1 = Math.sin((c * 13 + j + 1) * 19.37) * 4375.5;
+      const s2 = Math.cos((c * 17 + j + 3) * 23.11) * 4375.5;
+      const dx = (s1 - Math.floor(s1) - 0.5) * 2.1;
+      const dy = (s2 - Math.floor(s2) - 0.5) * 2.1;
+      out.push({
+        x: Math.max(0.5, Math.min(9.5, centers[c][0] + dx)),
+        y: Math.max(0.5, Math.min(9.5, centers[c][1] + dy)),
+      });
+    }
+  }
+  return out;
+})();
+
+function solveDeterministicKMeans(k: number) {
+  const initSeeds: [number, number][] = [
+    [5.0, 5.0],
+    [2.0, 2.0],
+    [8.0, 2.5],
+    [4.9, 8.0],
+    [1.8, 3.2],
+  ];
+  let cents = initSeeds.slice(0, k).map(([x, y]) => ({ x, y }));
+  if (k === 2) {
+    cents = [
+      { x: 2.2, y: 2.3 },
+      { x: 6.5, y: 5.2 },
+    ];
+  } else if (k >= 3) {
+    cents = [
+      { x: 2.2, y: 2.3 },
+      { x: 7.8, y: 2.4 },
+      { x: 4.9, y: 7.9 },
+      { x: 1.5, y: 2.9 },
+      { x: 8.3, y: 1.8 },
+    ].slice(0, k);
+  }
+  let assign = ELBOW_POINTS.map(() => 0);
+  for (let it = 0; it < 12; it++) {
+    assign = ELBOW_POINTS.map((p) => {
+      let best = 0;
+      let bestD = Infinity;
+      cents.forEach((c, ci) => {
+        const d = (p.x - c.x) ** 2 + (p.y - c.y) ** 2;
+        if (d < bestD) {
+          bestD = d;
+          best = ci;
+        }
+      });
+      return best;
+    });
+    cents = cents.map((old, ci) => {
+      const mem = ELBOW_POINTS.filter((_, i) => assign[i] === ci);
+      if (!mem.length) return old;
+      return {
+        x: mem.reduce((s, p) => s + p.x, 0) / mem.length,
+        y: mem.reduce((s, p) => s + p.y, 0) / mem.length,
+      };
+    });
+  }
+  const inertia = ELBOW_POINTS.reduce((sum, p, i) => {
+    const c = cents[assign[i]];
+    return sum + (p.x - c.x) ** 2 + (p.y - c.y) ** 2;
+  }, 0);
+  return { assign, cents, inertia };
+}
+
+const ELBOW_SERIES = [1, 2, 3, 4, 5].map((k) => ({ k, ...solveDeterministicKMeans(k) }));
+
 function nearestCentroid(p: Pt, centroids: [Pt, Pt]): 0 | 1 {
   const d0 = Math.hypot(p.x - centroids[0].x, p.y - centroids[0].y);
   const d1 = Math.hypot(p.x - centroids[1].x, p.y - centroids[1].y);
@@ -100,6 +179,9 @@ export default function ML23Story({
   const [didUpdate, setDidUpdate] = useState(false);
   const [converged, setConverged] = useState(false);
   const [sawLocalMin, setSawLocalMin] = useState(false);
+  const [playMode, setPlayMode] = useState<'lloyd' | 'elbow'>('lloyd');
+  const [elbowK, setElbowK] = useState<number>(1);
+  const [triedElbow, setTriedElbow] = useState(false);
 
   const [clozeVals, setClozeVals] = useState<(string | null)[]>([null, null, null]);
   const [clozeState, setClozeState] = useState<'idle' | 'right' | 'wrong'>('idle');
@@ -251,6 +333,9 @@ export default function ML23Story({
     setDidUpdate(false);
     setConverged(false);
     setSawLocalMin(false);
+    setPlayMode('lloyd');
+    setElbowK(1);
+    setTriedElbow(false);
     setInspectedId(null);
     setClozeVals([null, null, null]);
     setClozeState('idle');
@@ -342,6 +427,16 @@ export default function ML23Story({
       };
     }
     if (phase === 'play') {
+      if (playMode === 'elbow') {
+        return {
+          who: 'ban',
+          mood: elbowK === 3 ? 'wow' : 'happy',
+          text:
+            elbowK === 3
+              ? 'Đúng khớp **3 cụm tự nhiên (`k = 3`)**! Nhìn đường cong dưới thấy `Inertia` gập khuỷu tay rất gắt ở ngay `k = 3`.'
+              : 'Thử bấm lần lượt `k = 1 → 5` để xem độ dốc giảm **Inertia** gập lại ở điểm khuỷu tay (`Elbow`) nào nhé!',
+        };
+      }
       return {
         who: 'linh',
         mood: 'think',
@@ -360,9 +455,173 @@ export default function ML23Story({
       : { who: 'linh', mood: 'think', text: 'Ghép 3 khái niệm vừa dùng trước khi chốt bài nhé.' };
   }, [talkOverride, phase, beat, completed]);
 
+  const activeElbow = ELBOW_SERIES[elbowK - 1] || ELBOW_SERIES[0];
+  const maxInertia = ELBOW_SERIES[0].inertia || 1;
+
   const stageNode = (
     <>
-      {(phase === 'intro' || phase === 'play' || phase === 'choice') && (
+      {phase === 'play' && (
+        <div className="qm-subtabs" role="tablist" aria-label="Chế độ mô phỏng K-Means">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={playMode === 'lloyd'}
+            className={`qm-subtab ${playMode === 'lloyd' ? 'on' : ''}`}
+            onClick={() => setPlayMode('lloyd')}
+          >
+            1. Vòng Lloyd &amp; Tâm lệch (k=2)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={playMode === 'elbow'}
+            className={`qm-subtab ${playMode === 'elbow' ? 'on' : ''}`}
+            onClick={() => setPlayMode('elbow')}
+          >
+            2. Chọn k (Elbow Inertia)
+          </button>
+        </div>
+      )}
+
+      {phase === 'play' && playMode === 'elbow' && (
+        <>
+          <div className="qm-stage-top">
+            <b>Chọn số cụm k trên 30 điểm dữ liệu</b>
+            <span className="qm-shape-pill">Inertia = {activeElbow.inertia.toFixed(1)}</span>
+          </div>
+
+          <svg
+            className="qm-chart-svg"
+            viewBox={`0 0 ${W} ${H}`}
+            role="img"
+            aria-label={`Phân cụm 30 điểm với k=${elbowK}`}
+          >
+            {[0, 2, 4, 6, 8, 10].map((v) => (
+              <g key={v}>
+                <line x1={sx(0)} y1={sy(v)} x2={sx(10)} y2={sy(v)} stroke="var(--line)" strokeDasharray="3 4" />
+                <line x1={sx(v)} y1={sy(0)} x2={sx(v)} y2={sy(10)} stroke="var(--line)" strokeDasharray="3 4" />
+                <text x={sx(0) - 10} y={sy(v) + 5} textAnchor="end" className="qm-tick-label">
+                  {v}
+                </text>
+                <text x={sx(v)} y={sy(0) + 20} textAnchor="middle" className="qm-tick-label">
+                  {v}
+                </text>
+              </g>
+            ))}
+
+            {ELBOW_POINTS.map((p, i) => {
+              const cIdx = activeElbow.assign[i] ?? 0;
+              const col = CLUSTER_COLORS[cIdx % CLUSTER_COLORS.length];
+              const cen = activeElbow.cents[cIdx];
+              return (
+                <g key={i}>
+                  <line
+                    x1={sx(p.x)}
+                    y1={sy(p.y)}
+                    x2={sx(cen.x)}
+                    y2={sy(cen.y)}
+                    stroke={col}
+                    strokeWidth="1.2"
+                    opacity="0.35"
+                  />
+                  <circle cx={sx(p.x)} cy={sy(p.y)} r="5.5" fill={col} stroke="var(--surface)" strokeWidth="1.6" />
+                </g>
+              );
+            })}
+
+            {activeElbow.cents.map((c, ci) => {
+              const col = CLUSTER_COLORS[ci % CLUSTER_COLORS.length];
+              return (
+                <g key={`ec-${ci}`} transform={`translate(${sx(c.x)}, ${sy(c.y)})`}>
+                  <circle r="11" fill="var(--surface)" stroke={col} strokeWidth="3" />
+                  <path d="M-4.5 -4.5l9 9m0 -9l-9 9" stroke={col} strokeWidth="2.8" />
+                </g>
+              );
+            })}
+          </svg>
+
+          <div className="qm-elbow-row">
+            <b>Chọn giá trị k:</b>
+            {[1, 2, 3, 4, 5].map((kVal) => (
+              <button
+                key={kVal}
+                type="button"
+                className={`qm-k-btn ${elbowK === kVal ? 'on' : ''}`}
+                onClick={() => {
+                  setElbowK(kVal);
+                  setTriedElbow(true);
+                }}
+              >
+                k = {kVal}
+              </button>
+            ))}
+          </div>
+
+          <svg className="qm-chart-svg is-secondary" viewBox="0 0 540 165" role="img" aria-label="Đồ thị Elbow Inertia theo k">
+            {[0, 0.5, 1].map((f) => {
+              const y = 22 + (1 - f) * 102;
+              return (
+                <g key={f}>
+                  <line x1="64" y1={y} x2="508" y2={y} stroke="var(--line)" />
+                  <text x="56" y={y + 4} textAnchor="end" className="qm-tick-label">
+                    {Math.round(maxInertia * f)}
+                  </text>
+                </g>
+              );
+            })}
+            <path
+              d={ELBOW_SERIES.map((item, idx) => {
+                const x = 90 + idx * 96;
+                const y = 22 + (1 - item.inertia / maxInertia) * 102;
+                return `${idx === 0 ? 'M' : 'L'} ${x} ${y.toFixed(1)}`;
+              }).join(' ')}
+              fill="none"
+              stroke="var(--brand)"
+              strokeWidth="3"
+            />
+            {ELBOW_SERIES.map((item, idx) => {
+              const x = 90 + idx * 96;
+              const y = 22 + (1 - item.inertia / maxInertia) * 102;
+              const isCur = item.k === elbowK;
+              return (
+                <g key={item.k}>
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={isCur ? 8 : 5}
+                    fill={isCur ? 'var(--accent)' : 'var(--brand)'}
+                    stroke="var(--surface)"
+                    strokeWidth="2"
+                  />
+                  <text x={x} y="148" textAnchor="middle" className="qm-tick-label">
+                    k={item.k}
+                  </text>
+                  {isCur && (
+                    <text x={x} y={Math.max(15, y - 12)} textAnchor="middle" className="qm-pt-label">
+                      {item.inertia.toFixed(0)}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+
+          {triedElbow && (
+            <StepSolveCard
+              tone={elbowK === 3 ? 'good' : 'info'}
+              badge={elbowK === 3 ? '✓ Điểm khuỷu tay (k = 3)' : '💡 So sánh mức giảm Inertia'}
+              title={
+                elbowK === 3
+                  ? 'Từ k = 3 trở đi, Inertia giảm chậm lại rõ rệt (Elbow Method)'
+                  : `Đang ở k = ${elbowK}: thử k = 3 để thấy góc gập khuỷu tay`
+              }
+              summary={`Khi \`k\` tăng từ 1 → 2 → 3, Inertia sụt cực mạnh (\`${ELBOW_SERIES[0].inertia.toFixed(0)}\` → \`${ELBOW_SERIES[1].inertia.toFixed(0)}\` → \`${ELBOW_SERIES[2].inertia.toFixed(0)}\`). Tăng tiếp \`k = 4, 5\` chỉ giảm lặt vặt trong nội bộ cụm thật.`}
+            />
+          )}
+        </>
+      )}
+
+      {((phase === 'play' && playMode === 'lloyd') || phase === 'intro' || phase === 'choice') && (
         <>
           <div className="qm-stage-top">
             <b>Bản đồ phân cụm K-Means (k = 2)</b>
@@ -687,9 +946,19 @@ export default function ML23Story({
 
       {phase === 'play' && (
         <div className="qm-panel-note">
-          <b>Nhịp vòng lặp Lloyd:</b>
-          <br />
-          Lặp luân phiên <b>(1) Gán điểm</b> → <b>(2) Dời tâm</b> cho tới khi hai tâm không nhúc nhích nữa. Sau đó bấm <b>⚠ Thử tâm lệch</b> để thấy cụm rỗng!
+          {playMode === 'elbow' ? (
+            <>
+              <b>Cách tìm số cụm k tối ưu:</b>
+              <br />
+              Chạm từng giá trị <b>k = 1 → 5</b> để theo dõi <b>Inertia</b> sụt mạnh nhất ở đoạn nào, rồi phẳng dần sau điểm gập (<b>k = 3</b>).
+            </>
+          ) : (
+            <>
+              <b>Nhịp vòng lặp Lloyd:</b>
+              <br />
+              Lặp luân phiên <b>(1) Gán điểm</b> → <b>(2) Dời tâm</b> cho tới khi hai tâm không nhúc nhích nữa. Sau đó bấm <b>⚠ Thử tâm lệch</b> để thấy cụm rỗng!
+            </>
+          )}
         </div>
       )}
 
@@ -744,18 +1013,26 @@ export default function ML23Story({
       )}
       {phase === 'play' && (
         <>
-          <button type="button" className="qm-btn primary" onClick={stepAssign}>
-            1. Gán điểm vào tâm
-          </button>
-          <button type="button" className="qm-btn" disabled={!didAssign} onClick={stepUpdate}>
-            2. Dời tâm về trung bình
-          </button>
-          <button type="button" className="qm-btn ghost" onClick={tryBadInit}>
-            ⚠ Thử tâm lệch
-          </button>
-          <button type="button" className="qm-btn ghost" onClick={resetGoodInit}>
-            ↺ Đặt lại tâm tốt
-          </button>
+          {playMode === 'lloyd' ? (
+            <>
+              <button type="button" className="qm-btn primary" onClick={stepAssign}>
+                1. Gán điểm vào tâm
+              </button>
+              <button type="button" className="qm-btn" disabled={!didAssign} onClick={stepUpdate}>
+                2. Dời tâm về trung bình
+              </button>
+              <button type="button" className="qm-btn ghost" onClick={tryBadInit}>
+                ⚠ Thử tâm lệch
+              </button>
+              <button type="button" className="qm-btn ghost" onClick={resetGoodInit}>
+                ↺ Đặt lại tâm tốt
+              </button>
+            </>
+          ) : (
+            <button type="button" className="qm-btn" onClick={() => setPlayMode('lloyd')}>
+              ← Về vòng Lloyd (k=2)
+            </button>
+          )}
           {doneCount >= 2 && (
             <button type="button" className="qm-btn primary" onClick={() => goPhase('choice')}>
               Linh hỏi thêm →

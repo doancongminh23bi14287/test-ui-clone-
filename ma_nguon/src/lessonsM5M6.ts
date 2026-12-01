@@ -9,7 +9,7 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     introBeats: [
       {
         who: 'linh',
-        text: 'Một nơron nhân tạo (**Perceptron**) đầu tiên chỉ làm đúng hai việc: nhân từng đầu vào `x₁, x₂` với trọng số `w₁, w₂` cộng ngưỡng dịch **`b`** thành **`z = x₁ + x₂ + b`**, rồi kiểm tra xem **`z ≥ 0`** hay không để bật nhãn `1`!',
+        text: 'Một nơron nhân tạo (**Perceptron**) đầu tiên chỉ làm đúng hai việc: nhân từng đầu vào `x₁, x₂` với trọng số `w₁, w₂` cộng ngưỡng dịch [[Bias|bias]] (`b`) thành **`z = x₁ + x₂ + b`**, rồi kiểm tra xem **`z ≥ 0`** hay không để bật nhãn `1`!',
         note: 'z ≥ 0 tạo thành một đường thẳng phân chia trên mặt phẳng (x₁, x₂).',
       },
       {
@@ -532,7 +532,7 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
       },
       {
         who: 'ban',
-        text: 'Phần thú vị cực hay: khoảng **37% mẫu không lọt vào túi Bootstrap của cây nào đó** được gọi là **Out-Of-Bag (OOB)** đối với chính cây ấy! Để chấm thử mẫu `i` hoàn toàn công bằng, ta **chỉ lấy phiếu từ các cây chưa từng nhìn thấy mẫu `i`**!',
+        text: 'Phần thú vị cực hay: khoảng **37% mẫu không lọt vào túi Bootstrap của cây nào đó** được gọi là [[Out-Of-Bag (OOB)|oob]] đối với chính cây ấy! Để chấm thử mẫu `i` hoàn toàn công bằng, ta **chỉ lấy phiếu từ các cây chưa từng nhìn thấy mẫu `i`**!',
         note: 'Chỉnh thanh Mask để giả lập cây nào đã từng học mẫu i và quan sát danh sách phiếu OOB.',
       },
     ],
@@ -601,7 +601,7 @@ export const LESSONS_M5_M6: Record<string, LabStorySpec> = {
     introBeats: [
       {
         who: 'linh',
-        text: 'Đi suốt 27 bài, đây là lúc lắp **toàn bộ các mảnh ghép thành một Pipeline công nghiệp hoàn chỉnh**: từ chia dữ liệu, chuẩn hóa thước đo (`ML03`), huấn luyện mô hình (`ML04/07`), tới kiểm chứng trên dữ liệu chưa từng biết.',
+        text: 'Đi suốt 27 bài, đây là lúc lắp **toàn bộ các mảnh ghép thành một Pipeline công nghiệp hoàn chỉnh**: từ chia dữ liệu, [[chuẩn hóa thước đo|minmax]] tránh [[Data Leakage|leakage]], huấn luyện mô hình, tới kiểm chứng trên dữ liệu chưa từng biết.',
         note: 'Sai thứ tự ở một bước đầu có thể làm hỏng cả kết quả đánh giá phía sau.',
       },
       {

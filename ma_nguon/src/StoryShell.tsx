@@ -54,27 +54,127 @@ const PHASE_LABELS: { id: StoryPhase; label: string }[] = [
   { id: 'debrief', label: '4. Đúc kết' },
 ];
 
-/** Render inline bold (**text**) and inline code (`text`), including code nested inside bold. */
+export const GLOSSARY: Record<string, { title: string; body: string; ref?: LessonCode }> = {
+  minmax: {
+    title: 'Chuẩn hóa Min–Max [0, 1]',
+    body: 'Co giãn toàn bộ cột theo công thức (x − min) / (max − min) trên Train để đưa mọi đặc trưng về cùng khoảng [0, 1].',
+    ref: 'ml03',
+  },
+  leakage: {
+    title: 'Data Leakage (Rò rỉ dữ liệu)',
+    body: 'Lỗi để thông tin từ tập Test/Validation lọt vào bước fit thước đo hoặc huấn luyện, làm điểm đánh giá đẹp giả tạo.',
+    ref: 'ml03',
+  },
+  bias: {
+    title: 'Hệ số chặn / Ngưỡng dịch Bias (b)',
+    body: 'Hằng số cộng thêm vào tổng có trọng số z = wᵀx + b, giúp nâng mặt bằng dự đoán hoặc dịch song song ranh giới quyết định.',
+    ref: 'ml04',
+  },
+  gd: {
+    title: 'Gradient Descent',
+    body: 'Thuật toán tối ưu lặp đi ngược hướng đạo hàm E′(θ) theo tốc độ học α để dò xuống đáy hàm mất mát.',
+    ref: 'ml05',
+  },
+  overfit: {
+    title: 'Overfitting (Học vẹt)',
+    body: 'Mô hình khớp quá sát cả nhiễu trên Train nên loss Train rất thấp nhưng loss Validation/Test vọt cao.',
+    ref: 'ml08',
+  },
+  sigmoid: {
+    title: 'Hàm Sigmoid σ(z)',
+    body: 'Nén điểm logit thực (−∞, +∞) thành xác suất nằm gọn trong (0, 1) theo công thức 1 / (1 + e⁻ᶻ).',
+    ref: 'ml09',
+  },
+  roc: {
+    title: 'Đường cong ROC & AUC',
+    body: 'Vẽ cặp (FPR, TPR) qua mọi ngưỡng phân loại; diện tích dưới đường cong (AUC càng gần 1) đo sức phân biệt tổng thể.',
+    ref: 'ml16',
+  },
+  relu: {
+    title: 'Hàm kích hoạt ReLU',
+    body: 'Cắt phần âm về 0 và giữ nguyên phần dương: ReLU(z) = max(0, z), tạo độ gấp khúc phi tuyến giữa các tầng mạng.',
+    ref: 'ml20',
+  },
+  backprop: {
+    title: 'Backpropagation (Lan truyền ngược)',
+    body: 'Dùng Quy tắc dây chuyền (Chain Rule) nhân đạo hàm từ loss L ngược về từng trọng số w₂, w₁.',
+    ref: 'ml22',
+  },
+  inertia: {
+    title: 'Inertia / SSE phân cụm',
+    body: 'Tổng bình phương khoảng cách từ mỗi điểm tới tâm cụm gần nhất; giảm dần khi tăng số cụm k.',
+    ref: 'ml23',
+  },
+  gini: {
+    title: 'Độ hỗn tạp Gini',
+    body: 'Đo mức độ pha trộn nhãn trong một nhánh cây: bằng 0 khi nhánh hoàn toàn thuần khiết 1 nhãn duy nhất.',
+    ref: 'ml26',
+  },
+  oob: {
+    title: 'Out-Of-Bag (OOB)',
+    body: 'Tập các cây trong Random Forest chưa từng nhìn thấy mẫu xᵢ khi bốc Bootstrap, dùng chấm kiểm định miễn phí cho xᵢ.',
+    ref: 'ml27',
+  },
+};
+
+function GlossaryChip({ label, gKey }: { label: string; gKey: string }) {
+  const [open, setOpen] = useState(false);
+  const info = GLOSSARY[gKey.toLowerCase()];
+  if (!info) return <span>{label}</span>;
+  return (
+    <span className="qm-gloss-wrap">
+      <button
+        type="button"
+        className={`qm-gloss-btn ${open ? 'on' : ''}`}
+        aria-expanded={open}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((v) => !v);
+        }}
+      >
+        {label}
+      </button>
+      {open && (
+        <span className="qm-gloss-pop" role="note" onClick={(e) => e.stopPropagation()}>
+          <b>{info.title}</b>
+          <span>{info.body}</span>
+          {info.ref && <small>Xem chi tiết: {info.ref.toUpperCase()}</small>}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Render inline bold (**text**), inline code (`text`), and glossary chips ([[label|key]]). */
 export function RichText({ text }: { text: string }) {
-  const renderCode = (chunk: string) => {
-    const sub = chunk.split(/(`[^`]+`)/g);
-    return sub.map((s, j) =>
-      s.startsWith('`') && s.endsWith('`') ? (
-        <code key={j}>{s.slice(1, -1)}</code>
-      ) : (
-        <React.Fragment key={j}>{s}</React.Fragment>
-      ),
-    );
+  const renderCodeAndGloss = (chunk: string) => {
+    const sub = chunk.split(/(`[^`]+`|\[\[[^\]]+\]\])/g);
+    return sub.map((s, j) => {
+      if (s.startsWith('`') && s.endsWith('`')) {
+        return <code key={j}>{s.slice(1, -1)}</code>;
+      }
+      if (s.startsWith('[[') && s.endsWith(']]')) {
+        const inner = s.slice(2, -2);
+        const [lbl, key] = inner.split('|');
+        return <GlossaryChip key={j} label={lbl} gKey={key || lbl} />;
+      }
+      return <React.Fragment key={j}>{s}</React.Fragment>;
+    });
   };
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[\[[^\]]+\]\])/g);
   return (
     <>
       {parts.map((part, i) => {
         if (part.startsWith('**') && part.endsWith('**')) {
-          return <b key={i}>{renderCode(part.slice(2, -2))}</b>;
+          return <b key={i}>{renderCodeAndGloss(part.slice(2, -2))}</b>;
         }
         if (part.startsWith('`') && part.endsWith('`')) {
           return <code key={i}>{part.slice(1, -1)}</code>;
+        }
+        if (part.startsWith('[[') && part.endsWith(']]')) {
+          const inner = part.slice(2, -2);
+          const [lbl, key] = inner.split('|');
+          return <GlossaryChip key={i} label={lbl} gKey={key || lbl} />;
         }
         return <React.Fragment key={i}>{part}</React.Fragment>;
       })}

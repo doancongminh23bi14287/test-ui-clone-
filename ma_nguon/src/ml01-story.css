@@ -2347,3 +2347,263 @@
   gap: 9px;
   box-shadow: 3px 4px 0 color-mix(in srgb, var(--drop) 16%, transparent);
 }
+
+
+/* ---------- Brilliant-inspired Interactive Upgrades (Glossary, Decision Box, Morph Stepper, Reviews) ---------- */
+.qm-gloss-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.qm-gloss-btn {
+  display: inline;
+  padding: 0 3px;
+  border: 0;
+  border-bottom: 2px dotted var(--brand);
+  background: color-mix(in srgb, var(--brand-soft) 55%, transparent);
+  color: var(--brand);
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.qm-gloss-btn:hover,
+.qm-gloss-btn.on {
+  background: var(--brand-soft);
+}
+
+.qm-gloss-pop {
+  position: relative;
+  display: block;
+  margin: 6px 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--brand);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--drop) 15%, transparent);
+}
+
+.qm-gloss-pop b {
+  display: block;
+  color: var(--brand);
+  background: none;
+  padding: 0;
+  margin-bottom: 2px;
+}
+
+.qm-gloss-pop small {
+  display: block;
+  margin-top: 4px;
+  font: 700 12px/1.2 var(--mono);
+  color: var(--ink-2);
+}
+
+.qm-table-toggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  font: 700 13.5px/1.2 var(--body);
+  color: var(--ink-2);
+}
+
+.qm-table-toggle:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.qm-morph-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--brand);
+  background: color-mix(in srgb, var(--brand-soft) 45%, var(--surface));
+}
+
+.qm-morph-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qm-morph-step {
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font: 700 12.5px/1.2 var(--mono);
+  color: var(--ink-2);
+}
+
+.qm-morph-step.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.qm-dbox {
+  background: var(--surface-2);
+  border: 2px solid var(--edge);
+  border-radius: 16px;
+  padding: 13px 15px;
+  display: grid;
+  gap: 10px;
+}
+
+.qm-dbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qm-dbox-led {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font: 800 13.5px/1 var(--mono);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.qm-dbox-led.is-lit {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ok) 35%, transparent);
+}
+
+.qm-dbox-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.qm-dbox-sw {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--edge);
+  background: var(--surface);
+  font: 700 14px/1.2 var(--mono);
+}
+
+.qm-dbox-sw.on {
+  background: var(--brand);
+  color: #fff;
+}
+
+.qm-dbox-bias {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font: 700 13.5px/1 var(--mono);
+}
+
+.qm-dbox-bias button {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font: 800 15px/1 var(--mono);
+}
+
+.qm-elbow-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.qm-k-btn {
+  min-width: 44px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--edge);
+  background: var(--surface);
+  font: 800 15px/1 var(--mono);
+}
+
+.qm-k-btn.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+.qm-rev-btn {
+  border: 1.5px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-radius: 99px;
+  padding: 5px 13px;
+  font: 700 13px/1.2 var(--body);
+}
+
+.qm-rev-btn:hover {
+  background: var(--brand);
+  color: #fff;
+}
+
+.qm-plot-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qm-plot-card {
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.qm-plot-card[aria-checked='true'] {
+  border-color: var(--edge);
+  background: var(--accent-soft);
+  box-shadow: 2px 3px 0 var(--drop);
+}
+
+.qm-plot-card.good {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.qm-plot-card.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.qm-plot-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 13.5px/1.2 var(--mono);
+}
+
+@media (max-width: 680px) {
+  .qm-plot-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
