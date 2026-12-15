@@ -93,9 +93,11 @@ export function parseDemoLesson(search: string, hash = ''): CatalogSelection | n
 export function StoryCatalog({
   onOpen,
   onOpenDarkProto,
+  onOpenDb,
 }: {
   onOpen: (code: CatalogSelection) => void;
   onOpenDarkProto?: () => void;
+  onOpenDb?: () => void;
 }) {
   const groupedModules: { name: string; items: StoryLessonMeta[] }[] = [];
   STORY_LESSONS.forEach((l) => {
@@ -114,13 +116,23 @@ export function StoryCatalog({
           <span className="qm-brand-dot">ML</span>
           <span>Khóa học Machine Learning tương tác (ML01 – ML28)</span>
         </div>
-        {onOpenDarkProto && (
-          <div className="qm-hud">
+        <div className="qm-hud" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          {onOpenDb && (
+            <button
+              type="button"
+              className="qm-exit"
+              onClick={onOpenDb}
+              style={{ background: '#b77e4e', color: '#fff', borderColor: '#b77e4e', fontWeight: 700 }}
+            >
+              🗄️ Khóa Database &amp; Hệ phân tán (25 bài) →
+            </button>
+          )}
+          {onOpenDarkProto && (
             <button type="button" className="qm-exit" onClick={onOpenDarkProto}>
               Xem thử bản K-Means cũ →
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </header>
       <main className="qm-wrap">
         <p className="qm-context">

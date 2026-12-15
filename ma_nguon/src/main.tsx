@@ -58,6 +58,7 @@ function App() {
     parseDemoLesson(location.search, location.hash),
   );
   const [showDarkProto, setShowDarkProto] = useState(false);
+  const [showDb, setShowDb] = useState(() => new URLSearchParams(location.search).get('demo') === 'db');
 
   useEffect(() => {
     const onHash = () => setStoryLesson(parseDemoLesson(location.search, location.hash));
@@ -138,8 +139,60 @@ function App() {
   if (ml03) return <ML03 back={() => setMl03(false)} />;
   if (ml) return <ML23 back={() => setMl(false)} />;
 
+  if (showDb) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#f6f3ec' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '8px 16px',
+            borderBottom: '1px solid #d9d0c1',
+            background: '#fffdf8',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setShowDb(false);
+              history.replaceState(null, '', location.pathname);
+            }}
+            style={{
+              background: '#f2ece0',
+              border: '1px solid #d4c8b4',
+              borderRadius: 8,
+              padding: '6px 12px',
+              cursor: 'pointer',
+              fontWeight: 600,
+            }}
+          >
+            ← Quay lại Khóa ML (28 bài)
+          </button>
+          <span style={{ fontSize: 13, fontWeight: 600, color: '#5c5346' }}>
+            Database &amp; Hệ phân tán · 25 bài tương tác
+          </span>
+        </div>
+        <iframe
+          src="./db-studio.html"
+          title="Database & Hệ phân tán"
+          style={{ border: 0, width: '100%', flex: 1 }}
+        />
+      </div>
+    );
+  }
+
   if (!showDarkProto) {
-    return <StoryCatalog onOpen={selectStory} onOpenDarkProto={() => setShowDarkProto(true)} />;
+    return (
+      <StoryCatalog
+        onOpen={selectStory}
+        onOpenDarkProto={() => setShowDarkProto(true)}
+        onOpenDb={() => {
+          setShowDb(true);
+          history.replaceState(null, '', `${location.pathname}?demo=db`);
+        }}
+      />
+    );
   }
 
   return (
