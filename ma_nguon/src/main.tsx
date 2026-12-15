@@ -170,7 +170,7 @@ function App() {
             ← Quay lại Khóa ML (28 bài)
           </button>
           <span style={{ fontSize: 13, fontWeight: 600, color: '#5c5346' }}>
-            Database &amp; Hệ phân tán · 35 bài tương tác
+            Database &amp; Hệ phân tán · 45 bài tương tác
           </span>
         </div>
         <iframe

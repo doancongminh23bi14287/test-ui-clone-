@@ -124,7 +124,7 @@ export function StoryCatalog({
               onClick={onOpenDb}
               style={{ background: '#b77e4e', color: '#fff', borderColor: '#b77e4e', fontWeight: 700 }}
             >
-              🗄️ Khóa Database &amp; Hệ phân tán (35 bài) →
+              🗄️ Khóa Database &amp; Hệ phân tán (45 bài) →
             </button>
           )}
           {onOpenDarkProto && (

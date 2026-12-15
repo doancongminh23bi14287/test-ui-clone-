@@ -843,9 +843,12 @@
         id: 'm3', color: '#69a2be', title: '3. Ghi an toàn & Kết nối App',
         lessons: [
           { name: 'Kiosk gọi món & lỗ hổng chèn SQL', ep: 'ep5' },
+          { name: 'Routine, Cursor & Trigger có Transaction (AD85)', ep: 'ep_routine' },
           { name: 'Sao lưu, độ bền bản ghi & RPO/RTO (AD45)', ep: 'ep_backup' },
           { name: 'Kiến trúc Shared-Nothing & giảm round-trip (AD46)', ep: 'ep_arch' },
-          { name: 'Từ File phẳng đến Cloud DBMS & Độc lập dữ liệu (AD67)', ep: 'ep_history' }
+          { name: 'Từ File phẳng đến Cloud DBMS & Độc lập dữ liệu (AD67)', ep: 'ep_history' },
+          { name: 'Cloud Multi-tenancy & Tách Compute/Storage (AD79)', ep: 'ep_cloud' },
+          { name: 'Tuning, Benchmark, p99 & 5-Minute Rule (AD53)', ep: 'ep_tuning' }
         ]
       },
       {
@@ -855,8 +858,11 @@
           { name: 'Mô hình chi phí I/O & Clustered Index (AD76)', ep: 'ep_cost' },
           { name: 'Dàn đèn nhớ Bloom & kho tầng 3 (AD75)', ep: 'ep3' },
           { name: 'Bàn đệm 12 khay & ghép bảng (AD77)', ep: 'ep4' },
+          { name: 'PostgreSQL Storage, Planner & Executor (AD55)', ep: 'ep_pgplan' },
           { name: 'Ghép bảng song song & băm Exchange (AD48)', ep: 'ep_parjoin' },
+          { name: 'Parallel Plan, Critical Path & LPT Scheduling (AD80)', ep: 'ep_parplan' },
           { name: 'Semijoin giảm lưu lượng liên site (AD49)', ep: 'ep_semijoin' },
+          { name: 'Distributed Files, Global Index & KV Store (AD64)', ep: 'ep_kvstore' },
           { name: 'Tìm kiếm TF-IDF, Cosine & PageRank (AD69)', ep: 'ep_ir' },
           { name: 'Phân lớp Gini, Bayes & Tránh nhầm nhân quả (AD70)', ep: 'ep_classify' },
           { name: 'Luật kết hợp Lift, K-Means & Biến nhiễu (AD71)', ep: 'ep_assoc' }
@@ -866,6 +872,7 @@
         id: 'm5', color: '#a87fad', title: '5. Đồng thời & Phục hồi sự cố',
         lessons: [
           { name: 'Khóa hàng & cuộn WAL cứu sổ (AD43–44)', ep: 'ep6' },
+          { name: 'PostgreSQL MVCC, Snapshot & VACUUM (AD56)', ep: 'ep_mvcc' },
           { name: 'Đụng độ khóa chéo Deadlock (AD65)', ep: 'ep_deadlock' },
           { name: 'Giao dịch 2 Pha (2PC) & bẫy treo khóa (AD50)', ep: 'ep_2pc' },
           { name: 'Giao dịch dài & bù trừ Saga (AD63)', ep: 'ep_saga' }
@@ -881,6 +888,9 @@
           { name: 'Đồng bộ bất đồng bộ & cây Merkle (AD66)', ep: 'ep_merkle' },
           { name: 'Sổ cái Hash, Chữ ký & chống chi tiêu kép (AD81)', ep: 'ep_chain' },
           { name: 'Đồng thuận PoW/PoS, BFT & Giới hạn chuỗi khối (AD54)', ep: 'ep_consensus' },
+          { name: 'Smart Contracts, Nonce, Ledger State & Oracles (AD82)', ep: 'ep_smart' },
+          { name: 'PostgreSQL Types, Functions & FDW (AD57)', ep: 'ep_pgfdw' },
+          { name: 'PostgreSQL Source Tree & Viết Extension (AD58)', ep: 'ep_pgext' },
           { name: 'Ruột PG: Vùng nhớ MemoryContext (AD83)', ep: 'ep8' },
           { name: 'Ruột PG: NodeTag, Datum & Slot (AD84)', ep: 'ep9' }
         ]
@@ -2650,11 +2660,462 @@ WHERE ma = 'TEST100';`,
             ]
           };
         }
+      },
+
+      /* ---- TẬP ROUTINE (CHẶNG 3 · AD85) ---- */
+      ep_routine: {
+        crumb: 'Chặng 3 · Ghi an toàn & Kết nối App (AD85)',
+        title: 'Stored Routine, Cursor & Trigger chuyển trạng thái có Transaction',
+        storyIntro: 'Khi đặt một **Trigger** tự động trừ kho hoặc ghi log kiểm toán lúc `INSERT` đơn hàng: nếu trigger gặp lỗi hoặc bên trong thủ tục lỡ chạy lệnh `DDL` gây **implicit commit** ở MySQL, giao dịch sẽ không thể `ROLLBACK` trọn vẹn! Hãy **bấm kiểm thử trên sơ đồ**.',
+        initExp: () => ({ safeTrigger: false, noImplicitDdl: true }),
+        theory: {
+          formula: 'Trigger + Transaction:  BEFORE/AFTER Trigger chạy chung 1 giao dịch với lệnh gốc   │   Cấm DDL bên trong thủ tục cần ROLLBACK!',
+          oneLine: 'Stored Procedure/Trigger giúp đóng gói nghiệp vụ gần dữ liệu, nhưng trong MySQL các lệnh DDL (CREATE/ALTER/TRUNCATE) tự động gây implicit commit làm hỏng khả năng ROLLBACK, còn Trigger đệ quy hoặc không xử lý lỗi sẽ khóa kẹt bảng.',
+          vars: ['Implicit Commit = Lệnh DDL tự chốt giao dịch trước khi xong', 'Trigger Atomic = Lỗi trong Trigger hủy luôn câu lệnh INSERT gốc', 'Cursor = Duyệt từng dòng chỉ dùng khi truy vấn set-based không giải được']
+        },
+        choice: {
+          q: 'Trong `AD85` (MySQL 8.4): Bên trong một Stored Procedure đang mở `START TRANSACTION`, lập trình viên chèn một lệnh `CREATE TABLE tmp_log (...)` trước khi gặp lỗi và gọi `ROLLBACK`. Điều gì xảy ra với các lệnh `UPDATE` đã chạy trước đó?',
+          opts: [
+            { k: 'A', t: 'Lệnh `CREATE TABLE` (DDL) gây **implicit commit** ngay lập tức nên các `UPDATE` trước đó đã bị chốt vĩnh viễn và `ROLLBACK` không hoàn tác được!', ok: true, mode: 'rt_tx_ok', fx: { money: 480000, rating: 0.25, guests: 14 }, reply: 'Chính xác (`AD85`)! Trong MySQL, lệnh DDL (trừ `CREATE TEMPORARY TABLE`) tự động commit giao dịch hiện hành!' },
+            { k: 'B', t: '`ROLLBACK` vẫn hoàn tác sạch sẽ cả lệnh `UPDATE` lẫn `CREATE TABLE`.', ok: false, mode: 'rt_ddl_bug', reply: 'Không! MySQL không hỗ trợ transactional DDL cho bảng thường — `CREATE TABLE` đã chốt ngầm toàn bộ bước trước!' },
+            { k: 'C', t: 'Trigger luôn chạy ở một kết nối độc lập nên lỗi trong Trigger không ảnh hưởng lệnh gốc.', ok: false, mode: 'rt_trig_bug', reply: 'Trigger thực thi ngay trong cùng transaction của câu lệnh DML kích hoạt nó!' }
+          ]
+        },
+        modules: [
+          { id: 'rt_noddl', label: 'Không chạy lệnh DDL (CREATE/ALTER/TRUNCATE) giữa Transaction cần ROLLBACK' },
+          { id: 'rt_trig', label: 'Viết Trigger gọn, dùng SIGNAL SQLSTATE khi vi phạm để hủy gọn giao dịch' },
+          { id: 'rt_set', label: 'Ưu tiên truy vấn set-based; chỉ dùng Cursor khi bắt buộc xử lý tuần tự' },
+          { id: 'trap_ddltx', label: 'Tạo/xóa bảng thật (DDL) ngay giữa giao dịch chuyển tiền', trap: true },
+          { id: 'trap_curall', label: 'Dùng Cursor lặp từng dòng cho mọi phép tính SUM/UPDATE đơn giản', trap: true }
+        ],
+        sockets: ['Giữ nguyên khả năng ROLLBACK', 'Thiết kế Trigger an toàn', 'Chọn đúng công cụ xử lý'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'rt_noddl', s1 = slots[1] === 'rt_trig', s2 = slots[2] === 'rt_set';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'KHẢ NĂNG ROLLBACK', val: s0 ? 'Nguyên vẹn (Không DDL ngầm ✓)' : 'Bị Implicit Commit! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'TRIGGER CHUYỂN TRẠNG THÁI', val: s1 ? 'SIGNAL + Atomic ✓' : 'Lọt lỗi nghiệp vụ ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'HIỆU NĂNG THỦ TỤC', val: s2 ? 'Set-based tối ưu ✓' : 'Cursor lặp chậm', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Tránh implicit commit do DDL và thiết kế Trigger đồng bộ Transaction' },
+              { ok: s2, text: 'Ưu tiên set-based thay vì lạm dụng Cursor' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP TUNING (CHẶNG 3 · AD53) ---- */
+      ep_tuning: {
+        crumb: 'Chặng 3 · Ghi an toàn & Kết nối App (AD53)',
+        title: 'Tuning, Benchmark, p99 Latency & Quy tắc 5 Phút (5-Minute Rule)',
+        storyIntro: 'Đo hiệu năng chỉ nhìn **trung bình (average latency = 12ms)** tưởng nhanh, nhưng **p99 latency vọt lên 900ms** làm 1% khách VIP bị treo! Khi thêm index tăng tốc đọc, nhớ trừ chi phí ghi thêm trên mỗi lệnh `INSERT/UPDATE`. Hãy **bấm kiểm tra trên sơ đồ**.',
+        initExp: () => ({ checkP99: false, checkWriteCost: true }),
+        theory: {
+          formula: 'Net Index Benefit = (Read_Gain × Read_Rate) − (Write_Penalty × Write_Rate)   │   Đo p95/p99 + Harmonic Mean cho Throughput',
+          oneLine: 'Benchmark tái lập phải kiểm soát workload, warm-up cache và biến nhiễu; đánh giá hệ thống bằng phân vị p95/p99 thay vì chỉ nhìn trung bình, và cân bằng lợi ích đọc với chi phí bảo trì ghi khi chọn Index.',
+          vars: ['p99 Latency = Thời gian chậm nhất của 1% request đuôi', 'Harmonic Mean = Dùng tính trung bình đúng cho tốc độ/throughput', 'Connection Pool = Kiểm vòng đời kết nối trước khi đổ lỗi phần cứng']
+        },
+        choice: {
+          q: 'Trong `AD53`: Thêm một index mới giúp mỗi lượt đọc nhanh hơn `10ms` (200 lượt đọc/s), nhưng làm mỗi lượt ghi chậm thêm `2ms` (800 lượt ghi/s). Về tổng thời gian xử lý trên 1.000 thao tác, index này có lợi hay hại?',
+          opts: [
+            { k: 'A', t: 'Lợi `200 × 10 = 2.000ms` đọc, nhưng tốn `800 × 2 = 1.600ms` ghi ⇒ Tổng vẫn lợi ròng `+400ms` (nhưng phải đo thêm khóa ghi thực tế)!', ok: true, mode: 'tn_net_ok', fx: { money: 490000, rating: 0.25, guests: 14 }, reply: 'Chính xác (`AD53`)! Luôn tính hiệu lợi ích đọc trừ chi phí ghi trên đúng tỷ lệ workload thực tế chứ không quyết định theo cảm tính!' },
+            { k: 'B', t: 'Cứ thêm càng nhiều index vào mọi cột thì cả đọc lẫn ghi đều tự nhanh hơn.', ok: false, mode: 'tn_moreidx_bug', reply: 'Mỗi index phụ đều phải cập nhật lại khi `INSERT/UPDATE/DELETE`, nên thêm bừa sẽ bóp nghẹt workload nhiều ghi!' },
+            { k: 'C', t: 'Chỉ cần chạy benchmark 1 lần khi cache lạnh và lấy trung bình cộng latency là đủ kết luận.', ok: false, mode: 'tn_avg_bug', reply: 'Trung bình cộng che giấu đuôi trễ p99, còn đo lúc cache lạnh không phản ánh trạng thái vận hành ổn định!' }
+          ]
+        },
+        modules: [
+          { id: 'tn_p99', label: 'Theo dõi phân vị p95/p99 Latency thay vì chỉ nhìn trung bình cộng' },
+          { id: 'tn_net', label: 'Cân bằng lợi ích đọc với chi phí ghi (Read Gain vs Write Penalty)' },
+          { id: 'tn_pool', label: 'Kiểm tra Connection Pool & warm-up cache trong benchmark tái lập' },
+          { id: 'trap_avgonly', label: 'Chỉ báo cáo Average Latency và bỏ qua 1% request chậm 900ms', trap: true },
+          { id: 'trap_idxall', label: 'Đánh index lên toàn bộ 30 cột của bảng ghi liên tục', trap: true }
+        ],
+        sockets: ['Thước đo độ trễ chuẩn xác', 'Quyết định thêm/bớt Index', 'Thiết kế Benchmark tái lập'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'tn_p99', s1 = slots[1] === 'tn_net', s2 = slots[2] === 'tn_pool';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'ĐUÔI TRỄ (TAIL LATENCY)', val: s0 ? 'Đo p95/p99 chuẩn ✓' : 'Bị trung bình che mắt! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'CHI PHÍ INDEX ĐỌC/GHI', val: s1 ? 'Cân bằng lợi ích ròng ✓' : 'Tắc nghẽn ghi! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'ĐỘ TÁI LẬP BENCHMARK', val: s2 ? 'Kiểm soát Pool & Cache ✓' : 'Nhiễu đo lường', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Đo p95/p99 và tính lợi ích ròng giữa Đọc và Ghi' },
+              { ok: s2, text: 'Kiểm soát Connection Pool và trạng thái cache khi benchmark' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP CLOUD (CHẶNG 3 · AD79) ---- */
+      ep_cloud: {
+        crumb: 'Chặng 3 · Ghi an toàn & Kết nối App (AD79)',
+        title: 'Cloud Multi-tenancy, Tách Compute/Storage & Resource Governance',
+        storyIntro: 'Trên Cloud DB, 3 công ty (tenants) chạy chung một cụm: **Tenant A** chạy báo cáo quét nặng làm **Tenant B & C** đồng loạt treo (hiệu ứng *Noisy Neighbor*)! Đồng thời, autoscaling bật thêm máy compute nhưng gặp giới hạn `max = 4` khi tải cần `5` node. Hãy **bấm bật các chốt quản trị trên sơ đồ**.',
+        initExp: () => ({ govOn: false, disagg: true }),
+        theory: {
+          formula: 'Tách Compute / Storage ⇒ Scale đọc không cần copy hàng TB đĩa   │   Resource Governance (Quota/Throttling) ⇒ Chặn Noisy Neighbor',
+          oneLine: 'Multi-tenancy đòi hỏi cô lập dữ liệu (RLS/schema/instance) và hạn mức tài nguyên (CPU/IOPS/connections); kiến trúc tách compute-storage giúp co giãn linh hoạt nhưng autoscaling vẫn không tự giải được hot row hay giới hạn max node.',
+          vars: ['Noisy Neighbor = 1 tenant quét nặng làm chậm mọi tenant khác', 'Resource Governance = Hạn mức CPU/IOPS + Admission Control', 'Disaggregated Storage = Thêm compute replica không cần copy cả đĩa']
+        },
+        choice: {
+          q: 'Trong `AD79`: Hệ thống dự báo tải `1.100 req/s`, mỗi node chịu an toàn `250 req/s`, cấu hình autoscale `min = 2, max = 4`. Hệ thống cần ít nhất mấy node và autoscale phải làm gì?',
+          opts: [
+            { k: 'A', t: 'Cần `ceil(1.100 / 250) = 5` node, nhưng vượt trần `max = 4` nên autoscale chốt ở `4` node và **bắt buộc cảnh báo quá tải / bật throttling**!', ok: true, mode: 'cl_gov_ok', fx: { money: 510000, rating: 0.25, guests: 15 }, reply: 'Chính xác (`AD79`)! Autoscaling không phải phép màu vô hạn — khi chạm trần `max` hoặc gặp hot key dồn 1 node, phải có admission control / cảnh báo!' },
+            { k: 'B', t: 'Chỉ cần `4` node là đủ gánh `1.100 req/s` một cách an toàn tuyệt đối.', ok: false, mode: 'cl_cap_bug', reply: '`4 × 250 = 1.000 < 1.100 req/s` — thiếu 100 req/s sẽ làm hàng đợi phình và p99 tăng vọt!' },
+            { k: 'C', t: 'Bật autoscale compute tự động loại bỏ hoàn toàn tranh chấp khóa trên cùng 1 hot row.', ok: false, mode: 'cl_hot_bug', reply: 'Thêm máy compute vẫn trỏ vào cùng 1 hot row tranh chấp ghi — autoscale không giải được điểm nóng 1 khóa!' }
+          ]
+        },
+        modules: [
+          { id: 'cd_dis', label: 'Tách Compute và Storage để scale đọc nhanh không cần copy đĩa' },
+          { id: 'cd_gov', label: 'Áp dụng Resource Governance (Quota CPU/IOPS + Throttling) chặn Noisy Neighbor' },
+          { id: 'cd_iso', label: 'Cô lập dữ liệu Multi-tenant rõ ràng (RLS / Schema / Instance) + báo trần max' },
+          { id: 'trap_noquota', label: 'Cho mọi tenant dùng chung không giới hạn CPU/IOPS', trap: true },
+          { id: 'trap_magicscale', label: 'Tin autoscale compute tự giải được hot row và không cần giới hạn max', trap: true }
+        ],
+        sockets: ['Kiến trúc co giãn Cloud DB', 'Chống Noisy Neighbor', 'Cô lập Multi-tenant & Giới hạn'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'cd_dis', s1 = slots[1] === 'cd_gov', s2 = slots[2] === 'cd_iso';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'SCALE COMPUTE/STORAGE', val: s0 ? 'Độc lập linh hoạt ⚡' : 'Copy đĩa chậm ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'NOISY NEIGHBOR', val: s1 ? 'Quota & Throttling chặn ✓' : 'Tenant B & C bị treo! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'CÔ LẬP & TRẦN MAX', val: s2 ? 'An toàn + Cảnh báo ✓' : 'Rò rỉ / Quá tải ✕', lv: s2 ? 'good' : 'bad' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Tách Compute/Storage và kiểm soát tài nguyên chống Noisy Neighbor' },
+              { ok: s2, text: 'Cô lập dữ liệu tenant và xử lý ngưỡng trần autoscale' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP PGPLAN (CHẶNG 4 · AD55) ---- */
+      ep_pgplan: {
+        crumb: 'Chặng 4 · Lưu trữ & Tối ưu tốc độ (AD55)',
+        title: 'PostgreSQL Storage (8 KiB Page), Planner & Executor EXPLAIN',
+        storyIntro: 'Trong PostgreSQL, mỗi bảng gồm các trang **8 KiB (`page header + line pointers + tuples`)**. Khi Planner lập kế hoạch `EXPLAIN`, nếu **thống kê bảng (`ANALYZE`) đã cũ**, nó ước lượng sai từ `50.000` dòng xuống còn `5` dòng và chọn nhầm **Nested Loop** siêu chậm! Hãy **bấm cập nhật `ANALYZE` trên sơ đồ**.',
+        initExp: () => ({ analyzed: false, idxOnly: true }),
+        theory: {
+          formula: '8 KiB Slotted Page:  Header → Line Pointers → [Free Space] ← Tuples   │   EXPLAIN ANALYZE so Rows ước lượng vs thực tế',
+          oneLine: 'PostgreSQL lưu dữ liệu theo Slotted Page 8 KiB và lập kế hoạch dựa trên thống kê pg_statistic; thống kê cũ làm Planner ước lượng sai cardinality (chọn sai thuật toán Join), còn Index-Only Scan cần Visibility Map sạch.',
+          vars: ['Slotted Page 8 KiB = Line pointer trỏ từ đầu trang, tuple xếp từ cuối trang', 'ANALYZE = Cập nhật thống kê phân bố cho Planner ước lượng đúng', 'Index-Only Scan = Bỏ qua đọc Heap nhờ Visibility Map']
+        },
+        choice: {
+          q: 'Trong `AD55`: Lệnh `EXPLAIN ANALYZE` cho thấy `Seq Scan (cost=... rows=10)` nhưng `actual rows=100000`, khiến Planner chọn `Nested Loop` chạy mất 15 giây. Nguyên nhân và cách xử lý đầu tiên là gì?',
+          opts: [
+            { k: 'A', t: 'Thống kê (`pg_statistic`) bị cũ/lệch nặng (ước 10 vs thực 100.000); cần chạy `ANALYZE` để Planner tính lại cardinality và chuyển sang `Hash Join`!', ok: true, mode: 'pg55_ana_ok', fx: { money: 500000, rating: 0.25, guests: 15 }, reply: 'Chính xác (`AD55`)! Lệch cardinality hàng nghìn lần là nguyên nhân số 1 khiến Planner chọn sai phương án Join.' },
+            { k: 'B', t: 'Tắt hoàn toàn bộ tối ưu hóa Planner của PostgreSQL đi.', ok: false, mode: 'pg55_off_bug', reply: 'Không bao giờ tắt Planner — hãy cập nhật thống kê (`ANALYZE`) và kiểm tra index/mối tương quan cột!' },
+            { k: 'C', t: 'Tăng kích thước trang từ 8 KiB lên 8 GB là tự hết lệch thống kê.', ok: false, mode: 'pg55_page_bug', reply: 'Kích thước trang vật lý không liên quan đến việc bảng thống kê `pg_statistic` bị cũ!' }
+          ]
+        },
+        modules: [
+          { id: 'pg_page', label: 'Hiểu Slotted Page 8 KiB (Header + Line Pointers + Tuples + Free Space)' },
+          { id: 'pg_ana', label: 'Chạy ANALYZE và đọc EXPLAIN ANALYZE so estimated vs actual rows' },
+          { id: 'pg_vm', label: 'Giữ Visibility Map sạch (VACUUM) để tận dụng Index-Only Scan' },
+          { id: 'trap_noana', label: 'Nạp 1 triệu dòng mới nhưng bỏ qua ANALYZE và tin estimated rows', trap: true },
+          { id: 'trap_cost0', label: 'Chỉ nhìn startup cost mà bỏ qua total cost & actual loops', trap: true }
+        ],
+        sockets: ['Cấu trúc lưu trữ trang PG', 'Chẩn đoán sai lệch Planner', 'Tối ưu đọc bỏ qua Heap'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'pg_page', s1 = slots[1] === 'pg_ana', s2 = slots[2] === 'pg_vm';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'TRANG VẬT LÝ 8 KIB', val: s0 ? 'Slotted Page chuẩn ✓' : 'Chưa rõ bố cục', lv: s0 ? 'good' : 'warn' },
+              { label: 'ƯỚC LƯỢNG PLANNER', val: s1 ? 'Khớp actual (Hash Join ⚡)' : 'Lệch 10 vs 100k! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'INDEX-ONLY SCAN', val: s2 ? 'Visibility Map sạch ✓' : 'Phải dò lại Heap', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Nắm bố cục Slotted Page 8 KiB và dùng EXPLAIN ANALYZE sửa lệch thống kê' },
+              { ok: s2, text: 'Khai thác Visibility Map cho Index-Only Scan' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP PARPLAN (CHẶNG 4 · AD80) ---- */
+      ep_parplan: {
+        crumb: 'Chặng 4 · Lưu trữ & Tối ưu tốc độ (AD80)',
+        title: 'Parallel Plan: Critical Path, LPT Scheduling & Fault Tolerance',
+        storyIntro: 'Một truy vấn song song có 2 nhánh nạp vào phép `Hash Join` (toán tử chặn **blocking**): nhánh trái mất `10ms`, nhánh phải mất `40ms`, rồi bước ghi mất `15ms`. Nếu chỉ tối ưu nhánh trái xuống `2ms` thì tổng thời gian vẫn là **`40 + 15 = 55ms`** vì nhánh phải là **Đường găng (Critical Path)**! Hãy **bấm đổi lập lịch trên hình**.',
+        initExp: () => ({ lptOrder: false, idempotentRetry: true }),
+        theory: {
+          formula: 'Makespan ≥ max(Critical Path,  Tổng Work / Số Worker)   │   LPT (Xếp task nặng chạy trước) giảm đuôi chờ cuối cùng',
+          oneLine: 'Các toán tử blocking (Sort, Hash Build) chỉ chạy tiếp khi nhánh chậm nhất xong; lập lịch LPT (dài nhất chạy trước) thu gọn makespan, còn khi retry một stage bị lỗi phải dùng logical output ID để không nhân đôi kết quả.',
+          vars: ['Critical Path = Đường phụ thuộc dài nhất quyết định tổng thời gian', 'LPT Scheduling = Xếp tác vụ lớn nhất trước để tránh 1 máy chạy lẻ cuối', 'Idempotent Retry = Đánh dấu định danh output tránh ghi lặp khi thử lại']
+        },
+        choice: {
+          q: 'Trong `AD80`: Có `2` worker chạy `4` tác vụ độc lập với thời lượng `[9, 7, 4, 2]`. So sánh cận dưới lý thuyết (`tổng / 2 = 11`) với lập lịch **LPT (giảm dần)**, thời gian hoàn thành (makespan) đạt được là bao nhiêu?',
+          opts: [
+            { k: 'A', t: 'Worker 1 nhận `9 + 2 = 11`, Worker 2 nhận `7 + 4 = 11` ⇒ Makespan đúng bằng cận dưới tối ưu **`11`**!', ok: true, mode: 'pp_lpt_ok', fx: { money: 500000, rating: 0.25, guests: 15 }, reply: 'Chính xác (`AD80`)! Xếp tác vụ nặng chạy trước (LPT) giúp chèn tác vụ nhỏ lấp đầy khe trống cuối cùng!' },
+            { k: 'B', t: 'Bằng `9 + 7 + 4 + 2 = 22` vì hai worker bắt buộc chạy nối tiếp nhau.', ok: false, mode: 'pp_seq_bug', reply: '4 tác vụ độc lập chạy song song trên 2 worker chỉ mất tối đa `11`, không phải `22`!' },
+            { k: 'C', t: 'Nếu 1 task lỗi giữa chừng thì cứ ghi đè nối đuôi output lần 2 vào file cũ là xong.', ok: false, mode: 'pp_dup_bug', reply: 'Nối đuôi output của lần retry vào file cũ sẽ làm **nhân đôi dữ liệu** (duplicate rows)!' }
+          ]
+        },
+        modules: [
+          { id: 'pp_crit', label: 'Tối ưu đúng nhánh Đường găng (Critical Path) trước toán tử blocking' },
+          { id: 'pp_lpt', label: 'Lập lịch LPT (xếp tác vụ dài nhất chạy trước) để cân bằng makespan' },
+          { id: 'pp_idem', label: 'Gắn logical output identity khi retry để chống nhân đôi kết quả' },
+          { id: 'trap_spt', label: 'Chạy hết task nhỏ trước rồi mới thả task nặng 9ms cuối cùng', trap: true },
+          { id: 'trap_append', label: 'Retry bằng cách append thẳng thêm vào file output dở dang', trap: true }
+        ],
+        sockets: ['Xác định nút thắt phụ thuộc', 'Giảm thời gian hoàn thành song song', 'Khôi phục an toàn khi 1 worker chết'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'pp_crit', s1 = slots[1] === 'pp_lpt', s2 = slots[2] === 'pp_idem';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'MAKESPAN (2 WORKER)', val: s1 ? '11 (Đạt cận dưới ⚡)' : '15+ (Lệch tải cuối ✕)', lv: s1 ? 'good' : 'bad' },
+              { label: 'CRITICAL PATH', val: s0 ? 'Đúng nhánh chặn ✓' : 'Tối ưu sai nhánh ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'AN TOÀN RETRY', val: s2 ? 'Idempotent (Không trùng ✓)' : 'Nhân đôi dòng! ✕', lv: s2 ? 'good' : 'bad' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Tối ưu Critical Path và áp dụng LPT đạt makespan = 11' },
+              { ok: s2, text: 'Chống nhân đôi kết quả khi retry bằng logical output ID' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP KVSTORE (CHẶNG 4 · AD64) ---- */
+      ep_kvstore: {
+        crumb: 'Chặng 4 · Lưu trữ & Tối ưu tốc độ (AD64)',
+        title: 'Distributed Files, Global Index & Key-Value Store (CAS / Epoch)',
+        storyIntro: 'Hệ thống phân tán lưu ảnh và metadata: nếu **gửi 2 lệnh `PUT` độc lập tới 2 node trong 1 network batch**, chúng **KHÔNG tự động atomic**! Ngoài ra, khi 1 tablet vừa tách (split), client cầm bảng định tuyến cũ (stale route) cần tự làm mới từ metadata server. Hãy **bấm kiểm thử trên hình**.',
+        initExp: () => ({ atomicCas: false, freshRoute: true }),
+        theory: {
+          formula: 'Single-row CAS (Compare-And-Swap + Version) = Atomic   ≠   Network Batch tới 2 node khác nhau (KHÔNG tự atomic!)',
+          oneLine: 'Distributed FS tách đường metadata với data path (số block = ceil(size/block_size) × replica); KV Store chỉ đảm bảo atomic ở mức đơn row (CAS) trừ khi có giao dịch phân tán, còn Global Index cần đồng bộ cẩn thận để không thiếu/lệch bản ghi.',
+          vars: ['Metadata Path ≠ Data Path = Tránh nghẽn Master khi truyền dữ liệu lớn', 'CAS + Version = Cập nhật nguyên tử trên 1 khóa duy nhất', 'Stale Route = Client phải refresh bảng vị trí sau khi tablet split']
+        },
+        choice: {
+          q: 'Trong `AD64`: Một file nặng `200 MB`, kích thước mỗi chunk là `64 MB`, hệ số nhân bản `replication = 3`. Tổng số chunk vật lý cần lưu trữ trên cụm là bao nhiêu?',
+          opts: [
+            { k: 'A', t: '`ceil(200 / 64) = 4` chunk logic × `3` bản sao = **`12` chunk vật lý**!', ok: true, mode: 'kv_ok', fx: { money: 490000, rating: 0.25, guests: 14 }, reply: 'Chính xác (`AD64`)! Luôn làm tròn lên `ceil(size / block_size)` rồi nhân hệ số replica!' },
+            { k: 'B', t: '`200 / 64 = 3` chunk vật lý vì phần dư 8 MB không cần lưu.', ok: false, mode: 'kv_floor_bug', reply: 'Phần dư 8 MB vẫn chiếm trọn 1 chunk thứ 4, và phải nhân thêm hệ số replica = 3!' },
+            { k: 'C', t: 'Gom 2 lệnh `PUT` tới 2 node khác nhau vào 1 gói tin batch là tự động có tính nguyên tử (atomic).', ok: false, mode: 'kv_batch_bug', reply: 'Network batch chỉ giảm số round-trip, hoàn toàn không tạo ra giao dịch atomic xuyên nhiều node!' }
+          ]
+        },
+        modules: [
+          { id: 'kv_path', label: 'Tách Metadata Path khỏi Data Path để Client đọc thẳng từ DataNode' },
+          { id: 'kv_cas', label: 'Dùng CAS (Compare-And-Swap) kèm version cho cập nhật đơn row nguyên tử' },
+          { id: 'kv_epoch', label: 'Refresh stale route sau split và dùng epoch/fence khi recovery' },
+          { id: 'trap_batchatom', label: 'Tin network batch gửi 2 PUT tới 2 node là tự động atomic', trap: true },
+          { id: 'trap_masterdata', label: 'Đẩy toàn bộ luồng dữ liệu 200 MB chảy qua 1 Master Node duy nhất', trap: true }
+        ],
+        sockets: ['Kiến trúc hệ file phân tán', 'Nguyên tử trên Key-Value Store', 'An toàn định tuyến & Recovery'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'kv_path', s1 = slots[1] === 'kv_cas', s2 = slots[2] === 'kv_epoch';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'LUỒNG ĐỌC 200 MB (12 CHUNKS)', val: s0 ? 'Đọc thẳng DataNode ⚡' : 'Nghẽn Master Node! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'CẬP NHẬT ĐƠN ROW', val: s1 ? 'CAS + Version chuẩn ✓' : 'Ghi đè mất dữ liệu ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'SAU TABLET SPLIT', val: s2 ? 'Refresh + Epoch Fence ✓' : 'Stale route lỗi! ✕', lv: s2 ? 'good' : 'bad' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Tách Metadata/Data path và dùng CAS nguyên tử cho đơn row' },
+              { ok: s2, text: 'Xử lý stale route sau split và epoch/fence khi phục hồi' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP MVCC (CHẶNG 5 · AD56) ---- */
+      ep_mvcc: {
+        crumb: 'Chặng 5 · Đồng thời & Phục hồi sự cố (AD56)',
+        title: 'PostgreSQL MVCC (xmin/xmax), Snapshot Isolation & VACUUM',
+        storyIntro: 'Trong PostgreSQL, lệnh `UPDATE` **không ghi đè tại chỗ** mà đánh dấu phiên bản cũ (`xmax`) và tạo phiên bản mới (`xmin`) để người đọc không chặn người ghi! Nhưng nếu không chạy **`VACUUM`**, phiên bản chết (dead tuples) sẽ tích tụ làm phình đĩa và chặn tuần hoàn `XID`! Hãy **bấm thử trên sơ đồ**.',
+        initExp: () => ({ vacuumOn: false, mvccRead: true }),
+        theory: {
+          formula: 'MVCC:  UPDATE = đánh dấu xmax bản cũ + chèn bản mới (xmin)   ⇒   Readers không chặn Writers   │   VACUUM dọn dead tuples',
+          oneLine: 'PostgreSQL dùng đa phiên bản (MVCC) gắn nhãn xmin/xmax trên mỗi tuple để đọc không khóa ghi; tuy nhiên cần Autovacuum dọn dead tuples (chống table bloat & XID wraparound) và chú ý Snapshot Isolation vẫn có thể gặp Write Skew.',
+          vars: ['xmin / xmax = Mã giao dịch sinh ra và xóa/thay thế phiên bản dòng', 'Dead Tuple = Phiên bản cũ không còn transaction nào cần nhìn thấy', 'VACUUM = Thu hồi chỗ trống từ dead tuples & cập nhật Visibility Map']
+        },
+        choice: {
+          q: 'Trong `AD56` (PostgreSQL): Một bảng bị `UPDATE` liên tục `1.000.000` lần nhưng ai đó lại **tắt Autovacuum** để "đỡ tốn CPU". Hậu quả trực tiếp là gì?',
+          opts: [
+            { k: 'A', t: 'Dead tuples tích tụ làm bảng và index phình to (bloat), quét chậm dần và có nguy cơ chạm ngưỡng **Transaction ID (XID) wraparound**!', ok: true, mode: 'mv_vac_ok', fx: { money: 520000, rating: 0.25, guests: 15 }, reply: 'Chính xác (`AD56`)! Trong kiến trúc MVCC của PostgreSQL, `VACUUM` là cơ chế sống còn để tái sử dụng không gian và đóng băng (freeze) XID cũ!' },
+            { k: 'B', t: 'PostgreSQL tự động ghi đè trực tiếp lên byte cũ nên không bao giờ phát sinh dead tuples.', ok: false, mode: 'mv_ovw_bug', reply: 'PostgreSQL dùng append-version MVCC (tạo phiên bản mới), không ghi đè tại chỗ như mô hình undo-log!' },
+            { k: 'C', t: 'Snapshot Isolation tự động chặn 100% mọi dị thường kể cả Write Skew nên không cần `SERIALIZABLE`.', ok: false, mode: 'mv_skew_bug', reply: 'Snapshot Isolation vẫn cho phép **Write Skew** (2 giao dịch đọc chung snapshot rồi ghi 2 dòng khác nhau vi phạm ràng buộc tổng)!' }
+          ]
+        },
+        modules: [
+          { id: 'mv_ver', label: 'Dùng MVCC (xmin/xmax) để giao dịch Đọc không chặn giao dịch Ghi' },
+          { id: 'mv_vac', label: 'Bật Autovacuum dọn dead tuples, chống bloat và đóng băng XID' },
+          { id: 'mv_ser', label: 'Nâng lên SERIALIZABLE (SSI) khi cần chặn dị thường Write Skew' },
+          { id: 'trap_offvac', label: 'Tắt hẳn Autovacuum trên bảng UPDATE nhiều để tiết kiệm CPU', trap: true },
+          { id: 'trap_lockr', label: 'Bắt mọi câu SELECT phải giữ khóa độc quyền chặn hết lệnh UPDATE', trap: true }
+        ],
+        sockets: ['Cơ chế Đọc–Ghi không chặn nhau', 'Bảo trì phiên bản chết', 'Chống dị thường Write Skew'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'mv_ver', s1 = slots[1] === 'mv_vac', s2 = slots[2] === 'mv_ser';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'ĐỌC ↔ GHI ĐỒNG THỜI', val: s0 ? 'MVCC không chặn nhau ✓' : 'Khóa kẹt ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'DEAD TUPLES & XID', val: s1 ? 'Autovacuum dọn sạch ✓' : 'Phình đĩa + XID wraparound! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'WRITE SKEW', val: s2 ? 'SSI Serializable chặn ✓' : 'Còn lọt ở Snapshot', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Hiểu MVCC xmin/xmax và duy trì Autovacuum chống bloat/wraparound' },
+              { ok: s2, text: 'Biết dùng SERIALIZABLE khi cần chặn Write Skew' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP SMART (CHẶNG 6 · AD82) ---- */
+      ep_smart: {
+        crumb: 'Chặng 6 · Mở rộng cụm & Ruột Engine (AD82)',
+        title: 'Smart Contracts, Nonce Chống Replay, Ledger State & Oracles',
+        storyIntro: 'Trên sổ cái tài khoản (Account-based), mỗi giao dịch mang một số thứ tự **`nonce`** tăng dần (`0, 1, 2...`). Nếu không kiểm tra `nonce`, kẻ gian có thể **nhai lại (replay)** giao dịch chuyển tiền đã ký của bạn thêm 10 lần! Hãy **bấm kiểm tra trên sơ đồ**.',
+        initExp: () => ({ checkNonce: false, checkBal: true }),
+        theory: {
+          formula: 'Account State Transition:  Hợp lệ ⇔ (tx.nonce == expected_nonce) AND (balance >= amount)   ⇒   Trừ tiền & tăng nonce + 1',
+          oneLine: 'Smart contract thực thi tất định (deterministic) trên trạng thái sổ cái; Nonce ngăn tấn công phát lại (replay), còn giao dịch không đủ số dư hay sai nonce bị loại bỏ hoàn toàn mà giữ nguyên trạng thái trước đó.',
+          vars: ['Nonce tăng tuần tự = Chặn phát lại giao dịch cũ (Replay Attack)', 'Deterministic = Mọi nút chạy lại cùng hợp đồng phải ra 1 kết quả y hệt', 'Revoked/Issued = Trạng thái chứng chỉ trên chuỗi ≠ sự thật ngoài đời']
+        },
+        choice: {
+          q: 'Trong `AD82`: Tài khoản `A` có số dư `5`, `nonce = 0`. Hai giao dịch tới tuần tự: `Tx1 (nonce=0, gửi 2)` và `Tx2 (nonce=0, gửi 2)` (kẻ gian gửi lại y hệt gói tin cũ). Trạng thái cuối của `A` là gì?',
+          opts: [
+            { k: 'A', t: '`Tx1` hợp lệ (`bal: 5 → 3`, `nonce: 0 → 1`); `Tx2` bị bác bỏ vì `nonce=0 ≠ 1` ⇒ Số dư cuối giữ nguyên là **`3`**!', ok: true, mode: 'sm_nonce_ok', fx: { money: 530000, rating: 0.25, guests: 15 }, reply: 'Chính xác (`AD82`)! Số `nonce` tăng đơn điệu sau mỗi giao dịch hợp lệ giúp chặn đứng tấn công replay!' },
+            { k: 'B', t: 'Cả hai đều trừ tiền nên số dư của `A` tụt xuống `1`.', ok: false, mode: 'sm_replay_bug', reply: 'Nếu không kiểm tra `nonce`, kẻ gian sẽ phát lại `Tx1` cho đến khi rút cạn tài khoản `A`!' },
+            { k: 'C', t: 'Chứng chỉ tốt nghiệp được tổ chức ký lên Blockchain đồng nghĩa 100% nội dung thực tập ngoài đời là có thật.', ok: false, mode: 'sm_cert_bug', reply: 'Blockchain chỉ chứng minh **đúng tổ chức đó đã ký và chưa thu hồi**, không tự kiểm chứng được sự thật ngoài đời (Oracle problem)!' }
+          ]
+        },
+        modules: [
+          { id: 'sm_nonce', label: 'Kiểm tra nonce tuần tự (tx.nonce == expected) để chặn Replay Attack' },
+          { id: 'sm_bal', label: 'Kiểm đủ số dư & loại bỏ sạch giao dịch sai (không đổi trạng thái)' },
+          { id: 'sm_det', label: 'Giữ Smart Contract tất định (deterministic) và tách rõ rủi ro Oracle' },
+          { id: 'trap_nononce', label: 'Bỏ qua kiểm tra nonce miễn chữ ký của chủ tài khoản đúng', trap: true },
+          { id: 'trap_randsc', label: 'Gọi API ngẫu nhiên trực tiếp từ bên trong Smart Contract ở mỗi nút', trap: true }
+        ],
+        sockets: ['Chặn phát lại giao dịch cũ', 'Chuyển trạng thái số dư an toàn', 'Tính tất định & Ranh giới chuỗi'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'sm_nonce', s1 = slots[1] === 'sm_bal', s2 = slots[2] === 'sm_det';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'CHỐNG REPLAY (TX2 NONCE=0)', val: s0 ? 'Bị chặn (nonce ≠ 1 ✓)' : 'Rút cạn tài khoản! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'SỐ DƯ CUỐI TÀI KHOẢN A', val: s1 ? 'Giữ đúng 3 ✓' : 'Âm / Sai trạng thái ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'TÍNH TẤT ĐỊNH HỢP ĐỒNG', val: s2 ? 'Mọi nút đồng nhất ✓' : 'Lệch kết quả giữa các nút ✕', lv: s2 ? 'good' : 'bad' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Chặn Replay bằng nonce và bảo toàn trạng thái khi giao dịch lỗi' },
+              { ok: s2, text: 'Đảm bảo thực thi tất định và hiểu giới hạn Oracle' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP PGFDW (CHẶNG 6 · AD57) ---- */
+      ep_pgfdw: {
+        crumb: 'Chặng 6 · Mở rộng cụm & Ruột Engine (AD57)',
+        title: 'PostgreSQL Types, Custom Functions & Foreign Data Wrappers (FDW)',
+        storyIntro: 'PostgreSQL cho phép đọc bảng nằm ở server ngoài qua **Foreign Data Wrapper (`FDW`)**. Nếu điều kiện `WHERE` được **đẩy xuống server nguồn (Pushdown)** thì chỉ kéo về vài dòng; còn nếu dùng hàm **VOLATILE** không đẩy được, PG phải kéo cả triệu dòng về lọc! Hãy **bấm thử trên sơ đồ**.',
+        initExp: () => ({ pushdown: false, immutableFn: true }),
+        theory: {
+          formula: 'FDW Pushdown + IMMUTABLE Function:  Đẩy WHERE xuống nguồn ngoài → Giảm 99% dữ liệu qua mạng & cho phép dùng Index!',
+          oneLine: 'PostgreSQL mở rộng mạnh nhờ kiểu dữ liệu (JSONB, Range, Array), mức độ biến thiên hàm (IMMUTABLE/STABLE/VOLATILE) và FDW; khai báo đúng IMMUTABLE và tối ưu pushdown giúp Planner tránh kéo toàn bộ bảng ngoài về lọc.',
+          vars: ['IMMUTABLE = Cùng đầu vào luôn ra 1 kết quả → Dùng được Expression Index', 'VOLATILE = Có thể đổi kết quả mỗi lần gọi → Cấm đánh Index & khó pushdown', 'FDW Pushdown = Đẩy bộ lọc WHERE/JOIN xuống server dữ liệu nguồn']
+        },
+        choice: {
+          q: 'Trong `AD57` (PostgreSQL): Vì sao khi tạo Expression Index `CREATE INDEX ON users (my_norm(email))`, PostgreSQL yêu cầu hàm `my_norm` phải được đánh dấu là `IMMUTABLE`?',
+          opts: [
+            { k: 'A', t: 'Vì chỉ mục lưu giá trị tính sẵn trên đĩa — nếu hàm không `IMMUTABLE` (đổi kết quả theo thời gian/trạng thái) thì Index sẽ lập tức bị sai lệch!', ok: true, mode: 'fdw_imm_ok', fx: { money: 500000, rating: 0.25, guests: 14 }, reply: 'Chính xác (`AD57`)! Phân biệt đúng `IMMUTABLE`, `STABLE`, `VOLATILE` quyết định trực tiếp đến Index và FDW Pushdown!' },
+            { k: 'B', t: 'Vì PostgreSQL cấm mọi hàm người dùng tự viết nhận tham số kiểu `text`.', ok: false, mode: 'fdw_text_bug', reply: 'PostgreSQL hỗ trợ hàm tùy biến cho mọi kiểu dữ liệu, chỉ yêu cầu đúng nhãn volatility `IMMUTABLE` khi đánh Index!' },
+            { k: 'C', t: 'Foreign Data Wrapper (FDW) tự động nhân bản 100% bảng từ xa xuống ổ cứng local ngay khi cài đặt.', ok: false, mode: 'fdw_copy_bug', reply: 'FDW truy vấn trực tiếp tới nguồn dữ liệu ngoài theo yêu cầu chứ không tự nhân bản toàn bộ bảng về đĩa local!' }
+          ]
+        },
+        modules: [
+          { id: 'fw_imm', label: 'Gắn đúng nhãn IMMUTABLE cho hàm thuần túy để hỗ trợ Expression Index' },
+          { id: 'fw_push', label: 'Tối ưu điều kiện WHERE để FDW đẩy lọc (Pushdown) xuống server nguồn' },
+          { id: 'fw_type', label: 'Tận dụng kiểu dữ liệu giàu ngữ nghĩa (JSONB, Range, GIN Index) của PG' },
+          { id: 'trap_volidx', label: 'Đánh nhãn VOLATILE cho hàm chuẩn hóa chuỗi rồi cố tạo Index', trap: true },
+          { id: 'trap_nopush', label: 'Kéo cả triệu dòng từ bảng FDW về local rồi mới chạy lọc WHERE', trap: true }
+        ],
+        sockets: ['Khai báo hàm cho Index', 'Tối ưu truy vấn bảng ngoài FDW', 'Khai thác hệ kiểu mở rộng PG'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'fw_imm', s1 = slots[1] === 'fw_push', s2 = slots[2] === 'fw_type';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'EXPRESSION INDEX', val: s0 ? 'IMMUTABLE hợp lệ ✓' : 'Bị từ chối / Sai lệch! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'LƯU LƯỢNG BẢNG FDW', val: s1 ? 'Pushdown xuống nguồn ⚡' : 'Kéo cả bảng về lọc! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'KIỂU DỮ LIỆU PG', val: s2 ? 'JSONB / Range chuẩn ✓' : 'Chưa tận dụng', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Dùng đúng IMMUTABLE cho Index và tận dụng FDW Pushdown' },
+              { ok: s2, text: 'Khai thác hiệu quả kiểu dữ liệu mở rộng của PostgreSQL' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP PGEXT (CHẶNG 6 · AD58) ---- */
+      ep_pgext: {
+        crumb: 'Chặng 6 · Mở rộng cụm & Ruột Engine (AD58)',
+        title: 'Ruột PostgreSQL: Cây mã nguồn, PGXS & Đóng gói Extension nhỏ',
+        engineMode: true,
+        storyIntro: 'Để viết một **PostgreSQL C Extension** (`AD58`) mà không làm sập cả cụm backend: phải khai báo `PG_MODULE_MAGIC`, kiểm `PG_ARGISNULL(0)` trước khi đọc tham số, và báo lỗi qua **`ereport(ERROR, ...)`** thay vì gọi `exit()`! Hãy **bấm bật các chốt an toàn trên sơ đồ**.',
+        initExp: () => ({ hasMagic: false, safeErr: true }),
+        theory: {
+          formula: 'PG Extension C:  PG_MODULE_MAGIC + PG_FUNCTION_INFO_V1  +  PG_ARGISNULL()  +  ereport(ERROR, ...) (KHÔNG gọi exit/abort!)',
+          oneLine: 'Cây mã nguồn PostgreSQL tách rõ tầng backend (parser/optimizer/executor/storage) và cho phép nạp extension qua PGXS; hàm C bắt buộc kiểm NULL bằng PG_ARGISNULL và dùng ereport/PG_TRY để dọn dẹp sạch thay vì làm chết tiến trình backend.',
+          vars: ['PG_MODULE_MAGIC = Chặn nạp nhầm extension biên dịch cho phiên bản PG khác', 'PG_ARGISNULL(i) = Kiểm cờ NULL trước khi giải mã PG_GETARG_*', 'ereport(ERROR) = Ném lỗi an toàn về transaction hiện tại, không crash server']
+        },
+        choice: {
+          q: 'Trong `AD58` (viết C Extension cho PostgreSQL): Khi hàm C phát hiện tham số đầu vào không hợp lệ (ví dụ chia cho `0`), vì sao **tuyệt đối không dùng `exit(1)`** mà phải dùng `ereport(ERROR, ...)`?',
+          opts: [
+            { k: 'A', t: '`exit(1)` giết chết tiến trình backend và làm kích hoạt crash-recovery cho cả cụm; còn `ereport(ERROR, ...)` chỉ hủy sạch transaction hiện tại và giải phóng `MemoryContext`!', ok: true, mode: 'ext_ok', fx: { money: 560000, rating: 0.3, guests: 18 }, reply: 'Chính xác (`AD58`)! Trong ruột PostgreSQL, mọi lỗi nghiệp vụ đều đi qua cơ chế `ereport` để rollback transaction an toàn mà giữ nguyên kết nối!' },
+            { k: 'B', t: '`exit(1)` giúp PostgreSQL tự động tối ưu tốc độ câu truy vấn nhanh hơn.', ok: false, mode: 'ext_exit_bug', reply: 'Gọi `exit()` trực tiếp làm sập tiến trình backend và ảnh hưởng toàn bộ hệ thống!' },
+            { k: 'C', t: 'Không cần khai báo `PG_MODULE_MAGIC` vì PostgreSQL tự tương thích nhị phân mọi phiên bản từ PG 9 đến PG 18.', ok: false, mode: 'ext_magic_bug', reply: 'Thiếu `PG_MODULE_MAGIC` sẽ bị PostgreSQL từ chối nạp thư viện `.so` ngay lập tức để tránh sai lệch ABI!' }
+          ]
+        },
+        modules: [
+          { id: 'ex_magic', label: 'Khai báo PG_MODULE_MAGIC & PG_FUNCTION_INFO_V1 khớp ABI phiên bản' },
+          { id: 'ex_null', label: 'Kiểm PG_ARGISNULL() hoặc gắn STRICT trước khi đọc PG_GETARG_*' },
+          { id: 'ex_erep', label: 'Báo lỗi bằng ereport(ERROR, ...) để rollback sạch không sập backend' },
+          { id: 'trap_exit', label: 'Gọi exit(1) hoặc printf rồi bỏ qua lỗi bên trong hàm C extension', trap: true },
+          { id: 'trap_nomagic', label: 'Bỏ PG_MODULE_MAGIC và nạp thẳng file .so từ bản PG khác', trap: true }
+        ],
+        sockets: ['Tương thích nạp thư viện động', 'An toàn đọc tham số C', 'Xử lý lỗi trong Backend PG'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'ex_magic', s1 = slots[1] === 'ex_null', s2 = slots[2] === 'ex_erep';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'NẠP THƯ VIỆN (.SO)', val: s0 ? 'PG_MODULE_MAGIC khớp ✓' : 'Từ chối nạp / Lỗi ABI! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'THAM SỐ NULL', val: s1 ? 'Kiểm PG_ARGISNULL ✓' : 'Nguy cơ Segfault! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'XỬ LÝ LỖI BACKEND', val: s2 ? 'ereport rollback sạch ✓' : 'Sập cả tiến trình! ✕', lv: s2 ? 'good' : 'bad' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Đảm bảo PG_MODULE_MAGIC và kiểm NULL an toàn ở hàm C' },
+              { ok: s2, text: 'Dùng ereport(ERROR) thay vì exit() để giữ ổn định backend' }
+            ]
+          };
+        }
       }
     };
 
     /* ==================== 4. TRẠNG THÁI & LƯU TIẾN ĐỘ ==================== */
-    const STORE_KEY = 'qm-clean-studio.v8';
+    const STORE_KEY = 'qm-clean-studio.v9';
     let S = {
       theme: 'light',
       ep: 'ep0',
@@ -2897,6 +3358,36 @@ WHERE ma = 'TEST100';`,
       } else if (S.ep === 'ep_consensus') {
         if (act === 'conf') x.waitConfirm = !x.waitConfirm;
         if (act === 'bft') x.bftSafe = !x.bftSafe;
+      } else if (S.ep === 'ep_routine') {
+        if (act === 'trig') x.safeTrigger = !x.safeTrigger;
+        if (act === 'ddl') x.noImplicitDdl = !x.noImplicitDdl;
+      } else if (S.ep === 'ep_tuning') {
+        if (act === 'p99') x.checkP99 = !x.checkP99;
+        if (act === 'wcost') x.checkWriteCost = !x.checkWriteCost;
+      } else if (S.ep === 'ep_cloud') {
+        if (act === 'gov') x.govOn = !x.govOn;
+        if (act === 'dis') x.disagg = !x.disagg;
+      } else if (S.ep === 'ep_pgplan') {
+        if (act === 'ana') x.analyzed = !x.analyzed;
+        if (act === 'vm') x.idxOnly = !x.idxOnly;
+      } else if (S.ep === 'ep_parplan') {
+        if (act === 'lpt') x.lptOrder = !x.lptOrder;
+        if (act === 'idem') x.idempotentRetry = !x.idempotentRetry;
+      } else if (S.ep === 'ep_kvstore') {
+        if (act === 'cas') x.atomicCas = !x.atomicCas;
+        if (act === 'rte') x.freshRoute = !x.freshRoute;
+      } else if (S.ep === 'ep_mvcc') {
+        if (act === 'vac') x.vacuumOn = !x.vacuumOn;
+        if (act === 'mv') x.mvccRead = !x.mvccRead;
+      } else if (S.ep === 'ep_smart') {
+        if (act === 'nonce') x.checkNonce = !x.checkNonce;
+        if (act === 'bal') x.checkBal = !x.checkBal;
+      } else if (S.ep === 'ep_pgfdw') {
+        if (act === 'push') x.pushdown = !x.pushdown;
+        if (act === 'imm') x.immutableFn = !x.immutableFn;
+      } else if (S.ep === 'ep_pgext') {
+        if (act === 'magic') x.hasMagic = !x.hasMagic;
+        if (act === 'err') x.safeErr = !x.safeErr;
       }
       save(); renderAll();
     };
@@ -4680,6 +5171,356 @@ WHERE ma = 'TEST100';`,
           </svg>`
         };
       }
+
+      /* ---- TẬP ROUTINE (AD85) ---- */
+      if (epId === 'ep_routine') {
+        const ok = x.safeTrigger && x.noImplicitDdl;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'DDL TRONG TRANSACTION', val: x.noImplicitDdl ? 'Không DDL (ROLLBACK ✓)' : 'Implicit Commit! ✕', lv: x.noImplicitDdl ? 'good' : 'bad' },
+            { label: 'TRIGGER KIỂM TRA', val: x.safeTrigger ? 'SIGNAL + Atomic ✓' : 'Lọt lỗi ghi! ✕', lv: x.safeTrigger ? 'good' : 'bad' },
+            { label: 'TOÀN VẸN THỦ TỤC', val: ok ? 'An toàn ACID ✓' : 'Hỏng ROLLBACK! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'Không chèn DDL bảng thường giữa Transaction giúp ROLLBACK hoàn tác trọn vẹn khi Trigger báo lỗi!'] : ['del', 'Chạy CREATE TABLE (DDL) trong MySQL gây implicit commit làm ROLLBACK vô hiệu với các bước trước đó!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Routine &amp; Trigger (AD85)</text>
+            ${svgBtn(28, 74, 196, 36, x.safeTrigger ? 'Trigger SIGNAL lỗi: BẬT ✓' : 'Trigger bỏ qua lỗi ✕', 'trig', x.safeTrigger ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.noImplicitDdl ? 'Cấm DDL giữa TX: BẬT ✓' : 'Chèn CREATE TABLE ✕', 'ddl', x.noImplicitDdl ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Khối START TRANSACTION</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.noImplicitDdl ? 'Lỗi ⇒ ROLLBACK sạch ✓' : 'DDL đã Implicit Commit! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Trạng thái Bảng</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Nhất quán ✓' : 'DỮ LIỆU LỆCH! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP TUNING (AD53) ---- */
+      if (epId === 'ep_tuning') {
+        const ok = x.checkP99 && x.checkWriteCost;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8cc4f0', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'THƯỚC ĐO LATENCY', val: x.checkP99 ? 'p99 = 900ms (Bắt lỗi ✓)' : 'Chỉ xem Avg = 12ms ✕', lv: x.checkP99 ? 'good' : 'bad' },
+            { label: 'LỢI ÍCH INDEX RÒNG', val: x.checkWriteCost ? '+2.000 − 1.600 = +400ms ✓' : 'Bỏ qua chi phí ghi ✕', lv: x.checkWriteCost ? 'good' : 'bad' },
+            { label: 'CHẤT LƯỢNG BENCHMARK', val: ok ? 'Tái lập chuẩn xác ✓' : 'Kết luận sai lệch ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'Theo dõi p99 latency và tính hiệu lợi ích đọc trừ chi phí ghi giúp tối ưu đúng nút thắt thực tế!'] : ['del', 'Trung bình 12ms che giấu 1% khách chịu p99 = 900ms, còn thêm index bừa sẽ làm chậm ghi!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Benchmark Tuning (AD53)</text>
+            ${svgBtn(28, 74, 196, 36, x.checkP99 ? 'Đo p95 / p99 Latency ✓' : 'Chỉ xem Trung bình ✕', 'p99', x.checkP99 ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.checkWriteCost ? 'Trừ Write Penalty ✓' : 'Bỏ qua chi phí ghi ✕', 'wcost', x.checkWriteCost ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Phân tích Workload</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.checkP99 ? 'Phát hiện p99 = 900ms ✓' : 'Tưởng 12ms là đã nhanh! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Quyết định Tuning</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Tối ưu ròng +400ms ✓' : 'MÙ SỐ LIỆU! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP CLOUD (AD79) ---- */
+      if (epId === 'ep_cloud') {
+        const ok = x.govOn && x.disagg;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'NOISY NEIGHBOR (3 TENANT)', val: x.govOn ? 'Quota + Throttling chặn ✓' : 'Tenant B & C bị treo! ✕', lv: x.govOn ? 'good' : 'bad' },
+            { label: 'COMPUTE / STORAGE', val: x.disagg ? 'Tách rời co giãn nhanh ⚡' : 'Gắn chặt đĩa chậm', lv: x.disagg ? 'good' : 'warn' },
+            { label: 'TRẦN MAX=4 (CẦN 5 NODE)', val: x.govOn ? 'Cảnh báo + Điều tiết ✓' : 'Quá tải dây chuyền! ✕', lv: x.govOn ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'Resource Governance chặn Tenant A ngốn hết tài nguyên và báo cảnh báo khi tải 1.100 req/s chạm trần max=4 node!'] : ['del', 'Thiếu Quota/Throttling khiến 1 tenant quét nặng đánh sập p99 của mọi tenant khác cùng cụm!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Cloud Multi-tenant (AD79)</text>
+            ${svgBtn(28, 74, 196, 36, x.govOn ? 'Quota + Throttling: BẬT ✓' : 'Không giới hạn Tenant ✕', 'gov', x.govOn ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.disagg ? 'Tách Compute/Storage ✓' : 'Gộp chung đĩa cục bộ', 'dis', x.disagg ? 'on' : 'neutral')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Cụm 4 Node (Tải 1.100/s)</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.govOn ? 'Chặn A quét lố + Báo trần ✓' : 'A ngốn 100% CPU/IOPS! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Tenant B &amp; C</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Ổn định SLA ✓' : 'TREO CÙNG A! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP PGPLAN (AD55) ---- */
+      if (epId === 'ep_pgplan') {
+        const ok = x.analyzed && x.idxOnly;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8cc4f0', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: x.analyzed ? 240 : 600, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'THỐNG KÊ PG_STATISTIC', val: x.analyzed ? 'ANALYZE mới (100k ✓)' : 'Cũ (Ước 10 vs 100k! ✕)', lv: x.analyzed ? 'good' : 'bad' },
+            { label: 'PHƯƠNG ÁN JOIN', val: x.analyzed ? 'Hash Join (Nhanh ⚡)' : 'Nested Loop 15 giây! ✕', lv: x.analyzed ? 'good' : 'bad' },
+            { label: 'VISIBILITY MAP', val: x.idxOnly ? 'Index-Only Scan ✓' : 'Đọc lại Heap', lv: x.idxOnly ? 'good' : 'warn' }
+          ],
+          notes: [
+            x.analyzed ? ['add', 'Sau ANALYZE, Planner thấy đúng 100.000 dòng và lập tức chuyển sang Hash Join nhanh gấp hàng trăm lần!'] : ['del', 'Thống kê cũ khiến Planner tưởng chỉ có 10 dòng và chọn nhầm Nested Loop mất 15 giây!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${x.analyzed ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">PG Planner 8 KiB (AD55)</text>
+            ${svgBtn(28, 74, 196, 36, x.analyzed ? 'Đã chạy ANALYZE ✓' : 'Thống kê cũ (Est=10) ✕', 'ana', x.analyzed ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.idxOnly ? 'Visibility Map sạch ✓' : 'Bẩn → Đọc lại Heap', 'vm', x.idxOnly ? 'on' : 'neutral')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${x.analyzed ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">EXPLAIN ANALYZE</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.analyzed ? 'Est≈100k → Hash Join ✓' : 'Est=10 / Act=100k → NLJ ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Tốc độ Executor</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${x.analyzed ? 'var(--green-dark)' : 'var(--bad)'}">${x.analyzed ? '28 ms ⚡' : '15.000 ms! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP PARPLAN (AD80) ---- */
+      if (epId === 'ep_parplan') {
+        const ok = x.lptOrder && x.idempotentRetry;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'LẬP LỊCH [9,7,4,2] · 2 MÁY', val: x.lptOrder ? 'LPT: (9+2) & (7+4) = 11 ⚡' : 'Lệch đuôi: 15 ✕', lv: x.lptOrder ? 'good' : 'bad' },
+            { label: 'RETRY KHI LỖI STAGE', val: x.idempotentRetry ? 'Logical Output ID ✓' : 'Nối đuôi trùng dòng! ✕', lv: x.idempotentRetry ? 'good' : 'bad' },
+            { label: 'MAKESPAN TỔNG', val: ok ? 'Đạt cận dưới 11 ✓' : 'Chậm / Trùng dữ liệu ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.lptOrder ? ['add', 'LPT xếp tác vụ lớn trước (9, 7) rồi lấp đầy bằng (4, 2) đạt đúng cận dưới lý thuyết makespan = 11!'] : ['del', 'Chạy tác vụ nhỏ trước đẩy tác vụ lớn 9ms về cuối làm 1 worker phải chạy lẻ tới tận mốc 15!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Parallel Plan (AD80)</text>
+            ${svgBtn(28, 74, 196, 36, x.lptOrder ? 'LPT (Dài chạy trước) ✓' : 'Thứ tự tăng dần (Lệch) ✕', 'lpt', x.lptOrder ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.idempotentRetry ? 'Retry có Output ID ✓' : 'Append nối đuôi trùng ✕', 'idem', x.idempotentRetry ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">2 Workers · [9, 7, 4, 2]</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.lptOrder ? 'W1: 9+2=11 │ W2: 7+4=11 ✓' : 'W1: 2+7=9 │ W2: 4+9=13 ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Makespan &amp; Độ đúng</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Tối ưu 11 · Không trùng ✓' : 'LỆCH / TRÙNG! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP KVSTORE (AD64) ---- */
+      if (epId === 'ep_kvstore') {
+        const ok = x.atomicCas && x.freshRoute;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: '200 MB / 64 MB × 3 REP', val: 'ceil(200/64)×3 = 12 chunks ✓', lv: 'good' },
+            { label: 'CẬP NHẬT KV STORE', val: x.atomicCas ? 'CAS + Version nguyên tử ✓' : 'Batch 2 node (Không atomic!) ✕', lv: x.atomicCas ? 'good' : 'bad' },
+            { label: 'ĐỊNH TUYẾN SAU SPLIT', val: x.freshRoute ? 'Refresh Metadata ✓' : 'Stale Route lỗi! ✕', lv: x.freshRoute ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'Dùng CAS kèm version cho đơn row nguyên tử và refresh bảng route khi tablet vừa split!'] : ['del', 'Network batch tới 2 node khác nhau không tự atomic; còn route cũ sau split sẽ bắn nhầm máy!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">DFS &amp; KV Store (AD64)</text>
+            ${svgBtn(28, 74, 196, 36, x.atomicCas ? 'Single-row CAS + Ver ✓' : 'Tin Batch 2 node atomic ✕', 'cas', x.atomicCas ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.freshRoute ? 'Refresh sau Split ✓' : 'Giữ Stale Route cũ ✕', 'rte', x.freshRoute ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Metadata &amp; DataNodes</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${ok ? '4 logic × 3 rep = 12 chunks ✓' : 'Ghi dở dang / Sai node! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Trạng thái KV</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Nhất quán đơn row ✓' : 'LỖI ĐỒNG BỘ! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP MVCC (AD56) ---- */
+      if (epId === 'ep_mvcc') {
+        const ok = x.vacuumOn && x.mvccRead;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'ĐỌC ↔ GHI MVCC', val: x.mvccRead ? 'xmin/xmax (Không chặn ✓)' : 'Khóa cứng đọc-ghi ✕', lv: x.mvccRead ? 'good' : 'bad' },
+            { label: 'AUTOVACUUM (1M UPDATE)', val: x.vacuumOn ? 'Dọn dead tuples & XID ✓' : 'Phình đĩa + XID Wrap! ✕', lv: x.vacuumOn ? 'good' : 'bad' },
+            { label: 'SỨC KHỎE BẢNG PG', val: ok ? 'Gọn & Nhanh ✓' : 'Table Bloat nghiêm trọng! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.vacuumOn ? ['add', 'Autovacuum thu hồi chỗ trống từ dead tuples và đóng băng XID cũ giúp bảng chạy bền bỉ!'] : ['del', 'Tắt Autovacuum trên bảng UPDATE nhiều làm dead tuples chất đống gây phình đĩa và chạm ngưỡng XID wraparound!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">PG MVCC &amp; VACUUM (AD56)</text>
+            ${svgBtn(28, 74, 196, 36, x.vacuumOn ? 'Autovacuum: ĐANG BẬT ✓' : 'Tắt Autovacuum ✕', 'vac', x.vacuumOn ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.mvccRead ? 'Đọc đa phiên bản MVCC ✓' : 'Khóa chặn lẫn nhau ✕', 'mv', x.mvccRead ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Heap Tuples (xmin / xmax)</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.vacuumOn ? 'Thu hồi dead tuples + Freeze ✓' : '1.000.000 dead tuples! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Trạng thái CSDL</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Ổn định lâu dài ✓' : 'BLOAT / WRAPAROUND! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP SMART (AD82) ---- */
+      if (epId === 'ep_smart') {
+        const ok = x.checkNonce && x.checkBal;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'TX2 REPLAY (NONCE=0)', val: x.checkNonce ? 'Bị chặn (nonce ≠ 1 ✓)' : 'Trừ tiền lần 2! ✕', lv: x.checkNonce ? 'good' : 'bad' },
+            { label: 'KIỂM TRA SỐ DƯ', val: x.checkBal ? 'Chặn chi quá số dư ✓' : 'Âm số dư! ✕', lv: x.checkBal ? 'good' : 'bad' },
+            { label: 'SỐ DƯ CUỐI CỦA A', val: ok ? '3 (Chuẩn xác ✓)' : '1 (Bị Replay!) ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.checkNonce ? ['add', 'Sau Tx1 hợp lệ, nonce tăng từ 0 lên 1 nên Tx2 phát lại (nonce=0) bị loại ngay lập tức!'] : ['del', 'Bỏ qua kiểm tra nonce làm kẻ gian gửi lại y nguyên Tx1 để rút tiền lặp lại nhiều lần!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Smart Contract (AD82)</text>
+            ${svgBtn(28, 74, 196, 36, x.checkNonce ? 'Kiểm Nonce tuần tự: BẬT ✓' : 'Bỏ qua Nonce (Replay!) ✕', 'nonce', x.checkNonce ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.checkBal ? 'Kiểm Balance >= amt ✓' : 'Không kiểm số dư ✕', 'bal', x.checkBal ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">A (bal=5, nonce=0)</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.checkNonce ? 'Tx1 ok (n=1) │ Tx2 chặn ✓' : 'Tx1 &amp; Tx2 đều trừ! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Trạng thái Sổ cái</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'A = 3 (An toàn ✓)' : 'A = 1 (REPLAY!) ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP PGFDW (AD57) ---- */
+      if (epId === 'ep_pgfdw') {
+        const ok = x.pushdown && x.immutableFn;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8cc4f0', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: x.pushdown ? 240 : 600, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'FDW PUSHDOWN', val: x.pushdown ? 'Lọc tại nguồn ngoài ⚡' : 'Kéo cả 1M dòng về lọc! ✕', lv: x.pushdown ? 'good' : 'bad' },
+            { label: 'NHÃN HÀM INDEX', val: x.immutableFn ? 'IMMUTABLE hợp lệ ✓' : 'VOLATILE cấm Index! ✕', lv: x.immutableFn ? 'good' : 'bad' },
+            { label: 'TỐC ĐỘ TRUY VẤN NGOÀI', val: ok ? 'Nhanh & Nhẹ mạng ✓' : 'Nghẽn băng thông! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'Đánh nhãn IMMUTABLE cho phép tạo Expression Index và giúp FDW đẩy bộ lọc WHERE xuống thẳng server nguồn!'] : ['del', 'Không đẩy lọc xuống nguồn (no pushdown) làm PG kéo nguyên bảng từ xa về rồi mới lọc cục bộ!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">PG Types &amp; FDW (AD57)</text>
+            ${svgBtn(28, 74, 196, 36, x.pushdown ? 'FDW WHERE Pushdown ✓' : 'Kéo hết về local lọc ✕', 'push', x.pushdown ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.immutableFn ? 'Hàm IMMUTABLE (Index ✓)' : 'Hàm VOLATILE (Cấm!) ✕', 'imm', x.immutableFn ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Foreign Server Nguồn</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.pushdown ? 'Chỉ gửi 20 dòng khớp ✓' : 'Đẩy cả 1.000.000 dòng! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Kết quả tại PG</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Index + Pushdown ⚡' : 'NGHẼN / LỖI! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP PGEXT (AD58) ---- */
+      if (epId === 'ep_pgext') {
+        const ok = x.hasMagic && x.safeErr;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: x.hasMagic ? '#8ed081' : '#e5534b', burstAtEnd: !x.hasMagic, badBurst: true },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'PG_MODULE_MAGIC', val: x.hasMagic ? 'Khớp ABI PG 18 ✓' : 'Từ chối nạp .so! ✕', lv: x.hasMagic ? 'good' : 'bad' },
+            { label: 'XỬ LÝ LỖI TRONG C', val: x.safeErr ? 'ereport(ERROR) sạch ✓' : 'exit(1) giết backend! ✕', lv: x.safeErr ? 'good' : 'bad' },
+            { label: 'TRẠNG THÁI CỤM PG', val: ok ? 'Ổn định 100% ✓' : 'CRASH BACKEND! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'PG_MODULE_MAGIC đảm bảo khớp ABI và ereport(ERROR) rollback gọn giao dịch hiện tại mà không làm sập tiến trình backend!'] : ['del', 'Thiếu PG_MODULE_MAGIC bị từ chối nạp; còn gọi exit(1) trực tiếp sẽ làm sập backend và kích hoạt crash recovery cả cụm!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe ${x.hasMagic ? '' : 'cut'}"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">PG C Extension (AD58)</text>
+            ${svgBtn(28, 74, 196, 36, x.hasMagic ? 'PG_MODULE_MAGIC: CÓ ✓' : 'Thiếu MODULE_MAGIC ✕', 'magic', x.hasMagic ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.safeErr ? 'Dùng ereport(ERROR) ✓' : 'Gọi exit(1) thẳng! ✕', 'err', x.safeErr ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Tiến trình Backend PG</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${ok ? 'Nạp .so + Rollback sạch ✓' : 'Lỗi ABI / Sập Backend! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Độ ổn định Cụm</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'An toàn Production ✓' : 'CRASH RECOVERY! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
     }
 
     function lockSvgHits(svgStr) {
@@ -4786,6 +5627,26 @@ WHERE ma = 'TEST100';`,
         stObj = buildExploreStage('ep_bigdata', { columnar: choiceMode === 'bd_parq_ok' || (!choiceMode && ev.s0), partPrune: choiceMode === 'bd_parq_ok' || (!choiceMode && ev.s1) });
       } else if (epId === 'ep_consensus') {
         stObj = buildExploreStage('ep_consensus', { waitConfirm: choiceMode === 'bc_bft_ok' || (!choiceMode && ev.s1), bftSafe: choiceMode === 'bc_bft_ok' || (!choiceMode && ev.s0) });
+      } else if (epId === 'ep_routine') {
+        stObj = buildExploreStage('ep_routine', { safeTrigger: choiceMode === 'rt_tx_ok' || (!choiceMode && ev.s1), noImplicitDdl: choiceMode === 'rt_tx_ok' || (!choiceMode && ev.s0) });
+      } else if (epId === 'ep_tuning') {
+        stObj = buildExploreStage('ep_tuning', { checkP99: choiceMode === 'tn_net_ok' || (!choiceMode && ev.s0), checkWriteCost: choiceMode === 'tn_net_ok' || (!choiceMode && ev.s1) });
+      } else if (epId === 'ep_cloud') {
+        stObj = buildExploreStage('ep_cloud', { govOn: choiceMode === 'cl_gov_ok' || (!choiceMode && ev.s1), disagg: choiceMode === 'cl_gov_ok' || (!choiceMode && ev.s0) });
+      } else if (epId === 'ep_pgplan') {
+        stObj = buildExploreStage('ep_pgplan', { analyzed: choiceMode === 'pg55_ana_ok' || (!choiceMode && ev.s1), idxOnly: choiceMode === 'pg55_ana_ok' || (!choiceMode && ev.s2) });
+      } else if (epId === 'ep_parplan') {
+        stObj = buildExploreStage('ep_parplan', { lptOrder: choiceMode === 'pp_lpt_ok' || (!choiceMode && ev.s1), idempotentRetry: choiceMode === 'pp_lpt_ok' || (!choiceMode && ev.s2) });
+      } else if (epId === 'ep_kvstore') {
+        stObj = buildExploreStage('ep_kvstore', { atomicCas: choiceMode === 'kv_ok' || (!choiceMode && ev.s1), freshRoute: choiceMode === 'kv_ok' || (!choiceMode && ev.s2) });
+      } else if (epId === 'ep_mvcc') {
+        stObj = buildExploreStage('ep_mvcc', { vacuumOn: choiceMode === 'mv_vac_ok' || (!choiceMode && ev.s1), mvccRead: choiceMode === 'mv_vac_ok' || (!choiceMode && ev.s0) });
+      } else if (epId === 'ep_smart') {
+        stObj = buildExploreStage('ep_smart', { checkNonce: choiceMode === 'sm_nonce_ok' || (!choiceMode && ev.s0), checkBal: choiceMode === 'sm_nonce_ok' || (!choiceMode && ev.s1) });
+      } else if (epId === 'ep_pgfdw') {
+        stObj = buildExploreStage('ep_pgfdw', { pushdown: choiceMode === 'fdw_imm_ok' || (!choiceMode && ev.s1), immutableFn: choiceMode === 'fdw_imm_ok' || (!choiceMode && ev.s0) });
+      } else if (epId === 'ep_pgext') {
+        stObj = buildExploreStage('ep_pgext', { hasMagic: choiceMode === 'ext_ok' || (!choiceMode && ev.s0), safeErr: choiceMode === 'ext_ok' || (!choiceMode && ev.s2) });
       } else {
         const dC = choiceMode === 'pg84_slot_copy' || (!choiceMode && ev.s0);
         const uI = choiceMode === 'pg84_slot_copy' || (!choiceMode && ev.s1 && !ev.zeroBug);
@@ -5216,7 +6077,7 @@ WHERE ma = 'TEST100';`,
     };
 
     window.nextEpisode = () => {
-      const order = ['ep0', 'ep1', 'ep_notin', 'ep_datalog', 'ep_xml', 'ep2', 'ep_olap', 'ep_uni', 'ep_northwind', 'ep5', 'ep_backup', 'ep_arch', 'ep_history', 'ep_idx', 'ep_cost', 'ep3', 'ep4', 'ep_parjoin', 'ep_semijoin', 'ep_ir', 'ep_classify', 'ep_assoc', 'ep6', 'ep_deadlock', 'ep_2pc', 'ep_saga', 'ep_shard', 'ep_bigdata', 'ep_paxos', 'ep7', 'ep_merkle', 'ep_chain', 'ep_consensus', 'ep8', 'ep9'];
+      const order = ['ep0', 'ep1', 'ep_notin', 'ep_datalog', 'ep_xml', 'ep2', 'ep_olap', 'ep_uni', 'ep_northwind', 'ep5', 'ep_routine', 'ep_backup', 'ep_arch', 'ep_history', 'ep_cloud', 'ep_tuning', 'ep_idx', 'ep_cost', 'ep3', 'ep4', 'ep_pgplan', 'ep_parjoin', 'ep_parplan', 'ep_semijoin', 'ep_kvstore', 'ep_ir', 'ep_classify', 'ep_assoc', 'ep6', 'ep_mvcc', 'ep_deadlock', 'ep_2pc', 'ep_saga', 'ep_shard', 'ep_bigdata', 'ep_paxos', 'ep7', 'ep_merkle', 'ep_chain', 'ep_consensus', 'ep_smart', 'ep_pgfdw', 'ep_pgext', 'ep8', 'ep9'];
       selectEp(order[(order.indexOf(S.ep) + 1) % order.length]);
     };
 
