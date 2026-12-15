@@ -825,14 +825,18 @@
         lessons: [
           { name: 'Sơ đồ chân chim & đường nối JOIN', ep: 'ep0' },
           { name: 'Đơn #101 & bẫy nhân đôi tiền (AD01)', ep: 'ep1' },
-          { name: 'Bẫy NOT IN có NULL & NOT EXISTS (AD78)', ep: 'ep_notin' }
+          { name: 'Bẫy NOT IN có NULL & NOT EXISTS (AD78)', ep: 'ep_notin' },
+          { name: 'Datalog, đệ quy & phủ định phân tầng (AD61)', ep: 'ep_datalog' },
+          { name: 'Mô hình cây XML, Schema & XPath (AD68)', ep: 'ep_xml' }
         ]
       },
       {
         id: 'm2', color: '#e0a952', title: '2. Thiết kế & Chuẩn hóa bảng',
         lessons: [
           { name: 'Tách bảng 3NF & khiên khóa ngoại', ep: 'ep2' },
-          { name: 'Star Schema, Grain & tránh cộng lặp OLAP (AD72)', ep: 'ep_olap' }
+          { name: 'Star Schema, Grain & tránh cộng lặp OLAP (AD72)', ep: 'ep_olap' },
+          { name: 'Lược đồ Quản lý Đào tạo & Dữ liệu biên (AD59)', ep: 'ep_uni' },
+          { name: 'Quản lý Chuyển khoản & Khoá giao dịch (AD60)', ep: 'ep_northwind' }
         ]
       },
       {
@@ -840,7 +844,8 @@
         lessons: [
           { name: 'Kiosk gọi món & lỗ hổng chèn SQL', ep: 'ep5' },
           { name: 'Sao lưu, độ bền bản ghi & RPO/RTO (AD45)', ep: 'ep_backup' },
-          { name: 'Kiến trúc Shared-Nothing & giảm round-trip (AD46)', ep: 'ep_arch' }
+          { name: 'Kiến trúc Shared-Nothing & giảm round-trip (AD46)', ep: 'ep_arch' },
+          { name: 'Từ File phẳng đến Cloud DBMS & Độc lập dữ liệu (AD67)', ep: 'ep_history' }
         ]
       },
       {
@@ -851,7 +856,10 @@
           { name: 'Dàn đèn nhớ Bloom & kho tầng 3 (AD75)', ep: 'ep3' },
           { name: 'Bàn đệm 12 khay & ghép bảng (AD77)', ep: 'ep4' },
           { name: 'Ghép bảng song song & băm Exchange (AD48)', ep: 'ep_parjoin' },
-          { name: 'Semijoin giảm lưu lượng liên site (AD49)', ep: 'ep_semijoin' }
+          { name: 'Semijoin giảm lưu lượng liên site (AD49)', ep: 'ep_semijoin' },
+          { name: 'Tìm kiếm TF-IDF, Cosine & PageRank (AD69)', ep: 'ep_ir' },
+          { name: 'Phân lớp Gini, Bayes & Tránh nhầm nhân quả (AD70)', ep: 'ep_classify' },
+          { name: 'Luật kết hợp Lift, K-Means & Biến nhiễu (AD71)', ep: 'ep_assoc' }
         ]
       },
       {
@@ -867,10 +875,12 @@
         id: 'm6', color: '#5da99e', title: '6. Mở rộng cụm & Ruột Engine',
         lessons: [
           { name: 'Chia mảnh dữ liệu & điểm nóng (AD47)', ep: 'ep_shard' },
+          { name: 'Lưu trữ Big Data, Parquet & Phân vùng vật lý (AD73)', ep: 'ep_bigdata' },
           { name: 'Bầu Leader, Fencing Token & Paxos/Raft (AD52)', ep: 'ep_paxos' },
           { name: 'Đứt cáp 3 quầy & Quorum (AD51/62)', ep: 'ep7' },
           { name: 'Đồng bộ bất đồng bộ & cây Merkle (AD66)', ep: 'ep_merkle' },
           { name: 'Sổ cái Hash, Chữ ký & chống chi tiêu kép (AD81)', ep: 'ep_chain' },
+          { name: 'Đồng thuận PoW/PoS, BFT & Giới hạn chuỗi khối (AD54)', ep: 'ep_consensus' },
           { name: 'Ruột PG: Vùng nhớ MemoryContext (AD83)', ep: 'ep8' },
           { name: 'Ruột PG: NodeTag, Datum & Slot (AD84)', ep: 'ep9' }
         ]
@@ -2190,11 +2200,461 @@ WHERE ma = 'TEST100';`,
             ]
           };
         }
+      },
+
+      /* ---- TẬP DATALOG (CHẶNG 1 · AD61) ---- */
+      ep_datalog: {
+        crumb: 'Chặng 1 · Mở sổ & Truy vấn (AD61)',
+        title: 'Datalog: Đệ quy Least Fixpoint & Phủ định phân tầng (Stratified)',
+        storyIntro: 'Tìm đường nối từ thành phố `A` qua nhiều chặng trung gian bằng luật đệ quy Datalog! Nhưng nếu viết **`not p(X)` chung tầng đệ quy chưa phân tầng** hoặc dùng biến không an toàn (`unsafe rule`), tập kết quả sẽ **nổ vô hạn hoặc dao động không hội tụ**! Hãy **bấm thử trên sơ đồ**.',
+        initExp: () => ({ stratified: false, safeRule: true }),
+        theory: {
+          formula: 'Stratified Negation:  Tính xong tầng 1 (p) hoàn toàn   →   Mới dùng not p ở tầng 2   │   Mọi biến ở Head phải xuất hiện ở Body dương',
+          oneLine: 'Đệ quy Datalog dừng tại điểm bất động nhỏ nhất (least fixpoint); chỉ cho phép phủ định (not) khi đồ thị phụ thuộc không có chu trình chứa dấu phủ định (stratified) và quy tắc thỏa mãn an toàn miền (range-restricted).',
+          vars: ['Least Fixpoint = Lặp semi-naive tới khi không sinh thêm tuple mới', 'Stratified = Tính xong tầng dưới rồi mới phủ định ở tầng trên', 'Unsafe Rule = Biến ở Head không ràng buộc bởi Body dương']
+        },
+        choice: {
+          q: 'Trong `AD61`, vì sao quy tắc `p(X) :- not p(X)` bị cấm trong Datalog chuẩn?',
+          opts: [
+            { k: 'A', t: 'Vì có chu trình đi qua phép phủ định (`not p` tự phụ thuộc vào chính `p`) nên không thể phân tầng và không có least fixpoint ổn định!', ok: true, mode: 'dl_strat_ok', fx: { money: 460000, rating: 0.25, guests: 13 }, reply: 'Chính xác (`AD61`)! Phải phân tầng rõ: tầng dưới tính đủ quan hệ gốc trước khi tầng trên được phép dùng `not`.' },
+            { k: 'B', t: 'Vì Datalog không bao giờ cho phép dùng phép phủ định `not` trong bất kỳ trường hợp nào.', ok: false, mode: 'dl_noneg_bug', reply: 'Datalog vẫn dùng được `not` miễn là phủ định phân tầng (stratified negation)!' },
+            { k: 'C', t: 'Vì Datalog chỉ viết được 1 luật duy nhất cho mỗi bảng.', ok: false, mode: 'dl_onerule_bug', reply: 'Datalog hỗ trợ nhiều luật cùng tên head (hợp kết quả) và đệ quy bắc cầu.' }
+          ]
+        },
+        modules: [
+          { id: 'dg_safe', label: 'Đảm bảo Safe Rule (mọi biến ở Head đều có mặt ở Body dương)' },
+          { id: 'dg_strat', label: 'Dùng Stratified Negation (không có chu trình chứa not)' },
+          { id: 'dg_semi', label: 'Đánh giá Semi-naive chỉ nối tuple mới sinh ở vòng trước' },
+          { id: 'trap_negcyc', label: 'Cho phép p(X) :- q(X), not p(X) đệ quy qua phủ định', trap: true },
+          { id: 'trap_unsafe', label: 'Viết luật p(X, Y) :- q(X) với Y tự do không ràng buộc', trap: true }
+        ],
+        sockets: ['Giới hạn miền giá trị hữu hạn', 'An toàn phép phủ định đệ quy', 'Tối ưu vòng lặp Fixpoint'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'dg_safe', s1 = slots[1] === 'dg_strat', s2 = slots[2] === 'dg_semi';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'MIỀN GIÁ TRỊ HEAD', val: s0 ? 'Hữu hạn (Safe) ✓' : 'Vô hạn! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'PHỦ ĐỊNH ĐỆ QUY', val: s1 ? 'Phân tầng hội tụ ✓' : 'Dao động không dừng! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'TỐC ĐỘ TÍNH FIXPOINT', val: s2 ? 'Semi-naive ⚡' : 'Chưa tối ưu', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Giữ Safe Rule và phân tầng phủ định Stratified Negation' },
+              { ok: s2, text: 'Áp dụng Semi-naive để không tính lại tuple cũ' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP XML (CHẶNG 1 · AD68) ---- */
+      ep_xml: {
+        crumb: 'Chặng 1 · Mở sổ & Truy vấn (AD68)',
+        title: 'Cây XML, Schema (DTD/XSD) & Bẫy ngoặc vị trí XPath',
+        storyIntro: 'Dữ liệu bán cấu trúc **XML** có thứ tự anh em và nội dung trộn (mixed content). Rất nhiều người viết nhầm `//item[1]` (lấy phần tử `item` đầu tiên **của mỗi cha**) thay vì `(//item)[1]` (lấy phần tử `item` đầu tiên **toàn tài liệu**)! Hãy **bấm đổi biểu thức XPath trên hình**.',
+        initExp: () => ({ groupedFirst: false, useXsd: true }),
+        theory: {
+          formula: '//item[1]  =  con thứ 1 của MỖI node cha     ≠     (//item)[1]  =  phần tử đầu tiên trên TOÀN tài liệu',
+          oneLine: 'XML là cây có thứ tự (ordered tree) phân biệt thuộc tính với phần tử con; XSD mạnh hơn DTD ở kiểu dữ liệu (minOccurs, integer, pattern), và khi lọc XPath vị trí [1] áp dụng trước trên từng nhánh trừ khi bọc ngoặc toàn cục.',
+          vars: ['//item[1] = Có thể trả nhiều node (mỗi nhánh 1 node đầu)', '(//item)[1] = Trả duy nhất 1 node đầu tiên toàn cây', 'XSD = Hỗ trợ kiểu số, ngày, minOccurs/maxOccurs chặt hơn DTD']
+        },
+        choice: {
+          q: 'Trong `AD68`: Tài liệu XML có 2 đơn hàng, mỗi đơn chứa 2 thẻ `<item>`. Kết quả của `//item[1]` khác gì so với `(//item)[1]`?',
+          opts: [
+            { k: 'A', t: '`//item[1]` trả về **2 thẻ** (thẻ đầu tiên của mỗi đơn), còn `(//item)[1]` chỉ trả về **1 thẻ** đầu tiên toàn tài liệu!', ok: true, mode: 'xml_paren_ok', fx: { money: 450000, rating: 0.2, guests: 12 }, reply: 'Chính xác (`AD68`)! Trong XPath, `//` là viết tắt của `/descendant-or-self::node()/` nên `[1]` gắn trực tiếp vào bước chọn con của từng cha!' },
+            { k: 'B', t: 'Cả hai luôn trả về đúng 1 thẻ giống hệt nhau.', ok: false, mode: 'xml_same_bug', reply: 'Sai! Vị trí đặt dấu ngoặc làm thay đổi phạm vi đánh số thứ tự từ cục bộ sang toàn cục.' },
+            { k: 'C', t: 'XML không bảo toàn thứ tự các thẻ anh em nên kết quả là ngẫu nhiên.', ok: false, mode: 'xml_order_bug', reply: 'Ngược lại với bảng quan hệ (tập hợp không thứ tự), mô hình cây XML **bảo toàn thứ tự tài liệu**!' }
+          ]
+        },
+        modules: [
+          { id: 'xm_tree', label: 'Tôn trọng thứ tự node anh em trong mô hình cây XML' },
+          { id: 'xm_xsd', label: 'Dùng XSD thay DTD khi cần ép kiểu số, minOccurs và ràng buộc chặt' },
+          { id: 'xm_xpath', label: 'Bọc ngoặc (//item)[1] khi muốn lấy đúng 1 phần tử đầu toàn cây' },
+          { id: 'trap_noorder', label: 'Coi các thẻ XML con là tập không thứ tự như dòng bảng SQL', trap: true },
+          { id: 'trap_xpath1', label: 'Viết //item[1] và tin chắc chỉ bao giờ trả tối đa 1 node', trap: true }
+        ],
+        sockets: ['Đặc tính mô hình dữ liệu XML', 'Kiểm tra lược đồ & kiểu dữ liệu', 'Định vị chính xác bằng XPath'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'xm_tree', s1 = slots[1] === 'xm_xsd', s2 = slots[2] === 'xm_xpath';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'THỨ TỰ CÂY XML', val: s0 ? 'Bảo toàn document order ✓' : 'Nhầm với set SQL ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'ÉP KIỂU & MINOCCURS', val: s1 ? 'XML Schema (XSD) ✓' : 'DTD thiếu kiểu số', lv: s1 ? 'good' : 'warn' },
+              { label: 'XPATH LẤY 1 NODE ĐẦU', val: s2 ? '(//item)[1] → 1 node ✓' : '//item[1] → 2 node! ✕', lv: s2 ? 'good' : 'bad' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Hiểu đúng cây có thứ tự XML và chọn XSD cho ràng buộc kiểu dữ liệu' },
+              { ok: s2, text: 'Phân biệt //item[1] với (//item)[1] trong XPath' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP UNI (CHẶNG 2 · AD59) ---- */
+      ep_uni: {
+        crumb: 'Chặng 2 · Thiết kế & Chuẩn hóa bảng (AD59)',
+        title: 'Lược đồ Quản lý Đào tạo, Ràng buộc Khóa & Dữ liệu biên (Adversarial)',
+        storyIntro: 'Thiết kế CSDL trường học: sinh viên đăng ký học phần theo từng học kỳ. Nếu quên gộp `(year, semester)` vào khóa chính bảng `section` hoặc quên `CHECK (credits > 0)`, bộ dữ liệu kiểm thử biên sẽ đánh sập hệ thống! Hãy **bấm bật các chốt bảo vệ trên sơ đồ**.',
+        initExp: () => ({ compKey: false, checkPos: true }),
+        theory: {
+          formula: 'Khóa tự nhiên theo Grain: section(course_id, sec_id, semester, year)   +   FK + CHECK (credits > 0)',
+          oneLine: 'Thiết kế schema chuẩn phải truy vết được từng thực thể/grain và ép toàn vẹn ngay tại DB bằng khóa chính kép, khóa ngoại và CHECK constraint để chịu được dữ liệu biên (adversarial workload).',
+          vars: ['Composite PK = Phân biệt lớp học phần qua nhiều học kỳ', 'CHECK (credits > 0) = Chặn dữ liệu rác ngay tầng DB', 'Test dữ liệu biên = Kiểm cả NULL, trùng mã và giá trị âm']
+        },
+        choice: {
+          q: 'Trong `AD59`: Bảng `takes` lưu việc sinh viên học 1 lớp học phần có thể học lại ở học kỳ khác. Nếu chỉ đặt `PRIMARY KEY (ID, course_id)` thì chuyện gì xảy ra?',
+          opts: [
+            { k: 'A', t: 'Sinh viên bị rớt môn không thể đăng ký học lại môn đó ở học kỳ khác vì vi phạm trùng khóa `(ID, course_id)`!', ok: true, mode: 'uni_pk_ok', fx: { money: 470000, rating: 0.25, guests: 13 }, reply: 'Chính xác (`AD59`)! Phải đưa đủ `(ID, course_id, sec_id, semester, year)` vào khóa chính để phản ánh đúng grain thực tế!' },
+            { k: 'B', t: 'Không sao cả, MySQL tự động cộng thêm cột `semester` ngầm vào khóa chính.', ok: false, mode: 'uni_auto_bug', reply: 'Hệ quản trị không tự đoán thêm cột vào khóa chính nếu người thiết kế không khai báo!' },
+            { k: 'C', t: 'Xóa luôn khóa chính của bảng `takes` đi cho đỡ bị báo lỗi trùng.', ok: false, mode: 'uni_nopk_bug', reply: 'Bỏ khóa chính làm mất khả năng định danh bản ghi và cho phép ghi trùng hoàn toàn cùng 1 lần học!' }
+          ]
+        },
+        modules: [
+          { id: 'un_pk', label: 'Đặt Composite PK đủ (ID, course_id, sec_id, semester, year)' },
+          { id: 'un_chk', label: 'Ép CHECK (credits > 0) và NOT NULL cho cột bắt buộc ở tầng DB' },
+          { id: 'un_test', label: 'Kiểm thử dữ liệu biên (học lại, NULL, trùng khóa, giá trị 0/âm)' },
+          { id: 'trap_shortpk', label: 'Chỉ lấy (ID, course_id) làm khóa chính cho gọn bảng takes', trap: true },
+          { id: 'trap_appchk', label: 'Tin 100% vào kiểm tra ở giao diện Frontend, bỏ hết CHECK ở DB', trap: true }
+        ],
+        sockets: ['Định danh đúng thực thể qua các kỳ', 'Chặn dữ liệu rác tại tầng DB', 'Chiến lược kiểm thử lược đồ'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'un_pk', s1 = slots[1] === 'un_chk', s2 = slots[2] === 'un_test';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'SINH VIÊN HỌC LẠI MÔN', val: s0 ? 'Lưu được nhiều kỳ ✓' : 'Lỗi trùng PK! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'DỮ LIỆU RÁC (CREDITS ≤ 0)', val: s1 ? 'CHECK chặn tại DB ✓' : 'Lọt tín chỉ âm! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'KIỂM THỬ BIÊN', val: s2 ? 'Đủ test adversarial ✓' : 'Chưa thử biên', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Thiết kế đủ Composite PK và ràng buộc CHECK/FK tại DB' },
+              { ok: s2, text: 'Kiểm thử bằng bộ dữ liệu biên thực tế' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP NORTHWIND (CHẶNG 2 · AD60) ---- */
+      ep_northwind: {
+        crumb: 'Chặng 2 · Thiết kế & Chuẩn hóa bảng (AD60)',
+        title: 'Nghiệp vụ Chuyển khoản & Giao dịch an toàn (Race, Tie, NULL)',
+        storyIntro: 'Khi thực hiện lệnh chuyển `200k` từ tài khoản `A` sang `B`: nếu 2 luồng cùng đọc số dư `300k` trước khi trừ, hoặc kiểm tra `balance >= 200k` ở ngoài giao dịch, tiền có thể âm hoặc bốc hơi! Hãy **bấm bật các chốt an toàn giao dịch trên hình**.',
+        initExp: () => ({ atomicTx: false, tieSafe: true }),
+        theory: {
+          formula: 'BEGIN; UPDATE acc SET bal = bal - 200 WHERE id = A AND bal >= 200; ... COMMIT;   (Kiểm điều kiện + trừ trong 1 giao dịch!)',
+          oneLine: 'Chuyển khoản/trạng thái phải gói trong 1 transaction có kiểm tra điều kiện số dư tại chỗ (atomic UPDATE hoặc SELECT FOR UPDATE), kết hợp xử lý NULL (COALESCE) và phá đồng hạng (tie-break) khi xếp hạng.',
+          vars: ['Check + Update gộp 1 lệnh = Không bao giờ bị race condition âm tiền', 'ROLLBACK khi tài khoản nhận không tồn tại = Bảo toàn tổng tiền A+B', 'Tie-break (ORDER BY score DESC, id ASC) = Kết quả xác định']
+        },
+        choice: {
+          q: 'Trong `AD60`: Để không bị lỗi trừ âm tiền khi hai request chuyển `200k` từ cùng 1 tài khoản đang có `300k` chạy song song, cách nào an toàn nhất?',
+          opts: [
+            { k: 'A', t: 'Bọc trong 1 Transaction và dùng `UPDATE accounts SET bal = bal - 200 WHERE id = ? AND bal >= 200` (hoặc `FOR UPDATE`), kiểm tra `rowsAffected === 1` trước khi cộng bên nhận!', ok: true, mode: 'nw_tx_ok', fx: { money: 500000, rating: 0.25, guests: 15 }, reply: 'Chính xác (`AD60`)! Kiểm tra `bal >= 200` nằm ngay trong câu lệnh `UPDATE` có khóa hàng giúp loại bỏ hoàn toàn cửa sổ race condition!' },
+            { k: 'B', t: '`SELECT bal` về App Node.js/Python, dùng `if (bal >= 200)` rồi gửi `UPDATE bal = bal - 200` riêng.', ok: false, mode: 'nw_race_bug', reply: 'Hai request cùng đọc `bal = 300` một lúc sẽ cả hai đều vượt qua `if` và trừ thành `-100k`!' },
+            { k: 'C', t: 'Cộng tiền cho bên nhận trước rồi mới kiểm tra bên gửi ở câu lệnh sau không cần Transaction.', ok: false, mode: 'nw_partial_bug', reply: 'Nếu bên gửi không đủ tiền hoặc lỗi mạng giữa chừng, bên nhận vẫn nhận được tiền không nguồn!' }
+          ]
+        },
+        modules: [
+          { id: 'nw_atom', label: 'Gom trừ bên gửi + cộng bên nhận trong cùng 1 Transaction ACID' },
+          { id: 'nw_cond', label: 'Kiểm điều kiện bal >= amount ngay trong UPDATE (hoặc FOR UPDATE)' },
+          { id: 'nw_tie', label: 'Xử lý NULL bằng COALESCE và thêm cột ID làm tie-breaker khi sắp xếp' },
+          { id: 'trap_appcheck', label: 'Đọc số dư ra App để if/else rồi mới gửi UPDATE không khóa', trap: true },
+          { id: 'trap_noatom', label: 'Chạy 2 lệnh UPDATE rời không bọc BEGIN/COMMIT/ROLLBACK', trap: true }
+        ],
+        sockets: ['Tính nguyên tử chuyển khoản', 'Chống trừ âm khi chạy song song', 'Chính xác hóa dữ liệu biên'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'nw_atom', s1 = slots[1] === 'nw_cond', s2 = slots[2] === 'nw_tie';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'CHUYỂN KHOẢN ĐỒNG THỜI', val: s1 ? 'An toàn không âm tiền ✓' : 'Race condition âm -100k! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'TỔNG TIỀN (A + B)', val: s0 ? 'Bảo toàn bất biến ✓' : 'Lệch tổng tiền! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'XẾP HẠNG & NULL', val: s2 ? 'Tie-break + COALESCE ✓' : 'Dễ lệch kết quả', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Bảo toàn tổng tiền bằng Transaction ACID và điều kiện khóa tại UPDATE' },
+              { ok: s2, text: 'Xử lý NULL và tie-breaker nhất quán' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP HISTORY (CHẶNG 3 · AD67) ---- */
+      ep_history: {
+        crumb: 'Chặng 3 · Ghi an toàn & Kết nối App (AD67)',
+        title: 'Từ File phẳng đến Cloud DBMS & Tính độc lập dữ liệu',
+        storyIntro: 'Ngày xưa lưu danh bạ bằng **file text phẳng**: mỗi lần thêm 1 cột mới là **hàng chục chương trình App đồng loạt gãy** vì đọc sai vị trí byte! Mô hình Quan hệ + Catalog sinh ra để tạo lớp **Độc lập dữ liệu vật lý & logic**. Hãy **bấm nâng cấp tầng kiến trúc trên hình**.',
+        initExp: () => ({ era: 'flat_file' }),
+        theory: {
+          formula: 'Physical Data Independence: Đổi chỉ mục/nén/lưu trữ ở dưới KHÔNG làm gãy câu SQL của App ở trên',
+          oneLine: 'DBMS tiến hóa từ file phẳng (phụ thuộc cứng định dạng) → phân cấp/mạng (dò con trỏ thủ công) → quan hệ (truy vấn khai báo SQL) → cloud tách compute/storage để tách biệt "nói muốn gì" khỏi "cách lưu vật lý".',
+          vars: ['File phẳng = Đổi thứ tự cột làm gãy code đọc byte', 'Quan hệ (SQL) = Nói "lấy gì" thay vì tự viết vòng lặp dò con trỏ', 'Data Independence = Đổi Index/Partition mà không cần sửa SQL ở App']
+        },
+        choice: {
+          q: 'Trong `AD67`: Khi chuyển hệ thống từ **file phẳng/con trỏ cố định** sang **DBMS quan hệ (SQL)** và thêm một `B+ Tree Index` mới trên đĩa, các câu lệnh `SELECT` đang chạy ở App có cần viết lại không?',
+          opts: [
+            { k: 'A', t: 'Không cần viết lại! Nhờ **Tính độc lập dữ liệu vật lý (Physical Data Independence)**, Optimizer tự tận dụng Index mới trong khi SQL ở App giữ nguyên!', ok: true, mode: 'hs_rel_ok', fx: { money: 460000, rating: 0.25, guests: 13 }, reply: 'Chính xác (`AD67`)! Đó là bước ngoặt lớn nhất của mô hình Quan hệ so với các hệ file và cơ sở dữ liệu mạng/phân cấp cũ.' },
+            { k: 'B', t: 'Phải sửa toàn bộ code App để tự mở file B+ Tree và đi theo từng con trỏ trang.', ok: false, mode: 'hs_flat_bug', reply: 'Đó là nhược điểm của thời kỳ file phẳng/hệ mạng cũ trước khi có CSDL Quan hệ!' },
+            { k: 'C', t: 'Thêm Index sẽ tự động xóa sạch dữ liệu cũ trên bảng nên phải nạp lại từ đầu.', ok: false, mode: 'hs_wipe_bug', reply: 'Tạo Index chỉ xây dựng cấu trúc phụ trợ để tăng tốc đọc, không hề làm mất dữ liệu bảng.' }
+          ]
+        },
+        modules: [
+          { id: 'hs_decl', label: 'Dùng ngôn ngữ khai báo (SQL) tách bạch "Cần gì" khỏi "Đọc thế nào"' },
+          { id: 'hs_phys', label: 'Đảm bảo Physical Data Independence (thêm Index/đổi lưu trữ không gãy App)' },
+          { id: 'hs_cloud', label: 'Tách Compute & Storage khi lên Cloud để co giãn độc lập' },
+          { id: 'trap_hardbyte', label: 'Đọc trực tiếp offset byte cố định của file dữ liệu từ code App', trap: true },
+          { id: 'trap_nav', label: 'Bắt lập trình viên tự điều hướng qua từng con trỏ vật lý', trap: true }
+        ],
+        sockets: ['Bước nhảy từ hệ cũ sang SQL', 'Bảo vệ App khi tối ưu lưu trữ', 'Kiến trúc Cloud DBMS hiện đại'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'hs_decl', s1 = slots[1] === 'hs_phys', s2 = slots[2] === 'hs_cloud';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'TRUY VẤN KHAI BÁO', val: s0 ? 'SQL chuẩn ✓' : 'Dò byte/con trỏ! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'THÊM INDEX MỚI', val: s1 ? 'App không cần sửa code ✓' : 'Gãy App liên hoàn! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'CLOUD SCALING', val: s2 ? 'Compute/Storage độc lập ✓' : 'Chưa tách', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Áp dụng ngôn ngữ khai báo SQL và giữ Physical Data Independence' },
+              { ok: s2, text: 'Hiểu mô hình tách Compute & Storage của Cloud DBMS' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP IR (CHẶNG 4 · AD69) ---- */
+      ep_ir: {
+        crumb: 'Chặng 4 · Lưu trữ & Tối ưu tốc độ (AD69)',
+        title: 'Tìm kiếm văn bản: TF-IDF, Cosine Similarity & PageRank',
+        storyIntro: 'Tìm kiếm từ `"sql"` trong kho tài liệu: từ `"và"`, `"là"` xuất hiện ở **mọi tài liệu** nên nếu chỉ đếm số lần (`TF`) thì tài liệu nào nhiều chữ rác sẽ thắng! Còn khi đo **Precision vs Recall**, nếu trả về toàn bộ kho thì Recall = 100% nhưng Precision tụt thê thảm! Hãy **bấm thử trên hình**.',
+        initExp: () => ({ useIdf: false, pagerank: true }),
+        theory: {
+          formula: 'TF-IDF = tf × log(N / df)   │   Precision = Đúng / Trả về   │   Recall = Đúng / Tổng đúng thật',
+          oneLine: 'IDF phạt các từ quá phổ biến xuất hiện ở nhiều tài liệu (df lớn); Cosine Similarity chuẩn hóa theo độ dài văn bản; còn PageRank truyền điểm uy tín qua liên kết nhưng dễ bị thao túng nếu không chống link spam.',
+          vars: ['TF-IDF = Trọng số cao khi xuất hiện nhiều ở 1 bài nhưng hiếm ở toàn kho', 'Precision vs Recall = Đánh đổi độ chính xác và độ phủ', 'PageRank = Xếp hạng theo đồ thị liên kết trích dẫn']
+        },
+        choice: {
+          q: 'Trong `AD69`: Kho có `N = 1.000` bài. Từ `"của"` xuất hiện ở cả `1.000` bài (`df = 1.000`), còn từ `"index"` chỉ có ở `10` bài (`df = 10`). Trọng số IDF của từ `"của"` bằng bao nhiêu?',
+          opts: [
+            { k: 'A', t: '`log(1.000 / 1.000) = log(1) = 0` — từ xuất hiện ở mọi tài liệu bị triệt tiêu để không làm nhiễu kết quả!', ok: true, mode: 'ir_idf_ok', fx: { money: 470000, rating: 0.25, guests: 13 }, reply: 'Chính xác (`AD69`)! IDF giúp tự động hạ tầm quan trọng của các hư từ (stopwords) xuất hiện tràn lan.' },
+            { k: 'B', t: 'Bằng `1.000` — từ xuất hiện càng tràn lan ở mọi nơi thì càng giúp phân biệt tài liệu tốt.', ok: false, mode: 'ir_tf_bug', reply: 'Từ nào cũng có mặt ở mọi bài thì hoàn toàn không có giá trị phân biệt bài nào liên quan hơn!' },
+            { k: 'C', t: 'Chỉ cần giữ Recall = 100% bằng cách trả ra toàn bộ 1.000 bài là công cụ tìm kiếm hoàn hảo.', ok: false, mode: 'ir_recall_bug', reply: 'Trả về cả 1.000 bài khiến Precision cực thấp, người dùng phải tự đọc hết kho!' }
+          ]
+        },
+        modules: [
+          { id: 'ir_idf', label: 'Nhân thêm IDF = log(N / df) để triệt tiêu từ phổ biến mọi bài' },
+          { id: 'ir_cos', label: 'Dùng Cosine Similarity chuẩn hóa độ dài tài liệu ngắn và dài' },
+          { id: 'ir_pr', label: 'Đo Precision/Recall cân bằng và dùng PageRank cho độ uy tín liên kết' },
+          { id: 'trap_rawtf', label: 'Chỉ cộng thô tần suất từ (Raw TF) không trừ độ dài hay IDF', trap: true },
+          { id: 'trap_allret', label: 'Trả về toàn bộ kho dữ liệu để lấy thành tích Recall = 100%', trap: true }
+        ],
+        sockets: ['Lọc từ nhiễu xuất hiện tràn lan', 'So khớp công bằng giữa bài ngắn/dài', 'Đánh giá chất lượng & độ uy tín'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'ir_idf', s1 = slots[1] === 'ir_cos', s2 = slots[2] === 'ir_pr';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'TRỌNG SỐ TỪ "CỦA" (DF=N)', val: s0 ? 'IDF = 0 (Bỏ nhiễu ✓)' : 'Lấn át kết quả! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'SO BÀI NGẮN VS BÀI DÀI', val: s1 ? 'Cosine chuẩn hóa ✓' : 'Thiên vị bài dài ✕', lv: s1 ? 'good' : 'warn' },
+              { label: 'PRECISION / RECALL', val: s2 ? 'Cân bằng & Xếp hạng ✓' : 'Mất kiểm soát', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Kết hợp TF-IDF và Cosine Similarity chuẩn hóa độ dài' },
+              { ok: s2, text: 'Đo lường đúng Precision/Recall và giới hạn PageRank' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP CLASSIFY (CHẶNG 4 · AD70) ---- */
+      ep_classify: {
+        crumb: 'Chặng 4 · Lưu trữ & Tối ưu tốc độ (AD70)',
+        title: 'Cây quyết định Gini, Naive Bayes & Bẫy tương quan ≠ nhân quả',
+        storyIntro: 'Xây mô hình dự đoán khách mua hàng: khi tách nút trên **Cây quyết định**, ta chọn thuộc tính làm **độ lẫn (Gini Impurity) giảm nhiều nhất**. Nhưng nhớ: mô hình hồi quy chỉ ra `uống cà phê đá ↔ mua áo mưa` tương quan cao **không có nghĩa** cà phê gây ra trời mưa! Hãy **bấm thử trên sơ đồ**.',
+        initExp: () => ({ giniSplit: false, causalTrap: true }),
+        theory: {
+          formula: 'Gini(S) = 1 − ∑ p_i²   (Nhánh thuần 100% 1 lớp ⇒ Gini = 0!)   │   Prediction (R²) ≠ Causal Proof',
+          oneLine: 'Decision Tree chọn phép chia tối đa hóa mức giảm Gini; đánh giá mô hình bắt buộc phải trên tập validation độc lập để chống overfitting, và tuyệt đối không đánh đồng hệ số tương quan/hồi quy với quan hệ nhân quả.',
+          vars: ['Gini = 0 khi nút chỉ còn 1 nhãn duy nhất', 'Validation độc lập = Phát hiện học vẹt (overfitting)', 'Tương quan ≠ Nhân quả (do biến ẩn Thời tiết nóng/mưa)']
+        },
+        choice: {
+          q: 'Trong `AD70`, sau khi tách một nút trên Cây quyết định, nhánh con trái chứa `[4 khách Mua, 0 khách Không mua]`. Giá trị `Gini` của nhánh con này bằng bao nhiêu?',
+          opts: [
+            { k: 'A', t: '`1 - (1² + 0²) = 0` — nút hoàn toàn thuần nhất nên dừng tách tiếp!', ok: true, mode: 'cl_gini_ok', fx: { money: 460000, rating: 0.25, guests: 13 }, reply: 'Chính xác (`AD70`)! Gini = 0 nghĩa là độ lẫn bằng 0, mọi mẫu trong nhánh đều thuộc cùng 1 lớp.' },
+            { k: 'B', t: '`0.5` — chia đôi ngẫu nhiên.', ok: false, mode: 'cl_half_bug', reply: '`Gini = 0.5` chỉ xảy ra với bài toán 2 lớp khi tỷ lệ là 50% – 50% (lẫn cực đại)!' },
+            { k: 'C', t: 'Chứng minh được 100% quan hệ nhân quả cho mọi biến đầu vào.', ok: false, mode: 'cl_causal_bug', reply: 'Mô hình phân lớp/hồi quy tìm mẫu tương quan để dự đoán, không tự động chứng minh quan hệ nhân quả!' }
+          ]
+        },
+        modules: [
+          { id: 'cl_gini', label: 'Chọn phép chia làm giảm Gini Impurity mạnh nhất (hướng tới Gini = 0)' },
+          { id: 'cl_val', label: 'Kiểm định mô hình trên tập Validation độc lập (chống học vẹt)' },
+          { id: 'cl_corr', label: 'Tách bạch tương quan dự đoán với khẳng định nhân quả (Causal)' },
+          { id: 'trap_trainonly', label: 'Đo độ chính xác ngay trên tập Train và tin mô hình hoàn hảo', trap: true },
+          { id: 'trap_causal', label: 'Suy thẳng tương quan hồi quy thành quan hệ nhân quả 100%', trap: true }
+        ],
+        sockets: ['Tiêu chí tách nút Cây quyết định', 'Kiểm tra tổng quát hóa mô hình', 'Diễn giải đúng kết quả'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'cl_gini', s1 = slots[1] === 'cl_val', s2 = slots[2] === 'cl_corr';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'NHÁNH THUẦN [4, 0]', val: s0 ? 'Gini = 0 (Dừng tách ✓)' : 'Tách sai tiêu chí ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'KIỂM ĐỊNH ĐỘC LẬP', val: s1 ? 'Có Validation set ✓' : 'Học vẹt tập Train! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'DIỄN GIẢI TƯƠNG QUAN', val: s2 ? 'Không nhầm nhân quả ✓' : 'Suy diễn sai lệch! ✕', lv: s2 ? 'good' : 'bad' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Tính đúng Gini và đánh giá trên tập Validation độc lập' },
+              { ok: s2, text: 'Không suy diễn tương quan thành nhân quả' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP ASSOC (CHẶNG 4 · AD71) ---- */
+      ep_assoc: {
+        crumb: 'Chặng 4 · Lưu trữ & Tối ưu tốc độ (AD71)',
+        title: 'Luật kết hợp (Support, Lift), Phân cụm K-Means & Biến nhiễu',
+        storyIntro: 'Thấy 80% người mua **Bánh mì** có mua thêm **Sữa**, tưởng 2 món hút nhau! Nhưng nếu **90% toàn siêu thị vốn dĩ đã mua Sữa** thì mua Bánh mì thực ra làm tỷ lệ mua Sữa **giảm xuống** (`Lift = 0.8 / 0.9 < 1`)! Hãy **bấm kiểm tra Lift & K-Means trên sơ đồ**.',
+        initExp: () => ({ checkLift: false, confounderCheck: true }),
+        theory: {
+          formula: 'Confidence(A→B) = P(B|A)   │   Lift(A→B) = Confidence(A→B) / Support(B)   (Lift > 1 mới là tương quan dương thật!)',
+          oneLine: 'Confidence cao chưa chắc hai món liên quan dương (phải chia cho Support(B) để ra Lift); còn K-Means phụ thuộc metric khoảng cách và tâm khởi tạo, đồng thời cần cảnh giác biến nhiễu (Confounding) tạo cụm giả.',
+          vars: ['Confidence = 0.8 nhưng Support(B) = 0.9 ⇒ Lift = 0.89 < 1!', 'Lift > 1 = Hai món thực sự thúc đẩy nhau mua kèm', 'Confounding = Biến thứ 3 âm thầm chi phối cả A và B']
+        },
+        choice: {
+          q: 'Trong `AD71`: `Support(Bánh mì → Sữa) = 0.4`, `Confidence(Bánh mì → Sữa) = 0.8`, nhưng `Support(Sữa) = 0.9`. Luật `Bánh mì → Sữa` có thực sự làm tăng khả năng mua Sữa không?',
+          opts: [
+            { k: 'A', t: 'Không! Vì `Lift = 0.8 / 0.9 ≈ 0.89 < 1` — thực tế người mua Bánh mì ít mua Sữa hơn mức trung bình toàn quán!', ok: true, mode: 'as_lift_ok', fx: { money: 480000, rating: 0.25, guests: 14 }, reply: 'Chính xác (`AD71`)! Đây là bẫy kinh điển của `Confidence`: quên so với nền `Support(vế phải)`!' },
+            { k: 'B', t: 'Có, vì `Confidence = 0.8` là quá cao rồi, không cần quan tâm `Support(Sữa)`.', ok: false, mode: 'as_conf_bug', reply: 'Nếu `Support(Sữa) = 0.9` thì bất kỳ món nào bán kèm cũng dễ có Confidence ~0.8–0.9 dù chẳng liên quan!' },
+            { k: 'C', t: 'K-Means luôn cho ra đúng 1 kết quả duy nhất bất chấp vị trí khởi tạo tâm ban đầu.', ok: false, mode: 'as_km_bug', reply: 'K-Means nhạy cảm với tâm khởi tạo (k-means++) và thang đo khoảng cách giữa các thuộc tính!' }
+          ]
+        },
+        modules: [
+          { id: 'as_lift', label: 'Kiểm tra Lift = Confidence(A→B) / Support(B) > 1 trước khi chốt luật' },
+          { id: 'as_apriori', label: 'Dùng tính chất Apriori (tập con của tập phổ biến phải phổ biến) để tỉa nhánh' },
+          { id: 'as_km', label: 'Chuẩn hóa thang đo K-Means và kiểm biến nhiễu Confounding' },
+          { id: 'trap_confonly', label: 'Thấy Confidence >= 0.8 là lập tức chạy khuyến mãi gộp món', trap: true },
+          { id: 'trap_rawkm', label: 'Chạy K-Means với dữ liệu lệch thang đo 1000× mà không chuẩn hóa', trap: true }
+        ],
+        sockets: ['Đánh giá đúng luật kết hợp', 'Cắt tỉa không gian tìm kiếm', 'Chất lượng phân cụm dữ liệu'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'as_lift', s1 = slots[1] === 'as_apriori', s2 = slots[2] === 'as_km';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'LIFT (0.8 / 0.9)', val: s0 ? '0.89 < 1 (Không gộp ✓)' : 'Bị lừa bởi Conf=0.8! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'TỈA NHÁNH APRIORI', val: s1 ? 'Giảm tổ hợp rác ✓' : 'Quét thô chậm', lv: s1 ? 'good' : 'warn' },
+              { label: 'PHÂN CỤM K-MEANS', val: s2 ? 'Chuẩn hóa & chống nhiễu ✓' : 'Lệch thang đo ✕', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Dùng Lift > 1 để lọc luật thật và tỉa nhánh bằng nguyên lý Apriori' },
+              { ok: s2, text: 'Chuẩn hóa thuộc tính cho K-Means và kiểm soát Confounding' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP BIGDATA (CHẶNG 6 · AD73) ---- */
+      ep_bigdata: {
+        crumb: 'Chặng 6 · Mở rộng cụm & Ruột Engine (AD73)',
+        title: 'Lưu trữ Big Data: Parquet Cột, Partition Vật lý & Metadata',
+        storyIntro: 'Truy vấn phân tích chỉ cần **2 cột `(ngay, doanh_thu)`** trên bảng `100` cột nặng `1 TB`! Nếu lưu dạng **hàng (Row-oriented/CSV)**, hệ thống phải đọc hết cả `1 TB`; còn dùng **Parquet (Columnar) + Partition theo ngày**, nó bỏ qua 98 cột thừa! Hãy **bấm đổi định dạng lưu trữ trên hình**.',
+        initExp: () => ({ columnar: false, partPrune: true }),
+        theory: {
+          formula: 'Columnar (Parquet/ORC) + Partition Pruning:  Chỉ đọc đúng 2/100 cột ở phân vùng khớp điều kiện (Giảm >95% I/O!)',
+          oneLine: 'Phân biệt Logical Schema với Physical Partition/Replication: định dạng cột (Parquet) kèm thống kê Min/Max trong Metadata giúp bỏ qua block/cột không liên quan trước khi xử lý phân tán.',
+          vars: ['Row format (CSV/JSON) = Phải đọc cả 100 cột dù chỉ SELECT 2 cột', 'Columnar (Parquet) = Đọc đúng 2 cột + nén cực cao cùng kiểu', 'Min/Max Metadata = Nhảy cóc qua cả file không khớp khoảng lọc']
+        },
+        choice: {
+          q: 'Trong `AD73`: Bảng sự kiện nặng `1 TB` gồm `100` cột. Khi chạy báo cáo `SELECT store_id, SUM(amount) FROM events WHERE dt = \'2026-12-01\' GROUP BY store_id`, bộ đôi kỹ thuật lưu trữ nào cắt giảm I/O mạnh nhất?',
+          opts: [
+            { k: 'A', t: 'Lưu định dạng **Columnar (Parquet)** để chỉ đọc 2 cột `store_id, amount` + **Partition theo `dt`** để chỉ mở đúng thư mục ngày đó!', ok: true, mode: 'bd_parq_ok', fx: { money: 520000, rating: 0.25, guests: 15 }, reply: 'Chính xác (`AD73`)! Kết hợp Column Pruning và Partition Pruning giảm lượng dữ liệu đọc từ hàng trăm GB xuống chỉ còn vài chục MB!' },
+            { k: 'B', t: 'Lưu tất cả thành 1 file CSV khổng lồ duy nhất để khỏi quản lý metadata.', ok: false, mode: 'bd_csv_bug', reply: '1 file CSV khổng lồ buộc phải đọc tuần tự toàn bộ 100 cột từ đầu tới cuối và không hỗ trợ cắt phân vùng!' },
+            { k: 'C', t: 'Nhân bản 100 bản giống hệt nhau trên 1 đĩa cứng để đọc nhanh hơn.', ok: false, mode: 'bd_rep_bug', reply: 'Replication giúp tăng độ sẵn sàng và song song trên nhiều máy khác nhau, không phải chép 100 bản lên cùng 1 đĩa!' }
+          ]
+        },
+        modules: [
+          { id: 'bd_col', label: 'Dùng định dạng Columnar (Parquet/ORC) để chỉ đọc đúng cột cần thiết' },
+          { id: 'bd_part', label: 'Phân vùng vật lý (Partitioning) theo ngày/khu vực kết hợp Metadata Min/Max' },
+          { id: 'bd_sep', label: 'Tách biệt Physical Partition/Replication khỏi Logical Data Model' },
+          { id: 'trap_bigcsv', label: 'Lưu 1 TB phân tích dạng 1 file CSV không phân vùng', trap: true },
+          { id: 'trap_smallfile', label: 'Tạo 10 triệu file 1 KB rời rạc làm ngập Metadata NameNode', trap: true }
+        ],
+        sockets: ['Tối ưu đọc theo cột', 'Cắt tỉa phân vùng & Block', 'Nguyên lý thiết kế lưu trữ lớn'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'bd_col', s1 = slots[1] === 'bd_part', s2 = slots[2] === 'bd_sep';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'LƯỢNG CỘT PHẢI ĐỌC', val: s0 ? '2 / 100 cột (Parquet ⚡)' : '100 / 100 cột (CSV ✕)', lv: s0 ? 'good' : 'bad' },
+              { label: 'PHẠM VI NGÀY QUÉT', val: s1 ? 'Chỉ 1 ngày (Pruning ✓)' : 'Quét cả năm! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'METADATA & PARTITION', val: s2 ? 'Tách Physical/Logical ✓' : 'Nhầm lẫn tầng', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Kết hợp Columnar Storage và Partition/Metadata Pruning' },
+              { ok: s2, text: 'Phân biệt tầng vật lý (partition/replication) với mô hình logic' }
+            ]
+          };
+        }
+      },
+
+      /* ---- TẬP CONSENSUS (CHẶNG 6 · AD54) ---- */
+      ep_consensus: {
+        crumb: 'Chặng 6 · Mở rộng cụm & Ruột Engine (AD54)',
+        title: 'Đồng thuận PoW/PoS, BFT & Giới hạn của bảo đảm chuỗi khối',
+        storyIntro: 'Trong mạng mở không tin cậy nhau, nếu có **nhiều nút cùng đào được 2 block song song** gây chia nhánh (Fork), hoặc nút xấu tung tin giả (Byzantine): khi nào một giao dịch được xem là **an toàn trước lịch sử bị đảo ngược**? Hãy **bấm kiểm tra trên sơ đồ**.',
+        initExp: () => ({ waitConfirm: false, bftSafe: true }),
+        theory: {
+          formula: 'BFT cổ điển: Chịu tối đa f < N / 3 nút gian lận (N ≥ 3f + 1)   │   PoW: Probabilistic Finality (Đợi k confirmations)',
+          oneLine: 'Đồng thuận Byzantine (BFT) chịu tối đa dưới 1/3 nút lỗi/gian lận; PoW dựa vào chuỗi dài nhất và chỉ cho xác suất finality tăng theo số block xác nhận (k); Smart Contract chỉ đọc được dữ liệu ngoài chuỗi thông qua Oracle đáng tin cậy.',
+          vars: ['N ≥ 3f + 1 = Ngưỡng chịu lỗi Byzantine (ví dụ 4 nút chịu được 1 nút xấu)', 'PoW Finality = Xác suất đảo ngược giảm mạnh sau k block xác nhận', 'Oracle Problem = Chuỗi khối không tự xác thực thế giới thực bên ngoài']
+        },
+        choice: {
+          q: 'Trong `AD54`: Một mạng đồng thuận Byzantine (`BFT`) có `N = 7` nút tham gia thì chịu được tối đa bao nhiêu nút gian lận (`f`) mà vẫn giữ được tính an toàn đồng thuận?',
+          opts: [
+            { k: 'A', t: 'Tối đa `f = 2` nút (vì `3×2 + 1 = 7 ≤ N`); nếu có `3` nút cấu kết gian lận sẽ vượt ngưỡng `1/3`!', ok: true, mode: 'bc_bft_ok', fx: { money: 550000, rating: 0.25, guests: 16 }, reply: 'Chính xác (`AD54`)! Theo bất đẳng thức `N ≥ 3f + 1`, với `N = 7` chỉ chịu được tối đa `f = 2` nút Byzantine!' },
+            { k: 'B', t: 'Chịu được tới `f = 6` nút gian lận chỉ cần còn `1` nút trung thực.', ok: false, mode: 'bc_one_bug', reply: '1 nút trung thực không thể thắng 6 nút gian lận trong bài toán Byzantine!' },
+            { k: 'C', t: 'Smart contract tự động kiểm tra được thời tiết/tỷ giá ngoài đời thực mà không cần Oracle.', ok: false, mode: 'bc_oracle_bug', reply: 'Blockchain là môi trường đóng xác định (deterministic) nên mọi dữ liệu ngoài chuỗi đều phụ thuộc nguồn cấp (Oracle)!' }
+          ]
+        },
+        modules: [
+          { id: 'bc_bft', label: 'Tuân thủ ngưỡng BFT N ≥ 3f + 1 (chịu dưới 1/3 nút gian lận)' },
+          { id: 'bc_conf', label: 'Đợi đủ k block xác nhận (Finality) trước khi giao dịch giá trị lớn' },
+          { id: 'bc_oracle', label: 'Nhận rõ giới hạn Smart Contract & rủi ro tin cậy từ Oracle bên ngoài' },
+          { id: 'trap_0conf', label: 'Tin tuyệt đối 0-confirmation trên PoW cho giao dịch hàng tỷ đồng', trap: true },
+          { id: 'trap_halfbft', label: 'Cho rằng mạng BFT 4 nút chịu được 2 nút gian lận (50%)', trap: true }
+        ],
+        sockets: ['Ngưỡng an toàn Byzantine', 'Chống đảo ngược Fork trên PoW', 'Giới hạn dữ liệu ngoài chuỗi'],
+        evalPlay(slots) {
+          const s0 = slots[0] === 'bc_bft', s1 = slots[1] === 'bc_conf', s2 = slots[2] === 'bc_oracle';
+          const ok = s0 && s1 && s2;
+          return {
+            ok, s0, s1, s2,
+            hud: [
+              { label: 'MẠNG BFT (N=7 NÚT)', val: s0 ? 'Chịu tối đa f = 2 ✓' : 'Vượt ngưỡng 1/3! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'FINALITY TRÊN POW', val: s1 ? 'Đợi k confirmations ✓' : 'Rủi ro đảo Fork! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'RỦI RO ORACLE', val: s2 ? 'Kiểm chứng rõ ✓' : 'Tin mù dữ liệu ngoài', lv: s2 ? 'good' : 'warn' }
+            ],
+            goals: [
+              { ok: s0 && s1, text: 'Áp dụng đúng ngưỡng BFT (N ≥ 3f + 1) và đợi confirmations' },
+              { ok: s2, text: 'Hiểu giới hạn xác thực dữ liệu thực tế qua Oracle' }
+            ]
+          };
+        }
       }
     };
 
     /* ==================== 4. TRẠNG THÁI & LƯU TIẾN ĐỘ ==================== */
-    const STORE_KEY = 'qm-clean-studio.v7';
+    const STORE_KEY = 'qm-clean-studio.v8';
     let S = {
       theme: 'light',
       ep: 'ep0',
@@ -2408,6 +2868,35 @@ WHERE ma = 'TEST100';`,
       } else if (S.ep === 'ep_chain') {
         if (act === 'utxo') x.checkUtxo = !x.checkUtxo;
         if (act === 'hash') x.checkHash = !x.checkHash;
+      } else if (S.ep === 'ep_datalog') {
+        if (act === 'strat') x.stratified = !x.stratified;
+        if (act === 'safe') x.safeRule = !x.safeRule;
+      } else if (S.ep === 'ep_xml') {
+        if (act === 'grp') x.groupedFirst = !x.groupedFirst;
+        if (act === 'xsd') x.useXsd = !x.useXsd;
+      } else if (S.ep === 'ep_uni') {
+        if (act === 'pk') x.compKey = !x.compKey;
+        if (act === 'chk') x.checkPos = !x.checkPos;
+      } else if (S.ep === 'ep_northwind') {
+        if (act === 'tx') x.atomicTx = !x.atomicTx;
+        if (act === 'tie') x.tieSafe = !x.tieSafe;
+      } else if (S.ep === 'ep_history') {
+        if (act === 'e_flat' || act === 'e_rel' || act === 'e_cloud') x.era = act === 'e_flat' ? 'flat_file' : (act === 'e_rel' ? 'relational' : 'cloud');
+      } else if (S.ep === 'ep_ir') {
+        if (act === 'idf') x.useIdf = !x.useIdf;
+        if (act === 'pr') x.pagerank = !x.pagerank;
+      } else if (S.ep === 'ep_classify') {
+        if (act === 'gini') x.giniSplit = !x.giniSplit;
+        if (act === 'causal') x.causalTrap = !x.causalTrap;
+      } else if (S.ep === 'ep_assoc') {
+        if (act === 'lift') x.checkLift = !x.checkLift;
+        if (act === 'conf') x.confounderCheck = !x.confounderCheck;
+      } else if (S.ep === 'ep_bigdata') {
+        if (act === 'col') x.columnar = !x.columnar;
+        if (act === 'part') x.partPrune = !x.partPrune;
+      } else if (S.ep === 'ep_consensus') {
+        if (act === 'conf') x.waitConfirm = !x.waitConfirm;
+        if (act === 'bft') x.bftSafe = !x.bftSafe;
       }
       save(); renderAll();
     };
@@ -3840,6 +4329,357 @@ WHERE ma = 'TEST100';`,
           </svg>`
         };
       }
+
+      /* ---- TẬP DATALOG (AD61) ---- */
+      if (epId === 'ep_datalog') {
+        const ok = x.stratified && x.safeRule;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'PHỦ ĐỊNH ĐỆ QUY', val: x.stratified ? 'Phân tầng hội tụ ✓' : 'Chu trình not p! ✕', lv: x.stratified ? 'good' : 'bad' },
+            { label: 'MIỀN BIẾN HEAD', val: x.safeRule ? 'Safe (Hữu hạn) ✓' : 'Unsafe (Vô hạn!) ✕', lv: x.safeRule ? 'good' : 'bad' },
+            { label: 'LEAST FIXPOINT', val: ok ? 'Dừng ổn định ✓' : 'Không hội tụ! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.stratified ? ['add', 'Tính xong toàn bộ tầng 1 trước khi phủ định ở tầng 2 giúp kết quả hội tụ duy nhất.'] : ['del', 'Luật p(X) :- not p(X) tạo vòng lặp phủ định tự thân khiến máy không bao giờ chốt được Fixpoint!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Luật Datalog (AD61)</text>
+            ${svgBtn(28, 74, 196, 36, x.stratified ? 'Phân tầng Stratified: BẬT ✓' : 'p(X) :- not p(X) ✕', 'strat', x.stratified ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.safeRule ? 'Safe Rule (Hữu hạn): BẬT ✓' : 'Biến Head tự do ✕', 'safe', x.safeRule ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Bộ đánh giá Semi-naive</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${ok ? 'Tầng 1 xong → Tầng 2 ✓' : 'Dao động / Nổ vô hạn! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Least Fixpoint</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Hội tụ sạch ✓' : 'TREO / LỖI! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP XML (AD68) ---- */
+      if (epId === 'ep_xml') {
+        const ok = x.groupedFirst && x.useXsd;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8cc4f0', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: x.groupedFirst ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !x.groupedFirst }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'BIỂU THỨC XPATH', val: x.groupedFirst ? '(//item)[1] → 1 node ✓' : '//item[1] → 2 node! ✕', lv: x.groupedFirst ? 'good' : 'bad' },
+            { label: 'KIỂM TRA KIỂU DỮ LIỆU', val: x.useXsd ? 'XML Schema (XSD) ✓' : 'DTD thiếu kiểu số', lv: x.useXsd ? 'good' : 'warn' },
+            { label: 'KẾT QUẢ LẤY ĐẦU CÂY', val: ok ? 'Đúng 1 thẻ đầu ✓' : 'Dư thẻ mỗi nhánh! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.groupedFirst ? ['add', '(//item)[1] đánh số toàn cục nên trả về đúng duy nhất 1 thẻ đầu tiên của cả tài liệu XML.'] : ['del', '//item[1] áp [1] lên từng nhánh con → trả nhầm 2 thẻ (mỗi đơn 1 thẻ)!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${x.groupedFirst ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Cây XML (2 Đơn × 2 Item)</text>
+            ${svgBtn(28, 74, 196, 36, x.groupedFirst ? '(//item)[1] · Toàn cục ✓' : '//item[1] · Từng cha ✕', 'grp', x.groupedFirst ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.useXsd ? 'Lược đồ: XSD (Chặt) ✓' : 'Lược đồ: DTD cũ', 'xsd', x.useXsd ? 'on' : 'neutral')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${x.groupedFirst ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Bộ lọc XPath</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.groupedFirst ? 'Chọn node #1 toàn cây ✓' : 'Lấy #1 của Đơn 1 &amp; Đơn 2!'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Kết quả XPath</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${x.groupedFirst ? 'var(--green-dark)' : 'var(--bad)'}">${x.groupedFirst ? '1 thẻ duy nhất ✓' : '2 thẻ (BỊ DƯ!) ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP UNI (AD59) ---- */
+      if (epId === 'ep_uni') {
+        const ok = x.compKey && x.checkPos;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'KHÓA CHÍNH BẢNG TAKES', val: x.compKey ? 'Đủ (ID, course, sec, sem, yr) ✓' : 'Thiếu kỳ → Cấm học lại! ✕', lv: x.compKey ? 'good' : 'bad' },
+            { label: 'CHECK (CREDITS > 0)', val: x.checkPos ? 'Chặn tín chỉ âm ✓' : 'Lọt tín chỉ -3! ✕', lv: x.checkPos ? 'good' : 'bad' },
+            { label: 'CHỊU DỮ LIỆU BIÊN', val: ok ? 'Đạt chuẩn ✓' : 'Gãy khi test biên! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.compKey ? ['add', 'Composite PK đủ cả kỳ học cho phép sinh viên học lại môn ở học kỳ mới không bị báo trùng.'] : ['del', 'Thiếu (semester, year) trong khóa chính khiến sinh viên không thể đăng ký học lại cùng mã môn!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Schema Trường học (AD59)</text>
+            ${svgBtn(28, 74, 196, 36, x.compKey ? 'PK đủ 5 cột (có kỳ) ✓' : 'PK thiếu (ID, course_id) ✕', 'pk', x.compKey ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.checkPos ? 'CHECK (credits > 0): BẬT ✓' : 'Không có CHECK ✕', 'chk', x.checkPos ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Kiểm định Dữ liệu Biên</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.compKey ? 'Học lại kỳ mới: Hợp lệ ✓' : 'Học lại → Duplicate PK! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Toàn vẹn CSDL</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Vượt bài test ✓' : 'LỖI SCHEMA! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP NORTHWIND (AD60) ---- */
+      if (epId === 'ep_northwind') {
+        const ok = x.atomicTx && x.tieSafe;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: x.atomicTx ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !x.atomicTx }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'CHUYỂN KHOẢN 200K × 2', val: x.atomicTx ? 'Chặn lệnh 2 (An toàn ✓)' : 'Âm -100k do Race! ✕', lv: x.atomicTx ? 'good' : 'bad' },
+            { label: 'TIE-BREAK & NULL', val: x.tieSafe ? 'COALESCE + ID ✓' : 'Thứ tự ngẫu nhiên', lv: x.tieSafe ? 'good' : 'warn' },
+            { label: 'TỔNG TIỀN HỆ THỐNG', val: x.atomicTx ? 'Bảo toàn ✓' : 'Sai lệch! ✕', lv: x.atomicTx ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.atomicTx ? ['add', 'Gộp kiểm tra bal >= 200 vào UPDATE trong Transaction khiến luồng 2 dừng lại đúng lúc, không bao giờ âm tiền!'] : ['del', 'Đọc bal = 300 ở App rồi trừ rời làm 2 luồng chuyển 200k cùng lọt, số dư tụt xuống -100k!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${x.atomicTx ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">2 Lệnh Chuyển 200k (Có 300k)</text>
+            ${svgBtn(28, 74, 196, 36, x.atomicTx ? 'UPDATE + bal>=200 trong TX ✓' : 'Check ở App rồi trừ ✕', 'tx', x.atomicTx ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.tieSafe ? 'COALESCE + Tie-break: BẬT ✓' : 'Bỏ qua NULL & đồng hạng', 'tie', x.tieSafe ? 'on' : 'neutral')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${x.atomicTx ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Bộ xử lý Giao dịch</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.atomicTx ? 'Lệnh 1 trừ 200 → Lệnh 2 báo thiếu ✓' : 'Cả 2 trừ ⇒ Còn -100k! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Số dư Tài khoản A</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${x.atomicTx ? 'var(--green-dark)' : 'var(--bad)'}">${x.atomicTx ? '100k (Chuẩn!) ✓' : '-100k (LỖI!) ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP HISTORY (AD67) ---- */
+      if (epId === 'ep_history') {
+        const ok = x.era !== 'flat_file';
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8cc4f0', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'MÔ HÌNH LƯU TRỮ', val: x.era === 'flat_file' ? 'File phẳng (Đọc byte) ✕' : (x.era === 'relational' ? 'Quan hệ SQL ✓' : 'Cloud (Compute/Storage) ⚡'), lv: ok ? 'good' : 'bad' },
+            { label: 'KHI THÊM CỘT / INDEX', val: ok ? 'App không phải sửa code ✓' : 'Gãy toàn bộ App! ✕', lv: ok ? 'good' : 'bad' },
+            { label: 'ĐỘC LẬP DỮ LIỆU', val: ok ? 'Physical Independence ✓' : 'Không có ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'Nhờ Physical Data Independence của DBMS Quan hệ/Cloud, tối ưu Index bên dưới không làm gãy SQL ở App!'] : ['del', 'Thời File phẳng, App đọc thẳng theo vị trí byte nên chỉ cần chèn thêm 1 cột là hỏng hết!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Tiến hóa DBMS (AD67)</text>
+            ${svgBtn(28, 66, 196, 32, '1. File phẳng cũ', 'e_flat', x.era === 'flat_file' ? 'danger' : 'neutral')}
+            ${svgBtn(28, 112, 196, 32, '2. Quan hệ SQL (1970+)', 'e_rel', x.era === 'relational' ? 'on' : 'neutral')}
+            ${svgBtn(28, 158, 196, 32, '3. Cloud DBMS hiện đại', 'e_cloud', x.era === 'cloud' ? 'on' : 'neutral')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Thay đổi cấu trúc vật lý</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${ok ? 'Thêm Index: App chạy êm ✓' : 'Thêm 1 cột → Lệch byte! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Trạng thái Ứng dụng</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Độc lập dữ liệu ✓' : 'SẬP APP! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP IR (AD69) ---- */
+      if (epId === 'ep_ir') {
+        const ok = x.useIdf && x.pagerank;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8cc4f0', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: x.useIdf ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !x.useIdf }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'TRỌNG SỐ TỪ "CỦA" (DF=N)', val: x.useIdf ? 'IDF = log(1) = 0 ✓' : 'Lấn át từ khóa! ✕', lv: x.useIdf ? 'good' : 'bad' },
+            { label: 'COSINE & PAGERANK', val: x.pagerank ? 'Chuẩn độ dài + Uy tín ✓' : 'Chưa xét uy tín', lv: x.pagerank ? 'good' : 'warn' },
+            { label: 'XẾP HẠNG TÌM KIẾM', val: ok ? 'Đúng bài liên quan ✓' : 'Nhiễu hư từ! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.useIdf ? ['add', 'IDF triệt tiêu các từ xuất hiện ở mọi văn bản (log(N/N)=0), nhường điểm cho từ khóa chuyên môn hiếm!'] : ['del', 'Không nhân IDF làm các từ nối ("của", "là") chiếm hết top điểm tìm kiếm!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${x.useIdf ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Kho 1.000 Văn bản (AD69)</text>
+            ${svgBtn(28, 74, 196, 36, x.useIdf ? 'TF-IDF + Cosine: BẬT ✓' : 'Chỉ đếm TF thô ✕', 'idf', x.useIdf ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.pagerank ? 'PageRank uy tín: BẬT ✓' : 'Bỏ qua liên kết', 'pr', x.pagerank ? 'on' : 'neutral')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${x.useIdf ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Chấm điểm Truy vấn</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.useIdf ? '"của": 0 │ "index": cao ✓' : '"của" thắng tuyệt đối! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Top Kết quả</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${x.useIdf ? 'var(--green-dark)' : 'var(--bad)'}">${x.useIdf ? 'Chính xác ✓' : 'NHIỄU RÁC! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP CLASSIFY (AD70) ---- */
+      if (epId === 'ep_classify') {
+        const ok = x.giniSplit && !x.causalTrap;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'CHỌN NHÁNH GINI [4,0]', val: x.giniSplit ? 'Gini = 0 (Thuần nhất ✓)' : 'Tách bừa chưa đo Gini ✕', lv: x.giniSplit ? 'good' : 'bad' },
+            { label: 'TƯƠNG QUAN VS NHÂN QUẢ', val: !x.causalTrap ? 'Phân biệt đúng ✓' : 'Nhầm tương quan=nhân quả! ✕', lv: !x.causalTrap ? 'good' : 'bad' },
+            { label: 'ĐỘ TIN CẬY MÔ HÌNH', val: ok ? 'Validation chuẩn ✓' : 'Suy diễn sai! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            !x.causalTrap ? ['add', 'Tách nhánh đạt Gini = 0 và không đánh đồng hệ số tương quan dự đoán với quan hệ nhân quả!'] : ['del', 'Bẫy AD70: Hai biến cùng tăng do biến ẩn (nhiệt độ/mùa vụ) không chứng minh biến này gây ra biến kia!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Mô hình Dự đoán (AD70)</text>
+            ${svgBtn(28, 74, 196, 36, x.giniSplit ? 'Tách theo giảm Gini: BẬT ✓' : 'Chưa tính Gini Impurity ✕', 'gini', x.giniSplit ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, !x.causalTrap ? 'Tương quan ≠ Nhân quả ✓' : 'Đánh đồng Nhân quả ✕', 'causal', !x.causalTrap ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Cây Quyết Định &amp; Hồi quy</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.giniSplit ? 'Nhánh [4,0] → Gini = 0 ✓' : 'Nhánh vẫn còn lẫn! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Kết luận Mô hình</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Dự đoán chuẩn ✓' : 'KẾT LUẬN SAI! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP ASSOC (AD71) ---- */
+      if (epId === 'ep_assoc') {
+        const ok = x.checkLift && x.confounderCheck;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'LIFT (CONF=0.8 / SUP=0.9)', val: x.checkLift ? 'Lift = 0.89 < 1 (Loại ✓)' : 'Tin nhầm Conf=0.8! ✕', lv: x.checkLift ? 'good' : 'bad' },
+            { label: 'BIẾN NHIỄU K-MEANS', val: x.confounderCheck ? 'Đã kiểm Confounding ✓' : 'Cụm giả tạo', lv: x.confounderCheck ? 'good' : 'warn' },
+            { label: 'CHẤT LƯỢNG LUẬT', val: ok ? 'Chỉ giữ Lift > 1 ✓' : 'Khuyến mãi sai món! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            x.checkLift ? ['add', 'Chia Confidence (0.8) cho Support nền của Sữa (0.9) ra Lift = 0.89 < 1 → tránh chạy combo lỗ!'] : ['del', '90% khách vốn tự mua Sữa, nên Confidence = 0.8 thực ra là tương quan âm!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Bánh mì → Sữa (AD71)</text>
+            ${svgBtn(28, 74, 196, 36, x.checkLift ? 'Kiểm Lift = 0.89 < 1 ✓' : 'Chỉ xem Confidence=0.8 ✕', 'lift', x.checkLift ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.confounderCheck ? 'Kiểm thang đo & nhiễu ✓' : 'Bỏ qua Confounding', 'conf', x.confounderCheck ? 'on' : 'neutral')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Đo lường Lift &amp; Apriori</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${x.checkLift ? 'Lift = 0.89 (< 1) → Bỏ ✓' : 'Tưởng 2 món hút nhau! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Quyết định Combo</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Chọn đúng luật thật ✓' : 'LUẬT GIẢ! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP BIGDATA (AD73) ---- */
+      if (epId === 'ep_bigdata') {
+        const ok = x.columnar && x.partPrune;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 260, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 280, dur: ok ? 240 : 600, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'ĐỊNH DẠNG LƯU (100 CỘT)', val: x.columnar ? 'Parquet (Đọc 2 cột ⚡)' : 'CSV (Đọc 100 cột ✕)', lv: x.columnar ? 'good' : 'bad' },
+            { label: 'CẮT PHÂN VÙNG NGÀY', val: x.partPrune ? 'Pruning 1 ngày ✓' : 'Quét cả kho 1 TB! ✕', lv: x.partPrune ? 'good' : 'bad' },
+            { label: 'LƯỢNG ĐỌC THỰC TẾ', val: ok ? '~20 MB ⚡' : '1.000.000 MB! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'Columnar Parquet + Partition Pruning chỉ nạp 2 cột trong đúng 1 phân vùng ngày (giảm >99% I/O)!'] : ['del', 'Lưu CSV phẳng không phân vùng buộc máy phải đọc toàn bộ 100 cột của cả năm!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Kho 1 TB · 100 Cột (AD73)</text>
+            ${svgBtn(28, 74, 196, 36, x.columnar ? 'Parquet Cột (2/100) ✓' : 'CSV Dòng (100/100) ✕', 'col', x.columnar ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.partPrune ? 'Partition Pruning: BẬT ✓' : 'Quét mọi phân vùng ✕', 'part', x.partPrune ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Lọc Vật lý + Metadata</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${ok ? 'Chỉ mở 2 cột ở 1 ngày ✓' : 'Đọc tràn lan cả 1 TB! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Tốc độ Xử lý</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? '~20 MB (Siêu nhanh ⚡)' : '1 TB (NGHẼN!) ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
+
+      /* ---- TẬP CONSENSUS (AD54) ---- */
+      if (epId === 'ep_consensus') {
+        const ok = x.waitConfirm && x.bftSafe;
+        const pkts = [
+          { pts: [[236, 94], [286, 94]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
+          { pts: [[516, 138], [566, 138]], t0: 300, dur: 300, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+        ];
+        return {
+          packets: pkts,
+          hud: [
+            { label: 'BFT (N = 7 NÚT)', val: x.bftSafe ? 'Chịu tối đa f = 2 (<1/3) ✓' : 'Quá ngưỡng f=3! ✕', lv: x.bftSafe ? 'good' : 'bad' },
+            { label: 'ĐỢI CONFIRMATION POW', val: x.waitConfirm ? 'Đủ k block an toàn ✓' : '0-conf dễ bị đảo Fork! ✕', lv: x.waitConfirm ? 'good' : 'bad' },
+            { label: 'FINALITY LỊCH SỬ', val: ok ? 'Bền vững ✓' : 'Nguy cơ đảo ngược! ✕', lv: ok ? 'good' : 'bad' }
+          ],
+          notes: [
+            ok ? ['add', 'Giữ ngưỡng N ≥ 3f + 1 cho BFT và đợi đủ k confirmations trên PoW giúp giao dịch không bị đảo bởi nhánh fork.'] : ['del', 'Chốt ngay ở 0-confirmation hoặc vượt 1/3 nút gian lận làm kẻ tấn công có thể đảo ngược lịch sử giao dịch!']
+          ],
+          svg: `<svg class="stage-svg" viewBox="0 0 780 280">
+            <path d="M236 94 L286 94" class="arch-pipe"/>
+            <path d="M516 138 L566 138" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <rect x="16" y="20" width="220" height="238" rx="11" class="arch-box"/>
+            <text x="126" y="46" text-anchor="middle" class="arch-title">Đồng thuận Mở (AD54)</text>
+            ${svgBtn(28, 74, 196, 36, x.waitConfirm ? 'Đợi k Confirmations: BẬT ✓' : 'Tin 0-confirmation ✕', 'conf', x.waitConfirm ? 'on' : 'danger')}
+            ${svgBtn(28, 130, 196, 36, x.bftSafe ? 'BFT (N=7, f≤2): AN TOÀN ✓' : 'Vượt 1/3 nút xấu ✕', 'bft', x.bftSafe ? 'on' : 'danger')}
+            <rect x="286" y="34" width="230" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="401" y="64" text-anchor="middle" class="arch-title">Mạng PoW / BFT</text>
+            <text x="401" y="118" text-anchor="middle" class="arch-mono">${ok ? 'Chống Fork &amp; Byzantine ✓' : 'Nguy cơ đảo lịch sử! ✕'}</text>
+            <rect x="566" y="34" width="198" height="208" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
+            <text x="665" y="64" text-anchor="middle" class="arch-title">Độ chắc chắn Finality</text>
+            <text x="665" y="128" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Giao dịch chốt chặt ✓' : 'BỊ ĐẢO FORK! ✕'}</text>
+            <g id="pkt-layer"></g>
+          </svg>`
+        };
+      }
     }
 
     function lockSvgHits(svgStr) {
@@ -3926,6 +4766,26 @@ WHERE ma = 'TEST100';`,
         stObj = buildExploreStage('ep_merkle', { sticky: choiceMode === 'mk_mono_ok' || (!choiceMode && ev.s0), merkleOn: choiceMode === 'mk_mono_ok' || (!choiceMode && ev.s1) });
       } else if (epId === 'ep_chain') {
         stObj = buildExploreStage('ep_chain', { checkUtxo: choiceMode === 'ch_utxo_ok' || (!choiceMode && ev.s1), checkHash: choiceMode === 'ch_utxo_ok' || (!choiceMode && ev.s2) });
+      } else if (epId === 'ep_datalog') {
+        stObj = buildExploreStage('ep_datalog', { stratified: choiceMode === 'dl_strat_ok' || (!choiceMode && ev.s1), safeRule: choiceMode === 'dl_strat_ok' || (!choiceMode && ev.s0) });
+      } else if (epId === 'ep_xml') {
+        stObj = buildExploreStage('ep_xml', { groupedFirst: choiceMode === 'xml_paren_ok' || (!choiceMode && ev.s2), useXsd: choiceMode === 'xml_paren_ok' || (!choiceMode && ev.s1) });
+      } else if (epId === 'ep_uni') {
+        stObj = buildExploreStage('ep_uni', { compKey: choiceMode === 'uni_pk_ok' || (!choiceMode && ev.s0), checkPos: choiceMode === 'uni_pk_ok' || (!choiceMode && ev.s1) });
+      } else if (epId === 'ep_northwind') {
+        stObj = buildExploreStage('ep_northwind', { atomicTx: choiceMode === 'nw_tx_ok' || (!choiceMode && ev.s0 && ev.s1), tieSafe: choiceMode === 'nw_tx_ok' || (!choiceMode && ev.s2) });
+      } else if (epId === 'ep_history') {
+        stObj = buildExploreStage('ep_history', { era: (choiceMode === 'hs_rel_ok' || (!choiceMode && ev.s0 && ev.s1)) ? 'cloud' : 'flat_file' });
+      } else if (epId === 'ep_ir') {
+        stObj = buildExploreStage('ep_ir', { useIdf: choiceMode === 'ir_idf_ok' || (!choiceMode && ev.s0), pagerank: choiceMode === 'ir_idf_ok' || (!choiceMode && ev.s2) });
+      } else if (epId === 'ep_classify') {
+        stObj = buildExploreStage('ep_classify', { giniSplit: choiceMode === 'cl_gini_ok' || (!choiceMode && ev.s0), causalTrap: !(choiceMode === 'cl_gini_ok' || (!choiceMode && ev.s2)) });
+      } else if (epId === 'ep_assoc') {
+        stObj = buildExploreStage('ep_assoc', { checkLift: choiceMode === 'as_lift_ok' || (!choiceMode && ev.s0), confounderCheck: choiceMode === 'as_lift_ok' || (!choiceMode && ev.s2) });
+      } else if (epId === 'ep_bigdata') {
+        stObj = buildExploreStage('ep_bigdata', { columnar: choiceMode === 'bd_parq_ok' || (!choiceMode && ev.s0), partPrune: choiceMode === 'bd_parq_ok' || (!choiceMode && ev.s1) });
+      } else if (epId === 'ep_consensus') {
+        stObj = buildExploreStage('ep_consensus', { waitConfirm: choiceMode === 'bc_bft_ok' || (!choiceMode && ev.s1), bftSafe: choiceMode === 'bc_bft_ok' || (!choiceMode && ev.s0) });
       } else {
         const dC = choiceMode === 'pg84_slot_copy' || (!choiceMode && ev.s0);
         const uI = choiceMode === 'pg84_slot_copy' || (!choiceMode && ev.s1 && !ev.zeroBug);
@@ -4356,7 +5216,7 @@ WHERE ma = 'TEST100';`,
     };
 
     window.nextEpisode = () => {
-      const order = ['ep0', 'ep1', 'ep_notin', 'ep2', 'ep_olap', 'ep5', 'ep_backup', 'ep_arch', 'ep_idx', 'ep_cost', 'ep3', 'ep4', 'ep_parjoin', 'ep_semijoin', 'ep6', 'ep_deadlock', 'ep_2pc', 'ep_saga', 'ep_shard', 'ep_paxos', 'ep7', 'ep_merkle', 'ep_chain', 'ep8', 'ep9'];
+      const order = ['ep0', 'ep1', 'ep_notin', 'ep_datalog', 'ep_xml', 'ep2', 'ep_olap', 'ep_uni', 'ep_northwind', 'ep5', 'ep_backup', 'ep_arch', 'ep_history', 'ep_idx', 'ep_cost', 'ep3', 'ep4', 'ep_parjoin', 'ep_semijoin', 'ep_ir', 'ep_classify', 'ep_assoc', 'ep6', 'ep_deadlock', 'ep_2pc', 'ep_saga', 'ep_shard', 'ep_bigdata', 'ep_paxos', 'ep7', 'ep_merkle', 'ep_chain', 'ep_consensus', 'ep8', 'ep9'];
       selectEp(order[(order.indexOf(S.ep) + 1) % order.length]);
     };
 
