@@ -3682,9 +3682,9 @@ WHERE ma = 'TEST100';`,
 
             <rect x="16" y="18" width="210" height="240" rx="11" class="arch-box"/>
             <text x="121" y="42" text-anchor="middle" class="arch-title">customers &amp; orders</text>
-            <text x="30" y="68" class="arch-mono">c: 1 Anh Minh (đơn 101,102)</text>
-            <text x="30" y="90" class="arch-mono">c: 2 Chị Lan (đơn 103, amt=NULL)</text>
-            <text x="30" y="112" class="arch-mono" style="fill:var(--green-dark)">c: 3 Bạn Nam (0 đơn hàng)</text>
+            <text x="30" y="68" class="arch-mono">c: 1 Anh Minh (#101, #102)</text>
+            <text x="30" y="90" class="arch-mono">c: 2 Chị Lan (#103, amt=NULL)</text>
+            <text x="30" y="112" class="arch-mono" style="fill:var(--green-dark)">c: 3 Bạn Nam (0 đơn)</text>
             <line x1="30" y1="128" x2="212" y2="128" stroke="var(--line-strong)"/>
             <text x="121" y="152" text-anchor="middle" class="arch-mono" style="fill:${x.hasNullOrder ? 'var(--bad)' : 'var(--muted)'}">${x.hasNullOrder ? '#104: cust_id = NULL (15k)' : '#104: Đã gán cust_id = 1'}</text>
             ${svgBtn(30, 198, 182, 34, x.hasNullOrder ? 'Ô NULL ở #104: ĐANG BẬT' : 'Ô NULL ở #104: ĐÃ TẮT', 'toggle_null', x.hasNullOrder ? 'danger' : 'on')}
@@ -5556,8 +5556,8 @@ WHERE ma = 'TEST100';`,
         stObj = buildExploreStage('ep_idx', { mode, dupBug, secCount: (!choiceMode && ev.s2) || choiceMode === 'idx_dup_fix' ? 2 : 4 });
       } else if (epId === 'ep3') {
         const badDel = choiceMode === 'bf_clear_bug' || (!choiceMode && ev.brokenRule);
-        const crowd = !choiceMode && ev.m === 150;
-        const probe = badDel ? 'p2' : (choiceMode ? 'p10' : 'p5');
+        const crowd = choiceMode === 'bf_found_bug' || (!choiceMode && !ev.ok && !ev.brokenRule);
+        const probe = badDel ? 'p2' : ((choiceMode || !ev.ok) ? 'p10' : 'p5');
         stObj = buildExploreStage('ep3', { overcrowded: crowd, probe, deletedBit: badDel });
       } else if (epId === 'ep4') {
         const full = choiceMode === 'nlj_idx_win' || (!choiceMode && ev.mode === 'blk_10');
