@@ -491,8 +491,8 @@
           <span class="dot-sep">·</span>
           <span id="hud-guests">45 khách</span>
         </div>
-        <button class="ghost-btn" onclick="document.getElementById('rm-dialog').showModal()" title="Xem hướng dẫn cách học và bản đồ 6 chặng">🗺 Cách học &amp; Lộ trình</button>
-        <button class="ghost-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">🌓 Sáng/Tối</button>
+        <button class="ghost-btn" onclick="document.getElementById('rm-dialog').showModal()" title="Xem hướng dẫn cách học và bản đồ 6 chặng">Cách học &amp; Lộ trình</button>
+        <button class="ghost-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
         <button class="ghost-btn" onclick="resetAll()" title="Đặt lại toàn bộ tiến độ về ban đầu">↺ Học lại</button>
       </div>
     </header>
@@ -1438,7 +1438,7 @@ WHERE ma = 'TEST100';`,
           return {
             ok, s0, s1, s2,
             hud: [
-              { label: 'SỐ BƯỚC ĐỌC (4.096 TRANG)', val: s0 ? '3 trang đọc ⚡' : '12+ lần nhảy ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'SỐ BƯỚC ĐỌC (4.096 TRANG)', val: s0 ? '3 trang đọc' : '12+ lần nhảy ✕', lv: s0 ? 'good' : 'bad' },
               { label: 'TÌM ĐỦ NHÓM TRÙNG [4,7,7]|[7,7,9]', val: s1 ? 'Đủ cả 4 dòng 7 ✓' : 'Rơi 2 dòng ở P0 ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'CHI PHÍ BẢO TRÌ GHI', val: s2 ? 'Cân bằng ✓' : 'Chưa tối ưu', lv: s2 ? 'good' : 'warn' }
             ],
@@ -1536,7 +1536,7 @@ WHERE ma = 'TEST100';`,
             hud: [
               { label: 'TỔNG LƯỢT ĐỌC', val: `${pages.toLocaleString('vi-VN')} trang`, lv: pages <= 270 ? 'good' : (pages <= 320 ? 'warn' : 'bad') },
               { label: 'ĐỢT QUÉT & SEEKS', val: `${passes} đợt · ${seeks} seeks`, lv: ok ? 'good' : 'warn' },
-              { label: 'THỜI GIAN CHẠY', val: pages <= 270 ? '66 ms ⚡' : '10.660 ms', lv: pages <= 270 ? 'good' : 'bad' }
+              { label: 'THỜI GIAN CHẠY', val: pages <= 270 ? '66 ms' : '10.660 ms', lv: pages <= 270 ? 'good' : 'bad' }
             ],
             goals: [
               { ok: pages === 270, text: 'Đưa tổng chi phí đọc trang xuống mức tối thiểu 270 trang (3 đợt)' },
@@ -1946,7 +1946,7 @@ WHERE ma = 'TEST100';`,
             ok, s0, s1, s2,
             hud: [
               { label: 'BĂNG THÔNG 8 WORKER', val: s0 ? '8× Độc lập (Shared-Nothing ✓)' : 'Nghẽn chung 1 đĩa! ✕', lv: s0 ? 'good' : 'bad' },
-              { label: 'THỜI GIAN MẠNG (10K DÒNG)', val: s1 ? '1 lần gọi (~5 ms) ⚡' : '10.000 × 5ms = 50s! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'THỜI GIAN MẠNG (10K DÒNG)', val: s1 ? '1 lần gọi (~5 ms)' : '10.000 × 5ms = 50s! ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'XỬ LÝ TẠI SERVER', val: s2 ? 'Set-based tối ưu ✓' : 'Kéo thô về App', lv: s2 ? 'good' : 'warn' }
             ],
             goals: [
@@ -1990,7 +1990,7 @@ WHERE ma = 'TEST100';`,
           return {
             ok, s0, s1, s2,
             hud: [
-              { label: 'LẤY 100 DÒNG "TRÀ"', val: s0 ? '~5 trang liền kề ⚡' : '100 random seeks! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'LẤY 100 DÒNG "TRÀ"', val: s0 ? '~5 trang liền kề' : '100 random seeks! ✕', lv: s0 ? 'good' : 'bad' },
               { label: 'MÔ HÌNH TÍNH COST', val: s1 ? 'Seek + Transfer chuẩn ✓' : 'Thiếu chi phí I/O ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'KHI LỌC RỘNG (70% BẢNG)', val: s2 ? 'Chọn Seq/Bitmap Scan ✓' : 'Ép Index chậm ✕', lv: s2 ? 'good' : 'warn' }
             ],
@@ -2036,7 +2036,7 @@ WHERE ma = 'TEST100';`,
             ok, s0, s1, s2,
             hud: [
               { label: 'ĐỘ ĐÚNG CẶP KHỚP', val: (s0 && s1) ? 'Đủ 100% cặp R⋈S ✓' : 'Sót cặp chéo máy! ✕', lv: (s0 && s1) ? 'good' : 'bad' },
-              { label: 'CHI PHÍ TRUYỀN MẠNG', val: s1 ? 'Chỉ đẩy 500 dòng S ⚡' : 'Tốn băng thông ✕', lv: s1 ? 'good' : 'warn' },
+              { label: 'CHI PHÍ TRUYỀN MẠNG', val: s1 ? 'Chỉ đẩy 500 dòng S' : 'Tốn băng thông ✕', lv: s1 ? 'good' : 'warn' },
               { label: 'TỔNG HỢP ĐẦU RA', val: s2 ? 'Exchange thu gọn ✓' : 'Chưa gom', lv: s2 ? 'good' : 'warn' }
             ],
             goals: [
@@ -2080,7 +2080,7 @@ WHERE ma = 'TEST100';`,
           return {
             ok, s0, s1, s2,
             hud: [
-              { label: 'LƯU LƯỢNG QUA MẠNG', val: (s0 && s1) ? '200 K + 300 S′ ⚡' : 'Kéo cả 5.000.000 dòng! ✕', lv: (s0 && s1) ? 'good' : 'bad' },
+              { label: 'LƯU LƯỢNG QUA MẠNG', val: (s0 && s1) ? '200 K + 300 S′' : 'Kéo cả 5.000.000 dòng! ✕', lv: (s0 && s1) ? 'good' : 'bad' },
               { label: 'LỌC TẠI NGUỒN (PUSHDOWN)', val: s2 ? 'Đẩy WHERE xuống Site B ✓' : 'Chưa đẩy lọc', lv: s2 ? 'good' : 'warn' },
               { label: 'KẾT QUẢ R ⋈ S', val: (s0 && s1) ? 'Đủ cột cả 2 bảng ✓' : 'Quá tải mạng ✕', lv: (s0 && s1) ? 'good' : 'warn' }
             ],
@@ -2261,7 +2261,7 @@ WHERE ma = 'TEST100';`,
             ok, s0, s1, s2,
             hud: [
               { label: 'TRẢI NGHIỆM ĐỌC (V12 → ?)', val: s0 ? 'Giữ ≥ v12 (Monotonic ✓)' : 'Tụt lùi về v10! ✕', lv: s0 ? 'good' : 'bad' },
-              { label: 'ĐỐI SOÁT 1 TRIỆU BẢN GHI', val: s1 ? 'Merkle O(log N) ⚡' : 'Gửi cả 1 triệu dòng ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'ĐỐI SOÁT 1 TRIỆU BẢN GHI', val: s1 ? 'Merkle O(log N)' : 'Gửi cả 1 triệu dòng ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'HÒA GIẢI XUNG ĐỘT', val: s2 ? 'Hội tụ có quy tắc ✓' : 'Chưa chốt', lv: s2 ? 'good' : 'warn' }
             ],
             goals: [
@@ -2352,7 +2352,7 @@ WHERE ma = 'TEST100';`,
             hud: [
               { label: 'MIỀN GIÁ TRỊ HEAD', val: s0 ? 'Hữu hạn (Safe) ✓' : 'Vô hạn! ✕', lv: s0 ? 'good' : 'bad' },
               { label: 'PHỦ ĐỊNH ĐỆ QUY', val: s1 ? 'Phân tầng hội tụ ✓' : 'Dao động không dừng! ✕', lv: s1 ? 'good' : 'bad' },
-              { label: 'TỐC ĐỘ TÍNH FIXPOINT', val: s2 ? 'Semi-naive ⚡' : 'Chưa tối ưu', lv: s2 ? 'good' : 'warn' }
+              { label: 'TỐC ĐỘ TÍNH FIXPOINT', val: s2 ? 'Semi-naive' : 'Chưa tối ưu', lv: s2 ? 'good' : 'warn' }
             ],
             goals: [
               { ok: s0 && s1, text: 'Giữ Safe Rule và phân tầng phủ định Stratified Negation' },
@@ -2710,7 +2710,7 @@ WHERE ma = 'TEST100';`,
           return {
             ok, s0, s1, s2,
             hud: [
-              { label: 'LƯỢNG CỘT PHẢI ĐỌC', val: s0 ? '2 / 100 cột (Parquet ⚡)' : '100 / 100 cột (CSV ✕)', lv: s0 ? 'good' : 'bad' },
+              { label: 'LƯỢNG CỘT PHẢI ĐỌC', val: s0 ? '2 / 100 cột (Parquet ✓)' : '100 / 100 cột (CSV ✕)', lv: s0 ? 'good' : 'bad' },
               { label: 'PHẠM VI NGÀY QUÉT', val: s1 ? 'Chỉ 1 ngày (Pruning ✓)' : 'Quét cả năm! ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'METADATA & PARTITION', val: s2 ? 'Tách Physical/Logical ✓' : 'Nhầm lẫn tầng', lv: s2 ? 'good' : 'warn' }
             ],
@@ -2890,7 +2890,7 @@ WHERE ma = 'TEST100';`,
           return {
             ok, s0, s1, s2,
             hud: [
-              { label: 'SCALE COMPUTE/STORAGE', val: s0 ? 'Độc lập linh hoạt ⚡' : 'Copy đĩa chậm ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'SCALE COMPUTE/STORAGE', val: s0 ? 'Độc lập linh hoạt' : 'Copy đĩa chậm ✕', lv: s0 ? 'good' : 'bad' },
               { label: 'NOISY NEIGHBOR', val: s1 ? 'Quota & Throttling chặn ✓' : 'Tenant B & C bị treo! ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'CÔ LẬP & TRẦN MAX', val: s2 ? 'An toàn + Cảnh báo ✓' : 'Rò rỉ / Quá tải ✕', lv: s2 ? 'good' : 'bad' }
             ],
@@ -2936,7 +2936,7 @@ WHERE ma = 'TEST100';`,
             ok, s0, s1, s2,
             hud: [
               { label: 'TRANG VẬT LÝ 8 KIB', val: s0 ? 'Slotted Page chuẩn ✓' : 'Chưa rõ bố cục', lv: s0 ? 'good' : 'warn' },
-              { label: 'ƯỚC LƯỢNG PLANNER', val: s1 ? 'Khớp actual (Hash Join ⚡)' : 'Lệch 10 vs 100k! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'ƯỚC LƯỢNG PLANNER', val: s1 ? 'Khớp actual (Hash Join ✓)' : 'Lệch 10 vs 100k! ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'INDEX-ONLY SCAN', val: s2 ? 'Visibility Map sạch ✓' : 'Phải dò lại Heap', lv: s2 ? 'good' : 'warn' }
             ],
             goals: [
@@ -2980,7 +2980,7 @@ WHERE ma = 'TEST100';`,
           return {
             ok, s0, s1, s2,
             hud: [
-              { label: 'MAKESPAN (2 WORKER)', val: s1 ? '11 (Đạt cận dưới ⚡)' : '15+ (Lệch tải cuối ✕)', lv: s1 ? 'good' : 'bad' },
+              { label: 'MAKESPAN (2 WORKER)', val: s1 ? '11 (Đạt cận dưới ✓)' : '15+ (Lệch tải cuối ✕)', lv: s1 ? 'good' : 'bad' },
               { label: 'CRITICAL PATH', val: s0 ? 'Đúng nhánh chặn ✓' : 'Tối ưu sai nhánh ✕', lv: s0 ? 'good' : 'bad' },
               { label: 'AN TOÀN RETRY', val: s2 ? 'Idempotent (Không trùng ✓)' : 'Nhân đôi dòng! ✕', lv: s2 ? 'good' : 'bad' }
             ],
@@ -3025,7 +3025,7 @@ WHERE ma = 'TEST100';`,
           return {
             ok, s0, s1, s2,
             hud: [
-              { label: 'LUỒNG ĐỌC 200 MB (12 CHUNKS)', val: s0 ? 'Đọc thẳng DataNode ⚡' : 'Nghẽn Master Node! ✕', lv: s0 ? 'good' : 'bad' },
+              { label: 'LUỒNG ĐỌC 200 MB (12 CHUNKS)', val: s0 ? 'Đọc thẳng DataNode' : 'Nghẽn Master Node! ✕', lv: s0 ? 'good' : 'bad' },
               { label: 'CẬP NHẬT ĐƠN ROW', val: s1 ? 'CAS + Version chuẩn ✓' : 'Ghi đè mất dữ liệu ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'SAU TABLET SPLIT', val: s2 ? 'Refresh + Epoch Fence ✓' : 'Stale route lỗi! ✕', lv: s2 ? 'good' : 'bad' }
             ],
@@ -3161,7 +3161,7 @@ WHERE ma = 'TEST100';`,
             ok, s0, s1, s2,
             hud: [
               { label: 'EXPRESSION INDEX', val: s0 ? 'IMMUTABLE hợp lệ ✓' : 'Bị từ chối / Sai lệch! ✕', lv: s0 ? 'good' : 'bad' },
-              { label: 'LƯU LƯỢNG BẢNG FDW', val: s1 ? 'Pushdown xuống nguồn ⚡' : 'Kéo cả bảng về lọc! ✕', lv: s1 ? 'good' : 'bad' },
+              { label: 'LƯU LƯỢNG BẢNG FDW', val: s1 ? 'Pushdown xuống nguồn' : 'Kéo cả bảng về lọc! ✕', lv: s1 ? 'good' : 'bad' },
               { label: 'KIỂU DỮ LIỆU PG', val: s2 ? 'JSONB / Range chuẩn ✓' : 'Chưa tận dụng', lv: s2 ? 'good' : 'warn' }
             ],
             goals: [
@@ -3801,7 +3801,7 @@ WHERE ma = 'TEST100';`,
             <text x="420" y="176" text-anchor="middle" style="font:700 12.5px var(--font-mono);fill:${rows101 === 1 ? 'var(--green-dark)' : 'var(--bad)'}">${effL} × ${effP} = ${rows101} dòng</text>
             <text x="420" y="198" text-anchor="middle" class="arch-sub">${rows101 > 1 ? 'Bị nhân chéo số dòng' : 'Đúng 1 dòng mỗi đơn'}</text>
 
-            ${receiptSvg(576, 36, 188, 206, '☕ HÓA ĐƠN CUỐI CA', 'Quán Mây · Đối soát két', [
+            ${receiptSvg(576, 36, 188, 206, 'HÓA ĐƠN CUỐI CA', 'Quán Mây · Đối soát két', [
               { l: x.distinctBug ? '#201 DISTINCT' : 'Đơn #101', r: x.distinctBug ? '-40k! ✕' : `${rep101}k`, bad: rep101 !== 100 || x.distinctBug },
               { l: 'Đơn #102', r: '50k' },
               { l: 'Đơn #104', r: x.keep104 ? 'NULL ✓' : 'Mất! ✕', good: x.keep104, bad: !x.keep104 }
@@ -3855,7 +3855,7 @@ WHERE ma = 'TEST100';`,
             <text x="400" y="214" text-anchor="middle" class="arch-mono" style="fill:${pass ? 'var(--green-dark)' : 'var(--bad)'}">${nullTrap ? '3 ≠ NULL ⇒ UNKNOWN (Rỗng!)' : (amtBug ? 'Đơn #103 amt=NULL bị lọc nhầm!' : 'Logic 3VL xử lý an toàn ✓')}</text>
             <text x="400" y="236" text-anchor="middle" class="arch-sub">${nullTrap ? 'Bỏ ô NULL hoặc đổi sang NOT EXISTS' : 'So khớp từng dòng chuẩn xác'}</text>
 
-            ${receiptSvg(572, 26, 192, 226, '🧾 PHIẾU KẾT QUẢ', 'Khách chưa có đơn',
+            ${receiptSvg(572, 26, 192, 226, 'PHIẾU KẾT QUẢ', 'Khách chưa có đơn',
               nullTrap
                 ? [{ l: '(Không có dòng nào)', r: '0', bad: true }, { l: 'Lý do: 3 ≠ NULL', r: 'UNKNOWN', bad: true }]
                 : (amtBug
@@ -3910,16 +3910,16 @@ WHERE ma = 'TEST100';`,
             <text x="121" y="234" text-anchor="middle" class="arch-sub">ở khung bên phải →</text>
 
             ${!x.split ? `
-              ${receiptSvg(258, 18, 504, 244, '🧾 HÓA ĐƠN GỘP (CHƯA TÁCH 3NF)', 'Lặp tên món & giá vào mọi dòng', [
+              ${receiptSvg(258, 18, 504, 244, 'HÓA ĐƠN GỘP (CHƯA TÁCH 3NF)', 'Lặp tên món & giá vào mọi dòng', [
                 { l: 'Đơn #105 │ Mã 1 · Cà phê muối', r: x.act === 'price' ? '28k (đã sửa)' : '25k' },
                 { l: 'Đơn #106 │ Mã 1 · Cà phê muối', r: priceBad ? '25k ← SÓT DÒNG! ✕' : '25k', bad: priceBad },
                 { l: delBad ? 'Đơn #108 ĐÃ XÓA → Mất món Matcha!' : 'Đơn #108 │ Mã 2 · Matcha (đơn duy nhất)', r: delBad ? 'MẤT MÓN ✕' : '32k', bad: delBad },
                 ...(x.act === 'ghost' ? [{ l: 'Đơn #109 │ Mã 999 · ???', r: 'LỌT MÃ MA! ✕', bad: true }] : [])
               ], { l: 'TÌNH TRẠNG SỔ', r: (priceBad || delBad || ghostBad) ? 'Dị thường dữ liệu! ✕' : 'Chưa chuẩn 3NF' }, 'bad', (priceBad || delBad || ghostBad) ? 'LỖI SỔ ✕' : '', true)}
-              ${svgBtn(586, 26, 160, 26, '✂ Xé tách thành 2 bảng', 'split', '')}
+              ${svgBtn(586, 26, 160, 26, 'Xé tách thành 2 bảng', 'split', '')}
             ` : `
               <rect x="258" y="20" width="504" height="94" rx="11" class="arch-box active"/>
-              <text x="385" y="44" text-anchor="middle" class="arch-title">📋 Bảng 1: thuc_don (* mon_id)</text>
+              <text x="385" y="44" text-anchor="middle" class="arch-title">Bảng 1: thuc_don (* mon_id)</text>
               ${svgBtn(586, 27, 160, 26, 'Đang tách (Bấm gộp)', 'split', 'on')}
               <text x="278" y="70" class="arch-mono" style="fill:var(--green-dark)">* 1 │ Cà phê muối │ ${x.act==='price' ? '28k (Sửa đúng 1 ô ✓)' : '25k'}</text>
               <text x="278" y="94" class="arch-mono" style="fill:var(--green-dark)">* 2 │ Matcha      │ 32k (Độc lập với đơn hàng ✓)</text>
@@ -3931,9 +3931,9 @@ WHERE ma = 'TEST100';`,
               <circle cx="312" cy="144" r="4" fill="var(--card)" stroke="${x.fk ? '#2f8a43' : '#c23b32'}" stroke-width="1.6"/>
               <path d="M305 160 L312 150 L319 160" fill="none" stroke="${x.fk ? '#2f8a43' : '#c23b32'}" stroke-width="1.7"/>
 
-              ${svgBtn(395, 123, 230, 28, x.fk ? '🛡 Khóa ngoại (||—o<): BẬT ✓' : '🛡 Khóa ngoại (||—o<): TẮT', 'fk', x.fk ? 'on' : 'danger')}
+              ${svgBtn(395, 123, 230, 28, x.fk ? 'Khóa ngoại (||—o<): BẬT ✓' : 'Khóa ngoại (||—o<): TẮT', 'fk', x.fk ? 'on' : 'danger')}
 
-              ${receiptSvg(258, 158, 504, 104, '🧾 PHIẾU CHI TIẾT ĐƠN (CHỈ LƯU mon_id)', '', [
+              ${receiptSvg(258, 158, 504, 104, 'PHIẾU CHI TIẾT ĐƠN (CHỈ LƯU mon_id)', '', [
                 { l: 'Đơn #105 → Mã 1 (sl: 1)   │   Đơn #106 → Mã 1 (sl: 2)', r: 'Không lặp giá ✓', good: true },
                 { l: x.act === 'ghost' ? 'Đơn #109 → Mã 999' : 'Xóa đơn #108 → Thực đơn Matcha vẫn còn nguyên', r: x.act === 'ghost' ? (x.fk ? 'FK CHẶN NGAY ✓' : 'LỌT SỔ! ✕') : 'Chuẩn 3NF ✓', bad: ghostBad, good: !ghostBad }
               ], null, ghostBad ? 'bad' : 'good', ghostBad ? 'LỌT MÃ ✕' : '3NF ✓')}
@@ -3977,13 +3977,13 @@ WHERE ma = 'TEST100';`,
 
             <rect x="272" y="26" width="270" height="224" rx="12" class="arch-box ${hacked ? 'err' : (x.boxLocked ? 'active' : '')}"/>
             <text x="407" y="52" text-anchor="middle" class="arch-title">Bộ Đọc Câu Lệnh SQL</text>
-            ${svgBtn(296, 68, 222, 32, x.boxLocked ? '🔒 Hộp khóa tham số $1: BẬT' : '🔓 Đang ghép chuỗi (Bấm khóa)', 'lock_box', x.boxLocked ? 'on' : '')}
+            ${svgBtn(296, 68, 222, 32, x.boxLocked ? 'Hộp khóa tham số $1: BẬT' : 'Đang ghép chuỗi (Bấm khóa)', 'lock_box', x.boxLocked ? 'on' : '')}
             <rect x="290" y="116" width="234" height="62" rx="8" fill="var(--paper)" stroke="${hacked ? '#c23b32' : 'var(--line-strong)'}" stroke-width="1.5"/>
             <text x="407" y="138" text-anchor="middle" class="arch-sub">${x.boxLocked ? 'Khung cố định: WHERE ma = $1' : 'Câu lệnh sau khi ghép trực tiếp:'}</text>
             <text x="407" y="161" text-anchor="middle" class="arch-mono" style="fill:${hacked ? 'var(--bad)' : 'var(--ink)'}">${x.boxLocked ? `$1 = "${x.inputKind === 'sqli' ? "' OR '1'='1" : 'HSSV'}"` : (x.inputKind === 'sqli' ? "WHERE ma='' OR '1'='1'" : "WHERE ma='HSSV'")}</text>
             <text x="407" y="208" text-anchor="middle" class="arch-sub">${hacked ? 'Điều kiện luôn ĐÚNG với mọi dòng!' : 'Chỉ tra cứu đúng giá trị văn bản'}</text>
 
-            ${receiptSvg(590, 32, 174, 214, '🧾 HÓA ĐƠN KIOSK', 'Bảng khuyen_mai', [
+            ${receiptSvg(590, 32, 174, 214, 'HÓA ĐƠN KIOSK', 'Bảng khuyen_mai', [
               { l: 'Trà đào', r: '30.000đ' },
               { l: 'Mã HSSV', r: x.wipeAll ? 'TẮT NHẦM ✕' : '-15% ✓', bad: x.wipeAll, good: !x.wipeAll },
               { l: 'Bảo vệ $1', r: hacked ? 'THỦNG! ✕' : 'AN TOÀN ✓', bad: hacked, good: !hacked }
@@ -4009,7 +4009,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'BƯỚC ĐỌC (b = 4.096 TRANG)', val: `${steps} bước${fast ? ' (1+1+1) ⚡' : ' ✕'}`, lv: fast ? 'good' : (x.mode === 'bin' ? 'warn' : 'bad') },
+            { label: 'BƯỚC ĐỌC (b = 4.096 TRANG)', val: `${steps} bước${fast ? ' (1+1+1)' : ' ✕'}`, lv: fast ? 'good' : (x.mode === 'bin' ? 'warn' : 'bad') },
             { label: 'KHÓA TRÙNG [4,7,7]|[7,7,9]', val: x.dupBug ? 'Rơi 2 dòng ở P0! ✕' : 'Đủ cả 4 dòng 7 ✓', lv: x.dupBug ? 'bad' : 'good' },
             { label: 'INDEX PHỤ (SECONDARY)', val: `${x.secCount} index (${x.secCount > 2 ? 'Chậm ghi ✕' : 'Gọn ✓'})`, lv: x.secCount > 2 ? 'warn' : 'good' }
           ],
@@ -4190,7 +4190,7 @@ WHERE ma = 'TEST100';`,
             <text x="671" y="96" text-anchor="middle" class="arch-title">Tổng Lượt Đọc Đĩa</text>
             <text x="671" y="134" text-anchor="middle" style="font:800 20px var(--font-mono);fill:${totalReads <= 270 ? 'var(--green-dark)' : 'var(--bad)'}">${totalReads.toLocaleString('vi-VN')}</text>
             <text x="671" y="156" text-anchor="middle" class="arch-sub">trang dữ liệu</text>
-            <text x="671" y="186" text-anchor="middle" class="arch-mono">${totalReads === 270 ? 'Tối ưu: ~66 ms ⚡' : 'Còn tối ưu tiếp được'}</text>
+            <text x="671" y="186" text-anchor="middle" class="arch-mono">${totalReads === 270 ? 'Tối ưu: ~66 ms' : 'Còn tối ưu tiếp được'}</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -4224,12 +4224,12 @@ WHERE ma = 'TEST100';`,
           packets: pkts,
           hud: [
             { label: 'TRANH CHẤP 1 BÁNH CUỐI', val: x.lockOn ? 'Xếp hàng tuần tự ✓' : 'Bán lố âm kho (-1) ✕', lv: x.lockOn ? 'good' : 'bad' },
-            { label: 'NGUỒN ĐIỆN', val: x.powerOff ? '⚡ Đang mất điện' : '🔌 Có điện bình thường', lv: x.powerOff ? 'warn' : 'good' },
+            { label: 'NGUỒN ĐIỆN', val: x.powerOff ? 'Đang mất điện' : 'Có điện bình thường', lv: x.powerOff ? 'warn' : 'good' },
             { label: 'ĐƠN T1 ĐÃ THU TIỀN', val: lostOrder ? 'Mất trắng theo RAM ✕' : (savedByWal ? 'Khôi phục từ WAL ✓' : 'Đang giữ trên RAM'), lv: lostOrder ? 'bad' : (savedByWal ? 'good' : 'warn') }
           ],
           notes: [
             x.lockOn ? ['add', 'Khóa hàng đang bật: Quầy 1 trừ kho xong thì giao dịch thứ hai mới đọc được (thấy tồn = 0 nên báo hết).'] : ['del', 'Chưa bật khóa hàng: hai gói tin T1 và T2 đâm vào RAM cùng lúc làm kho bán âm (-1).'],
-            lostOrder ? ['del', 'Mất điện khi dây ghi WAL đang đứt làm bay toàn bộ giao dịch T1 vừa chốt trên RAM!'] : (savedByWal ? ['add', 'Nhìn ống nối dọc bên phải: Nhật ký WAL trên đĩa đang phát lại (REDO) khôi phục nguyên vẹn T1 xuống Bảng Kho!'] : ['mod', 'Hãy bấm nút "⚡ Giật cầu dao mất điện" để kiểm chứng vai trò của cuộn băng WAL.'])
+            lostOrder ? ['del', 'Mất điện khi dây ghi WAL đang đứt làm bay toàn bộ giao dịch T1 vừa chốt trên RAM!'] : (savedByWal ? ['add', 'Nhìn ống nối dọc bên phải: Nhật ký WAL trên đĩa đang phát lại (REDO) khôi phục nguyên vẹn T1 xuống Bảng Kho!'] : ['mod', 'Hãy bấm nút "Giật cầu dao mất điện" để kiểm chứng vai trò của cuộn băng WAL.'])
           ],
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
             <path d="M196 82 L264 114" class="arch-pipe"/>
@@ -4247,17 +4247,17 @@ WHERE ma = 'TEST100';`,
             <text x="106" y="208" text-anchor="middle" class="arch-sub">${x.lockOn ? 'Chờ khóa T1 hoàn tất' : 'Cùng đọc tồn kho = 1!'}</text>
 
             <rect x="264" y="26" width="252" height="228" rx="12" class="arch-box ${x.powerOff ? 'err' : (x.lockOn ? 'active' : '')}"/>
-            <text x="390" y="52" text-anchor="middle" class="arch-title">${x.powerOff ? '⚡ Bộ nhớ RAM (Đã sập nguồn!)' : 'Bộ nhớ đệm RAM'}</text>
-            ${svgBtn(286, 68, 208, 32, x.lockOn ? '🔒 Khóa hàng: ĐANG BẬT ✓' : '🔓 Khóa hàng: ĐANG TẮT', 'lock', x.lockOn ? 'on' : '')}
-            ${svgBtn(286, 110, 208, 32, x.walOn ? '📜 Ghi nhật ký WAL trước: BẬT' : '📜 Ghi nhật ký WAL trước: TẮT', 'wal', x.walOn ? 'on' : '')}
-            ${svgBtn(286, 160, 208, 40, x.powerOff ? '🔌 Đóng điện khởi động lại' : '⚡ Giật cầu dao mất điện!', 'power', x.powerOff ? 'on' : 'danger')}
+            <text x="390" y="52" text-anchor="middle" class="arch-title">${x.powerOff ? 'Bộ nhớ RAM (Đã sập nguồn!)' : 'Bộ nhớ đệm RAM'}</text>
+            ${svgBtn(286, 68, 208, 32, x.lockOn ? 'Khóa hàng: ĐANG BẬT ✓' : 'Khóa hàng: ĐANG TẮT', 'lock', x.lockOn ? 'on' : '')}
+            ${svgBtn(286, 110, 208, 32, x.walOn ? 'Ghi nhật ký WAL trước: BẬT' : 'Ghi nhật ký WAL trước: TẮT', 'wal', x.walOn ? 'on' : '')}
+            ${svgBtn(286, 160, 208, 40, x.powerOff ? 'Đóng điện khởi động lại' : 'Giật cầu dao mất điện!', 'power', x.powerOff ? 'on' : 'danger')}
             <text x="390" y="228" text-anchor="middle" class="arch-sub">${x.powerOff ? 'Dữ liệu chỉ nằm trên RAM đã bay sạch' : 'Trang dữ liệu mới sửa đang ở RAM'}</text>
 
-            ${receiptSvg(580, 22, 184, 102, '📜 CUỘN NHẬT KÝ WAL', 'Ghi nối đuôi trên đĩa', [
+            ${receiptSvg(580, 22, 184, 102, 'CUỘN NHẬT KÝ WAL', 'Ghi nối đuôi trên đĩa', [
               { l: x.walOn ? '<T1: 1→0>' : '(Trống)', r: x.walOn ? 'COMMIT ✓' : 'Chưa ghi', good: x.walOn, bad: !x.walOn }
             ], null, x.walOn ? 'good' : 'warn')}
 
-            ${receiptSvg(580, 148, 184, 110, '🧾 PHIẾU KHO BÁNH', 'Bảng đĩa bền vững', [
+            ${receiptSvg(580, 148, 184, 110, 'PHIẾU KHO BÁNH', 'Bảng đĩa bền vững', [
               { l: 'Đơn T1 (1 bánh)', r: lostOrder ? 'MẤT! ✕' : (savedByWal ? 'REDO ✓' : 'OK'), bad: lostOrder, good: savedByWal }
             ], { l: 'KHO CUỐI', r: lostOrder ? 'Mất dấu ✕' : 'Chuẩn ✓' }, lostOrder ? 'bad' : (savedByWal ? 'good' : 'warn'), lostOrder ? 'MẤT T1 ✕' : (savedByWal ? 'REDO ✓' : ''))}
             <g id="pkt-layer"></g>
@@ -4352,7 +4352,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'ĐƯỜNG CÁP QUẦY 3', val: x.cut ? '✂ Đang đứt cô lập' : '🔗 Đang kết nối thông', lv: x.cut ? 'warn' : 'good' },
+            { label: 'ĐƯỜNG CÁP QUẦY 3', val: x.cut ? 'Đang đứt cô lập' : 'Đang kết nối thông', lv: x.cut ? 'warn' : 'good' },
             { label: 'CẤU HÌNH PHIẾU', val: `W = ${x.w}/3 · R = ${x.r}/3`, lv: (x.w === 2 && overlap) ? 'good' : 'warn' },
             { label: 'KẾT QUẢ ĐỔI MÃ VIP', val: doubleRedeem ? 'Bị đổi trùng 2 lần! ✕' : (totalFreeze ? 'Treo cứng cả cụm! ✕' : 'Đổi đúng 1 lần ✓'), lv: (doubleRedeem || totalFreeze) ? 'bad' : 'good' }
           ],
@@ -4376,7 +4376,7 @@ WHERE ma = 'TEST100';`,
             <text x="254" y="200" text-anchor="middle" class="arch-title">Quầy 2 (Thông với Quầy 1)</text>
             <text x="254" y="224" text-anchor="middle" class="arch-sub">Xác nhận phiếu thứ 2/3</text>
 
-            ${svgBtn(376, 125, 160, 34, x.cut ? '✂ Cáp Quầy 3: ĐỨT' : '🔗 Cáp Quầy 3: NỐI', 'cut', x.cut ? 'danger' : 'on')}
+            ${svgBtn(376, 125, 160, 34, x.cut ? 'Cáp Quầy 3: ĐỨT' : 'Cáp Quầy 3: NỐI', 'cut', x.cut ? 'danger' : 'on')}
 
             <rect x="558" y="78" width="206" height="124" rx="12" class="arch-box ${doubleRedeem || totalFreeze ? 'err' : 'active'}"/>
             <text x="661" y="108" text-anchor="middle" class="arch-title">Quầy 3 (${x.cut ? 'Cô lập 1 máy' : 'Thông mạng'})</text>
@@ -4482,7 +4482,7 @@ WHERE ma = 'TEST100';`,
             <text x="120" y="46" text-anchor="middle" class="arch-title">Luồng 100.000 Hàng</text>
             <text x="120" y="70" text-anchor="middle" class="arch-mono">120 B/lượt → 12 MB</text>
             <text x="120" y="96" text-anchor="middle" class="arch-sub">tmp = pstrdup(T, label)</text>
-            ${svgBtn(28, 126, 184, 34, x.resetParent ? '💥 Đang Reset cha Q!' : 'Thử Reset cha Query Q', 'parent', x.resetParent ? 'danger' : 'neutral')}
+            ${svgBtn(28, 126, 184, 34, x.resetParent ? 'Đang Reset cha Q!' : 'Thử Reset cha Query Q', 'parent', x.resetParent ? 'danger' : 'neutral')}
             <rect x="28" y="176" width="184" height="64" rx="8" fill="var(--paper)" stroke="${x.resetParent ? '#c23b32' : 'var(--line-strong)'}"/>
             <text x="120" y="200" text-anchor="middle" class="arch-sub">Cây cha–con Q → (T, R):</text>
             <text x="120" y="224" text-anchor="middle" class="arch-mono" style="fill:${x.resetParent ? 'var(--bad)' : 'var(--green-dark)'}">${x.resetParent ? 'Xóa dây chuyền T &amp; R!' : 'Q sống lâu hơn T &amp; R ✓'}</text>
@@ -4624,14 +4624,14 @@ WHERE ma = 'TEST100';`,
 
             <!-- Dim Date trên phải & Hóa đơn Báo cáo ROLLUP -->
             ${erTableSvg(556, 12, 208, 'dim_date · dim_store', ['* date_id → Tháng → Năm', '* store_id → Khu vực'], true)}
-            ${receiptSvg(556, 102, 208, 120, '🧾 HÓA ĐƠN DOANH THU', x.rollupOn ? 'GROUP BY ROLLUP ✓' : 'Chưa gom ROLLUP', [
+            ${receiptSvg(556, 102, 208, 120, 'HÓA ĐƠN DOANH THU', x.rollupOn ? 'GROUP BY ROLLUP ✓' : 'Chưa gom ROLLUP', [
               { l: 'Order #1 · Line #1', r: '100k' },
               { l: clean ? 'Tách payments ✓' : 'Trộn 2 thẻ ×2!', r: clean ? '×1' : '×2 ✕', bad: !clean, good: clean }
             ], { l: 'SUM(rev)', r: clean ? '100.000đ ✓' : '200.000đ ✕' }, clean ? 'good' : 'bad', clean ? 'CHUẨN ✓' : 'LẶP 2× ✕')}
 
             <!-- Nút điều khiển dưới gọn gàng -->
-            ${svgBtn(180, 232, 232, 32, clean ? '✂ Đã tách payments khỏi Fact ✓' : '⚠ Đang trộn payments vào Fact', 'grain', clean ? 'on' : 'danger')}
-            ${svgBtn(430, 232, 210, 32, x.rollupOn ? '📊 ROLLUP đa cấp: BẬT ✓' : '📊 ROLLUP đa cấp: TẮT', 'rollup', x.rollupOn ? 'on' : 'neutral')}
+            ${svgBtn(180, 232, 232, 32, clean ? 'Đã tách payments khỏi Fact ✓' : 'Đang trộn payments vào Fact', 'grain', clean ? 'on' : 'danger')}
+            ${svgBtn(430, 232, 210, 32, x.rollupOn ? 'ROLLUP đa cấp: BẬT ✓' : 'ROLLUP đa cấp: TẮT', 'rollup', x.rollupOn ? 'on' : 'neutral')}
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -4660,8 +4660,8 @@ WHERE ma = 'TEST100';`,
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
             <!-- Khung miền lỗi Region A (Cháy/Ngập) -->
             <rect x="266" y="14" width="${x.diffRegion ? 210 : 498}" height="202" rx="14" fill="rgba(194,59,50,0.06)" stroke="#c23b32" stroke-width="1.6" stroke-dasharray="6 4"/>
-            <text x="371" y="32" text-anchor="middle" style="font:700 10.5px var(--font-mono);fill:#c23b32">${x.diffRegion ? '🔥 MIỀN LỖI A (SẬP)' : '🔥 CHUNG 1 MIỀN LỖI (CHẾT CHÙM!)'}</text>
-            ${x.diffRegion ? `<rect x="540" y="14" width="224" height="202" rx="14" fill="rgba(47,138,67,0.06)" stroke="#2f8a43" stroke-width="1.6" stroke-dasharray="6 4"/><text x="652" y="32" text-anchor="middle" style="font:700 10.5px var(--font-mono);fill:#2f8a43">🛡 MIỀN LỖI B (AN TOÀN)</text>` : ''}
+            <text x="371" y="32" text-anchor="middle" style="font:700 10.5px var(--font-mono);fill:#c23b32">${x.diffRegion ? 'MIỀN LỖI A (SẬP)' : 'CHUNG 1 MIỀN LỖI (CHẾT CHÙM!)'}</text>
+            ${x.diffRegion ? `<rect x="540" y="14" width="224" height="202" rx="14" fill="rgba(47,138,67,0.06)" stroke="#2f8a43" stroke-width="1.6" stroke-dasharray="6 4"/><text x="652" y="32" text-anchor="middle" style="font:700 10.5px var(--font-mono);fill:#2f8a43">MIỀN LỖI B (AN TOÀN)</text>` : ''}
 
             <path d="M232 86 L282 86" class="arch-pipe"/>
             <path d="M458 92 L556 92" class="arch-pipe ${safeLog ? '' : 'cut'}"/>
@@ -4681,7 +4681,7 @@ WHERE ma = 'TEST100';`,
             <rect x="298" y="86" width="144" height="30" rx="6" fill="var(--paper)" stroke="var(--line-strong)"/>
             <text x="370" y="105" text-anchor="middle" class="arch-mono">TX #99: COMMIT</text>
             <text x="370" y="142" text-anchor="middle" class="arch-sub" style="fill:${safeLog ? 'var(--green-dark)' : 'var(--bad)'}">${safeLog ? 'Đợi Backup ACK ✓' : 'Commit trước log ✕'}</text>
-            <text x="370" y="170" text-anchor="middle" class="arch-sub">⚡ Sập ngay sau đó</text>
+            <text x="370" y="170" text-anchor="middle" class="arch-sub">Sập ngay sau đó</text>
 
             <rect x="556" y="44" width="192" height="156" rx="11" class="arch-box ${okAll ? 'active' : 'err'}"/>
             <text x="652" y="70" text-anchor="middle" class="arch-title">Remote Backup</text>
@@ -4721,7 +4721,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'MẠNG APP ↔ DB (10K DÒNG)', val: x.batchQuery ? '1 query (~5 ms) ⚡' : '10k × 5ms = 50 giây! ✕', lv: x.batchQuery ? 'good' : 'bad' },
+            { label: 'MẠNG APP ↔ DB (10K DÒNG)', val: x.batchQuery ? '1 query (~5 ms)' : '10k × 5ms = 50 giây! ✕', lv: x.batchQuery ? 'good' : 'bad' },
             { label: 'KIẾN TRÚC WORKERS', val: sn ? 'Shared-Nothing (4× I/O) ✓' : 'Shared-Disk (Nghẽn 1 đĩa) ✕', lv: sn ? 'good' : 'bad' },
             { label: 'HIỆU NĂNG QUÉT 1 TB', val: okAll ? 'Tăng tốc tuyến tính ✓' : 'Chờ mạng / Nghẽn I/O ✕', lv: okAll ? 'good' : 'bad' }
           ],
@@ -4742,7 +4742,7 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(28, 120, 192, 34, sn ? 'Shared-Nothing (4 Đĩa) ✓' : 'Shared-Disk (1 Đĩa chung)', 'arch', sn ? 'on' : 'danger')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="var(--line-strong)"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Độ trễ mạng App ↔ DB:</text>
-            <text x="124" y="224" text-anchor="middle" class="arch-mono" style="fill:${x.batchQuery ? 'var(--green-dark)' : 'var(--bad)'}">${x.batchQuery ? '5 ms (Gom 1 lệnh) ⚡' : '50.000 ms (N+1) ✕'}</text>
+            <text x="124" y="224" text-anchor="middle" class="arch-mono" style="fill:${x.batchQuery ? 'var(--green-dark)' : 'var(--bad)'}">${x.batchQuery ? '5 ms (Gom 1 lệnh)' : '50.000 ms (N+1) ✕'}</text>
 
             <!-- Thanh phân phối tới 4 Worker -->
             <rect x="282" y="20" width="482" height="28" rx="8" fill="var(--card-2)" stroke="var(--line-strong)"/>
@@ -4793,7 +4793,7 @@ WHERE ma = 'TEST100';`,
           packets: pkts,
           hud: [
             { label: 'BỐ TRÍ TRANG (100 DÒNG)', val: x.clustered ? 'Clustered (~5 pages) ✓' : 'Non-clustered (rải 100 trang)', lv: x.clustered ? 'good' : 'warn' },
-            { label: 'CHIẾN LƯỢC PLANNER', val: x.selectivityHigh ? 'Seq/Bitmap Scan (Lọc rộng) ✓' : (x.clustered ? 'Clustered Index ⚡' : '100 Random Seeks! ✕'), lv: good ? 'good' : 'bad' },
+            { label: 'CHIẾN LƯỢC PLANNER', val: x.selectivityHigh ? 'Seq/Bitmap Scan (Lọc rộng) ✓' : (x.clustered ? 'Clustered Index' : '100 Random Seeks! ✕'), lv: good ? 'good' : 'bad' },
             { label: 'SỐ LẦN NHẢY ĐẦU ĐỌC', val: x.clustered ? '~5 page I/O ✓' : (x.selectivityHigh ? '200 Seq Scan (Nhanh hơn!)' : '100+ Random I/O! ✕'), lv: good ? 'good' : 'bad' }
           ],
           notes: [
@@ -4807,7 +4807,7 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(28, 116, 192, 34, x.selectivityHigh ? 'Planner: Seq Scan ✓' : 'Ép dùng Index mọi giá', 'sel', x.selectivityHigh ? 'on' : 'neutral')}
             <rect x="28" y="168" width="192" height="76" rx="8" fill="var(--paper)" stroke="var(--line-strong)"/>
             <text x="124" y="192" text-anchor="middle" class="arch-sub">Chi phí đọc 100 dòng "Trà":</text>
-            <text x="124" y="218" text-anchor="middle" class="arch-mono" style="fill:${good ? 'var(--green-dark)' : 'var(--bad)'}">${x.clustered ? '~5 pages liền kề ⚡' : (x.selectivityHigh ? '1 lượt Seq Scan ✓' : '100 random seeks! ✕')}</text>
+            <text x="124" y="218" text-anchor="middle" class="arch-mono" style="fill:${good ? 'var(--green-dark)' : 'var(--bad)'}">${x.clustered ? '~5 pages liền kề' : (x.selectivityHigh ? '1 lượt Seq Scan ✓' : '100 random seeks! ✕')}</text>
 
             <!-- Nhãn trên dãy đĩa -->
             <rect x="282" y="20" width="468" height="46" rx="9" fill="var(--card-2)" stroke="var(--line-strong)"/>
@@ -4846,7 +4846,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'CHIẾN LƯỢC EXCHANGE', val: x.mode === 'local_bad' ? 'Local (Chưa phân mảnh) ✕' : (bcast ? 'Broadcast S (500 dòng) ⚡' : 'Repartition h(k) ✓'), lv: ok ? 'good' : 'bad' },
+            { label: 'CHIẾN LƯỢC EXCHANGE', val: x.mode === 'local_bad' ? 'Local (Chưa phân mảnh) ✕' : (bcast ? 'Broadcast S (500 dòng)' : 'Repartition h(k) ✓'), lv: ok ? 'good' : 'bad' },
             { label: 'KẾT QUẢ R ⋈ S', val: ok ? 'Đủ 100% cặp khớp ✓' : 'Sót cặp nằm khác máy! ✕', lv: ok ? 'good' : 'bad' },
             { label: 'LƯU LƯỢNG MẠNG', val: bcast ? 'Nhẹ nhất (đẩy S) ✓' : (ok ? 'Chuyển cả R & S theo h(k)' : 'Sai kết quả'), lv: bcast ? 'good' : 'warn' }
           ],
@@ -4863,7 +4863,7 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(28, 66, 192, 32, '1. Join cục bộ (Chưa đẩy)', 'm_loc', x.mode === 'local_bad' ? 'danger' : 'neutral')}
             ${svgBtn(28, 112, 192, 32, '2. Repartition h(k)', 'm_hash', x.mode === 'hash_rep' ? 'on' : 'neutral')}
             ${svgBtn(28, 158, 192, 32, '3. Broadcast bảng nhỏ S', 'm_bcast', bcast ? 'on' : 'neutral')}
-            <text x="124" y="224" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${bcast ? 'Chỉ gửi 500 S ⚡' : (ok ? 'Băm cả R & S ✓' : 'Sót cặp chéo! ✕')}</text>
+            <text x="124" y="224" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${bcast ? 'Chỉ gửi 500 S' : (ok ? 'Băm cả R & S ✓' : 'Sót cặp chéo! ✕')}</text>
 
             <!-- Hộp Exchange Shuffle ở giữa -->
             <rect x="306" y="54" width="116" height="170" rx="12" class="arch-box ${ok ? 'active' : 'err'}"/>
@@ -4897,7 +4897,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'CHIẾN LƯỢC TRUYỀN', val: semi ? 'Semijoin K → S′ ⚡' : 'Kéo hết 5M dòng S! ✕', lv: semi ? 'good' : 'bad' },
+            { label: 'CHIẾN LƯỢC TRUYỀN', val: semi ? 'Semijoin K → S′' : 'Kéo hết 5M dòng S! ✕', lv: semi ? 'good' : 'bad' },
             { label: 'LƯU LƯỢNG MẠNG', val: semi ? '200 K + 300 S′ (~15 KB) ✓' : '5.000.000 dòng (~10 GB) ✕', lv: semi ? 'good' : 'bad' },
             { label: 'KẾT QUẢ TẠI SITE A', val: 'Đủ R ⋈ S chính xác', lv: 'good' }
           ],
@@ -4911,8 +4911,8 @@ WHERE ma = 'TEST100';`,
 
             <!-- Nhãn Đám mây mạng WAN ở giữa -->
             <rect x="292" y="114" width="140" height="52" rx="22" fill="var(--card-2)" stroke="var(--line-strong)" stroke-dasharray="4 3"/>
-            <text x="362" y="137" text-anchor="middle" class="arch-title">☁ Mạng WAN</text>
-            <text x="362" y="155" text-anchor="middle" class="arch-mono" style="fill:${semi ? 'var(--green-dark)' : 'var(--bad)'}">${semi ? '~15 KB (Nhẹ ⚡)' : '10 GB (TẮC! ✕)'}</text>
+            <text x="362" y="137" text-anchor="middle" class="arch-title">Mạng WAN</text>
+            <text x="362" y="155" text-anchor="middle" class="arch-mono" style="fill:${semi ? 'var(--green-dark)' : 'var(--bad)'}">${semi ? '~15 KB (Nhẹ ✓)' : '10 GB (TẮC! ✕)'}</text>
             <text x="362" y="76" text-anchor="middle" class="arch-sub">${semi ? 'Bước 1: Gửi 200 khóa K →' : '(Không gửi khóa K)'}</text>
             <text x="362" y="216" text-anchor="middle" class="arch-sub">${semi ? '← Bước 2: Kéo đúng 300 S′' : '← Kéo thô 5.000.000 dòng S!'}</text>
 
@@ -4951,7 +4951,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'TRẠNG THÁI COORDINATOR C', val: down ? '⚡ ĐÃ SẬP SAU PHA 1' : 'Hoạt động bình thường ✓', lv: down ? 'bad' : 'good' },
+            { label: 'TRẠNG THÁI COORDINATOR C', val: down ? 'ĐÃ SẬP SAU PHA 1' : 'Hoạt động bình thường ✓', lv: down ? 'bad' : 'good' },
             { label: 'PARTICIPANT P1 & P2', val: down ? 'UNCERTAIN (Giữ khóa chờ!)' : 'GLOBAL_COMMIT ✓', lv: down ? 'warn' : 'good' },
             { label: 'ĐƯỢC TỰ Ý ABORT KHÔNG?', val: 'KHÔNG (Sẽ xé đôi giao dịch!)', lv: down ? 'warn' : 'good' }
           ],
@@ -4962,8 +4962,8 @@ WHERE ma = 'TEST100';`,
             <!-- 2 cạnh tam giác từ Coordinator xuống P1 và P2 -->
             <path d="M450 96 L362 174" class="arch-pipe ${down ? 'cut' : ''}"/>
             <path d="M568 96 L656 174" class="arch-pipe ${down ? 'cut' : ''}"/>
-            <text x="364" y="132" text-anchor="middle" class="arch-sub">${down ? '✂ Mất Pha 2' : 'Pha 1→2 ✓'}</text>
-            <text x="654" y="132" text-anchor="middle" class="arch-sub">${down ? '✂ Mất Pha 2' : 'Pha 1→2 ✓'}</text>
+            <text x="364" y="132" text-anchor="middle" class="arch-sub">${down ? 'Mất Pha 2' : 'Pha 1→2 ✓'}</text>
+            <text x="654" y="132" text-anchor="middle" class="arch-sub">${down ? 'Mất Pha 2' : 'Pha 1→2 ✓'}</text>
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">Mô phỏng 2PC (AD50)</text>
@@ -4971,23 +4971,23 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(28, 120, 192, 34, '2. Sập C sau VOTE_COMMIT', 'down', down ? 'danger' : 'neutral')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="var(--line-strong)"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Quy tắc vàng 2PC:</text>
-            <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${down ? 'var(--bad)' : 'var(--green-dark)'}">${down ? 'Cấm tự ý ABORT! 🔒' : 'Cùng Commit đồng bộ ✓'}</text>
+            <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${down ? 'var(--bad)' : 'var(--green-dark)'}">${down ? 'Cấm tự ý ABORT!' : 'Cùng Commit đồng bộ ✓'}</text>
 
             <!-- Đỉnh tam giác: Coordinator C -->
             <rect x="404" y="18" width="210" height="78" rx="12" class="arch-box ${down ? 'err' : 'active'}"/>
-            <text x="509" y="44" text-anchor="middle" class="arch-title">${down ? '⚡ Coordinator C (SẬP!)' : 'Coordinator C (Sống)'}</text>
+            <text x="509" y="44" text-anchor="middle" class="arch-title">${down ? 'Coordinator C (SẬP!)' : 'Coordinator C (Sống)'}</text>
             <text x="509" y="72" text-anchor="middle" class="arch-mono" style="fill:${down ? 'var(--bad)' : 'var(--green-dark)'}">${down ? 'Mất điện trước Pha 2! ✕' : 'Gửi GLOBAL_COMMIT ✓'}</text>
 
             <!-- Đáy trái: Participant P1 -->
             <rect x="266" y="174" width="210" height="86" rx="11" class="arch-box ${down ? 'err' : 'active'}"/>
             <text x="371" y="198" text-anchor="middle" class="arch-title">Site A · Participant P1</text>
-            <text x="371" y="222" text-anchor="middle" class="arch-mono" style="fill:${down ? 'var(--bad)' : 'var(--green-dark)'}">${down ? '🔒 UNCERTAIN (Blocking)' : 'GLOBAL_COMMIT ✓'}</text>
+            <text x="371" y="222" text-anchor="middle" class="arch-mono" style="fill:${down ? 'var(--bad)' : 'var(--green-dark)'}">${down ? 'UNCERTAIN (Blocking)' : 'GLOBAL_COMMIT ✓'}</text>
             <text x="371" y="244" text-anchor="middle" class="arch-sub">Đã ghi durable VOTE_COMMIT</text>
 
             <!-- Đáy phải: Participant P2 -->
             <rect x="546" y="174" width="218" height="86" rx="11" class="arch-box ${down ? 'err' : 'active'}"/>
             <text x="655" y="198" text-anchor="middle" class="arch-title">Site B · Participant P2</text>
-            <text x="655" y="222" text-anchor="middle" class="arch-mono" style="fill:${down ? 'var(--bad)' : 'var(--green-dark)'}">${down ? '🔒 UNCERTAIN (Blocking)' : 'GLOBAL_COMMIT ✓'}</text>
+            <text x="655" y="222" text-anchor="middle" class="arch-mono" style="fill:${down ? 'var(--bad)' : 'var(--green-dark)'}">${down ? 'UNCERTAIN (Blocking)' : 'GLOBAL_COMMIT ✓'}</text>
             <text x="655" y="244" text-anchor="middle" class="arch-sub">Không biết P1 đã commit chưa</text>
             <g id="pkt-layer"></g>
           </svg>`
@@ -5030,22 +5030,22 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(28, 118, 192, 34, x.step3Fail ? 'Bước T3 (Vé): Đang LỖI' : 'Bước T3: Thành công', 'fail', x.step3Fail ? 'danger' : 'on')}
             <rect x="28" y="172" width="192" height="72" rx="8" fill="var(--paper)" stroke="var(--line-strong)"/>
             <text x="124" y="196" text-anchor="middle" class="arch-sub">Trạng thái khóa:</text>
-            <text x="124" y="220" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Commit ngắn, 0 kẹt ✓' : '🔒 Khóa chết 5 phút ✕'}</text>
+            <text x="124" y="220" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Commit ngắn, 0 kẹt ✓' : 'Khóa chết 5 phút ✕'}</text>
 
             <!-- Hàng trên: Chuỗi T1 -> T2 -> T3 -->
             <rect x="256" y="28" width="128" height="90" rx="10" class="arch-box ${ok ? 'active' : 'err'}"/>
             <text x="320" y="54" text-anchor="middle" class="arch-title">T1 · Trừ Ví</text>
-            <text x="320" y="78" text-anchor="middle" class="arch-mono">${ok ? 'Commit cục bộ' : '🔒 Giữ X-Lock'}</text>
+            <text x="320" y="78" text-anchor="middle" class="arch-mono">${ok ? 'Commit cục bộ' : 'Giữ X-Lock'}</text>
             <text x="320" y="100" text-anchor="middle" class="arch-sub">-500k ví điện tử</text>
 
             <rect x="440" y="28" width="128" height="90" rx="10" class="arch-box ${ok ? 'active' : 'err'}"/>
             <text x="504" y="54" text-anchor="middle" class="arch-title">T2 · Đặt Phòng</text>
-            <text x="504" y="78" text-anchor="middle" class="arch-mono">${ok ? 'Commit cục bộ' : '🔒 Giữ X-Lock'}</text>
+            <text x="504" y="78" text-anchor="middle" class="arch-mono">${ok ? 'Commit cục bộ' : 'Giữ X-Lock'}</text>
             <text x="504" y="100" text-anchor="middle" class="arch-sub">Giữ phòng #204</text>
 
             <rect x="624" y="28" width="140" height="90" rx="10" class="arch-box ${x.step3Fail ? 'err' : 'active'}"/>
             <text x="694" y="54" text-anchor="middle" class="arch-title">T3 · Xuất Vé</text>
-            <text x="694" y="78" text-anchor="middle" class="arch-mono" style="fill:${x.step3Fail ? 'var(--bad)' : 'var(--green-dark)'}">${x.step3Fail ? '💥 LỖI ĐỐI TÁC!' : 'Xuất vé xong ✓'}</text>
+            <text x="694" y="78" text-anchor="middle" class="arch-mono" style="fill:${x.step3Fail ? 'var(--bad)' : 'var(--green-dark)'}">${x.step3Fail ? 'LỖI ĐỐI TÁC!' : 'Xuất vé xong ✓'}</text>
             <text x="694" y="100" text-anchor="middle" class="arch-sub">${x.step3Fail ? 'Kích hoạt bù trừ ↓' : 'Hoàn tất combo'}</text>
 
             <!-- Hàng dưới: Chuỗi bù trừ C1 <- C2 -->
@@ -5093,8 +5093,8 @@ WHERE ma = 'TEST100';`,
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">Đồng thuận (AD52)</text>
-            ${svgBtn(28, 74, 192, 34, x.fencingOn ? '🛡 Fencing Token: BẬT ✓' : '🛡 Fencing Token: TẮT', 'fence', x.fencingOn ? 'on' : 'danger')}
-            ${svgBtn(28, 126, 192, 34, x.quorumOk ? '🗳 Quorum đa số: ĐỦ ✓' : '🗳 Quorum: THIẾU', 'qrm', x.quorumOk ? 'on' : 'danger')}
+            ${svgBtn(28, 74, 192, 34, x.fencingOn ? 'Fencing Token: BẬT ✓' : 'Fencing Token: TẮT', 'fence', x.fencingOn ? 'on' : 'danger')}
+            ${svgBtn(28, 126, 192, 34, x.quorumOk ? 'Quorum đa số: ĐỦ ✓' : 'Quorum: THIẾU', 'qrm', x.quorumOk ? 'on' : 'danger')}
             <rect x="28" y="178" width="192" height="64" rx="8" fill="var(--paper)" stroke="var(--line-strong)"/>
             <text x="124" y="202" text-anchor="middle" class="arch-sub">Tình huống sự cố:</text>
             <text x="124" y="224" text-anchor="middle" class="arch-mono">S1 GC pause rồi tỉnh dậy</text>
@@ -5107,7 +5107,7 @@ WHERE ma = 'TEST100';`,
 
             <!-- Zombie Leader S1 -->
             <rect x="256" y="158" width="186" height="96" rx="11" class="arch-box err"/>
-            <text x="349" y="186" text-anchor="middle" class="arch-title">🧟 Zombie S1 (Cũ)</text>
+            <text x="349" y="186" text-anchor="middle" class="arch-title">Zombie S1 (Cũ)</text>
             <text x="349" y="212" text-anchor="middle" class="arch-mono" style="fill:var(--bad)">token = 1 (Hết hạn!)</text>
             <text x="349" y="234" text-anchor="middle" class="arch-sub">Gửi nhầm lệnh ghi cũ</text>
 
@@ -5141,7 +5141,7 @@ WHERE ma = 'TEST100';`,
           packets: pkts,
           hud: [
             { label: 'MONOTONIC READS', val: x.sticky ? 'Giữ v12 không lùi ✓' : 'Tụt v12 → v10! ✕', lv: x.sticky ? 'good' : 'bad' },
-            { label: 'ĐỐI SOÁT A ↔ B', val: x.merkleOn ? 'Merkle Tree O(log N) ⚡' : 'Kéo cả 1M dòng! ✕', lv: x.merkleOn ? 'good' : 'bad' },
+            { label: 'ĐỐI SOÁT A ↔ B', val: x.merkleOn ? 'Merkle Tree O(log N)' : 'Kéo cả 1M dòng! ✕', lv: x.merkleOn ? 'good' : 'bad' },
             { label: 'HỘI TỤ DỮ LIỆU', val: ok ? 'Nhanh & Nhất quán ✓' : 'Trải nghiệm lỗi ✕', lv: ok ? 'good' : 'bad' }
           ],
           notes: [
@@ -5234,12 +5234,12 @@ WHERE ma = 'TEST100';`,
             <text x="329" y="98" text-anchor="middle" class="arch-sub">Tạo UTXO #U1 (10)</text>
 
             <rect x="434" y="26" width="144" height="96" rx="10" class="arch-box ${x.checkHash ? 'active' : 'err'}"/>
-            <text x="506" y="50" text-anchor="middle" class="arch-title">⛓ Block #2</text>
+            <text x="506" y="50" text-anchor="middle" class="arch-title">Block #2</text>
             <text x="506" y="74" text-anchor="middle" class="arch-mono">prev: 0xA1F</text>
             <text x="506" y="98" text-anchor="middle" class="arch-sub">TxA tiêu #U1 ✓</text>
 
             <rect x="610" y="26" width="154" height="96" rx="10" class="arch-box ${ok ? 'active' : 'err'}"/>
-            <text x="687" y="50" text-anchor="middle" class="arch-title">⛓ Block #3</text>
+            <text x="687" y="50" text-anchor="middle" class="arch-title">Block #3</text>
             <text x="687" y="74" text-anchor="middle" class="arch-mono">prev: 0xB9C</text>
             <text x="687" y="98" text-anchor="middle" class="arch-sub">${x.checkUtxo ? 'Loại TxB ✓' : 'Nhận trùng TxB ✕'}</text>
 
@@ -5283,7 +5283,7 @@ WHERE ma = 'TEST100';`,
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
             <!-- Khung 2 tầng Stratified -->
             <rect x="256" y="16" width="508" height="114" rx="12" fill="rgba(47,138,67,0.05)" stroke="${x.stratified ? '#2f8a43' : '#c23b32'}" stroke-dasharray="5 3"/>
-            <text x="272" y="34" style="font:700 10.5px var(--font-mono);fill:${x.stratified ? '#2f8a43' : '#c23b32'}">${x.stratified ? 'TẦNG 1 (Stratum 1 · Không có not)' : '⚠ CHƯA PHÂN TẦNG · Vòng lặp phủ định p ↔ not p'}</text>
+            <text x="272" y="34" style="font:700 10.5px var(--font-mono);fill:${x.stratified ? '#2f8a43' : '#c23b32'}">${x.stratified ? 'TẦNG 1 (Stratum 1 · Không có not)' : 'CHƯA PHÂN TẦNG · Vòng lặp phủ định p ↔ not p'}</text>
             <rect x="256" y="148" width="508" height="114" rx="12" fill="rgba(76,132,188,0.05)" stroke="var(--line-strong)" stroke-dasharray="5 3"/>
             <text x="272" y="166" style="font:700 10.5px var(--font-mono);fill:var(--muted)">TẦNG 2 (Stratum 2 · Sau khi chốt Tầng 1)</text>
 
@@ -5444,8 +5444,8 @@ WHERE ma = 'TEST100';`,
             <text x="390" y="184" text-anchor="middle" class="arch-mono">Dòng 1: (SV01, CS101, S1, HK1, 2025, F)  │  Dòng 2: (SV01, CS101, S1, HK2, 2026, A)</text>
             <text x="390" y="206" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${x.compKey ? (x.checkPos ? '✓ Cả 2 kỳ lưu độc lập + Chặn credits ≤ 0!' : '✕ Lọt môn học có credits = -3 do thiếu CHECK!') : '✕ LỖI DUPLICATE PK (SV01, CS101) — Không cho sinh viên học lại!'}</text>
 
-            ${svgBtn(144, 232, 238, 32, x.compKey ? '🔑 Composite PK đủ 5 cột ✓' : '🔑 PK chỉ (ID, course_id) ✕', 'pk', x.compKey ? 'on' : 'danger')}
-            ${svgBtn(402, 232, 238, 32, x.checkPos ? '🛡 CHECK (credits > 0): BẬT ✓' : '🛡 CHECK (credits > 0): TẮT', 'chk', x.checkPos ? 'on' : 'danger')}
+            ${svgBtn(144, 232, 238, 32, x.compKey ? 'Composite PK đủ 5 cột ✓' : 'PK chỉ (ID, course_id) ✕', 'pk', x.compKey ? 'on' : 'danger')}
+            ${svgBtn(402, 232, 238, 32, x.checkPos ? 'CHECK (credits > 0): BẬT ✓' : 'CHECK (credits > 0): TẮT', 'chk', x.checkPos ? 'on' : 'danger')}
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -5482,7 +5482,7 @@ WHERE ma = 'TEST100';`,
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">Chuyển Khoản (AD60)</text>
-            ${svgBtn(28, 70, 192, 34, x.atomicTx ? '🔒 UPDATE bal>=200 ✓' : '🔓 Check ở App rồi trừ', 'tx', x.atomicTx ? 'on' : 'danger')}
+            ${svgBtn(28, 70, 192, 34, x.atomicTx ? 'UPDATE bal>=200 ✓' : 'Check ở App rồi trừ', 'tx', x.atomicTx ? 'on' : 'danger')}
             ${svgBtn(28, 120, 192, 34, x.tieSafe ? 'COALESCE + Tie-break ✓' : 'Bỏ qua NULL & đồng hạng', 'tie', x.tieSafe ? 'on' : 'neutral')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="${x.atomicTx ? '#2f8a43' : '#c23b32'}"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Tài khoản A ban đầu: 300k</text>
@@ -5498,7 +5498,7 @@ WHERE ma = 'TEST100';`,
             <text x="321" y="210" text-anchor="middle" class="arch-mono">Song song -200k</text>
             <text x="321" y="228" text-anchor="middle" class="arch-sub">${x.atomicTx ? 'Bị chặn (Còn 100k)' : 'Cũng đọc 300k!'}</text>
 
-            ${receiptSvg(556, 36, 208, 208, '🧾 BIÊN LAI TÀI KHOẢN', 'ACID · Chuyển khoản A → B', [
+            ${receiptSvg(556, 36, 208, 208, 'BIÊN LAI TÀI KHOẢN', 'ACID · Chuyển khoản A → B', [
               { l: 'Số dư đầu (A)', r: '300.000đ' },
               { l: 'Tx1 (-200k)', r: 'Thành công ✓', good: true },
               { l: 'Tx2 (-200k)', r: x.atomicTx ? 'Bị chặn ✓' : 'Lọt trừ! ✕', bad: !x.atomicTx, good: x.atomicTx },
@@ -5520,7 +5520,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'MÔ HÌNH LƯU TRỮ', val: x.era === 'flat_file' ? 'File phẳng (Đọc byte) ✕' : (x.era === 'relational' ? 'Quan hệ SQL ✓' : 'Cloud (Compute/Storage) ⚡'), lv: ok ? 'good' : 'bad' },
+            { label: 'MÔ HÌNH LƯU TRỮ', val: x.era === 'flat_file' ? 'File phẳng (Đọc byte) ✕' : (x.era === 'relational' ? 'Quan hệ SQL ✓' : 'Cloud (Compute/Storage)'), lv: ok ? 'good' : 'bad' },
             { label: 'KHI THÊM CỘT / INDEX', val: ok ? 'App không phải sửa code ✓' : 'Gãy toàn bộ App! ✕', lv: ok ? 'good' : 'bad' },
             { label: 'ĐỘC LẬP DỮ LIỆU', val: ok ? 'Physical Independence ✓' : 'Không có ✕', lv: ok ? 'good' : 'bad' }
           ],
@@ -5545,12 +5545,12 @@ WHERE ma = 'TEST100';`,
 
             <!-- Tầng giữa: Lớp trừu tượng DBMS (Catalog + Optimizer) -->
             <rect x="282" y="112" width="468" height="62" rx="10" class="arch-box ${ok ? 'active' : 'err'}"/>
-            <text x="516" y="138" text-anchor="middle" class="arch-title">${ok ? (isCloud ? 'Tầng 2 · Cloud Compute Nodes + Optimizer + Catalog' : 'Tầng 2 · DBMS Catalog + Query Optimizer') : '❌ KHÔNG CÓ LỚP TRỪU TƯỢNG (App đọc thẳng file!)'}</text>
+            <text x="516" y="138" text-anchor="middle" class="arch-title">${ok ? (isCloud ? 'Tầng 2 · Cloud Compute Nodes + Optimizer + Catalog' : 'Tầng 2 · DBMS Catalog + Query Optimizer') : 'KHÔNG CÓ LỚP TRỪU TƯỢNG (App đọc thẳng file!)'}</text>
             <text x="516" y="160" text-anchor="middle" class="arch-sub">${ok ? 'Che giấu hoàn toàn Index, Page layout và phân vùng vật lý' : 'Mọi thay đổi cấu trúc file buộc viết lại toàn bộ chương trình'}</text>
 
             <!-- Tầng dưới: Lưu trữ vật lý -->
             <rect x="282" y="202" width="468" height="58" rx="10" class="arch-box ${isCloud ? 'active' : ''}"/>
-            <text x="516" y="227" text-anchor="middle" class="arch-title">${isCloud ? 'Tầng 1 · Distributed Shared Storage (Tách rời Compute ⚡)' : 'Tầng 1 · Đĩa vật lý (Thử chèn thêm cột & tạo B+ Tree Index)'}</text>
+            <text x="516" y="227" text-anchor="middle" class="arch-title">${isCloud ? 'Tầng 1 · Distributed Shared Storage (Tách rời Compute ✓)' : 'Tầng 1 · Đĩa vật lý (Thử chèn thêm cột & tạo B+ Tree Index)'}</text>
             <text x="516" y="248" text-anchor="middle" class="arch-mono">[Header] [Page 0] [B+ Tree Index] [Partition 1..N]</text>
             <g id="pkt-layer"></g>
           </svg>`
@@ -5667,7 +5667,7 @@ WHERE ma = 'TEST100';`,
 
             <!-- Tam giác biến ẩn bên phải -->
             <rect x="572" y="34" width="148" height="60" rx="10" class="arch-box ${!x.causalTrap ? 'active' : ''}"/>
-            <text x="646" y="59" text-anchor="middle" class="arch-title">☀ Biến ẩn</text>
+            <text x="646" y="59" text-anchor="middle" class="arch-title">Biến ẩn</text>
             <text x="646" y="80" text-anchor="middle" class="arch-sub">Thời tiết / Mùa vụ</text>
 
             <rect x="546" y="178" width="78" height="58" rx="9" class="arch-box"/>
@@ -5751,9 +5751,9 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'ĐỊNH DẠNG LƯU (100 CỘT)', val: x.columnar ? 'Parquet (Đọc 2 cột ⚡)' : 'CSV (Đọc 100 cột ✕)', lv: x.columnar ? 'good' : 'bad' },
+            { label: 'ĐỊNH DẠNG LƯU (100 CỘT)', val: x.columnar ? 'Parquet (Đọc 2 cột ✓)' : 'CSV (Đọc 100 cột ✕)', lv: x.columnar ? 'good' : 'bad' },
             { label: 'CẮT PHÂN VÙNG NGÀY', val: x.partPrune ? 'Pruning 1 ngày ✓' : 'Quét cả kho 1 TB! ✕', lv: x.partPrune ? 'good' : 'bad' },
-            { label: 'LƯỢNG ĐỌC THỰC TẾ', val: ok ? '~20 MB ⚡' : '1.000.000 MB! ✕', lv: ok ? 'good' : 'bad' }
+            { label: 'LƯỢNG ĐỌC THỰC TẾ', val: ok ? '~20 MB' : '1.000.000 MB! ✕', lv: ok ? 'good' : 'bad' }
           ],
           notes: [
             ok ? ['add', 'Columnar Parquet + Partition Pruning chỉ tô xanh đúng 2 ô (store, amount) trong phân vùng ngày 12-01, bỏ qua >95% dữ liệu!'] : ['del', 'Lưu CSV phẳng không phân vùng buộc máy phải đọc toàn bộ các ô màu đỏ của cả bảng!']
@@ -5771,7 +5771,7 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(28, 120, 192, 34, x.partPrune ? 'Partition Pruning ✓' : 'Quét mọi phân vùng', 'part', x.partPrune ? 'on' : 'danger')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="${ok ? '#2f8a43' : '#c23b32'}"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Dữ liệu nạp từ đĩa:</text>
-            <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? '~20 MB (Cắt >99% ⚡)' : '1.000 GB (Quét hết ✕)'}</text>
+            <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? '~20 MB (Cắt >99% ✓)' : '1.000 GB (Quét hết ✕)'}</text>
 
             <!-- Bảng lưới 4 ngày x 6 cột mô phỏng Column/Partition Pruning -->
             <text x="530" y="34" text-anchor="middle" class="arch-title">Lưới Vật lý: SELECT store, SUM(amount) WHERE dt='12-01'</text>
@@ -5838,7 +5838,7 @@ WHERE ma = 'TEST100';`,
             ${pts7.map((pt, i) => {
               const bad = x.bftSafe ? i >= 5 : i >= 4;
               return `<circle cx="${pt[0]}" cy="${pt[1]}" r="18" fill="${bad ? 'rgba(194,59,50,0.18)' : 'rgba(47,138,67,0.16)'}" stroke="${bad ? '#c23b32' : '#2f8a43'}" stroke-width="2"/>
-                <text x="${pt[0]}" y="${pt[1] + 4}" text-anchor="middle" class="arch-mono" style="fill:${bad ? 'var(--bad)' : 'var(--green-dark)'}">${bad ? '😈' : `N${i+1}`}</text>`;
+                <text x="${pt[0]}" y="${pt[1] + 4}" text-anchor="middle" class="arch-mono" style="fill:${bad ? 'var(--bad)' : 'var(--green-dark)'}">${bad ? `N${i+1}!` : `N${i+1}`}</text>`;
             }).join('')}
             <text x="380" y="246" text-anchor="middle" class="arch-mono" style="fill:${x.bftSafe ? 'var(--green-dark)' : 'var(--bad)'}">${x.bftSafe ? '5 Tốt · 2 Xấu (An toàn ✓)' : '4 Tốt · 3 Xấu (VỠ BFT ✕)'}</text>
 
@@ -5883,7 +5883,7 @@ WHERE ma = 'TEST100';`,
             <path d="M694 118 L694 206 L312 206 L312 118" class="arch-pipe ${ok ? '' : 'cut'}"/>
 
             <!-- Vách tường Implicit Commit nếu có DDL -->
-            ${!x.noImplicitDdl ? `<rect x="498" y="168" width="22" height="74" rx="4" fill="#c23b32"/><text x="509" y="258" text-anchor="middle" class="arch-mono" style="fill:var(--bad)">🧱 DDL CHẶN ROLLBACK!</text>` : `<text x="509" y="228" text-anchor="middle" class="arch-mono" style="fill:var(--green-dark)">← ROLLBACK quay về hủy sạch UPDATE 1 ✓</text>`}
+            ${!x.noImplicitDdl ? `<rect x="498" y="168" width="22" height="74" rx="4" fill="#c23b32"/><text x="509" y="258" text-anchor="middle" class="arch-mono" style="fill:var(--bad)">DDL CHẶN ROLLBACK!</text>` : `<text x="509" y="228" text-anchor="middle" class="arch-mono" style="fill:var(--green-dark)">← ROLLBACK quay về hủy sạch UPDATE 1 ✓</text>`}
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">Routine &amp; Trigger (AD85)</text>
@@ -5987,7 +5987,7 @@ WHERE ma = 'TEST100';`,
           packets: pkts,
           hud: [
             { label: 'NOISY NEIGHBOR (3 TENANT)', val: x.govOn ? 'Quota + Throttling chặn ✓' : 'Tenant B & C bị treo! ✕', lv: x.govOn ? 'good' : 'bad' },
-            { label: 'COMPUTE / STORAGE', val: x.disagg ? 'Tách rời co giãn nhanh ⚡' : 'Gắn chặt đĩa chậm', lv: x.disagg ? 'good' : 'warn' },
+            { label: 'COMPUTE / STORAGE', val: x.disagg ? 'Tách rời co giãn nhanh' : 'Gắn chặt đĩa chậm', lv: x.disagg ? 'good' : 'warn' },
             { label: 'TRẦN MAX=4 (CẦN 5 NODE)', val: x.govOn ? 'Cảnh báo + Điều tiết ✓' : 'Quá tải dây chuyền! ✕', lv: x.govOn ? 'good' : 'bad' }
           ],
           notes: [
@@ -6001,7 +6001,7 @@ WHERE ma = 'TEST100';`,
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">Cloud DB (AD79)</text>
-            ${svgBtn(28, 70, 192, 34, x.govOn ? '🛡 Quota + Throttling ✓' : '⚠ Không giới hạn Tenant', 'gov', x.govOn ? 'on' : 'danger')}
+            ${svgBtn(28, 70, 192, 34, x.govOn ? 'Quota + Throttling ✓' : 'Không giới hạn Tenant', 'gov', x.govOn ? 'on' : 'danger')}
             ${svgBtn(28, 120, 192, 34, x.disagg ? 'Tách Compute/Storage ✓' : 'Gộp chung đĩa cục bộ', 'dis', x.disagg ? 'on' : 'neutral')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="${ok ? '#2f8a43' : '#c23b32'}"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Tải 1.100/s · Max 4 node:</text>
@@ -6029,11 +6029,11 @@ WHERE ma = 'TEST100';`,
             <!-- Tầng Compute Nodes (4 node max) -->
             <rect x="266" y="134" width="498" height="52" rx="10" class="arch-box ${ok ? 'active' : 'err'}"/>
             <text x="515" y="157" text-anchor="middle" class="arch-title">Lớp Compute · [Node 1] [Node 2] [Node 3] [Node 4 (MAX)]</text>
-            <text x="515" y="176" text-anchor="middle" class="arch-sub">${x.disagg ? 'Stateless Compute · Bật thêm Read Node không cần copy đĩa ⚡' : 'Gắn đĩa cứng cục bộ → Scale rất chậm'}</text>
+            <text x="515" y="176" text-anchor="middle" class="arch-sub">${x.disagg ? 'Stateless Compute · Bật thêm Read Node không cần copy đĩa' : 'Gắn đĩa cứng cục bộ → Scale rất chậm'}</text>
 
             <!-- Tầng Shared Distributed Storage -->
             <rect x="266" y="214" width="498" height="46" rx="10" class="arch-box ${x.disagg ? 'active' : ''}"/>
-            <text x="515" y="241" text-anchor="middle" class="arch-mono">${x.disagg ? '☁ Disaggregated Shared Storage & WAL Log Service (Co giãn độc lập ✓)' : '💾 Ổ đĩa gắn liền trong từng máy chủ'}</text>
+            <text x="515" y="241" text-anchor="middle" class="arch-mono">${x.disagg ? 'Disaggregated Shared Storage & WAL Log Service (Co giãn độc lập ✓)' : 'Ổ đĩa gắn liền trong từng máy chủ'}</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -6050,7 +6050,7 @@ WHERE ma = 'TEST100';`,
           packets: pkts,
           hud: [
             { label: 'THỐNG KÊ PG_STATISTIC', val: x.analyzed ? 'ANALYZE mới (100k ✓)' : 'Cũ (Ước 10 vs 100k! ✕)', lv: x.analyzed ? 'good' : 'bad' },
-            { label: 'PHƯƠNG ÁN JOIN', val: x.analyzed ? 'Hash Join (28ms ⚡)' : 'Nested Loop 15 giây! ✕', lv: x.analyzed ? 'good' : 'bad' },
+            { label: 'PHƯƠNG ÁN JOIN', val: x.analyzed ? 'Hash Join (28ms ✓)' : 'Nested Loop 15 giây! ✕', lv: x.analyzed ? 'good' : 'bad' },
             { label: 'VISIBILITY MAP', val: x.idxOnly ? 'Index-Only Scan ✓' : 'Đọc lại Heap', lv: x.idxOnly ? 'good' : 'warn' }
           ],
           notes: [
@@ -6066,7 +6066,7 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(28, 120, 192, 34, x.idxOnly ? 'Visibility Map sạch ✓' : 'VM bẩn → Đọc Heap', 'vm', x.idxOnly ? 'on' : 'neutral')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="${x.analyzed ? '#2f8a43' : '#c23b32'}"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Thời gian thực thi:</text>
-            <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${x.analyzed ? 'var(--green-dark)' : 'var(--bad)'}">${x.analyzed ? '28 ms (Hash Join ⚡)' : '15.000 ms (NLJ ✕)'}</text>
+            <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${x.analyzed ? 'var(--green-dark)' : 'var(--bad)'}">${x.analyzed ? '28 ms (Hash Join ✓)' : '15.000 ms (NLJ ✕)'}</text>
 
             <!-- Mặt cắt Slotted Page 8 KiB PostgreSQL -->
             <rect x="268" y="20" width="496" height="108" rx="11" class="arch-box active"/>
@@ -6082,7 +6082,7 @@ WHERE ma = 'TEST100';`,
             <!-- Hộp EXPLAIN ANALYZE -->
             <rect x="268" y="158" width="496" height="102" rx="11" class="arch-box ${ok ? 'active' : 'err'}"/>
             <text x="516" y="182" text-anchor="middle" class="arch-title">EXPLAIN ANALYZE · Planner Decision</text>
-            <text x="516" y="210" text-anchor="middle" class="arch-mono" style="fill:${x.analyzed ? 'var(--green-dark)' : 'var(--bad)'}">${x.analyzed ? 'Hash Join  (est=100.000  actual=100.000) → 28 ms ⚡' : 'Nested Loop (est=10  actual=100.000!) → 15.000 ms ✕'}</text>
+            <text x="516" y="210" text-anchor="middle" class="arch-mono" style="fill:${x.analyzed ? 'var(--green-dark)' : 'var(--bad)'}">${x.analyzed ? 'Hash Join  (est=100.000  actual=100.000) → 28 ms' : 'Nested Loop (est=10  actual=100.000!) → 15.000 ms ✕'}</text>
             <text x="516" y="238" text-anchor="middle" class="arch-sub">${x.idxOnly ? 'Visibility Map sạch ⇒ Index-Only Scan bỏ qua đọc Heap ✓' : 'Visibility Map bẩn ⇒ Phải vào lại Heap Page kiểm visibility'}</text>
             <g id="pkt-layer"></g>
           </svg>`
@@ -6099,7 +6099,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'LẬP LỊCH [9,7,4,2] · 2 MÁY', val: x.lptOrder ? 'LPT: (9+2) & (7+4) = 11 ⚡' : 'Tăng dần: 9 & 13 (Lệch ✕)', lv: x.lptOrder ? 'good' : 'bad' },
+            { label: 'LẬP LỊCH [9,7,4,2] · 2 MÁY', val: x.lptOrder ? 'LPT: (9+2) & (7+4) = 11' : 'Tăng dần: 9 & 13 (Lệch ✕)', lv: x.lptOrder ? 'good' : 'bad' },
             { label: 'RETRY KHI LỖI STAGE', val: x.idempotentRetry ? 'Logical Output ID ✓' : 'Nối đuôi trùng dòng! ✕', lv: x.idempotentRetry ? 'good' : 'bad' },
             { label: 'MAKESPAN TỔNG', val: ok ? 'Đạt cận dưới 11 ✓' : 'Chậm / Trùng dữ liệu ✕', lv: ok ? 'good' : 'bad' }
           ],
@@ -6153,7 +6153,7 @@ WHERE ma = 'TEST100';`,
               <rect x="410" y="148" width="270" height="40" rx="7" fill="rgba(194,59,50,0.18)" stroke="#c23b32" stroke-width="1.8"/>
               <text x="545" y="172" text-anchor="middle" class="arch-mono" style="fill:var(--bad)">Task A (9) → Lố 13! ✕</text>
             `}
-            <text x="510" y="250" text-anchor="middle" class="arch-sub">${x.idempotentRetry ? 'Retry gắn Logical Output ID → Không nhân đôi dòng ✓' : '⚠ Retry nối đuôi file cũ → Nhân đôi dữ liệu ✕'}</text>
+            <text x="510" y="250" text-anchor="middle" class="arch-sub">${x.idempotentRetry ? 'Retry gắn Logical Output ID → Không nhân đôi dòng ✓' : 'Retry nối đuôi file cũ → Nhân đôi dữ liệu ✕'}</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -6241,21 +6241,21 @@ WHERE ma = 'TEST100';`,
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">PG MVCC (AD56)</text>
-            ${svgBtn(28, 70, 192, 34, x.vacuumOn ? '🧹 Autovacuum: BẬT ✓' : '⚠ Tắt Autovacuum', 'vac', x.vacuumOn ? 'on' : 'danger')}
-            ${svgBtn(28, 120, 192, 34, x.mvccRead ? '👁 MVCC Không chặn ✓' : '🔒 Khóa Đọc chặn Ghi', 'mv', x.mvccRead ? 'on' : 'danger')}
+            ${svgBtn(28, 70, 192, 34, x.vacuumOn ? 'Autovacuum: BẬT ✓' : 'Tắt Autovacuum', 'vac', x.vacuumOn ? 'on' : 'danger')}
+            ${svgBtn(28, 120, 192, 34, x.mvccRead ? 'MVCC Không chặn ✓' : 'Khóa Đọc chặn Ghi', 'mv', x.mvccRead ? 'on' : 'danger')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="${ok ? '#2f8a43' : '#c23b32'}"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Tình trạng Heap:</text>
             <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Gọn · 0 Bloat ✓' : '1M Dead Tuples! ✕'}</text>
 
             <!-- Chuỗi 3 phiên bản Tuple (v1 -> v2 -> v3) -->
             <rect x="258" y="24" width="144" height="104" rx="10" class="arch-box ${x.vacuumOn ? '' : 'err'}"/>
-            <text x="330" y="48" text-anchor="middle" class="arch-title">${x.vacuumOn ? '🧹 v1 (Đã dọn)' : '💀 v1 (Dead!)'}</text>
+            <text x="330" y="48" text-anchor="middle" class="arch-title">${x.vacuumOn ? 'v1 (Đã dọn)' : 'v1 (Dead!)'}</text>
             <text x="330" y="72" text-anchor="middle" class="arch-mono">xmin=10, xmax=20</text>
             <text x="330" y="96" text-anchor="middle" class="arch-sub">Giá cũ: 25k</text>
             <text x="330" y="116" text-anchor="middle" class="arch-sub" style="fill:${x.vacuumOn ? 'var(--green-dark)' : 'var(--bad)'}">${x.vacuumOn ? 'Thu hồi chỗ ✓' : 'Chiếm đĩa bloat ✕'}</text>
 
             <rect x="442" y="24" width="142" height="104" rx="10" class="arch-box ${x.vacuumOn ? '' : 'err'}"/>
-            <text x="513" y="48" text-anchor="middle" class="arch-title">${x.vacuumOn ? '🧹 v2 (Đã dọn)' : '💀 v2 (Dead!)'}</text>
+            <text x="513" y="48" text-anchor="middle" class="arch-title">${x.vacuumOn ? 'v2 (Đã dọn)' : 'v2 (Dead!)'}</text>
             <text x="513" y="72" text-anchor="middle" class="arch-mono">xmin=20, xmax=30</text>
             <text x="513" y="96" text-anchor="middle" class="arch-sub">Giá cũ: 28k</text>
             <text x="513" y="116" text-anchor="middle" class="arch-sub">Freeze XID</text>
@@ -6268,11 +6268,11 @@ WHERE ma = 'TEST100';`,
 
             <!-- 2 Reader/Writer phía dưới -->
             <rect x="258" y="178" width="212" height="78" rx="10" class="arch-box ${x.mvccRead ? 'active' : 'err'}"/>
-            <text x="364" y="204" text-anchor="middle" class="arch-title">👁 Reader (Snapshot 15)</text>
+            <text x="364" y="204" text-anchor="middle" class="arch-title">Reader (Snapshot 15)</text>
             <text x="364" y="232" text-anchor="middle" class="arch-mono" style="fill:${x.mvccRead ? 'var(--green-dark)' : 'var(--bad)'}">${x.mvccRead ? 'Đọc êm v1 không khóa ✓' : 'Bị Writer khóa chờ! ✕'}</text>
 
             <rect x="526" y="178" width="238" height="78" rx="10" class="arch-box active"/>
-            <text x="645" y="204" text-anchor="middle" class="arch-title">✏ Writer (TX #30)</text>
+            <text x="645" y="204" text-anchor="middle" class="arch-title">Writer (TX #30)</text>
             <text x="645" y="232" text-anchor="middle" class="arch-mono">Append bản mới v3 (Không đè v1 ✓)</text>
             <g id="pkt-layer"></g>
           </svg>`
@@ -6303,19 +6303,19 @@ WHERE ma = 'TEST100';`,
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">Smart Contract (AD82)</text>
-            ${svgBtn(28, 70, 192, 34, x.checkNonce ? '🔢 Kiểm Nonce tuần tự ✓' : '⚠ Bỏ qua Nonce', 'nonce', x.checkNonce ? 'on' : 'danger')}
-            ${svgBtn(28, 120, 192, 34, x.checkBal ? '💰 Kiểm Balance >= amt ✓' : '⚠ Không kiểm số dư', 'bal', x.checkBal ? 'on' : 'danger')}
+            ${svgBtn(28, 70, 192, 34, x.checkNonce ? 'Kiểm Nonce tuần tự ✓' : 'Bỏ qua Nonce', 'nonce', x.checkNonce ? 'on' : 'danger')}
+            ${svgBtn(28, 120, 192, 34, x.checkBal ? 'Kiểm Balance >= amt ✓' : 'Không kiểm số dư', 'bal', x.checkBal ? 'on' : 'danger')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="${ok ? '#2f8a43' : '#c23b32'}"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Tài khoản A ban đầu: 5</text>
             <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Cuối: bal=3, n=1 ✓' : 'Cuối: bal=1 (Replay ✕)'}</text>
 
             <rect x="256" y="26" width="160" height="88" rx="10" class="arch-box active"/>
-            <text x="336" y="52" text-anchor="middle" class="arch-title">✉ Tx1 (Hợp lệ)</text>
+            <text x="336" y="52" text-anchor="middle" class="arch-title">Tx1 (Hợp lệ)</text>
             <text x="336" y="76" text-anchor="middle" class="arch-mono">nonce = 0 · gửi 2</text>
             <text x="336" y="98" text-anchor="middle" class="arch-sub">Đẩy expected → 1 ✓</text>
 
             <rect x="256" y="156" width="160" height="88" rx="10" class="arch-box err"/>
-            <text x="336" y="182" text-anchor="middle" class="arch-title">✉ Tx2 (Replay!)</text>
+            <text x="336" y="182" text-anchor="middle" class="arch-title">Tx2 (Replay!)</text>
             <text x="336" y="206" text-anchor="middle" class="arch-mono">nonce = 0 · gửi 2</text>
             <text x="336" y="228" text-anchor="middle" class="arch-sub">${x.checkNonce ? '0 ≠ 1 → Bị chặn ✓' : 'Nhân bản rút thêm 2! ✕'}</text>
 
@@ -6339,7 +6339,7 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'FDW PUSHDOWN', val: x.pushdown ? 'Lọc tại nguồn ngoài ⚡' : 'Kéo cả 1M dòng về lọc! ✕', lv: x.pushdown ? 'good' : 'bad' },
+            { label: 'FDW PUSHDOWN', val: x.pushdown ? 'Lọc tại nguồn ngoài' : 'Kéo cả 1M dòng về lọc! ✕', lv: x.pushdown ? 'good' : 'bad' },
             { label: 'NHÃN HÀM INDEX', val: x.immutableFn ? 'IMMUTABLE hợp lệ ✓' : 'VOLATILE cấm Index! ✕', lv: x.immutableFn ? 'good' : 'bad' },
             { label: 'TỐC ĐỘ TRUY VẤN NGOÀI', val: ok ? 'Nhanh & Nhẹ mạng ✓' : 'Nghẽn băng thông! ✕', lv: ok ? 'good' : 'bad' }
           ],
@@ -6381,7 +6381,7 @@ WHERE ma = 'TEST100';`,
               <text x="660" y="136" text-anchor="middle" class="arch-sub">Tốn RAM &amp; mạng!</text>
             ` : `
               <rect x="582" y="88" width="156" height="72" rx="8" fill="rgba(47,138,67,0.12)" stroke="#2f8a43"/>
-              <text x="660" y="120" text-anchor="middle" class="arch-mono" style="fill:var(--green-dark)">Nhận gọn 20 dòng ⚡</text>
+              <text x="660" y="120" text-anchor="middle" class="arch-mono" style="fill:var(--green-dark)">Nhận gọn 20 dòng</text>
               <text x="660" y="142" text-anchor="middle" class="arch-sub">JSONB + GIN Index ✓</text>
             `}
             <text x="660" y="216" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'Tối ưu toàn tuyến ✓' : 'NGHẼN / LỖI! ✕'}</text>
@@ -6416,8 +6416,8 @@ WHERE ma = 'TEST100';`,
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">PG Extension (AD58)</text>
-            ${svgBtn(28, 70, 192, 34, x.hasMagic ? '🔑 PG_MODULE_MAGIC ✓' : '❌ Thiếu MODULE_MAGIC', 'magic', x.hasMagic ? 'on' : 'danger')}
-            ${svgBtn(28, 120, 192, 34, x.safeErr ? '🛡 Dùng ereport(ERROR) ✓' : '💥 Gọi exit(1) thẳng!', 'err', x.safeErr ? 'on' : 'danger')}
+            ${svgBtn(28, 70, 192, 34, x.hasMagic ? 'PG_MODULE_MAGIC ✓' : 'Thiếu MODULE_MAGIC', 'magic', x.hasMagic ? 'on' : 'danger')}
+            ${svgBtn(28, 120, 192, 34, x.safeErr ? 'Dùng ereport(ERROR) ✓' : 'Gọi exit(1) thẳng!', 'err', x.safeErr ? 'on' : 'danger')}
             <rect x="28" y="174" width="192" height="68" rx="8" fill="var(--paper)" stroke="${ok ? '#2f8a43' : '#c23b32'}"/>
             <text x="124" y="198" text-anchor="middle" class="arch-sub">PGXS Build (.so):</text>
             <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'An toàn Backend ✓' : 'Từ chối / Crash! ✕'}</text>
@@ -6440,7 +6440,7 @@ WHERE ma = 'TEST100';`,
 
             <!-- Hộp nguy hiểm phía dưới nếu gọi exit(1) -->
             <rect x="272" y="186" width="492" height="70" rx="10" class="arch-box ${x.safeErr ? '' : 'err'}"/>
-            <text x="518" y="214" text-anchor="middle" class="arch-title" style="fill:${x.safeErr ? 'var(--green-dark)' : 'var(--bad)'}">${x.safeErr ? '🛡 Lõi Backend PostgreSQL (100% An toàn · Không bị giết tiến trình ✓)' : '💥 CRASH RECOVERY TOÀN CỤM! (exit(1) đã giết chết Backend Process! ✕)'}</text>
+            <text x="518" y="214" text-anchor="middle" class="arch-title" style="fill:${x.safeErr ? 'var(--green-dark)' : 'var(--bad)'}">${x.safeErr ? 'Lõi Backend PostgreSQL (100% An toàn · Không bị giết tiến trình ✓)' : 'CRASH RECOVERY TOÀN CỤM! (exit(1) đã giết chết Backend Process! ✕)'}</text>
             <text x="518" y="238" text-anchor="middle" class="arch-mono">Parser → Optimizer → Executor → Storage (Shared Buffers)</text>
             <g id="pkt-layer"></g>
           </svg>`
@@ -6649,8 +6649,8 @@ WHERE ma = 'TEST100';`,
         <button class="mini-tool primary" onclick="runSqlLab(true)" title="Chấm bài trên cả bộ kiểm thử ẩn">✓ Chấm bài</button>
         <button class="mini-tool" onclick="resetSqlStarter()" title="Khôi phục câu SQL mẫu ban đầu">↺ Câu gốc</button>`;
       document.getElementById('stage-guide').innerHTML = bothOk
-        ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 5 · XONG</span><span>🎉 Hoàn thành xuất sắc cả 2 bộ kiểm thử SQL!</span></div><button class="guide-cta" onclick="nextEpisode()">Sang bài tiếp theo →</button></div>`
-        : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 5 · VIẾT SQL</span><span>⌨️ Sửa câu SQL trong khung đen bên dưới → bấm <b>▶ Chạy thử SQL</b> xem bảng kết quả → bấm <b>✓ Chấm bài</b>.</span></div></div>`;
+        ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 5 · XONG</span><span>Hoàn thành xuất sắc cả 2 bộ kiểm thử SQL!</span></div><button class="guide-cta" onclick="nextEpisode()">Sang bài tiếp theo →</button></div>`
+        : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 5 · VIẾT SQL</span><span>Sửa câu SQL trong khung đen bên dưới → bấm <b>▶ Chạy thử SQL</b> xem bảng kết quả → bấm <b>✓ Chấm bài</b>.</span></div></div>`;
       document.getElementById('stage-bottom').innerHTML = '';
 
       const ledgerHtml = Object.entries(lab.tables).map(([tName, tbl]) => `<div class="sql-box"><h4><span>${esc(tName)}</span><span>${tbl.rows.length} dòng</span></h4>${tableHtml(tbl)}</div>`).join('');
@@ -6683,12 +6683,12 @@ WHERE ma = 'TEST100';`,
           <span class="step-kicker">Bước 5 · Thực hành viết SQL</span>
           ${bubbleHtml('linh', st.sqlLastOut ? (st.sqlLastOut.err ? `Lỗi: **${st.sqlLastOut.err}**` : st.sqlLastOut.msg) : lab.prompt, bothOk ? 'wow' : 'think')}
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="mini-tool hint" onclick="askSqlHint()" ${st.sqlHints >= lab.hints.length ? 'disabled' : ''}>💡 Xem gợi ý (${st.sqlHints}/${lab.hints.length})</button>
-            <button class="mini-tool" onclick="fillSqlSolution()">📋 Điền lời giải mẫu</button>
+            <button class="mini-tool hint" onclick="askSqlHint()" ${st.sqlHints >= lab.hints.length ? 'disabled' : ''}>Xem gợi ý (${st.sqlHints}/${lab.hints.length})</button>
+            <button class="mini-tool" onclick="fillSqlSolution()">Điền lời giải mẫu</button>
           </div>
           ${lab.hints.slice(0, st.sqlHints).map((hTxt, i) => `<div class="hint-box"><b>Gợi ý ${i + 1}:</b> ${rich(hTxt)}</div>`).join('')}
           ${bothOk
-            ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">🎉 Sang bài tiếp theo →</button>`
+            ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Sang bài tiếp theo →</button>`
             : `<button class="btn-primary" onclick="runSqlLab(true)">✓ Chấm câu SQL của bạn</button>`}
         </div>`;
     }
@@ -6823,8 +6823,8 @@ WHERE ma = 'TEST100';`,
           <button class="mini-tool" onclick="toggleFlow()" title="Bật hoặc tạm dừng chuyển động luồng dữ liệu">${flowing ? '⏸ Tạm dừng luồng' : '▶ Chạy lại luồng'}</button>
           <button class="mini-tool" onclick="resetExp()" title="Đưa sơ đồ về trạng thái ban đầu">↺ Đặt lại sơ đồ</button>`;
         guideBox.innerHTML = readyTheory
-          ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">ĐÃ THỬ ${touches}/2 ✓</span><span>✅ Bạn đã quan sát đủ thay đổi trên sơ đồ! Chuyển sang chốt Quy luật cốt lõi.</span></div><button class="guide-cta" onclick="unlockTheory()">Mở Bước 2 · Quy luật →</button></div>`
-          : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 1 · ${touches}/2 LẦN THỬ</span><span>👆 ${touches === 0 ? 'Bấm trực tiếp vào các nút nổi màu cam / xanh trên sơ đồ bên dưới để thử thay đổi hệ thống!' : 'Rất tốt! Bấm thêm 1 nút nữa trên sơ đồ để so sánh trước và sau.'}</span></div></div>`;
+          ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">ĐÃ THỬ ${touches}/2 ✓</span><span>Bạn đã quan sát đủ thay đổi trên sơ đồ! Chuyển sang chốt Quy luật cốt lõi.</span></div><button class="guide-cta" onclick="unlockTheory()">Mở Bước 2 · Quy luật →</button></div>`
+          : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 1 · ${touches}/2 LẦN THỬ</span><span>${touches === 0 ? 'Bấm trực tiếp vào các nút nổi màu cam / xanh trên sơ đồ bên dưới để thử thay đổi hệ thống!' : 'Rất tốt! Bấm thêm 1 nút nữa trên sơ đồ để so sánh trước và sau.'}</span></div></div>`;
         canvas.innerHTML = ex.svg;
         bottom.innerHTML = '';
 
@@ -6852,7 +6852,7 @@ WHERE ma = 'TEST100';`,
         const ex = buildExploreStage(epId, st.exp);
         hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
         toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">← Quay lại Bước 1</button>`;
-        guideBox.innerHTML = `<div class="stage-guide info"><div class="guide-text"><span class="guide-badge">BƯỚC 2 · QUY LUẬT</span><span>📘 Đọc khung Quy luật bên dưới (vẫn có thể bấm thử trên sơ đồ để kiểm chứng lại), rồi sang Trắc nghiệm.</span></div><button class="guide-cta" onclick="goPhaseKey('choice')">Sang Bước 3 · Trắc nghiệm →</button></div>`;
+        guideBox.innerHTML = `<div class="stage-guide info"><div class="guide-text"><span class="guide-badge">BƯỚC 2 · QUY LUẬT</span><span>Đọc khung Quy luật bên dưới (vẫn có thể bấm thử trên sơ đồ để kiểm chứng lại), rồi sang Trắc nghiệm.</span></div><button class="guide-cta" onclick="goPhaseKey('choice')">Sang Bước 3 · Trắc nghiệm →</button></div>`;
         canvas.innerHTML = ex.svg;
         bottom.innerHTML = `
           <div class="law-banner">
@@ -6879,10 +6879,10 @@ WHERE ma = 'TEST100';`,
         const ev = ep.evalPlay(st.slots);
         const pickedOpt = ep.choice.opts.find((o) => o.k === st.choicePick);
         hudBox.innerHTML = `<div class="mchip" data-lv="${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn'}"><small>KIỂM TRA VẬN DỤNG</small><b>${pickedOpt ? (pickedOpt.ok ? 'Chính xác ✓' : 'Chưa khớp — xem trên hình ✕') : 'Chọn một phương án'}</b></div>`;
-        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">📘 Xem lại quy luật</button>`;
+        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>`;
         guideBox.innerHTML = st.choiceSolved
-          ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 3 · CHÍNH XÁC ✓</span><span>✅ Tuyệt vời! Tiếp tục sang Bước 4 để tự tay lắp ráp cấu hình chuẩn.</span></div><button class="guide-cta" onclick="goPhaseKey('play')">Sang Bước 4 · Lắp mạch →</button></div>`
-          : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 3 · TRẮC NGHIỆM</span><span>🎯 Bấm chọn 1 đáp án <b>A / B / C</b> ở cột bên phải — sơ đồ sẽ mô phỏng ngay phương án bạn chọn.</span></div></div>`;
+          ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 3 · CHÍNH XÁC ✓</span><span>Tuyệt vời! Tiếp tục sang Bước 4 để tự tay lắp ráp cấu hình chuẩn.</span></div><button class="guide-cta" onclick="goPhaseKey('play')">Sang Bước 4 · Lắp mạch →</button></div>`
+          : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 3 · TRẮC NGHIỆM</span><span>Bấm chọn 1 đáp án <b>A / B / C</b> ở cột bên phải — sơ đồ sẽ mô phỏng ngay phương án bạn chọn.</span></div></div>`;
         const pr = buildPracticeStage(epId, ev, st.choiceMode || null);
         canvas.innerHTML = pr.svg;
         bottom.innerHTML = '';
@@ -6900,7 +6900,7 @@ WHERE ma = 'TEST100';`,
             </div>
             ${st.choiceSolved
               ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('play')">✓ Tiếp tục · Bước 4: Lắp mạch hoàn chỉnh →</button>`
-              : `<div class="rail-cue">${pickedOpt ? '↩ Chưa chính xác — xem lỗi trên sơ đồ rồi bấm chọn đáp án khác ở trên' : '👆 Bấm chọn 1 trong 3 phương án A, B, C ở trên để kiểm tra'}</div>`}
+              : `<div class="rail-cue">${pickedOpt ? '↩ Chưa chính xác — xem lỗi trên sơ đồ rồi bấm chọn đáp án khác ở trên' : 'Bấm chọn 1 trong 3 phương án A, B, C ở trên để kiểm tra'}</div>`}
           </div>`;
         firePackets(pr.packets);
         return;
@@ -6916,11 +6916,11 @@ WHERE ma = 'TEST100';`,
 
       hudBox.innerHTML = ev.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
       toolBox.innerHTML = `
-        <button class="mini-tool" onclick="goPhaseKey('theory')">📘 Xem lại quy luật</button>
+        <button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>
         <button class="mini-tool" onclick="clearSlots()">↺ Tháo hết thẻ</button>`;
       guideBox.innerHTML = ev.ok
-        ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 4 · ĐẠT ✓</span><span>✅ Lắp mạch hoàn hảo! Mọi mục tiêu kiểm tra đã đạt.</span></div>${ep.sqlLab ? `<button class="guide-cta" onclick="goPhaseKey('sql')">Mở Bước 5 · Viết SQL →</button>` : `<button class="guide-cta" onclick="nextEpisode()">Sang bài tiếp theo →</button>`}</div>`
-        : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 4 · LẮP MẠCH</span><span>🧩 ${pickedModId ? 'Đang cầm 1 thẻ — bấm vào 1 trong 3 ô đích viền xanh bên dưới để đặt vào!' : 'Kéo thẻ ở khay dưới thả vào 3 ô lắp (hoặc bấm 1 thẻ rồi bấm ô đích — chú ý có 2 thẻ bẫy).'}</span></div></div>`;
+        ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 4 · ĐẠT ✓</span><span>Lắp mạch hoàn hảo! Mọi mục tiêu kiểm tra đã đạt.</span></div>${ep.sqlLab ? `<button class="guide-cta" onclick="goPhaseKey('sql')">Mở Bước 5 · Viết SQL →</button>` : `<button class="guide-cta" onclick="nextEpisode()">Sang bài tiếp theo →</button>`}</div>`
+        : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 4 · LẮP MẠCH</span><span>${pickedModId ? 'Đang cầm 1 thẻ — bấm vào 1 trong 3 ô đích viền xanh bên dưới để đặt vào!' : 'Kéo thẻ ở khay dưới thả vào 3 ô lắp (hoặc bấm 1 thẻ rồi bấm ô đích — chú ý có 2 thẻ bẫy).'}</span></div></div>`;
       const prPlay = buildPracticeStage(epId, ev, null);
       canvas.innerHTML = prPlay.svg;
 
@@ -6929,7 +6929,7 @@ WHERE ma = 'TEST100';`,
       bottom.innerHTML = `
         <div class="wb-dock">
           <div class="dock-label">
-            <span><b>Khay linh kiện:</b> ${pickedModId ? '👉 Bấm vào ô đích bên dưới để gắn thẻ đang chọn' : 'Kéo thẻ thả vào 3 ô bên dưới (hoặc bấm chọn thẻ → bấm ô)'}</span>
+            <span><b>Khay linh kiện:</b> ${pickedModId ? 'Bấm vào ô đích bên dưới để gắn thẻ đang chọn' : 'Kéo thẻ thả vào 3 ô bên dưới (hoặc bấm chọn thẻ → bấm ô)'}</span>
             <span>${avail.length} thẻ sẵn có</span>
           </div>
           <div class="mod-tray">
@@ -6943,7 +6943,7 @@ WHERE ma = 'TEST100';`,
               return `<div class="socket ${stateCls}" data-sidx="${idx}">
                 ${mod
                   ? `<span style="font-weight:600">${esc(mod.label)}</span><button class="socket-rm" onclick="removeSlot(event, ${idx})" title="Tháo thẻ này ra khỏi ô">✕ Gỡ</button>`
-                  : `<span style="color:${pickedModId ? 'var(--brand)' : 'var(--muted)'};font-weight:${pickedModId ? '700' : '500'}">${pickedModId ? `📥 Bấm đặt vào ô ${idx + 1}: ` : `<b>${idx + 1}.</b> `}${esc(sName)}</span>`}
+                  : `<span style="color:${pickedModId ? 'var(--brand)' : 'var(--muted)'};font-weight:${pickedModId ? '700' : '500'}">${pickedModId ? `Bấm đặt vào ô ${idx + 1}: ` : `<b>${idx + 1}.</b> `}${esc(sName)}</span>`}
               </div>`;
             }).join('')}
           </div>
@@ -6962,7 +6962,7 @@ WHERE ma = 'TEST100';`,
           ${ev.goals.map((g) => `<div class="goal-item ${g.ok ? 'ok' : ''}"><span class="gcheck">${g.ok ? '✓' : ''}</span><span>${esc(g.text)}</span></div>`).join('')}
           ${ev.ok ? (ep.sqlLab
             ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('sql')">✓ Mở Bước 5 · Phòng viết SQL →</button>`
-            : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">🎉 Hoàn thành · Sang bài tiếp theo →</button>`) : `<div class="rail-cue">🧩 Lắp đủ 3 ô đạt mục tiêu ở khay bên trái để mở khóa bước tiếp theo</div>`}
+            : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Hoàn thành · Sang bài tiếp theo →</button>`) : `<div class="rail-cue">Lắp đủ 3 ô đạt mục tiêu ở khay bên trái để mở khóa bước tiếp theo</div>`}
         </div>`;
       firePackets(prPlay.packets);
     }

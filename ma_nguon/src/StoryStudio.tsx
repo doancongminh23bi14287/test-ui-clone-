@@ -124,7 +124,7 @@ export function StoryCatalog({
               onClick={onOpenDb}
               style={{ background: '#b77e4e', color: '#fff', borderColor: '#b77e4e', fontWeight: 700 }}
             >
-              🗄️ Khóa Database &amp; Hệ phân tán (45 bài) →
+              Khóa Database &amp; Hệ phân tán (45 bài) →
             </button>
           )}
           {onOpenDarkProto && (
@@ -168,7 +168,7 @@ export function StoryCatalog({
           >
             <div className="qm-capstone-copy">
               <span className="qm-eyebrow" style={{ color: '#1d6f5c' }}>
-                🗄️ Phòng Học Trực Quan · 45 Bài Tương Tác Đủ 6 Chặng (SQL → Hệ phân tán → Ruột PostgreSQL)
+                Phòng Học Trực Quan · 45 Bài Tương Tác Đủ 6 Chặng (SQL → Hệ phân tán → Ruột PostgreSQL)
               </span>
               <h2>Khóa Database &amp; Hệ phân tán (Quán Mây Studio)</h2>
               <p>
@@ -182,7 +182,7 @@ export function StoryCatalog({
               style={{ background: '#1d6f5c', borderColor: '#155244', boxShadow: '0 3px 0 #12463a' }}
               onClick={onOpenDb}
             >
-              🗄️ Vào Khóa Database (45 bài) →
+              Vào Khóa Database (45 bài) →
             </button>
           </div>
         )}
