@@ -3,65 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quán Mây 3D · Phòng học Cơ sở dữ liệu Trực quan</title>
+  <title>Quán Mây · Phòng học Cơ sở dữ liệu Trực quan</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f7f5f0;
-      --paper-2: #efece4;
-      --sheet: #ffffff;
-      --card: #ffffff;
-      --card-2: #f4f1ea;
-      --workbench: #eef4f1;
-      --workbench-grid: rgba(25, 58, 48, 0.085);
-      --engine-wb: #edf1f7;
-      --engine-grid: rgba(32, 54, 92, 0.085);
-      --ink: #1a1917;
-      --ink-2: #4a463f;
-      --muted: #787268;
-      --line: #e6e0d5;
-      --line-strong: #cfc7b8;
-      --edge: #2d2924;
-      --brand: #18795f;
-      --brand-soft: #def3eb;
+      --paper: #f3eadc;
+      --paper-2: #e9decb;
+      --sheet: #fbf6ec;
+      --card: #fffdf8;
+      --card-2: #f4ebdc;
+      --workbench: #efe7d7;
+      --workbench-grid: rgba(68, 48, 30, 0.09);
+      --engine-wb: #ebe6db;
+      --engine-grid: rgba(54, 52, 46, 0.09);
+      --ink: #241c15;
+      --ink-2: #524538;
+      --muted: #807160;
+      --line: #e2d5c1;
+      --line-strong: #c7b69c;
+      --edge: #2f241b;
+      --brand: #266c55;
+      --brand-soft: #dcefe6;
       --green: #c2e3a3;
-      --green-dark: #155c3c;
-      --accent: #d4622a;
-      --accent-soft: #fde7d7;
-      --amber: #f9e1ae;
-      --bad: #c63830;
-      --bad-soft: #fde2df;
-      --stage-shadow: 0 22px 46px -24px rgba(24, 34, 28, 0.22), 0 4px 14px -6px rgba(24, 34, 28, 0.08);
+      --green-dark: #1a5838;
+      --accent: #cc642d;
+      --accent-soft: #fbe3d2;
+      --amber: #f7deb0;
+      --bad: #c23b32;
+      --bad-soft: #fce0dd;
+      --stage-shadow: 0 20px 44px -22px rgba(48, 32, 16, 0.24), 0 4px 12px -4px rgba(48, 32, 16, 0.10);
       --font-display: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
       --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --paper: #121316;
-      --paper-2: #191b20;
-      --sheet: #1b1d22;
-      --card: #22252b;
-      --card-2: #1a1c21;
-      --workbench: #161d1e;
-      --workbench-grid: rgba(190, 235, 220, 0.065);
-      --engine-wb: #151a24;
-      --engine-grid: rgba(180, 210, 255, 0.065);
-      --ink: #f2efe9;
-      --ink-2: #c9c3b8;
-      --muted: #8f8a80;
-      --line: #2c3038;
-      --line-strong: #3e434d;
-      --edge: #8a94a2;
-      --brand: #46c89f;
-      --brand-soft: #17342c;
-      --green: #2d5536;
-      --green-dark: #97e6b2;
-      --accent: #ff9460;
-      --accent-soft: #3d2418;
-      --amber: #4c3b1c;
-      --bad: #ff857c;
-      --bad-soft: #3e1e1d;
+      --paper: #1a1512;
+      --paper-2: #221c18;
+      --sheet: #251f1a;
+      --card: #2d251f;
+      --card-2: #211b17;
+      --workbench: #231d18;
+      --workbench-grid: rgba(242, 222, 192, 0.065);
+      --engine-wb: #201c1a;
+      --engine-grid: rgba(225, 215, 200, 0.065);
+      --ink: #f3e9dc;
+      --ink-2: #cfc1ae;
+      --muted: #998b79;
+      --line: #3a3028;
+      --line-strong: #524438;
+      --edge: #cbbca7;
+      --brand: #6dc89f;
+      --brand-soft: #1d392f;
+      --green: #31542a;
+      --green-dark: #a6e6a2;
+      --accent: #f3955c;
+      --accent-soft: #432618;
+      --amber: #4c3b1e;
+      --bad: #ff8a80;
+      --bad-soft: #43201e;
       --stage-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.72), 0 6px 16px -6px rgba(0, 0, 0, 0.45);
     }
 
@@ -76,11 +76,12 @@
     h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.24; letter-spacing: -0.015em; }
     p, ul, ol { margin: 0; padding: 0; list-style: none; }
 
-    /* ==================== BRILLIANT-STYLE FOCUSED SHELL ==================== */
+    /* ==================== LOFI CHILL QUÁN MÂY · CENTERED STAGE ==================== */
     .app-shell {
       min-height: 100vh; display: flex; flex-direction: column;
       background:
-        radial-gradient(900px 420px at 50% -120px, color-mix(in srgb, var(--brand) 7%, transparent), transparent 70%),
+        radial-gradient(880px 380px at 22% -90px, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%),
+        radial-gradient(880px 380px at 78% -90px, color-mix(in srgb, var(--brand) 9%, transparent), transparent 72%),
         var(--paper);
     }
 
@@ -183,42 +184,30 @@
       padding: 10px 18px 40px;
     }
     .focus-stage {
-      width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 16px;
+      width: 100%; max-width: 840px; display: flex; flex-direction: column; gap: 15px;
     }
 
     .focus-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 8px; }
     .crumb {
       font: 700 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--brand);
     }
-    .sheet-title { font-size: clamp(20px, 2.4vw, 25px); font-weight: 800; color: var(--ink); }
+    .sheet-title { font-size: clamp(20px, 2.3vw, 24.5px); font-weight: 800; color: var(--ink); }
     .focus-prompt {
-      max-width: 640px; font-size: 14px; line-height: 1.56; color: var(--ink-2);
+      max-width: 660px; font-size: 14px; line-height: 1.56; color: var(--ink-2);
     }
     .focus-prompt b { color: var(--ink); }
 
-    /* 3D Interactive Card (The Centerpiece!) */
-    .stage-3d-shell {
-      perspective: 1200px;
-    }
+    /* Lofi Chill 3D Diorama Workbench (Steady Centered Card, No Fake Card Tilt) */
+    .stage-3d-shell { width: 100%; }
     .workbench {
-      position: relative; border-radius: 20px; border: 1.5px solid var(--line-strong);
-      background-color: var(--workbench);
-      background-image:
-        radial-gradient(circle at 1px 1px, var(--workbench-grid) 1.4px, transparent 0);
-      background-size: 22px 22px;
+      position: relative; border-radius: 20px; border: 1.8px solid var(--line-strong);
+      background-color: var(--sheet);
       padding: 14px 16px 14px;
       box-shadow: var(--stage-shadow);
       display: flex; flex-direction: column; gap: 10px;
-      transform-style: preserve-3d;
-      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform .18s ease-out, box-shadow .2s ease;
     }
     .workbench.engine-mode {
       background-color: var(--engine-wb);
-      background-image: radial-gradient(circle at 1px 1px, var(--engine-grid) 1.4px, transparent 0);
-    }
-    .workbench.tilt-idle {
-      transform: rotateX(2.2deg) rotateY(-1.6deg);
     }
 
     .wb-bar {
@@ -252,8 +241,21 @@
       width: 100%; min-height: 250px;
     }
     .stage-svg {
-      width: 100%; max-height: 325px; height: auto; display: block; overflow: visible;
+      width: 100%; max-height: 368px; height: auto; display: block; overflow: visible;
       font-family: var(--font-body); user-select: none;
+    }
+    @keyframes pipeStream {
+      from { stroke-dashoffset: 36; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .pipe-flow-core {
+      fill: none; stroke-width: 2.3; stroke-linecap: round;
+      stroke-dasharray: 7 11;
+      animation: pipeStream 0.85s linear infinite;
+      pointer-events: none;
+    }
+    .workbench.flow-paused .pipe-flow-core {
+      animation-play-state: paused;
     }
 
     /* Compact Live Readout Strip right at bottom of 3D Stage */
@@ -484,7 +486,13 @@
       <div class="topbar-inner">
         <div class="top-left">
           <button class="icon-pill" onclick="toggleDrawer(true)" title="Mở danh sách 45 bài học">
-            <span>≡</span><span id="ep-counter">1/45</span>
+            <svg viewBox="0 0 40 32" style="width:18px;height:15px;flex:none" aria-hidden="true">
+              <path d="M9 16a7 7 0 0 1 3-13 9 9 0 0 1 16 0 7 7 0 0 1 3 13Z" fill="var(--brand)"/>
+              <path d="M12 18h16l-2 10a4 4 0 0 1-4 3h-4a4 4 0 0 1-4-3Z" fill="var(--accent)"/>
+            </svg>
+            <span>Quán Mây</span>
+            <span style="opacity:.45">·</span>
+            <span id="ep-counter">1/45</span>
           </button>
         </div>
 
@@ -493,7 +501,6 @@
         <div class="top-right">
           <button class="icon-pill sq" onclick="prevEpisode()" title="Bài trước">‹</button>
           <button class="icon-pill sq" onclick="nextEpisode()" title="Bài tiếp theo">›</button>
-          <button class="icon-pill on" id="btn-3d-tilt" onclick="toggleTilt3D()" title="Bật/tắt nghiêng góc nhìn 3D">3D</button>
           <button class="icon-pill" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
         </div>
       </div>
@@ -3496,35 +3503,91 @@ WHERE ma = 'TEST100';`,
       save(); renderAll();
     };
 
-    /* ==================== 5B. THƯ VIỆN HÌNH KHỐI 3D ISOMETRIC (ISO3D) ==================== */
+    /* ==================== 5B. THƯ VIỆN PHẦN CỨNG DATABASE 3D & ERD 3D ==================== */
     const ISO_MAT = {
-      cream: ['#fffdf8', '#ebe2d0', '#d2c5ae', '#5c5346'],
-      teal:  ['#b7ebd9', '#67bfa6', '#368f78', '#175a48'],
-      leaf:  ['#cef0aa', '#84c96d', '#4c9944', '#1c5a32'],
-      coral: ['#ffc8aa', '#f08b57', '#ca5c28', '#7d3411'],
-      err:   ['#ffd8d3', '#ef938b', '#cb5148', '#8f251f'],
-      amber: ['#ffebb8', '#edc065', '#c3902a', '#78520a'],
-      blue:  ['#d6e9fc', '#90bce9', '#578cc5', '#255284'],
-      steel: ['#f0f4f7', '#c5d0d8', '#96a5b0', '#485560'],
-      dark:  ['#616976', '#434955', '#2a2f38', '#171a20']
+      cream: ['#fffdf8', '#ede3cf', '#d4c5ab', '#35291f'],
+      teal:  ['#bcebd9', '#6abfa5', '#368d76', '#1b473a'],
+      leaf:  ['#d0f0ac', '#85c96e', '#4c9844', '#1d4d2c'],
+      coral: ['#ffcaa8', '#ee8b56', '#c85b27', '#61280d'],
+      err:   ['#ffd8d3', '#ef938b', '#cb5148', '#731e19'],
+      amber: ['#ffebb8', '#edc065', '#c3902a', '#614208'],
+      blue:  ['#d6e9fc', '#90bce9', '#578cc5', '#22466e'],
+      steel: ['#f4efe6', '#d5cbba', '#afa28e', '#35291f'],
+      dark:  ['#615950', '#443d36', '#2b2621', '#181411']
     };
 
-    /* Vẽ khối trụ 3D Database Cylinder / Đĩa từ */
-    function isoCylSvg(cx, cy, rx, ry, h, mat = 'teal', rings = 2) {
-      const m = ISO_MAT[mat] || ISO_MAT.teal;
+    /* Trụ Database 3 tầng đĩa 3D (3-Platter Database Drum đậm nét kiểu icon kiến trúc DB) */
+    function dbDrum3D(cx, topY, rx = 24, ry = 7.5, platterH = 10.5, platters = 3, state = 'ok') {
+      const matKey = state === 'err' ? 'err' : (state === 'warn' ? 'amber' : (state === 'idle' ? 'steel' : 'teal'));
+      const m = ISO_MAT[matKey] || ISO_MAT.teal;
+      const led = state === 'err' ? '#e54840' : (state === 'warn' ? '#e69d24' : (state === 'idle' ? '#8c8173' : '#239b56'));
+      const H = platters * platterH;
       let s = `<g class="iso-prop">`;
-      s += `<ellipse cx="${cx + 3}" cy="${cy + h + 3.5}" rx="${rx + 1.5}" ry="${ry + 1}" fill="rgba(18,24,22,0.16)"/>`;
-      s += `<path d="M${cx - rx} ${cy} L${cx - rx} ${cy + h} A${rx} ${ry} 0 0 0 ${cx + rx} ${cy + h} L${cx + rx} ${cy} Z" fill="${m[1]}" stroke="${m[3]}" stroke-width="1.2"/>`;
-      s += `<path d="M${cx} ${cy} L${cx} ${cy + h} A${rx} ${ry} 0 0 0 ${cx + rx} ${cy + h} L${cx + rx} ${cy} Z" fill="${m[2]}" opacity="0.55"/>`;
-      s += `<path d="M${cx - rx * 0.62} ${cy + 2} L${cx - rx * 0.62} ${cy + h - 1}" stroke="rgba(255,255,255,0.42)" stroke-width="2.2" stroke-linecap="round"/>`;
-      for (let i = 1; i < rings; i++) {
-        const yy = cy + (h * i) / rings;
-        s += `<path d="M${cx - rx} ${yy} A${rx} ${ry} 0 0 0 ${cx + rx} ${yy}" fill="none" stroke="${m[3]}" stroke-width="0.9" opacity="0.55"/>`;
+      s += `<ellipse cx="${(cx + 4).toFixed(1)}" cy="${(topY + H + 4.5).toFixed(1)}" rx="${(rx + 2).toFixed(1)}" ry="${(ry + 1.4).toFixed(1)}" fill="rgba(32,22,12,0.18)"/>`;
+      for (let i = platters - 1; i >= 0; i--) {
+        const y0 = topY + i * platterH;
+        const y1 = y0 + platterH - 1.1;
+        s += `<path d="M${(cx - rx).toFixed(1)} ${y0.toFixed(1)} L${(cx - rx).toFixed(1)} ${y1.toFixed(1)} A${rx} ${ry} 0 0 0 ${(cx + rx).toFixed(1)} ${y1.toFixed(1)} L${(cx + rx).toFixed(1)} ${y0.toFixed(1)} Z" fill="${m[1]}" stroke="${m[3]}" stroke-width="1.9" stroke-linejoin="round"/>`;
+        s += `<path d="M${(cx + rx * 0.08).toFixed(1)} ${y0.toFixed(1)} L${(cx + rx * 0.08).toFixed(1)} ${y1.toFixed(1)} A${rx} ${ry} 0 0 0 ${(cx + rx).toFixed(1)} ${y1.toFixed(1)} L${(cx + rx).toFixed(1)} ${y0.toFixed(1)} Z" fill="${m[2]}" opacity="0.52"/>`;
+        s += `<line x1="${(cx - rx * 0.64).toFixed(1)}" y1="${(y0 + 2).toFixed(1)}" x2="${(cx - rx * 0.64).toFixed(1)}" y2="${(y1 - 1).toFixed(1)}" stroke="rgba(255,255,255,0.48)" stroke-width="2" stroke-linecap="round"/>`;
+        s += `<ellipse cx="${cx.toFixed(1)}" cy="${y0.toFixed(1)}" rx="${rx}" ry="${ry}" fill="${i === 0 ? m[0] : m[1]}" stroke="${m[3]}" stroke-width="1.85"/>`;
+        // Khe đĩa & đèn báo trên từng tầng trụ (đúng chi tiết icon DB)
+        const slotY = y0 + platterH * 0.56 + ry * 0.35;
+        s += `<line x1="${(cx + rx * 0.16).toFixed(1)}" y1="${(slotY + 0.6).toFixed(1)}" x2="${(cx + rx * 0.58).toFixed(1)}" y2="${(slotY - 0.8).toFixed(1)}" stroke="${m[3]}" stroke-width="2.2" stroke-linecap="round"/>`;
+        s += `<circle cx="${(cx - rx * 0.42).toFixed(1)}" cy="${(slotY - 0.2).toFixed(1)}" r="1.7" fill="${led}"/>`;
       }
-      s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.2"/>`;
-      s += `<ellipse cx="${cx - rx * 0.25}" cy="${cy - ry * 0.2}" rx="${rx * 0.36}" ry="${ry * 0.3}" fill="rgba(255,255,255,0.55)"/>`;
+      s += `<ellipse cx="${(cx - rx * 0.24).toFixed(1)}" cy="${(topY - ry * 0.18).toFixed(1)}" rx="${(rx * 0.36).toFixed(1)}" ry="${(ry * 0.3).toFixed(1)}" fill="rgba(255,255,255,0.55)"/>`;
       s += `</g>`;
       return s;
+    }
+
+    /* Tủ Server 3 khay 3D (3-Blade Server Rack có vòng nút nguồn O + chấm LED + mặt hông 3D) */
+    function serverRack3D(cx, topY, w = 52, bladeH = 12, blades = 3, state = 'ok') {
+      const matKey = state === 'err' ? 'err' : (state === 'warn' ? 'amber' : 'steel');
+      const m = ISO_MAT[matKey] || ISO_MAT.steel;
+      const led = state === 'err' ? '#e54840' : (state === 'warn' ? '#e69d24' : '#239b56');
+      const x = cx - w / 2, gap = 2, dx = 7, dy = -5;
+      const totalH = blades * bladeH + (blades - 1) * gap;
+      let s = `<g class="iso-prop">`;
+      s += `<rect x="${(x + 5).toFixed(1)}" y="${(topY + 5).toFixed(1)}" width="${(w + dx).toFixed(1)}" height="${totalH.toFixed(1)}" rx="5" fill="rgba(32,22,12,0.16)"/>`;
+      for (let i = blades - 1; i >= 0; i--) {
+        const by = topY + i * (bladeH + gap);
+        // Mặt hông phải đùn 3D
+        s += `<polygon points="${x + w},${by + 2} ${x + w + dx},${by + dy + 2} ${x + w + dx},${by + bladeH + dy - 1} ${x + w},${by + bladeH - 1}" fill="${m[2]}" stroke="${m[3]}" stroke-width="1.5" stroke-linejoin="round"/>`;
+        if (i === 0) {
+          // Mặt nóc 3D trên khay đầu tiên
+          s += `<polygon points="${x + 2},${by} ${x + dx + 2},${by + dy} ${x + w + dx - 1},${by + dy} ${x + w - 1},${by}" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.5" stroke-linejoin="round"/>`;
+        }
+        // Mặt trước khay Server bo góc đậm nét
+        s += `<rect x="${x.toFixed(1)}" y="${by.toFixed(1)}" width="${w}" height="${bladeH}" rx="4" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.85"/>`;
+        const cy = by + bladeH / 2;
+        s += `<circle cx="${(x + 9.5).toFixed(1)}" cy="${cy.toFixed(1)}" r="2.7" fill="none" stroke="${m[3]}" stroke-width="1.7"/>`;
+        s += `<circle cx="${(x + 17.5).toFixed(1)}" cy="${cy.toFixed(1)}" r="1.7" fill="${led}"/>`;
+        s += `<line x1="${(x + w - 16).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(x + w - 6.5).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${m[3]}" stroke-width="1.9" stroke-linecap="round"/>`;
+      }
+      s += `</g>`;
+      return s;
+    }
+
+    /* Đám mây 3D kết hợp trụ Database 3 tầng (Cloud + 3-Platter DB) */
+    function cloudDb3D(cx, topY, scale = 1, state = 'ok') {
+      const m = ISO_MAT[state === 'err' ? 'err' : 'cream'];
+      const cPath = `M${(cx - 22 * scale).toFixed(1)} ${(topY + 20 * scale).toFixed(1)} `
+        + `A${9 * scale} ${9 * scale} 0 0 1 ${(cx - 14 * scale).toFixed(1)} ${(topY + 4 * scale).toFixed(1)} `
+        + `A${12 * scale} ${11 * scale} 0 0 1 ${(cx + 9 * scale).toFixed(1)} ${(topY + 2 * scale).toFixed(1)} `
+        + `A${10 * scale} ${9.5 * scale} 0 0 1 ${(cx + 22 * scale).toFixed(1)} ${(topY + 18 * scale).toFixed(1)} Z`;
+      let s = `<g class="iso-prop">`;
+      s += `<g transform="translate(${(4 * scale).toFixed(1)},${(-3 * scale).toFixed(1)})"><path d="${cPath}" fill="${m[2]}" stroke="${m[3]}" stroke-width="1.5"/></g>`;
+      s += `<path d="${cPath}" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.85" stroke-linejoin="round"/>`;
+      s += dbDrum3D(cx + 5 * scale, topY + 13 * scale, 13 * scale, 4.2 * scale, 6.8 * scale, 2, state);
+      s += `</g>`;
+      return s;
+    }
+
+    function isoCylSvg(cx, cy, rx, ry, h, mat = 'teal', rings = 3) {
+      const st = mat === 'err' ? 'err' : (mat === 'amber' ? 'warn' : (mat === 'steel' ? 'idle' : 'ok'));
+      const pCount = Math.max(2, Math.min(3, rings));
+      return dbDrum3D(cx, cy, rx, ry, h / pCount, pCount, st);
     }
 
     /* Vẽ khối hộp 3D Isometric (3 mặt sáng-vừa-tối + bóng đổ) */
@@ -3535,10 +3598,10 @@ WHERE ma = 'TEST100';`,
       const r = `${cx + rx},${topY} ${cx},${topY + ry} ${cx},${topY + ry + h} ${cx + rx},${topY + h}`;
       const sh = `${cx + 3},${topY + h - ry + 3} ${cx + rx + 4},${topY + h + 3} ${cx + 3},${topY + ry + h + 4} ${cx - rx + 2},${topY + h + 3}`;
       let s = `<g class="iso-prop">`;
-      s += `<polygon points="${sh}" fill="rgba(18,24,22,0.16)"/>`;
-      s += `<polygon points="${l}" fill="${m[1]}" stroke="${m[3]}" stroke-width="1.15" stroke-linejoin="round"/>`;
-      s += `<polygon points="${r}" fill="${m[2]}" stroke="${m[3]}" stroke-width="1.15" stroke-linejoin="round"/>`;
-      s += `<polygon points="${t}" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.15" stroke-linejoin="round"/>`;
+      s += `<polygon points="${sh}" fill="rgba(28,20,12,0.17)"/>`;
+      s += `<polygon points="${l}" fill="${m[1]}" stroke="${m[3]}" stroke-width="1.3" stroke-linejoin="round"/>`;
+      s += `<polygon points="${r}" fill="${m[2]}" stroke="${m[3]}" stroke-width="1.3" stroke-linejoin="round"/>`;
+      s += `<polygon points="${t}" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.3" stroke-linejoin="round"/>`;
       if (label) {
         s += `<text x="${cx}" y="${topY + 3}" text-anchor="middle" style="font:700 8.5px var(--font-mono);fill:${m[3]}">${label}</text>`;
       }
@@ -3546,7 +3609,6 @@ WHERE ma = 'TEST100';`,
       return s;
     }
 
-    /* Vẽ chồng phiến RAM/Dữ liệu 3D xếp tầng từ dưới lên */
     function isoStackSvg(cx, baseY, rx, ry, slabH, count, mat = 'leaf') {
       let s = `<g class="iso-prop">`;
       for (let i = 0; i < count; i++) {
@@ -3557,42 +3619,33 @@ WHERE ma = 'TEST100';`,
       return s;
     }
 
-    /* Vẽ tháp máy chủ 3D Isometric có đèn LED trạng thái */
     function isoServerSvg(cx, topY, rx, ry, h, status = 'ok') {
-      const mat = status === 'err' ? 'err' : (status === 'warn' ? 'amber' : 'steel');
-      const led = status === 'err' ? '#e54840' : (status === 'warn' ? '#e59a24' : '#2ea043');
-      let s = isoCubeSvg(cx, topY, rx, ry, h, mat);
-      // Khe gió & đèn LED trên mặt trái
-      for (let i = 0; i < 3; i++) {
-        const yy = topY + 6 + i * 7;
-        s += `<line x1="${cx - rx + 4}" y1="${yy}" x2="${cx - 4}" y2="${yy + ry * 0.45}" stroke="rgba(30,36,42,0.35)" stroke-width="1.3" stroke-linecap="round"/>`;
-      }
-      s += `<circle cx="${cx + rx * 0.48}" cy="${topY + 9}" r="2.6" fill="${led}" stroke="#fff" stroke-width="0.7"/>`;
-      return s;
+      return serverRack3D(cx, topY - 4, Math.max(32, rx * 2.4), Math.max(8.5, h / 2.6), 3, status);
     }
 
-    /* Trợ giúp vẽ hộp bảng ER dạng khối nổi 3D + biểu tượng trụ Database 3D */
+    /* Hộp bảng ERD đứng khối 3D trên mặt sàn Isometric (có mặt nóc 3D + vách hông 3D + khấc bản ghi + trụ DB mini) */
     function erTableSvg(x, y, w, name, cols, active) {
-      const rowH = 19, headH = 26, h = headH + cols.length * rowH + 8;
-      const stroke = active ? '#25874c' : 'var(--edge)';
+      const rowH = 18, headH = 24, h = headH + cols.length * rowH + 7;
+      const stroke = active ? '#1f6e49' : 'var(--edge)';
       const headFill = active ? 'url(#g3d-ok)' : 'var(--card-2)';
-      const sideR = active ? '#63b888' : '#b7afa1';
-      const sideB = active ? '#3c8e62' : '#968e80';
-      const dx = 5, dy = 5;
-      let s = `<rect x="${x + 6}" y="${y + 8}" width="${w}" height="${h}" rx="5" fill="rgba(18,24,22,0.13)"/>`;
-      s += `<polygon points="${x + w},${y + 2} ${x + w + dx},${y + dy + 2} ${x + w + dx},${y + h + dy} ${x + w},${y + h}" fill="${sideR}" stroke="${stroke}" stroke-width="0.9" stroke-linejoin="round"/>`;
-      s += `<polygon points="${x + 2},${y + h} ${x + w},${y + h} ${x + w + dx},${y + h + dy} ${x + dx + 2},${y + h + dy}" fill="${sideB}" stroke="${stroke}" stroke-width="0.9" stroke-linejoin="round"/>`;
-      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#g3d-card)" stroke="${stroke}" stroke-width="${active ? 1.9 : 1.5}"/>`;
-      s += `<rect x="${x}" y="${y}" width="${w}" height="${headH}" rx="4" fill="${headFill}" stroke="${stroke}" stroke-width="${active ? 1.9 : 1.5}"/>`;
-      // Mini 3D database cylinder badge in table header
-      s += isoCylSvg(x + 14, y + 9, 6.2, 2.5, 9, active ? 'teal' : 'steel', 2);
-      s += `<text x="${x + w / 2 + 6}" y="${y + 17}" text-anchor="middle" style="font:700 11.4px var(--font-mono);fill:var(--ink)">${name}</text>`;
+      const roofFill = active ? '#b6e6cb' : '#efe5d4';
+      const wallFill = active ? '#73b995' : '#cbbba3';
+      const dx = 7, dy = -5;
+      let s = `<rect x="${x + 6}" y="${y + 6}" width="${w + 3}" height="${h}" rx="5" fill="rgba(34,24,14,0.14)"/>`;
+      // Mặt nóc 3D & vách phải 3D hướng lên-phải tạo khối đứng thực sự
+      s += `<polygon points="${x},${y} ${x + dx},${y + dy} ${x + w + dx},${y + dy} ${x + w},${y}" fill="${roofFill}" stroke="${stroke}" stroke-width="1.35" stroke-linejoin="round"/>`;
+      s += `<polygon points="${x + w},${y} ${x + w + dx},${y + dy} ${x + w + dx},${y + h + dy} ${x + w},${y + h}" fill="${wallFill}" stroke="${stroke}" stroke-width="1.35" stroke-linejoin="round"/>`;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3.5" fill="url(#g3d-card)" stroke="${stroke}" stroke-width="${active ? 2 : 1.7}"/>`;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${headH}" rx="3.5" fill="${headFill}" stroke="${stroke}" stroke-width="${active ? 2 : 1.7}"/>`;
+      s += dbDrum3D(x + w - 10, y - 8, 7.8, 2.5, 3.4, 2, active ? 'ok' : 'idle');
+      s += `<text x="${x + w / 2 - 4}" y="${y + 16}" text-anchor="middle" style="font:700 11px var(--font-mono);fill:var(--ink)">${name}</text>`;
       cols.forEach((c, i) => {
-        const cy = y + headH + 15 + i * rowH;
+        const cy = y + headH + 14 + i * rowH;
+        if (i > 0) s += `<line x1="${x + 4}" y1="${cy - 13}" x2="${x + w - 4}" y2="${cy - 13}" stroke="var(--line)" stroke-width="0.9"/>`;
         const isKey = c.startsWith('*');
         const isHl = c.endsWith('!');
         const txt = isHl ? c.slice(0, -1) : c;
-        s += `<text x="${x + 9}" y="${cy}" style="font:${isKey || isHl ? '700' : '500'} 10.6px var(--font-mono);fill:${isHl ? 'var(--brand)' : 'var(--ink-2)'}">${txt}</text>`;
+        s += `<text x="${x + 7}" y="${cy}" style="font:${isKey || isHl ? '700' : '500'} 10.2px var(--font-mono);fill:${isHl ? 'var(--brand)' : 'var(--ink-2)'}">${txt}</text>`;
       });
       return s;
     }
@@ -3708,46 +3761,48 @@ WHERE ma = 'TEST100';`,
     }
 
     function buildExploreStage(epId, x) {
-      /* ---- TẬP 0: BẢN ĐỒ CHÂN CHIM & ĐƯỜNG NỐI JOIN ---- */
+      /* ---- TẬP 0: SƠ ĐỒ ERD 8 BẢNG 3D + SERVER RACK + TRỤ DATABASE 3 TẦNG + LUỒNG CHẠY ---- */
       if (epId === 'ep0') {
         const fullChain = x.linkKD && x.linkDC && x.linkCM;
         const brokenChain = !x.linkKD && (x.linkDC || x.linkCM) || (x.linkKD && !x.linkDC && x.linkCM);
-        const cOn = '#2f8a43', cOff = '#9a9083';
-        const c1 = x.linkKD ? cOn : cOff, c2 = x.linkDC ? cOn : cOff, c3 = x.linkCM ? cOn : cOff, cSelf = x.selfEmp ? '#d4622a' : cOff;
+        const cOn = '#237a4b', cOff = '#9a8e7e';
+        const c1 = x.linkKD ? cOn : cOff, c2 = x.linkDC ? cOn : cOff, c3 = x.linkCM ? cOn : cOff, cSelf = x.selfEmp ? '#cc642d' : cOff;
 
         let sqlPreview = 'FROM khach_hang k';
-        if (x.linkKD) sqlPreview += ` ${x.leftKD ? 'LEFT JOIN' : 'INNER JOIN'} don_hang d ON k.khach_id = d.khach_id`;
+        if (x.linkKD) sqlPreview += ` ${x.leftKD ? 'LEFT JOIN' : 'INNER JOIN'} don_hang d`;
         if (x.linkKD && x.linkDC) sqlPreview += ' → chi_tiet_don ct';
-        if (fullChain) sqlPreview += ' → thuc_don m (Lấy được ten_mon!)';
-        if (x.selfEmp) sqlPreview = 'Self-JOIN: nhan_vien nv LEFT JOIN nhan_vien ql ON nv.quan_ly_id = ql.nv_id';
+        if (fullChain) sqlPreview += ' → thuc_don → nhom_mon';
+        if (x.selfEmp) sqlPreview = 'nhan_vien nv LEFT JOIN nhan_vien ql ON nv.quan_ly_id = ql.nv_id';
 
-        // Gói tin chạy tuần tự đúng 1 bóng duy nhất bám khít dây chân chim trên sơ đồ!
+        // Luồng chạy 3D tuần tự: Tủ Server 3D -> Trụ Database 3 tầng -> Băng qua mạng lưới ERD 8 bảng!
         const pkts = [];
         if (x.selfEmp) {
           if (x.selfInnerBug) {
-            // Quản lý trưởng có quan_ly_id = NULL bị chặn nổ đỏ ngay tâm vòng tròn 'o' (406, 238)
-            pkts.push({ pts: [[390, 238], [406, 238]], t0: 0, dur: 320, color: '#e5534b', burstAtEnd: true, badBurst: true });
+            pkts.push({ pts: [[618, 256], [634, 256]], t0: 0, dur: 320, color: '#e5534b', burstAtEnd: true, badBurst: true });
           } else {
-            // Chạy đúng 1 bóng dọc vòng dây tự nối: quan_ly_id (390,238) -> (424,238) -> (424,200) -> *nv_id (390,200)
-            pkts.push({ pts: [[390, 238], [424, 238], [424, 200], [390, 200]], t0: 0, dur: 620, color: '#8ed081', burstAtEnd: true, badBurst: false });
+            pkts.push({ pts: [[64, 84], [64, 114]], t0: 0, dur: 170, color: '#8ed081', burstAtEnd: false });
+            pkts.push({ pts: [[446, 210], [482, 210]], t0: 190, dur: 220, color: '#f3b47f', burstAtEnd: false });
+            pkts.push({ pts: [[618, 256], [650, 256], [650, 210], [618, 210]], t0: 430, dur: 560, color: '#8ed081', burstAtEnd: true, badBurst: false });
           }
         } else {
-          // Dây [1]: khach_hang.*khach_id (166,56) -> (195,56) -> (195,94) -> don_hang.khach_id (224,94)
+          // Chặng 0: Tủ Server 3D (64,84)->(64,114) -> Trụ DB 3D (92,144)->(120,144)->(120,60)->khach_hang (148,60)
+          pkts.push({ pts: [[64, 84], [64, 114]], t0: 0, dur: 160, color: '#8ed081', burstAtEnd: false });
+          pkts.push({ pts: [[92, 144], [120, 144], [120, 60], [148, 60]], t0: 170, dur: 280, color: '#8ed081', burstAtEnd: false });
           if (!x.linkKD) {
-            pkts.push({ pts: [[166, 56], [195, 56], [195, 75]], t0: 0, dur: 360, color: '#e5534b', burstAtEnd: true, badBurst: true });
+            pkts.push({ pts: [[280, 60], [306, 60], [306, 78]], t0: 470, dur: 280, color: '#e5534b', burstAtEnd: true, badBurst: true });
           } else if (!x.leftKD && !x.linkDC && !brokenChain) {
-            // INNER JOIN trên dây [1]: đúng 1 bóng đỏ (Chị Lan · 0 đơn) dừng ngay tâm vòng tròn 'o' ở (208, 94)
-            pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [208, 94]], t0: 0, dur: 460, color: '#e5534b', burstAtEnd: true, badBurst: true });
+            // INNER JOIN trên dây [1]: Chị Lan (0 đơn) bị chặn nổ đỏ ngay tâm vòng tròn 'o' (316, 94)
+            pkts.push({ pts: [[280, 60], [306, 60], [306, 94], [316, 94]], t0: 470, dur: 360, color: '#e5534b', burstAtEnd: true, badBurst: true });
           } else {
-            // 1 bóng xanh chạy nối tiếp từng chặng [1] -> [2] -> [3] (không chồng 2 bóng cùng lúc)
-            pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [224, 94]], t0: 0, dur: 440, color: x.leftKD ? '#7cc6b8' : '#8ed081', burstAtEnd: !x.linkDC && !brokenChain, badBurst: false });
+            pkts.push({ pts: [[280, 60], [306, 60], [306, 94], [332, 94]], t0: 470, dur: 340, color: x.leftKD ? '#7cc6b8' : '#8ed081', burstAtEnd: !x.linkDC && !brokenChain, badBurst: false });
             if (x.linkDC) {
-              pkts.push({ pts: [[378, 56], [434, 56]], t0: 460, dur: 320, color: '#8ed081', burstAtEnd: !x.linkCM, badBurst: false });
+              pkts.push({ pts: [[462, 60], [514, 60]], t0: 830, dur: 260, color: '#8ed081', burstAtEnd: !x.linkCM, badBurst: false });
               if (x.linkCM) {
-                pkts.push({ pts: [[588, 75], [610, 75], [610, 56], [632, 56]], t0: 800, dur: 400, color: '#8ed081', burstAtEnd: true, badBurst: false });
+                pkts.push({ pts: [[646, 78], [670, 78], [670, 60], [694, 60]], t0: 1110, dur: 300, color: '#8ed081', burstAtEnd: false });
+                pkts.push({ pts: [[751, 172], [751, 107]], t0: 1430, dur: 250, color: '#8ed081', burstAtEnd: true, badBurst: false });
               }
             } else if (brokenChain) {
-              pkts.push({ pts: [[378, 56], [406, 56]], t0: 460, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
+              pkts.push({ pts: [[462, 60], [488, 60]], t0: 830, dur: 240, color: '#e5534b', burstAtEnd: true, badBurst: true });
             }
           }
         }
@@ -3755,58 +3810,89 @@ WHERE ma = 'TEST100';`,
         return {
           packets: pkts,
           hud: [
-            { label: 'CẦU NỐI ĐANG BẬT', val: x.selfEmp ? 'Tự nối (Self-JOIN) ✓' : (fullChain ? 'Thông 4 bảng ✓' : (brokenChain ? 'Đứt nhịp giữa! ✕' : `${[x.linkKD, x.linkDC, x.linkCM].filter(Boolean).length}/3 cầu nối`)), lv: brokenChain ? 'bad' : (fullChain || x.selfEmp ? 'good' : 'warn') },
+            { label: 'LUỒNG ERD 8 BẢNG', val: x.selfEmp ? 'Tự nối (Self-JOIN) ✓' : (fullChain ? 'Thông suốt chuỗi ERD ✓' : (brokenChain ? 'Đứt nhịp giữa! ✕' : `${[x.linkKD, x.linkDC, x.linkCM].filter(Boolean).length}/3 cầu nối`)), lv: brokenChain ? 'bad' : (fullChain || x.selfEmp ? 'good' : 'warn') },
             { label: 'ĐẦU DÂY VÒNG TRÒN (o<)', val: !x.linkKD ? 'Chưa nối Đơn' : (x.leftKD ? 'LEFT JOIN: Giữ Chị Lan ✓' : 'INNER: Mất Chị Lan (0 đơn)'), lv: x.leftKD ? 'good' : 'warn' },
-            { label: 'KẾT QUẢ TRUY VẤN', val: x.selfEmp ? 'Đủ NV + Quản lý trưởng ✓' : (fullChain ? 'Khách ↔ Tên món khớp ✓' : 'Bấm dây nối trên hình'), lv: (fullChain || x.selfEmp) ? 'good' : 'warn' }
+            { label: 'ĐẦU RA TRUY VẤN', val: x.selfEmp ? 'Đủ NV + Quản lý trưởng ✓' : (fullChain ? 'Khách ↔ Món ↔ Nhóm ✓' : 'Bấm cầu nối [1] [2] [3]'), lv: (fullChain || x.selfEmp) ? 'good' : 'warn' }
           ],
           notes: [
-            brokenChain ? ['del', 'Không thể nhảy cóc qua bảng trung gian! Muốn từ Khách sang Thực đơn phải nối liền mạch qua Đơn hàng và Chi tiết đơn.'] : (fullChain ? ['add', 'Đã bắc cầu liền mạch 3 dây (*khach_id → *don_id → *mon_id): từ Tên khách lấy được chính xác Tên món đã gọi!'] : ['mod', 'Bấm lần lượt vào các nhãn dây nối [1], [2], [3] giữa các hộp bảng để bắc cầu dữ liệu.']),
-            x.selfEmp ? ['add', 'Vòng dây tự nối ở bảng nhan_vien: cột quan_ly_id trỏ ngược lên *nv_id của chính bảng đó (cần 2 bí danh nv và ql).'] : (x.leftKD ? ['add', 'Đang chọn LEFT JOIN tại đầu có vòng tròn "o": Chị Lan (0 đơn) vẫn được giữ lại với giá trị NULL.'] : ['mod', 'Chú ý chấm đỏ nổ ngay vòng tròn "o" trước bảng don_hang: Chị Lan (0 đơn) đang bị INNER JOIN loại bỏ — bấm [Dây 1: LEFT JOIN] để cứu!'])
+            brokenChain ? ['del', 'Không thể nhảy cóc qua bảng trung gian! Muốn từ Khách sang Thực đơn phải nối liền mạch qua Đơn hàng và Chi tiết đơn.'] : (fullChain ? ['add', 'Luồng chạy thông suốt từ Server 3D → Trụ DB → khach_hang → don_hang → chi_tiet_don → thuc_don ← nhom_mon!'] : ['mod', 'Bấm các phím [1], [2], [3] hoặc LEFT JOIN trên mô hình ERD 3D để mở luồng dữ liệu chạy qua các bảng.']),
+            x.selfEmp ? ['add', 'Vòng dây tự nối ở bảng nhan_vien: cột quan_ly_id trỏ ngược lên *nv_id của chính bảng đó (cần 2 bí danh nv và ql).'] : (x.leftKD ? ['add', 'Đang chọn LEFT JOIN tại đầu có vòng tròn "o": Chị Lan (0 đơn) vẫn được giữ lại với giá trị NULL.'] : ['mod', 'Chấm đỏ đang dừng ở vòng tròn "o" trước bảng don_hang vì INNER JOIN làm rơi khách 0 đơn — bấm [Dây 1: LEFT JOIN] để giữ!'])
           ],
-          svg: `<svg class="stage-svg" viewBox="0 0 780 292">
-            <!-- Bảng 1: khach_hang -->
-            ${erTableSvg(14, 16, 152, 'khach_hang', ['* khach_id!', '  ten_khach', '  so_dien_thoai'], true)}
-            <!-- Bảng 2: don_hang -->
-            ${erTableSvg(224, 16, 154, 'don_hang', ['* don_id!', '  ngay_dat', '  khach_id!', '  nv_id'], x.linkKD)}
-            <!-- Bảng 3: chi_tiet_don -->
-            ${erTableSvg(434, 16, 154, 'chi_tiet_don', ['* don_id!', '* mon_id!', '  so_luong', '  don_gia'], x.linkDC)}
-            <!-- Bảng 4: thuc_don -->
-            ${erTableSvg(632, 16, 136, 'thuc_don', ['* mon_id!', '  ten_mon', '  gia_niem_yet'], x.linkCM)}
+          svg: `<svg class="stage-svg" viewBox="0 0 820 356">
+            <!-- Ống dẫn luồng 3D từ Tủ Server -> Trụ DB 3 tầng -> Mạng lưới 8 bảng ERD -->
+            <path d="M64 84 L64 114" class="er-wire on" fill="none" stroke="#237a4b" stroke-width="2.2"/>
+            <path d="M92 144 L120 144 L120 60 L148 60" class="er-wire ${!x.selfEmp ? 'on' : 'off'}" fill="none" stroke="${!x.selfEmp ? '#237a4b' : '#9a8e7e'}" stroke-width="2.1"/>
 
-            <!-- Dây chân chim 1: khach_hang.*khach_id (y=56) ||---o< don_hang.khach_id (y=94) -->
-            <path d="M166 56 L195 56 L195 94 L224 94" fill="none" stroke="${c1}" stroke-width="${x.linkKD ? 2.4 : 1.6}"/>
-            ${erMarkOne(166, 56, 'R', c1)}
-            ${erMarkOptMany(224, 94, 'L', c1, true)}
-            ${x.linkKD && !x.leftKD && !x.selfEmp ? `<text x="195" y="110" text-anchor="middle" style="font:700 8.8px var(--font-mono);fill:var(--bad)">✕ 0 đơn</text>` : ''}
-            ${svgBtn(171, 118, 48, 22, x.linkKD ? '[1] BẬT' : '[1] NỐI', 'kd', x.linkKD ? 'on' : 'neutral')}
+            <!-- Dây chân chim [1]: khach_hang ||---o< don_hang -->
+            <path d="M280 60 L306 60 L306 94 L332 94" class="er-wire ${x.linkKD && !x.selfEmp ? 'on' : (!x.linkKD ? 'cut' : 'off')}" fill="none" stroke="${c1}" stroke-width="${x.linkKD ? 2.3 : 1.6}"/>
+            ${erMarkOne(280, 60, 'R', c1)}
+            ${erMarkOptMany(332, 94, 'L', c1, true)}
+            ${x.linkKD && !x.leftKD && !x.selfEmp ? `<text x="306" y="112" text-anchor="middle" style="font:700 8.5px var(--font-mono);fill:var(--bad)">✕ 0 đơn</text>` : ''}
 
-            <!-- Dây chân chim 2: don_hang.*don_id (y=56) ||---|< chi_tiet_don.*don_id (y=56) -->
-            <path d="M378 56 L434 56" fill="none" stroke="${c2}" stroke-width="${x.linkDC ? 2.4 : 1.6}"/>
-            ${erMarkOne(378, 56, 'R', c2)}
-            ${erMarkOptMany(434, 56, 'L', c2, false)}
-            ${svgBtn(382, 24, 48, 22, x.linkDC ? '[2] BẬT' : '[2] NỐI', 'dc', x.linkDC ? 'on' : 'neutral')}
+            <!-- Dây chân chim [2]: don_hang ||---|< chi_tiet_don -->
+            <path d="M462 60 L514 60" class="er-wire ${x.linkDC && !x.selfEmp ? 'on' : (brokenChain ? 'cut' : 'off')}" fill="none" stroke="${c2}" stroke-width="${x.linkDC ? 2.3 : 1.6}"/>
+            ${erMarkOne(462, 60, 'R', c2)}
+            ${erMarkOptMany(514, 60, 'L', c2, false)}
 
-            <!-- Dây chân chim 3: chi_tiet_don.*mon_id (y=75) >o---|| thuc_don.*mon_id (y=56) -->
-            <path d="M588 75 L610 75 L610 56 L632 56" fill="none" stroke="${c3}" stroke-width="${x.linkCM ? 2.4 : 1.6}"/>
-            ${erMarkOptMany(588, 75, 'R', c3, false)}
-            ${erMarkOne(632, 56, 'L', c3)}
-            ${svgBtn(587, 92, 46, 22, x.linkCM ? '[3] BẬT' : '[3] NỐI', 'cm', x.linkCM ? 'on' : 'neutral')}
+            <!-- Dây chân chim [3]: chi_tiet_don >o---|| thuc_don -->
+            <path d="M646 78 L670 78 L670 60 L694 60" class="er-wire ${x.linkCM && !x.selfEmp ? 'on' : 'off'}" fill="none" stroke="${c3}" stroke-width="${x.linkCM ? 2.3 : 1.6}"/>
+            ${erMarkOptMany(646, 78, 'R', c3, false)}
+            ${erMarkOne(694, 60, 'L', c3)}
 
-            <!-- Bảng 5 bên dưới: nhan_vien với dây vòng tự nối Self-JOIN -->
-            ${erTableSvg(224, 162, 166, 'nhan_vien', ['* nv_id!', '  ten_nv', '  quan_ly_id!'], x.selfEmp)}
-            <path d="M300 126 L300 162" fill="none" stroke="#9a9083" stroke-width="1.4" stroke-dasharray="4 3"/>
-            <path d="M390 200 L424 200 L424 238 L390 238" fill="none" stroke="${cSelf}" stroke-width="${x.selfEmp ? 2.4 : 1.6}"/>
-            ${erMarkOne(390, 200, 'R', cSelf)}
-            ${erMarkOptMany(390, 238, 'R', cSelf, true)}
+            <!-- Các dây quan hệ nhánh còn lại của sơ đồ ERD 8 bảng (thanh_toan, chi_nhanh, nhan_vien, nhom_mon) -->
+            <path d="M224 107 L224 172" class="er-wire ${x.linkKD && !x.selfEmp ? 'on' : 'off'}" fill="none" stroke="${c1}" stroke-width="1.8"/>
+            <line x1="219" y1="114" x2="229" y2="114" stroke="${c1}" stroke-width="1.6"/>
+            <circle cx="224" cy="158" r="3.6" fill="var(--card)" stroke="${c1}" stroke-width="1.5"/>
+            <line x1="224" y1="163" x2="218" y2="172" stroke="${c1}" stroke-width="1.6"/>
+            <line x1="224" y1="163" x2="230" y2="172" stroke="${c1}" stroke-width="1.6"/>
 
-            ${svgBtn(14, 164, 192, 28, x.leftKD ? 'Dây [1]: LEFT JOIN (Giữ o)' : 'Dây [1]: INNER JOIN (Mất o)', 'left', x.leftKD ? 'on' : '')}
-            ${svgBtn(14, 200, 192, 28, x.selfEmp ? 'Vòng tự nối NV: ĐANG BẬT' : 'Thử vòng tự nối Self-JOIN', 'self', x.selfEmp ? 'on' : 'neutral')}
+            <path d="M446 210 L482 210" class="er-wire ${x.selfEmp ? 'on' : 'off'}" fill="none" stroke="${x.selfEmp ? '#cc642d' : '#9a8e7e'}" stroke-width="1.9"/>
+            ${erMarkOne(446, 210, 'R', x.selfEmp ? '#cc642d' : '#9a8e7e')}
+            ${erMarkOptMany(482, 210, 'L', x.selfEmp ? '#cc642d' : '#9a8e7e', false)}
 
-            <rect x="444" y="158" width="324" height="106" rx="10" class="arch-box ${brokenChain ? 'err' : (fullChain || x.selfEmp ? 'active' : '')}"/>
-            <text x="458" y="179" style="font:700 10.8px var(--font-body);fill:var(--muted)">Kết quả nối trực tiếp:</text>
-            <text x="458" y="199" class="arch-mono">${x.selfEmp ? 'NV Bình  → Quản lý: Chị Mai' : 'Anh Minh → #101' + (fullChain ? ' → Trà đào (x2)' : '')}</text>
-            <text x="458" y="219" class="arch-mono" style="fill:${x.selfEmp || x.leftKD ? 'var(--green-dark)' : 'var(--bad)'}">${x.selfEmp ? 'Chị Mai  → Quản lý: NULL (Giữ sếp ✓)' : (x.leftKD ? 'Chị Lan  → NULL (0 đơn · vẫn có mặt ✓)' : 'Chị Lan  → (0 đơn · bị INNER JOIN xóa ✕)')}</text>
-            <text x="458" y="245" style="font:600 9.8px var(--font-mono);fill:var(--brand)">${sqlPreview.slice(0, 48)}</text>
+            <path d="M398 125 L398 148 L524 148 L524 172" fill="none" stroke="#9a8e7e" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+            <!-- Vòng tự nối Self-JOIN trên bảng nhan_vien -->
+            <path d="M618 210 L650 210 L650 256 L618 256" class="er-wire ${x.selfEmp ? 'on' : 'off'}" fill="none" stroke="${cSelf}" stroke-width="${x.selfEmp ? 2.3 : 1.6}"/>
+            ${erMarkOne(618, 210, 'R', cSelf)}
+            ${erMarkOptMany(618, 256, 'R', cSelf, true)}
+
+            <!-- Dây nhom_mon ||---o< thuc_don -->
+            <path d="M751 172 L751 107" class="er-wire ${fullChain && !x.selfEmp ? 'on' : 'off'}" fill="none" stroke="${c3}" stroke-width="1.8"/>
+            <line x1="746" y1="165" x2="756" y2="165" stroke="${c3}" stroke-width="1.6"/>
+            <line x1="751" y1="117" x2="745" y2="107" stroke="${c3}" stroke-width="1.6"/>
+            <line x1="751" y1="117" x2="757" y2="107" stroke="${c3}" stroke-width="1.6"/>
+
+            <!-- Cột Trái: Tủ Server 3 khay 3D + Trụ Database 3 tầng 3D -->
+            ${serverRack3D(64, 24, 52, 11.5, 3, brokenChain ? 'err' : 'ok')}
+            <text x="64" y="80" text-anchor="middle" style="font:700 9.8px var(--font-mono);fill:var(--ink-2)">SQL Server</text>
+            ${dbDrum3D(64, 126, 25, 7.8, 10.8, 3, brokenChain ? 'err' : 'ok')}
+            <text x="64" y="180" text-anchor="middle" style="font:700 9.8px var(--font-mono);fill:var(--ink-2)">DB Engine</text>
+
+            <!-- Hàng trên: 4 Bảng ERD 3D chính -->
+            ${erTableSvg(148, 22, 132, 'khach_hang', ['* khach_id!', '  ten_khach', '  nv_id'], !x.selfEmp)}
+            ${erTableSvg(332, 22, 130, 'don_hang', ['* don_id!', '  ngay_dat', '  khach_id!', '  trang_thai'], x.linkKD && !x.selfEmp)}
+            ${erTableSvg(514, 22, 132, 'chi_tiet_don', ['* don_id!', '* mon_id!', '  so_luong', '  don_gia'], x.linkDC && !x.selfEmp)}
+            ${erTableSvg(694, 22, 114, 'thuc_don', ['* mon_id!', '  ten_mon', '  nhom_id!'], x.linkCM && !x.selfEmp)}
+
+            <!-- Hàng dưới: 4 Bảng ERD 3D vệ tinh (đủ 8 bảng chuẩn ERD bán hàng) -->
+            ${erTableSvg(182, 172, 126, 'thanh_toan', ['* ma_tt!', '  khach_id!', '  so_tien'], x.linkKD && !x.selfEmp)}
+            ${erTableSvg(332, 172, 114, 'chi_nhanh', ['* cn_id!', '  thanh_pho', '  khu_vuc'], x.selfEmp)}
+            ${erTableSvg(482, 172, 136, 'nhan_vien', ['* nv_id!', '  ten_nv', '  cn_id!', '  quan_ly_id!'], x.selfEmp)}
+            ${erTableSvg(684, 172, 124, 'nhom_mon', ['* nhom_id!', '  ten_nhom', '  mo_ta'], fullChain && !x.selfEmp)}
+
+            <!-- Các phím cơ 3D bật/tắt cầu nối ngay trên bàn mô hình -->
+            ${svgBtn(283, 122, 46, 22, x.linkKD ? '[1] BẬT' : '[1] NỐI', 'kd', x.linkKD ? 'on' : 'neutral')}
+            ${svgBtn(465, 24, 46, 22, x.linkDC ? '[2] BẬT' : '[2] NỐI', 'dc', x.linkDC ? 'on' : 'neutral')}
+            ${svgBtn(647, 98, 46, 22, x.linkCM ? '[3] BẬT' : '[3] NỐI', 'cm', x.linkCM ? 'on' : 'neutral')}
+            ${svgBtn(12, 204, 154, 28, x.leftKD ? 'Dây [1]: LEFT JOIN ✓' : 'Dây [1]: INNER JOIN', 'left', x.leftKD ? 'on' : '')}
+            ${svgBtn(12, 240, 154, 28, x.selfEmp ? 'Self-JOIN NV: BẬT ✓' : 'Thử vòng Self-JOIN', 'self', x.selfEmp ? 'on' : 'neutral')}
+
+            <!-- Thanh kết quả luồng chạy trực tiếp dưới chân mô hình ERD 3D -->
+            <rect x="14" y="290" width="794" height="54" rx="9" class="arch-box no-badge ${brokenChain ? 'err' : (fullChain || x.selfEmp ? 'active' : '')}"/>
+            <text x="28" y="311" class="arch-mono">${x.selfEmp ? 'NV Bình (CN Hà Nội) → Quản lý: Chị Mai' : 'Anh Minh → #101' + (fullChain ? ' → Trà đào (Nhóm Trà)' : '')}</text>
+            <text x="635" y="311" text-anchor="middle" style="font:600 9.6px var(--font-mono);fill:var(--brand)">${sqlPreview.slice(0, 46)}</text>
+            <text x="28" y="331" class="arch-mono" style="fill:${x.selfEmp || x.leftKD ? 'var(--green-dark)' : 'var(--bad)'}">${x.selfEmp ? 'Chị Mai  → Quản lý: NULL (Giữ sếp ✓)' : (x.leftKD ? 'Chị Lan  → NULL (0 đơn · vẫn có mặt ✓)' : 'Chị Lan  → (0 đơn · bị INNER JOIN xóa ✕)')}</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -6128,14 +6214,16 @@ WHERE ma = 'TEST100';`,
             <rect x="620" y="56" width="${x.govOn ? 46 : 12}" height="14" rx="4" fill="${x.govOn ? '#8ed081' : '#e5534b'}"/>
             <text x="685" y="86" text-anchor="middle" class="arch-sub">${x.govOn ? 'SLA ổn định ✓' : 'Treo cùng B! ✕'}</text>
 
-            <!-- Tầng Compute Nodes (4 node max) -->
-            <rect x="266" y="134" width="498" height="52" rx="10" class="arch-box ${ok ? 'active' : 'err'}"/>
-            <text x="515" y="157" text-anchor="middle" class="arch-title">Lớp Compute · [Node 1] [Node 2] [Node 3] [Node 4 (MAX)]</text>
-            <text x="515" y="176" text-anchor="middle" class="arch-sub">${x.disagg ? 'Stateless Compute · Bật thêm Read Node không cần copy đĩa' : 'Gắn đĩa cứng cục bộ → Scale rất chậm'}</text>
+            <!-- Tầng Compute Nodes (4 node max) với khay Server 3D & Cloud DB 3D -->
+            <rect x="266" y="134" width="498" height="52" rx="10" class="arch-box no-badge ${ok ? 'active' : 'err'}"/>
+            ${serverRack3D(296, 143, 34, 8, 3, ok ? 'ok' : 'err')}
+            <text x="530" y="157" text-anchor="middle" class="arch-title">Compute · [Node 1] [Node 2] [Node 3] [Node 4 (MAX)]</text>
+            <text x="530" y="176" text-anchor="middle" class="arch-sub">${x.disagg ? 'Stateless Compute · Bật thêm Read Node không cần copy đĩa' : 'Gắn đĩa cứng cục bộ → Scale rất chậm'}</text>
 
-            <!-- Tầng Shared Distributed Storage -->
-            <rect x="266" y="214" width="498" height="46" rx="10" class="arch-box ${x.disagg ? 'active' : ''}"/>
-            <text x="515" y="241" text-anchor="middle" class="arch-mono">${x.disagg ? 'Disaggregated Shared Storage & WAL Log Service (Co giãn độc lập ✓)' : 'Ổ đĩa gắn liền trong từng máy chủ'}</text>
+            <!-- Tầng Shared Distributed Cloud Storage 3D -->
+            <rect x="266" y="214" width="498" height="48" rx="10" class="arch-box no-badge ${x.disagg ? 'active' : ''}"/>
+            ${cloudDb3D(298, 222, 0.78, x.disagg ? 'ok' : 'warn')}
+            <text x="532" y="243" text-anchor="middle" class="arch-mono">${x.disagg ? 'Cloud Shared Storage &amp; WAL Service (Co giãn độc lập ✓)' : 'Ổ đĩa gắn liền trong từng máy chủ'}</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -6738,17 +6826,49 @@ WHERE ma = 'TEST100';`,
       </defs>`;
     }
 
+    /* Mặt bàn mô hình Isometric 3D lofi đặt bên dưới toàn bộ khối phần cứng & ERD */
+    function isoFloorSvg(W, H, dark) {
+      const padX = 6, padY = 6, bW = W - 12, bH = H - 14;
+      const topC = dark ? '#241e19' : '#f3ebdc';
+      const edgeL = dark ? '#181410' : '#dfd2bc';
+      const edgeR = dark ? '#120f0c' : '#cbbba1';
+      const gridC = dark ? 'rgba(240,220,190,0.055)' : 'rgba(72,52,32,0.075)';
+      let lines = '';
+      for (let gx = -H; gx < W + H; gx += 44) {
+        lines += `<line x1="${gx}" y1="${padY}" x2="${gx + H * 0.72}" y2="${padY + bH}" stroke="${gridC}" stroke-width="1"/>`;
+        lines += `<line x1="${gx + H * 0.72}" y1="${padY}" x2="${gx}" y2="${padY + bH}" stroke="${gridC}" stroke-width="1"/>`;
+      }
+      return `<g class="iso-floor" pointer-events="none">
+        <clipPath id="floor-clip"><rect x="${padX}" y="${padY}" width="${bW}" height="${bH}" rx="12"/></clipPath>
+        <rect x="${padX}" y="${padY + 5}" width="${bW}" height="${bH}" rx="12" fill="${edgeR}"/>
+        <rect x="${padX}" y="${padY + 2.5}" width="${bW}" height="${bH}" rx="12" fill="${edgeL}"/>
+        <rect x="${padX}" y="${padY}" width="${bW}" height="${bH}" rx="12" fill="${topC}" stroke="var(--line-strong)" stroke-width="1.2"/>
+        <g clip-path="url(#floor-clip)">${lines}</g>
+      </g>`;
+    }
+
     function enhanceStageTo3D(svgStr) {
       if (!svgStr) return svgStr;
       const dark = S.theme === 'dark';
-      let out = svgStr.replace(/<svg\b([^>]*)>/, `<svg$1>${svg3dDefs()}`);
+      const vb = /viewBox="0 0 (\d+) (\d+)"/.exec(svgStr);
+      const W = vb ? +vb[1] : 780, H = vb ? +vb[2] : 280;
+      let out = svgStr.replace(/<svg\b([^>]*)>/, `<svg$1>${svg3dDefs()}${isoFloorSvg(W, H, dark)}`);
 
-      // 1. Nâng ống dây dẫn .arch-pipe nổi khỏi mặt sàn với bóng đổ mềm
-      out = out.replace(/<path\s+d="([^"]+)"\s+class="(arch-pipe[^"]*)"([^>]*)\/>/g, (m, d, cls, rest) => {
-        return `<path d="${d}" transform="translate(0,4.5)" fill="none" stroke="rgba(16,22,20,${dark ? '0.45' : '0.13'})" stroke-width="3.2" stroke-linecap="round"/>` + m;
+      // 1. Biến mọi đường ống .arch-pipe và .er-wire thành ống dẫn 3D nổi + dòng điện luồng chạy liên tục!
+      out = out.replace(/<path\s+d="([^"]+)"\s+class="((?:arch-pipe|er-wire)[^"]*)"([^>]*)\/>/g, (m, d, cls, rest) => {
+        const isCut = cls.includes('cut');
+        const isDashed = cls.includes('dashed') || cls.includes('off');
+        const casing = isCut ? (dark ? '#5e2420' : '#dfa8a2') : (dark ? '#443a31' : '#cfc2ae');
+        const core = isCut ? '#e0483e' : (isDashed ? (dark ? '#8d8070' : '#8b7d6b') : (dark ? '#5fd3a6' : '#1f8a62'));
+        const sh = `<path d="${d}" transform="translate(2,5.5)" fill="none" stroke="rgba(26,18,10,${dark ? '0.44' : '0.14'})" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const tube = `<path d="${d}" fill="none" stroke="${casing}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const stream = (!isCut && !isDashed)
+          ? `<path d="${d}" class="pipe-flow-core" stroke="${core}"/>`
+          : '';
+        return sh + tube + m + stream;
       });
 
-      // 2. Đùn khối 3D (mặt hông phải + mặt đáy + bóng sàn + viền sáng cạnh trên) cho mọi .arch-box
+      // 2. Đùn khối 3D đứng (mặt nóc 3D hướng lên-phải + vách phải 3D + bóng sàn + huy hiệu phần cứng 3D trên nóc) cho mọi .arch-box
       out = out.replace(/<rect\b([^>]*class="[^"]*arch-box[^"]*"[^>]*)\/>/g, (m, attrs) => {
         const g = (k) => { const mm = new RegExp(`\\b${k}="([^"]+)"`).exec(attrs); return mm ? mm[1] : null; };
         const x = parseFloat(g('x')), y = parseFloat(g('y')), w = parseFloat(g('width')), h = parseFloat(g('height'));
@@ -6756,25 +6876,33 @@ WHERE ma = 'TEST100';`,
         const rx = parseFloat(g('rx') || '10') || 10;
         const cls = g('class') || '';
         const isOk = cls.includes('active'), isErr = cls.includes('err');
-        const dx = 5, dy = 5;
-        const rightFill = isErr ? (dark ? '#5c2422' : '#e3a59f') : (isOk ? (dark ? '#1d4d3c' : '#8fd0b2') : (dark ? '#313742' : '#d2cabd'));
-        const botFill   = isErr ? (dark ? '#3e1615' : '#ca847e') : (isOk ? (dark ? '#133529' : '#68b490') : (dark ? '#21252d' : '#b8afa0'));
-        const rimStroke = dark ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.78)';
-        const sh = `<rect x="${(x + 6).toFixed(1)}" y="${(y + 8).toFixed(1)}" width="${w}" height="${h}" rx="${rx}" fill="rgba(14,20,18,${dark ? '0.38' : '0.11'})"/>`;
-        const sideR = `<polygon points="${x + w},${y + 4} ${x + w + dx},${y + dy + 4} ${x + w + dx},${y + h + dy - 2} ${x + w},${y + h - 2}" fill="${rightFill}"/>`;
-        const sideB = `<polygon points="${x + 4},${y + h} ${x + w - 1},${y + h} ${x + w + dx - 1},${y + h + dy} ${x + dx + 4},${y + h + dy}" fill="${botFill}"/>`;
-        const rim = `<line x1="${x + rx}" y1="${y + 1.4}" x2="${x + w - rx}" y2="${y + 1.4}" stroke="${rimStroke}" stroke-width="1.2" stroke-linecap="round"/>`;
-        return sh + sideR + sideB + m + rim;
+        const dx = 7, dy = -5;
+        const roofFill = isErr ? (dark ? '#5f2624' : '#f7cbc6') : (isOk ? (dark ? '#235340' : '#bfe8d1') : (dark ? '#3b322a' : '#ede2cf'));
+        const wallFill = isErr ? (dark ? '#441a18' : '#df9b94') : (isOk ? (dark ? '#173b2d' : '#85c5a3') : (dark ? '#28221c' : '#d3c4ac'));
+        const edgeCol  = isErr ? '#c23b32' : (isOk ? '#237a4b' : 'var(--edge)');
+        const sh = `<rect x="${(x + 6).toFixed(1)}" y="${(y + 6).toFixed(1)}" width="${(w + 3).toFixed(1)}" height="${h}" rx="${rx}" fill="rgba(28,20,12,${dark ? '0.42' : '0.13'})"/>`;
+        const roof = `<polygon points="${x + 3},${y} ${x + dx + 3},${y + dy} ${x + w + dx - 2},${y + dy} ${x + w - 2},${y}" fill="${roofFill}" stroke="${edgeCol}" stroke-width="1.15" stroke-linejoin="round"/>`;
+        const wall = `<polygon points="${x + w},${y + 3} ${x + w + dx},${y + dy + 3} ${x + w + dx},${y + h + dy - 3} ${x + w},${y + h - 3}" fill="${wallFill}" stroke="${edgeCol}" stroke-width="1.15" stroke-linejoin="round"/>`;
+        // Gắn mô hình trụ DB 3D hoặc khay Server 3D thu nhỏ ngay trên gờ mái phải của các khối lớn (y >= 18, w >= 140) — hoàn toàn nằm trên nóc, không chạm chữ!
+        let roofBadge = '';
+        if (y >= 18 && w >= 145 && h >= 58 && !cls.includes('no-badge')) {
+          const st = isErr ? 'err' : (isOk ? 'ok' : 'idle');
+          const bx = x + w - 18, by = y - 10;
+          roofBadge = (x < 240)
+            ? serverRack3D(bx, by - 2, 22, 4.6, 2, st)
+            : dbDrum3D(bx, by, 10.5, 3.3, 4.4, 3, st);
+        }
+        return sh + roof + wall + m + roofBadge;
       });
 
-      // 3. Biến mọi nút bấm SVG thành phím nổi 3D (có chân phím + mặt phím nhún khi bấm)
+      // 3. Biến mọi nút bấm SVG thành phím cơ nổi 3D (chân phím + mặt phím nhún khi bấm)
       out = out.replace(/<g class="(svg-hit|svg-locked)"([^>]*)>\s*<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)" class="svg-btn-bg([^"]*)"\/>\s*(<text[^>]*>[\s\S]*?<\/text>)\s*<\/g>/g,
         (m, gCls, extra, xs, ys, ws, hs, rxs, variant, txtEl) => {
           const x = +xs, y = +ys, w = +ws, h = +hs, rx = +rxs;
           const v = variant.trim();
           const locked = gCls === 'svg-locked';
           const baseY = y + (locked ? 2 : 3.5);
-          const sh = locked ? '' : `<rect x="${x + 1}" y="${y + 5.5}" width="${w}" height="${h}" rx="${rx}" fill="rgba(14,20,18,${dark ? '0.42' : '0.16'})"/>`;
+          const sh = locked ? '' : `<rect x="${x + 1}" y="${y + 5.5}" width="${w}" height="${h}" rx="${rx}" fill="rgba(26,18,10,${dark ? '0.42' : '0.16'})"/>`;
           const base = `<rect x="${x}" y="${baseY}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-base ${v}"/>`;
           const hi = `<line x1="${x + 7}" y1="${y + 1.6}" x2="${x + w - 7}" y2="${y + 1.6}" stroke="rgba(255,255,255,${dark ? '0.24' : '0.68'})" stroke-width="1.2" stroke-linecap="round"/>`;
           return `<g class="${gCls}"${extra}>${sh}${base}<g class="svg-btn-cap"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-bg ${v}"/>${hi}${txtEl}</g></g>`;
@@ -6807,11 +6935,20 @@ WHERE ma = 'TEST100';`,
           if (local < 0) { active = true; return; }
           if (local <= p.dur) {
             active = true;
-            const [cx, cy] = pointAlong(p.pts, local / p.dur);
+            const frac = local / p.dur;
+            const grad = orbGradFor(p.color);
+            // Đuôi sao chổi 3D tạo cảm giác luồng dữ liệu đang chảy mượt dọc ống dẫn
+            for (const [df, tr, top] of [[0.09, 2.8, 0.30], [0.045, 4.1, 0.52]]) {
+              if (frac > df) {
+                const [tx, ty] = pointAlong(p.pts, frac - df);
+                html += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${tr}" fill="${grad}" opacity="${top}"/>`;
+              }
+            }
+            const [cx, cy] = pointAlong(p.pts, frac);
             const x1 = cx.toFixed(1), y1 = cy.toFixed(1);
-            html += `<ellipse cx="${x1}" cy="${(cy + 6.8).toFixed(1)}" rx="5.4" ry="2.2" fill="rgba(16,22,20,0.24)"/>`;
-            html += `<circle cx="${x1}" cy="${y1}" r="6.2" fill="${orbGradFor(p.color)}" stroke="rgba(25,22,19,0.55)" stroke-width="1.1"/>`;
-            html += `<circle cx="${(cx - 2).toFixed(1)}" cy="${(cy - 2).toFixed(1)}" r="1.8" fill="rgba(255,255,255,0.82)"/>`;
+            html += `<ellipse cx="${x1}" cy="${(cy + 6.8).toFixed(1)}" rx="5.6" ry="2.2" fill="rgba(24,18,12,0.24)"/>`;
+            html += `<circle cx="${x1}" cy="${y1}" r="6.2" fill="${grad}" stroke="rgba(25,22,19,0.58)" stroke-width="1.15"/>`;
+            html += `<circle cx="${(cx - 2).toFixed(1)}" cy="${(cy - 2).toFixed(1)}" r="1.8" fill="rgba(255,255,255,0.84)"/>`;
           } else if (p.burstAtEnd && local <= p.dur + 600) {
             active = true;
             const endPt = p.pts[p.pts.length - 1];
@@ -6998,22 +7135,13 @@ WHERE ma = 'TEST100';`,
       document.getElementById('ep-crumb').textContent = `Bài ${epIdx}/${EP_ORDER.length} · ${ep.crumb} · Bước ${stepIdx}/${phases.length}`;
       document.getElementById('ep-title').textContent = ep.title;
 
-      const tiltBtn = document.getElementById('btn-3d-tilt');
-      if (tiltBtn) tiltBtn.classList.toggle('on', !!S.tilt3d);
-
       const wbEl = document.getElementById('workbench');
       wbEl.classList.toggle('engine-mode', !!ep.engineMode);
       wbEl.classList.toggle('needs-touch', st.phaseKey === 'explore' && (st.expTouches || 0) === 0);
-      wbEl.classList.toggle('tilt-idle', !!S.tilt3d && st.phaseKey !== 'sql');
-      if (!S.tilt3d || st.phaseKey === 'sql') {
-        if (wbEl.style && typeof wbEl.style.setProperty === 'function') {
-          wbEl.style.setProperty('--rx', '0deg');
-          wbEl.style.setProperty('--ry', '0deg');
-        }
-      }
+      wbEl.classList.toggle('flow-paused', !flowing);
 
       document.getElementById('timeline-steps').innerHTML = phases.map((p, idx) => {
-        const done = (p.key === 'explore' && st.expTouches >= 2)
+        const done = (p.key === 'explore' && (st.expTouches >= 1 || st.theoryRead))
           || (p.key === 'theory' && st.theoryRead)
           || (p.key === 'choice' && st.choiceSolved)
           || (p.key === 'play' && st.playSolved)
@@ -7040,11 +7168,9 @@ WHERE ma = 'TEST100';`,
       /* -------- BƯỚC 1: THỬ NGHIỆM TRỰC TIẾP TRÊN MÔ HÌNH 3D -------- */
       if (st.phaseKey === 'explore') {
         const ex = buildExploreStage(epId, st.exp);
-        const touches = st.expTouches || 0;
-        const readyTheory = touches >= 2;
-        const firstNote = ex.notes && ex.notes[0] ? ex.notes[0] : ['mod', 'Bấm trực tiếp các nút nổi 3D trên sơ đồ để quan sát.'];
+        const firstNote = ex.notes && ex.notes[0] ? ex.notes[0] : ['mod', 'Bấm trực tiếp các nút nổi trên mô hình 3D để quan sát luồng chạy.'];
 
-        wbTag.innerHTML = `<span class="live-dot"></span><span>Bước 1 · Mô hình 3D tương tác</span>`;
+        wbTag.innerHTML = `<span class="live-dot"></span><span>Bước 1 · Mô hình 3D &amp; Luồng chạy trực tiếp</span>`;
         promptBox.innerHTML = rich(ep.storyIntro);
         hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><i></i><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
         obsBox.textContent = firstNote[1];
@@ -7054,13 +7180,9 @@ WHERE ma = 'TEST100';`,
           <button class="mini-tool" onclick="resetExp()">↺ Đặt lại</button>`;
         canvas.innerHTML = enhanceStageTo3D(ex.svg);
 
-        const ctaHtml = readyTheory
-          ? `<div class="touch-pill ready">Đã thử ${touches}/2 nút trên mô hình 3D ✓</div>
-             <button class="btn-primary pulse-ready" onclick="unlockTheory()">Tiếp tục · Đúc kết quy luật →</button>`
-          : `<div class="touch-pill todo">${touches === 0 ? 'Bấm thử các phím nổi 3D trên mô hình (0/2)' : `Tốt lắm! Bấm thêm 1 nút nữa để so sánh (${touches}/2)`}</div>
-             <button class="btn-primary soft" onclick="unlockTheory()">Bỏ qua · Xem quy luật cốt lõi →</button>`;
+        const ctaHtml = `<button class="btn-primary" onclick="unlockTheory()">Tiếp tục · Đúc kết quy luật →</button>`;
         bottom.innerHTML = ctaHtml;
-        guideBox.innerHTML = readyTheory ? `<button class="guide-cta" onclick="unlockTheory()">Mở Bước 2</button>` : `${touches}/2`;
+        guideBox.innerHTML = ctaHtml;
         rail.innerHTML = ctaHtml;
         firePackets(ex.packets);
         return;
@@ -7251,28 +7373,6 @@ WHERE ma = 'TEST100';`,
       selectEp(EP_ORDER[(EP_ORDER.indexOf(S.ep) - 1 + EP_ORDER.length) % EP_ORDER.length]);
     };
 
-    /* Tương tác nghiêng góc nhìn 3D mượt theo chuột trên bàn mô hình */
-    const shell3d = document.getElementById('stage-3d-shell');
-    if (shell3d && typeof shell3d.addEventListener === 'function') {
-      shell3d.addEventListener('mousemove', (e) => {
-        const wb = document.getElementById('workbench');
-        if (!wb || !S.tilt3d || runState(S.ep).phaseKey === 'sql') return;
-        const r = wb.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        wb.classList.remove('tilt-idle');
-        wb.style.setProperty('--rx', `${(-ny * 5.2).toFixed(2)}deg`);
-        wb.style.setProperty('--ry', `${(nx * 5.2).toFixed(2)}deg`);
-      });
-      shell3d.addEventListener('mouseleave', () => {
-        const wb = document.getElementById('workbench');
-        if (!wb || !S.tilt3d || runState(S.ep).phaseKey === 'sql') return;
-        wb.style.setProperty('--rx', '2.2deg');
-        wb.style.setProperty('--ry', '-1.6deg');
-        wb.classList.add('tilt-idle');
-      });
-    }
     if (typeof document.addEventListener === 'function') {
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawerOpen) toggleDrawer(false); });
     }
