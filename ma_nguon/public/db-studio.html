@@ -3,533 +3,532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quán Mây · Phòng học Cơ sở dữ liệu Trực quan</title>
+  <title>Quán Mây 3D · Phòng học Cơ sở dữ liệu Trực quan</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5efe6;
-      --paper-2: #eee6da;
-      --sheet: #fcf9f4;
+      --paper: #f7f5f0;
+      --paper-2: #efece4;
+      --sheet: #ffffff;
       --card: #ffffff;
-      --card-2: #f4ede2;
-      --workbench: #eaf1ec;
-      --workbench-grid: rgba(30, 48, 40, 0.065);
-      --engine-wb: #e9eef5;
-      --engine-grid: rgba(28, 44, 72, 0.065);
-      --ink: #1f1c18;
-      --ink-2: #4c453d;
-      --muted: #7c7367;
-      --line: #e2d8c9;
-      --line-strong: #c9bda9;
-      --edge: #2b251f;
-      --brand: #1d6f5c;
-      --brand-soft: #dcf0e7;
+      --card-2: #f4f1ea;
+      --workbench: #eef4f1;
+      --workbench-grid: rgba(25, 58, 48, 0.085);
+      --engine-wb: #edf1f7;
+      --engine-grid: rgba(32, 54, 92, 0.085);
+      --ink: #1a1917;
+      --ink-2: #4a463f;
+      --muted: #787268;
+      --line: #e6e0d5;
+      --line-strong: #cfc7b8;
+      --edge: #2d2924;
+      --brand: #18795f;
+      --brand-soft: #def3eb;
       --green: #c2e3a3;
-      --green-dark: #1b5c37;
+      --green-dark: #155c3c;
       --accent: #d4622a;
-      --accent-soft: #fce5d4;
+      --accent-soft: #fde7d7;
       --amber: #f9e1ae;
-      --bad: #c23b32;
-      --bad-soft: #fce0dd;
+      --bad: #c63830;
+      --bad-soft: #fde2df;
+      --stage-shadow: 0 22px 46px -24px rgba(24, 34, 28, 0.22), 0 4px 14px -6px rgba(24, 34, 28, 0.08);
       --font-display: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
       --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --paper: #181614;
-      --paper-2: #201d1a;
-      --sheet: #25221e;
-      --card: #2c2823;
-      --card-2: #201d19;
-      --workbench: #162322;
-      --workbench-grid: rgba(210, 235, 225, 0.055);
-      --engine-wb: #171e29;
-      --engine-grid: rgba(185, 210, 255, 0.055);
-      --ink: #f2ebe0;
-      --ink-2: #cdc2b2;
-      --muted: #968c7d;
-      --line: #38332c;
-      --line-strong: #4f473d;
-      --edge: #cfc3b0;
-      --brand: #63caa9;
-      --brand-soft: #1b3a31;
-      --green: #335327;
-      --green-dark: #a9e59e;
+      --paper: #121316;
+      --paper-2: #191b20;
+      --sheet: #1b1d22;
+      --card: #22252b;
+      --card-2: #1a1c21;
+      --workbench: #161d1e;
+      --workbench-grid: rgba(190, 235, 220, 0.065);
+      --engine-wb: #151a24;
+      --engine-grid: rgba(180, 210, 255, 0.065);
+      --ink: #f2efe9;
+      --ink-2: #c9c3b8;
+      --muted: #8f8a80;
+      --line: #2c3038;
+      --line-strong: #3e434d;
+      --edge: #8a94a2;
+      --brand: #46c89f;
+      --brand-soft: #17342c;
+      --green: #2d5536;
+      --green-dark: #97e6b2;
       --accent: #ff9460;
-      --accent-soft: #442719;
-      --amber: #4b3b1e;
-      --bad: #ff8b82;
-      --bad-soft: #43201e;
+      --accent-soft: #3d2418;
+      --amber: #4c3b1c;
+      --bad: #ff857c;
+      --bad-soft: #3e1e1d;
+      --stage-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.72), 0 6px 16px -6px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font: 400 14px/1.52 var(--font-body); -webkit-font-smoothing: antialiased; }
+    html, body {
+      margin: 0; min-height: 100%; background: var(--paper); color: var(--ink);
+      font: 400 14.5px/1.55 var(--font-body); -webkit-font-smoothing: antialiased;
+    }
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
-    code { font-family: var(--font-mono); font-size: .88em; background: var(--card-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
-    h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.22; letter-spacing: -0.01em; }
+    code { font-family: var(--font-mono); font-size: .88em; background: var(--card-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.24; letter-spacing: -0.015em; }
     p, ul, ol { margin: 0; padding: 0; list-style: none; }
 
-    /* ==================== TOPBAR (CLEAN & CALM) ==================== */
-    .window { display: grid; grid-template-rows: 52px minmax(0, 1fr); height: 100vh; overflow: hidden; }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px;
-      border-bottom: 1px solid var(--line-strong); background: var(--paper); z-index: 20;
+    /* ==================== BRILLIANT-STYLE FOCUSED SHELL ==================== */
+    .app-shell {
+      min-height: 100vh; display: flex; flex-direction: column;
+      background:
+        radial-gradient(900px 420px at 50% -120px, color-mix(in srgb, var(--brand) 7%, transparent), transparent 70%),
+        var(--paper);
     }
-    .brand-group { display: flex; align-items: center; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 8px; font: 800 16.5px/1 var(--font-display); }
-    .brand svg { width: 28px; height: 23px; flex: none; }
+
+    /* Slim centered top bar — pure breathing room left & right */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 820px; margin: 0 auto; height: 58px; padding: 0 18px;
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
+    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 6px; }
+
+    .icon-pill {
+      height: 34px; padding: 0 12px; border-radius: 99px; border: 1.5px solid var(--line-strong);
+      background: var(--card); font: 700 12.2px var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 2px 0 var(--line);
+      transition: border-color .14s, color .14s, background .14s, transform .1s;
+    }
+    .icon-pill:hover { border-color: var(--brand); color: var(--ink); transform: translateY(-1px); }
+    .icon-pill:active { transform: translateY(1px); box-shadow: none; }
+    .icon-pill.on { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+    .icon-pill.sq { width: 34px; padding: 0; justify-content: center; font-size: 14px; }
+
+    /* Brilliant-style segmented progress bar centered in topbar */
+    .tl-steps {
+      display: flex; align-items: center; gap: 6px; width: 100%; max-width: 360px; margin: 0 auto;
+    }
+    .tl-btn {
+      flex: 1; height: 30px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+      position: relative; padding: 0 2px;
+    }
+    .tl-btn .track {
+      display: block; width: 100%; height: 7px; border-radius: 99px;
+      background: var(--line); transition: background .2s, transform .15s;
+    }
+    .tl-btn:hover .track { background: var(--line-strong); transform: scaleY(1.25); }
+    .tl-btn.done .track { background: color-mix(in srgb, var(--brand) 65%, var(--brand-soft)); }
+    .tl-btn.current .track { background: var(--brand); height: 8px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+    .tl-btn .tl-lbl {
+      position: absolute; top: 27px; left: 50%; transform: translateX(-50%);
+      white-space: nowrap; font: 700 10px var(--font-mono); color: var(--muted);
+      opacity: 0; pointer-events: none; transition: opacity .15s;
+      background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; padding: 1px 6px;
+    }
+    .tl-btn:hover .tl-lbl { opacity: 1; }
+
+    /* ==================== SLIDE-OVER COURSE DRAWER (OUT OF THE WAY) ==================== */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(12, 13, 16, 0.44);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 70; width: min(320px, 88vw);
+      background: var(--sheet); border-right: 1px solid var(--line-strong);
+      display: flex; flex-direction: column; padding: 16px 14px; gap: 10px; overflow-y: auto;
+      transform: translateX(-104%); transition: transform .24s cubic-bezier(.22, 1, .36, 1);
+      box-shadow: 18px 0 46px rgba(0,0,0,0.22);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 4px; }
+    .brand { display: flex; align-items: center; gap: 8px; font: 800 16px/1 var(--font-display); }
+    .brand svg { width: 26px; height: 21px; flex: none; }
     .brand .c1 { fill: var(--brand); }
     .brand .c2 { fill: var(--accent); }
-    .brand-sep { width: 1px; height: 16px; background: var(--line-strong); }
-    .brand-sub { font-size: 12.5px; color: var(--muted); font-weight: 500; }
-
-    .top-right { display: flex; align-items: center; gap: 8px; }
-    .shop-ledger {
-      display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px;
-      background: var(--card); border: 1px solid var(--line-strong); border-radius: 99px;
-      font: 600 12px/1 var(--font-mono); font-variant-numeric: tabular-nums;
-      transition: background .25s, transform .2s;
-    }
-    .shop-ledger .dot-sep { color: var(--line-strong); }
-    .shop-ledger.flash-up { background: var(--brand-soft); color: var(--green-dark); transform: translateY(-1px); }
-    .shop-ledger.flash-down { background: var(--bad-soft); color: var(--bad); transform: translateY(1px); }
-
-    .ghost-btn {
-      height: 32px; padding: 0 11px; border-radius: 8px; border: 1.5px solid var(--line-strong);
-      background: var(--card); font: 700 12px var(--font-body); color: var(--ink-2);
-      display: inline-flex; align-items: center; gap: 5px;
-      box-shadow: 0 2px 0 var(--line-strong);
-      transition: background .14s, border-color .14s, transform .1s, box-shadow .1s;
-    }
-    .ghost-btn:hover { background: var(--card-2); border-color: var(--brand); color: var(--ink); transform: translateY(-1px); }
-    .ghost-btn:active { transform: translateY(1px); box-shadow: 0 0 0 var(--line-strong); }
-
-    /* ==================== 3-COLUMN WORKSPACE ==================== */
-    .classroom { display: grid; grid-template-columns: 256px minmax(0, 1fr) 348px; min-height: 0; overflow: hidden; }
-    @media (max-width: 1120px) {
-      .window { height: auto; min-height: 100vh; overflow: visible; }
-      .classroom { display: flex; flex-direction: column; overflow: visible; }
-      .sidebar { max-height: 230px; border-right: 0 !important; border-bottom: 1px solid var(--line-strong); }
-      .brand-sub { display: none; }
-    }
-
-    /* 1. LEFT SIDEBAR (MINIMAL, ZERO BADGE NOISE) */
-    .sidebar {
-      display: flex; flex-direction: column; min-height: 0; padding: 14px 12px;
-      border-right: 1px solid var(--line-strong); background: var(--paper-2); overflow-y: auto; gap: 10px;
-    }
-    .tree-head { display: flex; align-items: center; justify-content: space-between; font: 700 12.5px var(--font-body); color: var(--ink-2); }
+    .tree-head { display: flex; align-items: center; justify-content: space-between; font: 700 12px var(--font-body); color: var(--ink-2); }
     .tree-head small { font: 600 11px var(--font-mono); color: var(--muted); }
     .prog-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; flex: none; }
     .prog-bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; transition: width .35s ease; }
 
-    .mod-list { display: flex; flex-direction: column; gap: 4px; }
+    .mod-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .mod-btn {
       width: 100%; display: flex; align-items: center; gap: 8px; text-align: left;
       padding: 6px 8px; border-radius: 8px; font-weight: 700; font-size: 12.5px; color: var(--ink);
     }
-    .mod-btn:hover { background: color-mix(in srgb, var(--card) 65%, transparent); }
+    .mod-btn:hover { background: var(--card-2); }
     .mod-chev { font-size: 10px; color: var(--muted); width: 10px; flex: none; }
     .folder-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-
     .mod-lessons { margin: 2px 0 6px 13px; padding-left: 10px; border-left: 1px solid var(--line-strong); display: none; flex-direction: column; gap: 2px; }
     .mod.open .mod-lessons { display: flex; }
     .l-item {
-      display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 7px;
-      font-size: 12.2px; text-align: left; width: 100%; line-height: 1.35;
+      display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 8px;
+      font-size: 12.4px; text-align: left; width: 100%; line-height: 1.35;
     }
     .l-item .l-icon { font: 700 11px var(--font-mono); width: 12px; flex: none; text-align: center; }
     .l-item .l-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .l-item.playable { color: var(--ink); font-weight: 500; }
-    .l-item.playable:hover { background: var(--card); }
-    .l-item.active { background: var(--card); font-weight: 700; color: var(--brand); box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid var(--line-strong); }
+    .l-item.playable:hover { background: var(--card-2); }
+    .l-item.active { background: var(--brand-soft); font-weight: 700; color: var(--brand); }
     .l-item.done .l-icon { color: var(--brand); }
-    .l-item.locked { color: var(--muted); cursor: default; font-size: 11.8px; opacity: .78; }
+    .drawer-foot { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 
-    /* 2. CENTER SHEET */
-    .sheet {
-      margin: 12px; background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 14px;
-      display: flex; flex-direction: column; min-height: 0; padding: 14px 16px;
-      box-shadow: 0 8px 24px -18px rgba(0,0,0,0.25);
+    /* ==================== SINGLE CENTERED FOCAL STAGE ==================== */
+    .focus-wrap {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 10px 18px 40px;
     }
-    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; flex-wrap: wrap; }
-    .sheet-nav { display: flex; align-items: center; gap: 6px; flex: none; }
-    .nav-ep-btn {
-      height: 30px; padding: 0 10px; border-radius: 8px; border: 1.5px solid var(--line-strong);
-      background: var(--card); font: 700 11.8px var(--font-body); color: var(--ink-2);
-      display: inline-flex; align-items: center; gap: 4px;
-      box-shadow: 0 2px 0 var(--line-strong);
-      transition: border-color .14s, background .14s, transform .1s;
+    .focus-stage {
+      width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 16px;
     }
-    .nav-ep-btn:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); transform: translateY(-1px); }
-    .nav-ep-btn:active { transform: translateY(1px); box-shadow: none; }
-    .crumb { font: 600 11px var(--font-mono); color: var(--muted); letter-spacing: .02em; }
-    .sheet-title { font-size: clamp(17.5px, 1.75vw, 21px); font-weight: 800; margin-top: 2px; }
 
+    .focus-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 8px; }
+    .crumb {
+      font: 700 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--brand);
+    }
+    .sheet-title { font-size: clamp(20px, 2.4vw, 25px); font-weight: 800; color: var(--ink); }
+    .focus-prompt {
+      max-width: 640px; font-size: 14px; line-height: 1.56; color: var(--ink-2);
+    }
+    .focus-prompt b { color: var(--ink); }
+
+    /* 3D Interactive Card (The Centerpiece!) */
+    .stage-3d-shell {
+      perspective: 1200px;
+    }
     .workbench {
-      flex: 1; min-height: 360px; position: relative; border-radius: 12px; border: 1px solid var(--line-strong);
+      position: relative; border-radius: 20px; border: 1.5px solid var(--line-strong);
       background-color: var(--workbench);
       background-image:
-        linear-gradient(to right, var(--workbench-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--workbench-grid) 1px, transparent 1px);
-      background-size: 24px 24px;
-      display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; overflow-y: auto;
+        radial-gradient(circle at 1px 1px, var(--workbench-grid) 1.4px, transparent 0);
+      background-size: 22px 22px;
+      padding: 14px 16px 14px;
+      box-shadow: var(--stage-shadow);
+      display: flex; flex-direction: column; gap: 10px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .18s ease-out, box-shadow .2s ease;
     }
     .workbench.engine-mode {
       background-color: var(--engine-wb);
-      background-image:
-        linear-gradient(to right, var(--engine-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--engine-grid) 1px, transparent 1px);
+      background-image: radial-gradient(circle at 1px 1px, var(--engine-grid) 1.4px, transparent 0);
+    }
+    .workbench.tilt-idle {
+      transform: rotateX(2.2deg) rotateY(-1.6deg);
     }
 
-    .wb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; z-index: 3; }
-    .hud-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mchip {
-      background: var(--card); border: 1px solid var(--line-strong); border-radius: 9px;
-      padding: 5px 11px 5px 13px; min-width: 118px; position: relative;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    .wb-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .mchip::before { content: ""; position: absolute; left: 4px; top: 7px; bottom: 7px; width: 3px; border-radius: 3px; background: var(--muted); }
-    .mchip[data-lv="good"]::before { background: #389e50; }
-    .mchip[data-lv="warn"]::before { background: #e0962b; }
-    .mchip[data-lv="bad"]::before  { background: #d6453b; }
-    .mchip small { display: block; font: 600 9.5px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); letter-spacing: .03em; }
-    .mchip b { font: 700 13px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
+    .wb-tag {
+      font: 700 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .05em;
+      color: var(--muted); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-tag .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--brand);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
+    }
+    .wb-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-tool {
+      height: 28px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line-strong);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      font: 700 11.4px var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: border-color .14s, color .14s, background .14s, transform .1s;
+    }
+    .mini-tool:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); background: var(--card); transform: translateY(-1px); }
+    .mini-tool:disabled { opacity: .45; cursor: not-allowed; }
+    .mini-tool.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .mini-tool.primary:hover:not(:disabled) { filter: brightness(1.07); color: #fff; }
+    .mini-tool.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .mini-tool.hint { background: var(--amber); color: var(--ink); border-color: #b88424; }
+
+    .wb-canvas {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      width: 100%; min-height: 250px;
+    }
+    .stage-svg {
+      width: 100%; max-height: 325px; height: auto; display: block; overflow: visible;
+      font-family: var(--font-body); user-select: none;
+    }
+
+    /* Compact Live Readout Strip right at bottom of 3D Stage */
+    .stage-readout {
+      display: flex; flex-direction: column; gap: 8px; padding-top: 8px;
+      border-top: 1px dashed var(--line-strong);
+    }
+    .hud-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .mchip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--card); border: 1px solid var(--line-strong); border-radius: 99px;
+      padding: 4px 11px; font-size: 11.6px;
+    }
+    .mchip i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
+    .mchip[data-lv="good"] i { background: #2f9a4b; }
+    .mchip[data-lv="warn"] i { background: #df9222; }
+    .mchip[data-lv="bad"] i  { background: #d64037; }
+    .mchip small { font: 600 10px var(--font-mono); text-transform: uppercase; color: var(--muted); }
+    .mchip b { font: 700 11.8px var(--font-mono); color: var(--ink); }
     .mchip[data-lv="bad"] b { color: var(--bad); }
     .mchip[data-lv="good"] b { color: var(--green-dark); }
 
-    .wb-tools { display: flex; flex-wrap: wrap; gap: 7px; }
-    .mini-tool {
-      height: 32px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--line-strong);
-      background: var(--card); font: 700 12px var(--font-body); color: var(--ink);
-      display: inline-flex; align-items: center; gap: 5px;
-      box-shadow: 0 2px 0 var(--line-strong);
-      transition: background .14s, border-color .14s, transform .1s, box-shadow .1s;
+    .obs-line {
+      text-align: center; font-size: 12.8px; line-height: 1.48; color: var(--ink-2);
+      padding: 0 6px;
     }
-    .mini-tool:hover:not(:disabled) { background: var(--card-2); border-color: var(--brand); transform: translateY(-1px); }
-    .mini-tool:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
-    .mini-tool:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
-    .mini-tool.primary { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 60%, #000); }
-    .mini-tool.primary:hover:not(:disabled) { filter: brightness(1.07); background: var(--brand); color: #fff; }
-    .mini-tool.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 45%, transparent); }
-    .mini-tool.accent:hover:not(:disabled) { background: var(--accent); color: #fff; }
-    .mini-tool.hint { background: var(--amber); color: var(--ink); border-color: #b88424; box-shadow: 0 2px 0 rgba(148, 93, 6, 0.35); }
+    .obs-line.good { color: var(--green-dark); font-weight: 600; }
+    .obs-line.bad  { color: var(--bad); font-weight: 600; }
 
-    /* Action Guide Bar right above SVG (tells user clearly what to do in this step) */
-    .stage-guide {
-      z-index: 3; margin-top: 8px; padding: 7px 11px; border-radius: 9px;
-      border: 1.5px solid var(--line-strong); background: var(--card);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      font-size: 12.2px; line-height: 1.4; color: var(--ink);
-      box-shadow: 0 2px 6px -4px rgba(0,0,0,0.16);
-    }
-    .stage-guide.todo { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 55%, var(--card)); }
-    .stage-guide.ready { border-color: #2f8a43; background: color-mix(in srgb, var(--brand-soft) 75%, var(--card)); }
-    .stage-guide.info { border-color: var(--brand); background: color-mix(in srgb, var(--brand-soft) 45%, var(--card)); }
-    .guide-text { display: flex; align-items: center; gap: 7px; font-weight: 600; flex: 1; min-width: 220px; }
-    .guide-badge {
-      flex: none; font: 700 10.5px var(--font-mono); padding: 2px 7px; border-radius: 99px;
-      background: var(--card); border: 1px solid var(--line-strong); color: var(--ink-2);
-    }
-    .stage-guide.todo .guide-badge { border-color: var(--accent); color: var(--accent); }
-    .stage-guide.ready .guide-badge { border-color: #2f8a43; color: var(--green-dark); }
-    .guide-cta {
-      flex: none; height: 29px; padding: 0 12px; border-radius: 8px;
-      background: var(--brand); color: #fff; font: 700 11.8px var(--font-body);
-      display: inline-flex; align-items: center; gap: 5px;
-      box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 60%, #000);
-      transition: filter .14s, transform .1s;
-    }
-    .guide-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .guide-cta:active { transform: translateY(1px); box-shadow: none; }
-
-    .wb-canvas { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 245px; z-index: 2; margin: 6px 0; }
-    .stage-svg { width: 100%; max-height: 305px; height: auto; display: block; overflow: visible; font-family: var(--font-body); user-select: none; }
-
-    /* Interactive Controls inside SVG (3D tactile clickable buttons!) */
-    .svg-hit {
-      cursor: pointer;
-      filter: drop-shadow(0 2.5px 0 rgba(31, 28, 24, 0.30));
-      transition: filter .14s ease;
-    }
-    .svg-hit:hover { filter: drop-shadow(0 3.5px 3px rgba(29, 111, 92, 0.35)); }
-    .svg-hit:hover .svg-btn-bg { filter: brightness(0.95); stroke: var(--brand); stroke-width: 2.3; }
-    .svg-hit:active { filter: drop-shadow(0 0.5px 0 rgba(31, 28, 24, 0.32)); }
+    /* Interactive 3D Keycap Controls inside SVG */
+    .svg-hit { cursor: pointer; }
+    .svg-hit .svg-btn-cap { transition: transform .1s ease, filter .14s ease; }
+    .svg-hit:hover .svg-btn-cap { transform: translateY(-1.2px); filter: brightness(1.03); }
+    .svg-hit:hover .svg-btn-bg { stroke: var(--brand); stroke-width: 2.2; }
+    .svg-hit:active .svg-btn-cap { transform: translateY(2.8px); }
     @keyframes svgBtnPulse {
-      0%, 100% { filter: drop-shadow(0 2.5px 0 rgba(31, 28, 24, 0.30)) drop-shadow(0 0 0 rgba(212, 98, 42, 0)); }
-      50%      { filter: drop-shadow(0 2.5px 0 rgba(31, 28, 24, 0.30)) drop-shadow(0 0 7px rgba(212, 98, 42, 0.72)); }
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(212, 98, 42, 0)); }
+      50%      { filter: drop-shadow(0 0 8px rgba(212, 98, 42, 0.78)); }
     }
-    .workbench.needs-touch .svg-hit { animation: svgBtnPulse 1.75s ease-in-out infinite; }
-    .workbench.needs-touch .svg-hit:hover { animation: none; }
+    .workbench.needs-touch .svg-hit .svg-btn-cap { animation: svgBtnPulse 1.75s ease-in-out infinite; }
+    .workbench.needs-touch .svg-hit:hover .svg-btn-cap { animation: none; }
 
-    .svg-btn-bg { fill: #f9d887; stroke: #8d5806; stroke-width: 1.8; }
-    .svg-btn-bg.on { fill: #bce697; stroke: #1b5c37; stroke-width: 1.85; }
-    .svg-btn-bg.danger { fill: #fcd2cc; stroke: #c23b32; stroke-width: 1.85; }
-    .svg-btn-bg.neutral { fill: #e6f3ee; stroke: #1d6f5c; stroke-width: 1.8; }
+    .svg-btn-base { fill: #9c6a12; }
+    .svg-btn-base.on { fill: #195936; }
+    .svg-btn-base.danger { fill: #9c2b24; }
+    .svg-btn-base.neutral { fill: #185b4a; }
+
+    .svg-btn-bg { fill: url(#g3d-btn); stroke: #8d5806; stroke-width: 1.5; }
+    .svg-btn-bg.on { fill: url(#g3d-btn-on); stroke: #1b5c37; stroke-width: 1.6; }
+    .svg-btn-bg.danger { fill: url(#g3d-btn-err); stroke: #c23b32; stroke-width: 1.6; }
+    .svg-btn-bg.neutral { fill: url(#g3d-btn-neu); stroke: #18795f; stroke-width: 1.5; }
     .svg-btn-txt { font: 700 10.5px var(--font-body); fill: #1b1815; pointer-events: none; }
-    :root[data-theme="dark"] .svg-btn-bg { fill: #69501e; stroke: #f1c06a; }
-    :root[data-theme="dark"] .svg-btn-bg.on { fill: #254d34; stroke: #6ee09c; }
-    :root[data-theme="dark"] .svg-btn-bg.danger { fill: #5a2623; stroke: #ff8b82; }
-    :root[data-theme="dark"] .svg-btn-bg.neutral { fill: #1d3c34; stroke: #63caa9; }
-    :root[data-theme="dark"] .svg-btn-txt { fill: #f7f1e7; }
+    :root[data-theme="dark"] .svg-btn-txt { fill: #f7f3eb; }
 
-    /* Locked SVG controls in Step 3 (MCQ) & Step 4 (Play) look like read-only status badges */
-    .svg-locked { cursor: default; opacity: .9; }
+    /* Locked SVG badges in Step 3 & Step 4 */
+    .svg-locked { cursor: default; opacity: .92; }
     .svg-locked .svg-btn-bg { stroke-dasharray: 3 2; stroke-width: 1.25; }
 
-    /* Formula Spotlight Card (Step 2) */
-    .law-banner {
-      z-index: 3; width: 100%; background: var(--card); border: 1.5px solid var(--edge); border-radius: 11px;
-      padding: 12px 15px; box-shadow: 0 4px 14px -6px rgba(0,0,0,0.14); display: flex; flex-direction: column; gap: 7px;
-    }
-    .law-kicker { font: 700 10.5px var(--font-mono); text-transform: uppercase; color: var(--brand); letter-spacing: .04em; }
-    .law-formula {
-      background: var(--card-2); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px;
-      padding: 8px 12px; font: 700 13.5px/1.45 var(--font-mono); text-align: center;
-    }
-    .law-one-line { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
-    .law-vars { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
-    .law-var { font-size: 11.4px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--ink-2); }
-
-    /* Drag & Drop Dock (Step 4 — Clean, No Spoiler Tags) */
-    .wb-dock {
-      z-index: 3; background: var(--card); border: 1px solid var(--line-strong); border-radius: 11px;
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .dock-label { font: 600 11px/1 var(--font-body); color: var(--muted); display: flex; justify-content: space-between; }
-    .mod-tray { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pcard {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
-      background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 9px;
-      font: 700 12px var(--font-body); cursor: grab; user-select: none;
-      box-shadow: 0 2px 0 var(--line-strong);
-      transition: border-color .14s, transform .1s, background .14s, box-shadow .1s;
-    }
-    .pcard::before { content: "⠿"; font-size: 12px; color: var(--muted); }
-    .pcard:hover { border-color: var(--brand); background: var(--card); transform: translateY(-1px); }
-    .pcard.picked { border-color: var(--brand); outline: 2px solid var(--brand); background: var(--brand-soft); color: var(--ink); transform: translateY(-1px); }
-
-    .sockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 800px) { .sockets { grid-template-columns: 1fr; } }
-    .socket {
-      min-height: 44px; border: 1.5px dashed var(--line-strong); border-radius: 9px; padding: 6px 10px;
-      background: var(--sheet); display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.8px;
-      transition: border-color .14s, background .14s;
-    }
-    .socket.awaiting-drop { border: 2px dashed var(--brand); background: color-mix(in srgb, var(--brand-soft) 65%, var(--sheet)); cursor: pointer; }
-    .socket.awaiting-drop:hover { background: var(--brand-soft); }
-    .socket.over { border-style: solid; border-color: var(--brand); background: var(--brand-soft); }
-    .socket.filled { border-style: solid; border-color: var(--line-strong); background: var(--paper); }
-    .socket.good { border-color: #2f8a43; background: var(--brand-soft); }
-    .socket.bad  { border-color: var(--bad); background: var(--bad-soft); }
-    .socket-rm { font: 700 11px var(--font-body); padding: 3px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--line-strong); color: var(--ink-2); }
-    .socket-rm:hover { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
-
-    /* SQL Lab (Step 5) */
-    .sql-lab { width: 100%; display: flex; flex-direction: column; gap: 8px; align-self: stretch; }
-    .schema-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 9px; padding: 6px 10px; }
-    .schema-chip { font: 600 11px var(--font-mono); padding: 2px 8px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line-strong); cursor: pointer; }
-    .schema-chip:hover { border-color: var(--brand); background: var(--brand-soft); }
-    .sql-editor {
-      width: 100%; min-height: 122px; resize: vertical; padding: 10px 12px;
-      border-radius: 10px; border: 1px solid var(--edge); background: #1e1c19; color: #f7efe2;
-      font: 500 12.5px/1.5 var(--font-mono); outline: none;
-    }
-    .sql-editor:focus { box-shadow: 0 0 0 2px var(--brand); }
-    .sql-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
-    .sql-box { background: var(--card); border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 10px; overflow-x: auto; }
-    .sql-box h4 { font: 700 10.8px var(--font-mono); text-transform: uppercase; color: var(--muted); margin: 0 0 5px; display: flex; justify-content: space-between; }
-    table.kq { width: 100%; border-collapse: collapse; font: 500 11.8px var(--font-mono); }
-    table.kq th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line-strong); color: var(--muted); font-size: 10.6px; }
-    table.kq td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
-    table.kq td.null-v { color: var(--muted); font-style: italic; }
-    table.kq td.bad-v { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
-    details.ledger-peek { background: var(--card); border: 1px solid var(--line-strong); border-radius: 9px; padding: 6px 10px; font-size: 12px; }
-    details.ledger-peek summary { cursor: pointer; font-weight: 600; font-size: 12px; color: var(--ink-2); }
-    .mini-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 6px; }
-
-    /* Bottom Stepper */
-    .timeline { padding-top: 10px; }
-    .tl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 7px; }
-    .tl-btn {
-      display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px;
-      border: 1.5px solid var(--line-strong); background: var(--card-2); font-size: 12px; font-weight: 600; color: var(--ink-2);
-      box-shadow: 0 2px 0 var(--line);
-      transition: background .14s, border-color .14s, transform .1s;
-    }
-    .tl-btn:hover { background: var(--card); border-color: var(--brand); color: var(--ink); transform: translateY(-1px); }
-    .tl-btn:active { transform: translateY(1px); box-shadow: none; }
-    .tl-btn .dot {
-      width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--card);
-      display: grid; place-items: center; font: 700 10.5px var(--font-mono); color: var(--ink-2); flex: none;
-    }
-    .tl-btn.done { color: var(--ink); border-color: color-mix(in srgb, var(--brand) 45%, var(--line-strong)); background: var(--card); }
-    .tl-btn.done .dot { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
-    .tl-btn.current { background: var(--card); border: 2px solid var(--brand); color: var(--brand); font-weight: 800; box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 35%, transparent); }
-    .tl-btn.current .dot { background: var(--brand); border-color: var(--brand); color: #fff; }
-
-    /* 3. RIGHT RAIL (CALM 2-CARD STACK) */
-    .rail { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 12px 2px; overflow-y: auto; min-height: 0; }
-    .rcard { background: var(--card); border: 1px solid var(--line-strong); border-radius: 13px; padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .step-kicker { font: 700 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--brand); }
-
-    .bubble { display: flex; gap: 10px; align-items: flex-start; }
-    .face { width: 42px; height: 42px; flex: none; }
-    .ava { width: 100%; height: 100%; display: block; }
-    .ava-bg { fill: var(--brand-soft); }
-    .ava-linh .ava-shirt { fill: #e0702f; }
-    .ava-ban .ava-shirt { fill: #157a68; }
-    .ava-eng .ava-shirt { fill: #3b5998; }
-    .say { flex: 1; font-size: 13.2px; line-height: 1.54; color: var(--ink); }
-    .say .who { font: 700 12px var(--font-display); color: var(--accent); display: block; margin-bottom: 2px; }
-    .bubble.who-ban .say .who, .bubble.who-eng .say .who { color: var(--brand); }
-    .say b { color: var(--ink); font-weight: 700; }
-
-    .chg-list { display: grid; gap: 7px; font-size: 12.3px; color: var(--ink-2); }
-    .chg { display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
-    .chg i { flex: none; width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; font: 700 11px/1 var(--font-mono); font-style: normal; margin-top: 1px; }
-    .chg.add i { background: #d4ecc9; color: #1b5728; }
-    .chg.del i { background: #fad6d2; color: #8f231c; }
-    .chg.mod i { background: #fae4b8; color: #754a08; }
-
-    .goal-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12.4px; color: var(--muted); line-height: 1.45; }
-    .goal-item.ok { color: var(--ink); font-weight: 600; }
-    .gcheck { width: 17px; height: 17px; border-radius: 5px; border: 1px solid var(--line-strong); background: var(--paper); display: grid; place-items: center; font: 700 10.5px/1 var(--font-mono); flex: none; margin-top: 1px; }
-    .goal-item.ok .gcheck { background: var(--brand); border-color: var(--brand); color: #fff; }
-
-    .btn-primary {
-      width: 100%; min-height: 42px; padding: 8px 14px; border-radius: 10px;
-      background: var(--brand); color: #fff; font: 700 13.2px/1.3 var(--font-body);
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-align: center;
-      border: 1.5px solid color-mix(in srgb, var(--brand) 78%, #000);
-      box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 58%, #000), 0 6px 14px -8px rgba(0,0,0,0.35);
-      transition: filter .15s, transform .1s, box-shadow .1s, background .15s;
-    }
-    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
-    .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--brand) 58%, #000); }
-    .btn-primary.soft {
-      background: var(--card); color: var(--brand); border: 1.5px solid var(--brand);
-      box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 30%, transparent);
-    }
-    .btn-primary.soft:hover { background: var(--brand-soft); filter: none; }
-    @keyframes ctaGlow {
-      0%, 100% { box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 58%, #000), 0 0 0 0 rgba(29, 111, 92, 0.42); }
-      50%      { box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 58%, #000), 0 0 0 6px rgba(29, 111, 92, 0); }
-    }
-    .btn-primary.pulse-ready { animation: ctaGlow 1.9s ease-in-out infinite; }
-    .rail-cue {
-      font-size: 12px; font-weight: 600; color: var(--ink-2); background: var(--paper);
-      border: 1px dashed var(--line-strong); border-radius: 8px; padding: 7px 10px; text-align: center;
-    }
-
-    .opt-list { display: grid; gap: 8px; }
-    .opt-btn {
-      display: flex; gap: 9px; align-items: flex-start; text-align: left; padding: 10px 12px;
-      background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 10px;
-      font-size: 12.6px; line-height: 1.45;
-      box-shadow: 0 2px 0 var(--line-strong);
-      transition: border-color .14s, background .14s, transform .1s, box-shadow .1s;
-    }
-    .opt-btn:hover { border-color: var(--brand); background: var(--card); transform: translateY(-1px); }
-    .opt-btn:active { transform: translateY(1px); box-shadow: none; }
-    .opt-btn .let { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--line-strong); background: var(--card); display: grid; place-items: center; font: 800 11.5px var(--font-mono); color: var(--brand); margin-top: 1px; }
-    .opt-btn.good { background: var(--brand-soft); border-color: #2f8a43; box-shadow: 0 2px 0 rgba(47, 138, 67, 0.35); }
-    .opt-btn.good .let { background: #2f8a43; border-color: #2f8a43; color: #fff; }
-    .opt-btn.bad  { background: var(--bad-soft); border-color: var(--bad); box-shadow: 0 2px 0 rgba(194, 59, 50, 0.3); }
-    .opt-btn.bad .let  { background: var(--bad); border-color: var(--bad); color: #fff; }
-
-    .hint-box { background: var(--paper); border-left: 3px solid var(--accent); padding: 7px 10px; border-radius: 6px; font-size: 12.2px; }
-
-    /* SVG Nodes */
-    .arch-box { fill: var(--card); stroke: var(--edge); stroke-width: 1.6; }
-    .arch-box.active { stroke: #2f8a43; fill: var(--brand-soft); }
-    .arch-box.err { stroke: var(--bad); fill: var(--bad-soft); }
-    .arch-pipe { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+    /* 3D SVG Nodes */
+    .arch-box { fill: url(#g3d-card); stroke: var(--edge); stroke-width: 1.5; }
+    .arch-box.active { stroke: #25874c; fill: url(#g3d-ok); }
+    .arch-box.err { stroke: var(--bad); fill: url(#g3d-err); }
+    .arch-pipe { fill: none; stroke: var(--ink-2); stroke-width: 2.1; stroke-linecap: round; }
     .arch-pipe.dashed { stroke-dasharray: 6 5; }
     .arch-pipe.cut { stroke: var(--bad); stroke-dasharray: 6 5; }
     .arch-title { font: 700 12px var(--font-body); fill: var(--ink); }
     .arch-sub { font: 500 10.8px var(--font-body); fill: var(--muted); }
     .arch-mono { font: 600 10.6px var(--font-mono); fill: var(--ink); }
-    @keyframes burstOut { 0% { opacity: 1; r: 6; } 100% { opacity: 0; r: 22; } }
-    .burst-ring { fill: none; stroke-width: 2.2; animation: burstOut 0.65s ease-out forwards; }
+
+    /* ==================== FOCUSED ACTION DECK (DIRECTLY BELOW 3D STAGE) ==================== */
+    .action-deck {
+      display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%;
+    }
+    .touch-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 99px;
+      font: 600 12.4px var(--font-body); color: var(--ink-2);
+      background: var(--card); border: 1px solid var(--line-strong);
+    }
+    .touch-pill.todo { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 55%, var(--card)); }
+    .touch-pill.ready { border-color: #25874c; color: var(--green-dark); background: var(--brand-soft); }
+
+    .btn-primary {
+      min-width: 240px; max-width: 100%; min-height: 46px; padding: 10px 26px; border-radius: 99px;
+      background: var(--brand); color: #fff; font: 700 14px/1.25 var(--font-body);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1.5px solid color-mix(in srgb, var(--brand) 78%, #000);
+      box-shadow: 0 4px 0 color-mix(in srgb, var(--brand) 55%, #000), 0 10px 22px -10px rgba(0,0,0,0.32);
+      transition: filter .14s, transform .1s, box-shadow .1s, background .14s;
+    }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--brand) 55%, #000); }
+    .btn-primary.soft {
+      background: var(--card); color: var(--brand); border: 1.5px solid var(--brand);
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 28%, transparent);
+    }
+    .btn-primary.soft:hover { background: var(--brand-soft); filter: none; }
+    @keyframes ctaGlow {
+      0%, 100% { box-shadow: 0 4px 0 color-mix(in srgb, var(--brand) 55%, #000), 0 0 0 0 rgba(24, 121, 95, 0.42); }
+      50%      { box-shadow: 0 4px 0 color-mix(in srgb, var(--brand) 55%, #000), 0 0 0 8px rgba(24, 121, 95, 0); }
+    }
+    .btn-primary.pulse-ready { animation: ctaGlow 1.9s ease-in-out infinite; }
+
+    /* Formula Spotlight Card (Step 2) */
+    .law-banner {
+      width: 100%; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 16px;
+      padding: 16px 18px; box-shadow: 0 10px 28px -18px rgba(0,0,0,0.18);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .law-kicker { font: 700 10.5px var(--font-mono); text-transform: uppercase; color: var(--brand); letter-spacing: .06em; text-align: center; }
+    .law-formula {
+      background: var(--card-2); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px;
+      padding: 10px 14px; font: 700 13.8px/1.45 var(--font-mono); text-align: center;
+    }
+    .law-one-line { font-size: 13.6px; color: var(--ink-2); line-height: 1.55; text-align: center; }
+    .law-vars { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
+    .law-var { font-size: 11.6px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; color: var(--ink-2); }
+
+    /* Brilliant-style Choice Cards (Step 3) */
+    .opt-list { width: 100%; display: grid; gap: 9px; }
+    .opt-btn {
+      display: flex; gap: 11px; align-items: center; text-align: left; padding: 12px 15px;
+      background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 13px;
+      font-size: 13.6px; line-height: 1.48;
+      box-shadow: 0 3px 0 var(--line);
+      transition: border-color .14s, background .14s, transform .1s, box-shadow .1s;
+    }
+    .opt-btn:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .opt-btn:active { transform: translateY(2px); box-shadow: none; }
+    .opt-btn .let {
+      flex: none; width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--line-strong);
+      background: var(--paper); display: grid; place-items: center; font: 800 12px var(--font-mono); color: var(--brand);
+    }
+    .opt-btn.good { background: var(--brand-soft); border-color: #25874c; box-shadow: 0 3px 0 rgba(37, 135, 76, 0.3); }
+    .opt-btn.good .let { background: #25874c; border-color: #25874c; color: #fff; }
+    .opt-btn.bad  { background: var(--bad-soft); border-color: var(--bad); box-shadow: 0 3px 0 rgba(198, 56, 48, 0.28); }
+    .opt-btn.bad .let  { background: var(--bad); border-color: var(--bad); color: #fff; }
+    .verdict-card {
+      width: 100%; padding: 11px 15px; border-radius: 12px; font-size: 13.2px; line-height: 1.5;
+      border: 1.5px solid var(--line-strong); background: var(--card); text-align: center;
+    }
+    .verdict-card.good { border-color: #25874c; background: var(--brand-soft); color: var(--green-dark); }
+    .verdict-card.bad  { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+
+    /* Drag & Drop Dock (Step 4) */
+    .wb-dock {
+      width: 100%; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 16px;
+      padding: 13px 15px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 8px 22px -16px rgba(0,0,0,0.16);
+    }
+    .dock-label { font: 600 11.8px/1.3 var(--font-body); color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mod-tray { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pcard {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+      background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 10px;
+      font: 700 12.4px var(--font-body); cursor: grab; user-select: none;
+      box-shadow: 0 2.5px 0 var(--line-strong);
+      transition: border-color .14s, transform .1s, background .14s;
+    }
+    .pcard::before { content: "⠿"; font-size: 12px; color: var(--muted); }
+    .pcard:hover { border-color: var(--brand); background: var(--card); transform: translateY(-1px); }
+    .pcard.picked { border-color: var(--brand); outline: 2px solid var(--brand); background: var(--brand-soft); transform: translateY(-1px); }
+
+    .sockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 720px) { .sockets { grid-template-columns: 1fr; } }
+    .socket {
+      min-height: 48px; border: 1.5px dashed var(--line-strong); border-radius: 10px; padding: 7px 10px;
+      background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.2px;
+      transition: border-color .14s, background .14s;
+    }
+    .socket.awaiting-drop { border: 2px dashed var(--brand); background: color-mix(in srgb, var(--brand-soft) 65%, var(--paper)); cursor: pointer; }
+    .socket.over { border-style: solid; border-color: var(--brand); background: var(--brand-soft); }
+    .socket.filled { border-style: solid; border-color: var(--line-strong); background: var(--card); }
+    .socket.good { border-color: #25874c; background: var(--brand-soft); }
+    .socket.bad  { border-color: var(--bad); background: var(--bad-soft); }
+    .socket-rm { font: 700 11px var(--font-body); padding: 3px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--line-strong); color: var(--ink-2); flex: none; }
+    .socket-rm:hover { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+
+    .goal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; width: 100%; }
+    .goal-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px;
+      background: var(--card); border: 1px solid var(--line-strong); font-size: 12px; color: var(--muted);
+    }
+    .goal-pill.ok { background: var(--brand-soft); border-color: #25874c; color: var(--green-dark); font-weight: 700; }
+
+    /* SQL Lab (Step 5) */
+    .sql-lab { width: 100%; display: flex; flex-direction: column; gap: 9px; align-self: stretch; }
+    .schema-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px 11px; }
+    .schema-chip { font: 600 11px var(--font-mono); padding: 3px 9px; border-radius: 7px; background: var(--paper); border: 1px solid var(--line-strong); cursor: pointer; }
+    .schema-chip:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .sql-editor {
+      width: 100%; min-height: 130px; resize: vertical; padding: 12px 14px;
+      border-radius: 12px; border: 1.5px solid var(--edge); background: #181a1f; color: #f6efe3;
+      font: 500 13px/1.55 var(--font-mono); outline: none;
+    }
+    .sql-editor:focus { box-shadow: 0 0 0 2.5px var(--brand); }
+    .sql-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+    .sql-box { background: var(--card); border: 1px solid var(--line-strong); border-radius: 11px; padding: 9px 11px; overflow-x: auto; }
+    .sql-box h4 { font: 700 10.8px var(--font-mono); text-transform: uppercase; color: var(--muted); margin: 0 0 6px; display: flex; justify-content: space-between; }
+    table.kq { width: 100%; border-collapse: collapse; font: 500 12px var(--font-mono); }
+    table.kq th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line-strong); color: var(--muted); font-size: 10.8px; }
+    table.kq td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+    table.kq td.null-v { color: var(--muted); font-style: italic; }
+    table.kq td.bad-v { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+    details.ledger-peek { background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px 11px; font-size: 12.2px; }
+    details.ledger-peek summary { cursor: pointer; font-weight: 700; color: var(--ink-2); }
+    .mini-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 7px; }
+    .hint-box { width: 100%; background: var(--card); border-left: 3.5px solid var(--accent); padding: 8px 12px; border-radius: 8px; font-size: 12.6px; }
 
     /* Roadmap Modal */
     dialog.rm-modal {
-      max-width: 760px; width: calc(100% - 28px); border: 1px solid var(--line-strong); border-radius: 16px;
+      max-width: 720px; width: calc(100% - 28px); border: 1px solid var(--line-strong); border-radius: 18px;
       background: var(--sheet); color: var(--ink); padding: 20px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.38);
     }
     dialog.rm-modal::backdrop { background: rgba(15, 12, 9, 0.5); }
-    .rm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; font-size: 12.6px; }
+    .rm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; font-size: 12.8px; }
     @media (max-width: 720px) { .rm-grid { grid-template-columns: 1fr; } }
-    .rm-box { background: var(--card); border: 1px solid var(--line-strong); border-radius: 11px; padding: 11px 13px; }
-    .rm-box h3 { font-size: 13.8px; margin-bottom: 4px; }
+    .rm-box { background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; }
+    .rm-box h3 { font-size: 14px; margin-bottom: 4px; }
     .rm-box p { color: var(--ink-2); line-height: 1.5; }
   </style>
 </head>
 <body>
-  <div class="window">
-    <header class="topbar">
-      <div class="brand-group">
-        <div class="brand">
-          <svg viewBox="0 0 40 32" aria-hidden="true">
-            <path d="M9 16a7 7 0 0 1 3-13 9 9 0 0 1 16 0 7 7 0 0 1 3 13Z" class="c1"/>
-            <path d="M12 18h16l-2 10a4 4 0 0 1-4 3h-4a4 4 0 0 1-4-3Z" class="c2"/>
-          </svg>
-          <span>Quán Mây</span>
-        </div>
-        <span class="brand-sep"></span>
-        <span class="brand-sub">Phòng học Cơ sở dữ liệu Trực quan</span>
-      </div>
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="sidebar" id="sidebar"></aside>
 
-      <div class="top-right">
-        <div class="shop-ledger" id="shop-ledger" title="Chỉ số vận hành quán thay đổi theo quyết định của bạn">
-          <span id="hud-money">5.000.000₫</span>
-          <span class="dot-sep">·</span>
-          <span id="hud-rating">4,0 ★</span>
-          <span class="dot-sep">·</span>
-          <span id="hud-guests">45 khách</span>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="top-left">
+          <button class="icon-pill" onclick="toggleDrawer(true)" title="Mở danh sách 45 bài học">
+            <span>≡</span><span id="ep-counter">1/45</span>
+          </button>
         </div>
-        <button class="ghost-btn" onclick="document.getElementById('rm-dialog').showModal()" title="Xem hướng dẫn cách học và bản đồ 6 chặng">Cách học &amp; Lộ trình</button>
-        <button class="ghost-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
-        <button class="ghost-btn" onclick="resetAll()" title="Đặt lại toàn bộ tiến độ về ban đầu">↺ Học lại</button>
+
+        <nav class="tl-steps" id="timeline-steps" aria-label="Tiến độ các bước trong bài"></nav>
+
+        <div class="top-right">
+          <button class="icon-pill sq" onclick="prevEpisode()" title="Bài trước">‹</button>
+          <button class="icon-pill sq" onclick="nextEpisode()" title="Bài tiếp theo">›</button>
+          <button class="icon-pill on" id="btn-3d-tilt" onclick="toggleTilt3D()" title="Bật/tắt nghiêng góc nhìn 3D">3D</button>
+          <button class="icon-pill" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
+        </div>
       </div>
     </header>
 
-    <div class="classroom">
-      <aside class="sidebar" id="sidebar"></aside>
-
-      <main class="sheet">
-        <div class="sheet-head">
-          <div>
-            <div class="crumb" id="ep-crumb"></div>
-            <h1 class="sheet-title" id="ep-title"></h1>
-          </div>
-          <div class="sheet-nav">
-            <button class="nav-ep-btn" onclick="prevEpisode()" title="Quay về bài trước">← Bài trước</button>
-            <button class="nav-ep-btn" onclick="nextEpisode()" title="Chuyển sang bài tiếp theo">Bài tiếp →</button>
-          </div>
+    <main class="focus-wrap">
+      <div class="focus-stage">
+        <div class="focus-head">
+          <div class="crumb" id="ep-crumb"></div>
+          <h1 class="sheet-title" id="ep-title"></h1>
+          <p class="focus-prompt" id="focus-prompt"></p>
         </div>
 
-        <section class="workbench" id="workbench">
-          <div class="wb-top">
-            <div class="hud-chips" id="stage-hud"></div>
-            <div class="wb-tools" id="stage-tools"></div>
-          </div>
-          <div id="stage-guide"></div>
-          <div class="wb-canvas" id="stage-canvas"></div>
-          <div id="stage-bottom"></div>
-        </section>
+        <div class="stage-3d-shell" id="stage-3d-shell">
+          <section class="workbench" id="workbench">
+            <div class="wb-bar">
+              <div class="wb-tag" id="wb-tag"><span class="live-dot"></span><span>Mô hình 3D tương tác</span></div>
+              <div class="wb-tools" id="stage-tools"></div>
+            </div>
+            <div class="wb-canvas" id="stage-canvas"></div>
+            <div class="stage-readout" id="stage-readout">
+              <div class="hud-chips" id="stage-hud"></div>
+              <div class="obs-line" id="obs-line"></div>
+            </div>
+          </section>
+        </div>
 
-        <nav class="timeline">
-          <div class="tl-steps" id="timeline-steps"></div>
-        </nav>
-      </main>
-
-      <aside class="rail" id="rail"></aside>
-    </div>
+        <div class="action-deck" id="stage-bottom"></div>
+      </div>
+    </main>
   </div>
+  <!-- Legacy hidden hook kept solely for backward compatibility -->
+  <div id="stage-guide" hidden></div>
+  <div id="rail" hidden></div>
+  <div id="shop-ledger" hidden><span id="hud-money"></span><span id="hud-rating"></span><span id="hud-guests"></span></div>
 
   <!-- Hộp thoại Bản đồ Lộ trình 6 Chặng -->
   <dialog class="rm-modal" id="rm-dialog">
@@ -3223,6 +3222,7 @@ WHERE ma = 'TEST100';`,
     const STORE_KEY = 'qm-clean-studio.v9';
     let S = {
       theme: 'light',
+      tilt3d: true,
       ep: 'ep0',
       money: 5000000,
       rating: 4.0,
@@ -3231,17 +3231,18 @@ WHERE ma = 'TEST100';`,
       runs: {}
     };
     try { Object.assign(S, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (_) {}
+    if (typeof S.tilt3d !== 'boolean') S.tilt3d = true;
     document.documentElement.dataset.theme = S.theme;
 
-    let pickedModId = null, animFrame = null, loopTimer = null, flowing = true;
+    let pickedModId = null, animFrame = null, loopTimer = null, flowing = true, drawerOpen = false;
     const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (_) {} };
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 
     function phasesFor(ep) {
       const base = [
-        { key: 'explore', name: 'Thử trên hình' },
-        { key: 'theory',  name: 'Quy luật cốt lõi' },
+        { key: 'explore', name: 'Thử 3D' },
+        { key: 'theory',  name: 'Quy luật' },
         { key: 'choice',  name: 'Trắc nghiệm' },
         { key: 'play',    name: 'Lắp mạch' }
       ];
@@ -3264,39 +3265,23 @@ WHERE ma = 'TEST100';`,
       return S.runs[epId];
     }
 
-    window.toggleTheme = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = S.theme; save(); };
+    window.toggleTheme = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = S.theme; save(); renderAll(); };
+    window.toggleTilt3D = () => { S.tilt3d = !S.tilt3d; save(); renderAll(); };
+    window.toggleDrawer = (open) => {
+      drawerOpen = (typeof open === 'boolean') ? open : !drawerOpen;
+      const sb = document.getElementById('sidebar'), bd = document.getElementById('drawer-backdrop');
+      if (sb) sb.classList.toggle('open', drawerOpen);
+      if (bd) bd.classList.toggle('open', drawerOpen);
+    };
     window.resetAll = () => {
       stopAnim();
-      S = { theme: S.theme, ep: 'ep0', money: 5000000, rating: 4.0, guests: 45, openMods: { m1: true, m2: true, m3: true, m4: true, m5: true, m6: true }, runs: {} };
-      pickedModId = null; save(); renderAll();
+      S = { theme: S.theme, tilt3d: S.tilt3d, ep: 'ep0', money: 5000000, rating: 4.0, guests: 45, openMods: { m1: true, m2: true, m3: true, m4: true, m5: true, m6: true }, runs: {} };
+      pickedModId = null; save(); toggleDrawer(false); renderAll();
     };
 
-    function updateShopHud(delta) {
-      document.getElementById('hud-money').textContent = `${S.money.toLocaleString('vi-VN')}₫`;
-      document.getElementById('hud-rating').textContent = `${S.rating.toFixed(1).replace('.', ',')} ★`;
-      document.getElementById('hud-guests').textContent = `${S.guests} khách`;
-      if (delta) {
-        const box = document.getElementById('shop-ledger');
-        const cls = delta > 0 ? 'flash-up' : 'flash-down';
-        box.classList.remove('flash-up', 'flash-down');
-        void box.offsetWidth;
-        box.classList.add(cls);
-        setTimeout(() => box.classList.remove(cls), 900);
-      }
-    }
-
-    function avatarSvg(who, mood = 'happy') {
-      const hair = who === 'linh' ? '#2B1D18' : (who === 'eng' ? '#2c3e50' : '#1F2D36');
-      const specs = who === 'eng' ? '<g fill="none" stroke="#23170F" stroke-width="1.7"><rect x="19" y="26" width="11" height="9" rx="2"/><rect x="34" y="26" width="11" height="9" rx="2"/><path d="M30 30h4"/></g>' : '';
-      const mouth = { happy: '<path d="M25 39q7 7 14 0"/>', worry: '<path d="M26 43q6-6 12 0"/>', think: '<path d="M27 42h10"/>', wow: '<ellipse cx="32" cy="42" rx="3.8" ry="4.6" fill="#5A3522"/>' }[mood] || '<path d="M27 42h10"/>';
-      const top = who === 'linh'
-        ? `<circle cx="32" cy="10" r="7" fill="${hair}"/><path d="M13 35C10 15 23 11 32 11s22 5 19 24c-3-10-9-12-15-17-6 7-15 9-23 17Z" fill="${hair}"/>`
-        : `<path d="M14 29c-2-16 11-20 20-19 12 1 19 9 16 20-5-9-13-7-20-13-4 6-9 9-16 12Z" fill="${hair}"/>`;
-      return `<svg class="ava ava-${who}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" class="ava-bg"/><path d="M12 61c2-11 10-14 20-14s18 3 20 14a31 31 0 0 1-40 0Z" class="ava-shirt"/><circle cx="32" cy="31" r="18" fill="#F1C7A1"/>${top}<circle cx="25" cy="31" r="2.3" fill="#23170F"/><circle cx="39" cy="31" r="2.3" fill="#23170F"/><g fill="none" stroke="#5A3522" stroke-width="2.2" stroke-linecap="round">${mouth}</g>${specs}</svg>`;
-    }
-    function bubbleHtml(who, text, mood) {
-      const name = who === 'linh' ? 'Linh · Chủ quán' : (who === 'eng' ? 'Kỹ sư Hệ thống' : 'Bạn đồng hành');
-      return `<div class="bubble who-${who}"><span class="face">${avatarSvg(who, mood)}</span><div class="say"><b class="who">${name}</b><p>${rich(text)}</p></div></div>`;
+    function updateShopHud() {
+      const mEl = document.getElementById('hud-money');
+      if (mEl) mEl.textContent = `${S.money.toLocaleString('vi-VN')}₫`;
     }
 
     function renderSidebar() {
@@ -3304,8 +3289,18 @@ WHERE ma = 'TEST100';`,
       const doneCount = Object.keys(EPISODES).filter((k) => runState(k).done).length;
       const pct = Math.round((doneCount / totalEps) * 100);
       document.getElementById('sidebar').innerHTML = `
-        <div class="tree-head"><span>Lộ trình 6 chặng</span><small>${doneCount}/${totalEps} bài thực hành</small></div>
-        <div class="prog-bar"><i style="width:${Math.max(6, pct)}%"></i></div>
+        <div class="drawer-head">
+          <div class="brand">
+            <svg viewBox="0 0 40 32" aria-hidden="true">
+              <path d="M9 16a7 7 0 0 1 3-13 9 9 0 0 1 16 0 7 7 0 0 1 3 13Z" class="c1"/>
+              <path d="M12 18h16l-2 10a4 4 0 0 1-4 3h-4a4 4 0 0 1-4-3Z" class="c2"/>
+            </svg>
+            <span>Quán Mây 3D</span>
+          </div>
+          <button class="icon-pill sq" onclick="toggleDrawer(false)" title="Đóng danh sách">✕</button>
+        </div>
+        <div class="tree-head"><span>Lộ trình 6 chặng</span><small>${doneCount}/${totalEps} hoàn thành</small></div>
+        <div class="prog-bar"><i style="width:${Math.max(4, pct)}%"></i></div>
         <div class="mod-list">
           ${CURRICULUM_TREE.map((m) => {
             const isOpen = !!S.openMods[m.id];
@@ -3320,7 +3315,7 @@ WHERE ma = 'TEST100';`,
                   ${m.lessons.map((l) => {
                     if (l.ep) {
                       const active = S.ep === l.ep, isDone = runState(l.ep).done;
-                      return `<button class="l-item playable ${active ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectEp('${l.ep}')" title="${esc(l.name)}">
+                      return `<button class="l-item playable ${active ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectEp('${l.ep}');toggleDrawer(false);" title="${esc(l.name)}">
                         <span class="l-icon">${isDone ? '✓' : (active ? '●' : '▸')}</span>
                         <span class="l-title">${esc(l.name)}</span>
                       </button>`;
@@ -3330,6 +3325,10 @@ WHERE ma = 'TEST100';`,
                 </div>
               </div>`;
           }).join('')}
+        </div>
+        <div class="drawer-foot">
+          <button class="mini-tool" style="flex:1;justify-content:center" onclick="toggleDrawer(false);document.getElementById('rm-dialog').showModal()">Cách học</button>
+          <button class="mini-tool" style="flex:1;justify-content:center" onclick="resetAll()">↺ Học lại</button>
         </div>`;
     }
     window.toggleMod = (id) => { S.openMods[id] = !S.openMods[id]; save(); renderSidebar(); };
@@ -3497,14 +3496,97 @@ WHERE ma = 'TEST100';`,
       save(); renderAll();
     };
 
-    /* Trợ giúp vẽ hộp bảng và ký hiệu Chân chim (Crow's Foot ER) chuẩn kỹ thuật */
+    /* ==================== 5B. THƯ VIỆN HÌNH KHỐI 3D ISOMETRIC (ISO3D) ==================== */
+    const ISO_MAT = {
+      cream: ['#fffdf8', '#ebe2d0', '#d2c5ae', '#5c5346'],
+      teal:  ['#b7ebd9', '#67bfa6', '#368f78', '#175a48'],
+      leaf:  ['#cef0aa', '#84c96d', '#4c9944', '#1c5a32'],
+      coral: ['#ffc8aa', '#f08b57', '#ca5c28', '#7d3411'],
+      err:   ['#ffd8d3', '#ef938b', '#cb5148', '#8f251f'],
+      amber: ['#ffebb8', '#edc065', '#c3902a', '#78520a'],
+      blue:  ['#d6e9fc', '#90bce9', '#578cc5', '#255284'],
+      steel: ['#f0f4f7', '#c5d0d8', '#96a5b0', '#485560'],
+      dark:  ['#616976', '#434955', '#2a2f38', '#171a20']
+    };
+
+    /* Vẽ khối trụ 3D Database Cylinder / Đĩa từ */
+    function isoCylSvg(cx, cy, rx, ry, h, mat = 'teal', rings = 2) {
+      const m = ISO_MAT[mat] || ISO_MAT.teal;
+      let s = `<g class="iso-prop">`;
+      s += `<ellipse cx="${cx + 3}" cy="${cy + h + 3.5}" rx="${rx + 1.5}" ry="${ry + 1}" fill="rgba(18,24,22,0.16)"/>`;
+      s += `<path d="M${cx - rx} ${cy} L${cx - rx} ${cy + h} A${rx} ${ry} 0 0 0 ${cx + rx} ${cy + h} L${cx + rx} ${cy} Z" fill="${m[1]}" stroke="${m[3]}" stroke-width="1.2"/>`;
+      s += `<path d="M${cx} ${cy} L${cx} ${cy + h} A${rx} ${ry} 0 0 0 ${cx + rx} ${cy + h} L${cx + rx} ${cy} Z" fill="${m[2]}" opacity="0.55"/>`;
+      s += `<path d="M${cx - rx * 0.62} ${cy + 2} L${cx - rx * 0.62} ${cy + h - 1}" stroke="rgba(255,255,255,0.42)" stroke-width="2.2" stroke-linecap="round"/>`;
+      for (let i = 1; i < rings; i++) {
+        const yy = cy + (h * i) / rings;
+        s += `<path d="M${cx - rx} ${yy} A${rx} ${ry} 0 0 0 ${cx + rx} ${yy}" fill="none" stroke="${m[3]}" stroke-width="0.9" opacity="0.55"/>`;
+      }
+      s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.2"/>`;
+      s += `<ellipse cx="${cx - rx * 0.25}" cy="${cy - ry * 0.2}" rx="${rx * 0.36}" ry="${ry * 0.3}" fill="rgba(255,255,255,0.55)"/>`;
+      s += `</g>`;
+      return s;
+    }
+
+    /* Vẽ khối hộp 3D Isometric (3 mặt sáng-vừa-tối + bóng đổ) */
+    function isoCubeSvg(cx, topY, rx, ry, h, mat = 'teal', label = '') {
+      const m = ISO_MAT[mat] || ISO_MAT.teal;
+      const t = `${cx},${topY - ry} ${cx + rx},${topY} ${cx},${topY + ry} ${cx - rx},${topY}`;
+      const l = `${cx - rx},${topY} ${cx},${topY + ry} ${cx},${topY + ry + h} ${cx - rx},${topY + h}`;
+      const r = `${cx + rx},${topY} ${cx},${topY + ry} ${cx},${topY + ry + h} ${cx + rx},${topY + h}`;
+      const sh = `${cx + 3},${topY + h - ry + 3} ${cx + rx + 4},${topY + h + 3} ${cx + 3},${topY + ry + h + 4} ${cx - rx + 2},${topY + h + 3}`;
+      let s = `<g class="iso-prop">`;
+      s += `<polygon points="${sh}" fill="rgba(18,24,22,0.16)"/>`;
+      s += `<polygon points="${l}" fill="${m[1]}" stroke="${m[3]}" stroke-width="1.15" stroke-linejoin="round"/>`;
+      s += `<polygon points="${r}" fill="${m[2]}" stroke="${m[3]}" stroke-width="1.15" stroke-linejoin="round"/>`;
+      s += `<polygon points="${t}" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.15" stroke-linejoin="round"/>`;
+      if (label) {
+        s += `<text x="${cx}" y="${topY + 3}" text-anchor="middle" style="font:700 8.5px var(--font-mono);fill:${m[3]}">${label}</text>`;
+      }
+      s += `</g>`;
+      return s;
+    }
+
+    /* Vẽ chồng phiến RAM/Dữ liệu 3D xếp tầng từ dưới lên */
+    function isoStackSvg(cx, baseY, rx, ry, slabH, count, mat = 'leaf') {
+      let s = `<g class="iso-prop">`;
+      for (let i = 0; i < count; i++) {
+        const y = baseY - i * (slabH + 2.5);
+        s += isoCubeSvg(cx, y, rx, ry, slabH, mat);
+      }
+      s += `</g>`;
+      return s;
+    }
+
+    /* Vẽ tháp máy chủ 3D Isometric có đèn LED trạng thái */
+    function isoServerSvg(cx, topY, rx, ry, h, status = 'ok') {
+      const mat = status === 'err' ? 'err' : (status === 'warn' ? 'amber' : 'steel');
+      const led = status === 'err' ? '#e54840' : (status === 'warn' ? '#e59a24' : '#2ea043');
+      let s = isoCubeSvg(cx, topY, rx, ry, h, mat);
+      // Khe gió & đèn LED trên mặt trái
+      for (let i = 0; i < 3; i++) {
+        const yy = topY + 6 + i * 7;
+        s += `<line x1="${cx - rx + 4}" y1="${yy}" x2="${cx - 4}" y2="${yy + ry * 0.45}" stroke="rgba(30,36,42,0.35)" stroke-width="1.3" stroke-linecap="round"/>`;
+      }
+      s += `<circle cx="${cx + rx * 0.48}" cy="${topY + 9}" r="2.6" fill="${led}" stroke="#fff" stroke-width="0.7"/>`;
+      return s;
+    }
+
+    /* Trợ giúp vẽ hộp bảng ER dạng khối nổi 3D + biểu tượng trụ Database 3D */
     function erTableSvg(x, y, w, name, cols, active) {
       const rowH = 19, headH = 26, h = headH + cols.length * rowH + 8;
-      const stroke = active ? '#2f8a43' : 'var(--edge)';
-      const headFill = active ? 'var(--brand-soft)' : 'var(--card-2)';
-      let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--card)" stroke="${stroke}" stroke-width="${active ? 2 : 1.6}"/>`;
-      s += `<rect x="${x}" y="${y}" width="${w}" height="${headH}" fill="${headFill}" stroke="${stroke}" stroke-width="${active ? 2 : 1.6}"/>`;
-      s += `<text x="${x + w / 2}" y="${y + 17}" text-anchor="middle" style="font:700 12px var(--font-mono);fill:var(--ink)">${name}</text>`;
+      const stroke = active ? '#25874c' : 'var(--edge)';
+      const headFill = active ? 'url(#g3d-ok)' : 'var(--card-2)';
+      const sideR = active ? '#63b888' : '#b7afa1';
+      const sideB = active ? '#3c8e62' : '#968e80';
+      const dx = 5, dy = 5;
+      let s = `<rect x="${x + 6}" y="${y + 8}" width="${w}" height="${h}" rx="5" fill="rgba(18,24,22,0.13)"/>`;
+      s += `<polygon points="${x + w},${y + 2} ${x + w + dx},${y + dy + 2} ${x + w + dx},${y + h + dy} ${x + w},${y + h}" fill="${sideR}" stroke="${stroke}" stroke-width="0.9" stroke-linejoin="round"/>`;
+      s += `<polygon points="${x + 2},${y + h} ${x + w},${y + h} ${x + w + dx},${y + h + dy} ${x + dx + 2},${y + h + dy}" fill="${sideB}" stroke="${stroke}" stroke-width="0.9" stroke-linejoin="round"/>`;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#g3d-card)" stroke="${stroke}" stroke-width="${active ? 1.9 : 1.5}"/>`;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${headH}" rx="4" fill="${headFill}" stroke="${stroke}" stroke-width="${active ? 1.9 : 1.5}"/>`;
+      // Mini 3D database cylinder badge in table header
+      s += isoCylSvg(x + 14, y + 9, 6.2, 2.5, 9, active ? 'teal' : 'steel', 2);
+      s += `<text x="${x + w / 2 + 6}" y="${y + 17}" text-anchor="middle" style="font:700 11.4px var(--font-mono);fill:var(--ink)">${name}</text>`;
       cols.forEach((c, i) => {
         const cy = y + headH + 15 + i * rowH;
         const isKey = c.startsWith('*');
@@ -3546,9 +3628,10 @@ WHERE ma = 'TEST100';`,
         d += ` L${(x + (i + 0.5) * dw).toFixed(1)} ${y + h} L${(x + i * dw).toFixed(1)} ${y + h - tooth}`;
       }
       d += ' Z';
-      const stroke = state === 'bad' ? '#c23b32' : (state === 'good' ? '#2f8a43' : 'var(--edge)');
-      const fill = state === 'bad' ? 'var(--bad-soft)' : 'var(--card)';
-      let s = `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.7"/>`;
+      const stroke = state === 'bad' ? '#c23b32' : (state === 'good' ? '#25874c' : 'var(--edge)');
+      const fill = state === 'bad' ? 'url(#g3d-err)' : 'url(#g3d-card)';
+      let s = `<g transform="translate(5,7)" opacity="0.16"><path d="${d}" fill="#141816"/></g>`;
+      s += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.7"/>`;
       const hx = leftHead ? x + 14 : x + w / 2;
       const hAnchor = leftHead ? '' : ' text-anchor="middle"';
       s += `<text x="${hx}" y="${y + 23}"${hAnchor} style="font:700 11px var(--font-mono);fill:var(--ink)">${title}</text>`;
@@ -4064,10 +4147,13 @@ WHERE ma = 'TEST100';`,
 
         let bulbs = '';
         bits.forEach((b, i) => {
-          const bx = 280 + i * 28, hit = mapProbe.idx.includes(i);
-          bulbs += `<rect x="${bx}" y="116" width="23" height="30" rx="5" fill="${b ? (x.overcrowded ? '#f4915c' : '#8ed081') : '#fffaf0'}" stroke="${hit ? '#d4622a' : '#2b251f'}" stroke-width="${hit ? 2.4 : 1.3}"/>`
-            + `<text x="${bx + 11.5}" y="136" text-anchor="middle" style="font:700 12px var(--font-mono);fill:#1f1c18">${b}</text>`
-            + `<text x="${bx + 11.5}" y="159" text-anchor="middle" style="font:600 9px var(--font-mono);fill:var(--muted)">[${i}]</text>`;
+          const bx = 280 + i * 28, cx = bx + 11.5, hit = mapProbe.idx.includes(i);
+          const colH = b ? 20 : 6;
+          const topY = b ? 120 : 134;
+          const mat = b ? (x.overcrowded ? 'coral' : 'leaf') : 'cream';
+          bulbs += isoCubeSvg(cx, topY, 11.5, 5.2, colH, mat, String(b));
+          if (hit) bulbs += `<ellipse cx="${cx}" cy="${topY}" rx="12.5" ry="6.2" fill="none" stroke="#d4622a" stroke-width="2"/>`;
+          bulbs += `<text x="${cx}" y="160" text-anchor="middle" style="font:600 9px var(--font-mono);fill:var(--muted)">[${i}]</text>`;
         });
 
         // Gói tin đi từ Quầy (226,134)->(264,134), tách thành 2 tia băm bắn thẳng vào đúng 2 bóng đèn [idx0], [idx1]!
@@ -4116,10 +4202,11 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(282, 176, 220, 28, x.overcrowded ? 'Đang nhồi chật 15 mẻ (8/8 sáng)' : 'Thử nhồi chật 15 mẻ vào 8 đèn', 'crowd', x.overcrowded ? 'danger' : 'neutral')}
             ${svgBtn(282, 212, 220, 28, x.deletedBit ? 'Đã tắt bừa đèn [7] (Đang lỗi)' : 'Thử gạt tắt đèn dùng chung [7]', 'delbit', x.deletedBit ? 'danger' : 'neutral')}
 
-            <rect x="582" y="58" width="182" height="164" rx="12" class="arch-box ${falseNeg ? 'err' : (allLit ? '' : 'active')}"/>
-            <text x="673" y="86" text-anchor="middle" class="arch-title">Kho Lạnh Tầng 3</text>
-            <text x="673" y="108" text-anchor="middle" class="arch-sub">Thực tế: { Mẻ #1, Mẻ #2 }</text>
-            <text x="673" y="148" text-anchor="middle" class="arch-mono" style="fill:${falseNeg ? 'var(--bad)' : (falsePos ? 'var(--accent)' : 'var(--green-dark)')}">${!allLit ? (falseNeg ? 'CHẶN NHẦM MẺ #2! ✕' : 'CHẶN NGAY Ở QUẦY ✓') : (mapProbe.inStock ? 'LẤY ĐÚNG MẺ #2 ✓' : 'LEO HỤT (KHÔNG CÓ)')}</text>
+            <rect x="582" y="42" width="182" height="196" rx="12" class="arch-box ${falseNeg ? 'err' : (allLit ? '' : 'active')}"/>
+            <text x="673" y="68" text-anchor="middle" class="arch-title">Kho Lạnh Tầng 3</text>
+            <text x="673" y="88" text-anchor="middle" class="arch-sub">Thực tế: { Mẻ #1, Mẻ #2 }</text>
+            ${isoCylSvg(673, 116, 26, 9, 34, falseNeg ? 'err' : (allLit ? (falsePos ? 'amber' : 'teal') : 'steel'), 3)}
+            <text x="673" y="196" text-anchor="middle" class="arch-mono" style="fill:${falseNeg ? 'var(--bad)' : (falsePos ? 'var(--accent)' : 'var(--green-dark)')}">${!allLit ? (falseNeg ? 'CHẶN NHẦM MẺ #2! ✕' : 'CHẶN NGAY Ở QUẦY ✓') : (mapProbe.inStock ? 'LẤY ĐÚNG MẺ #2 ✓' : 'LEO HỤT (KHÔNG CÓ)')}</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -4239,15 +4326,18 @@ WHERE ma = 'TEST100';`,
             ${savedByWal ? '<path d="M672 124 L672 148" class="arch-pipe" stroke="#2f8a43"/>' : ''}
 
             <rect x="16" y="44" width="180" height="70" rx="10" class="arch-box"/>
-            <text x="106" y="70" text-anchor="middle" class="arch-title">Giao dịch T1</text>
-            <text x="106" y="92" text-anchor="middle" class="arch-sub">Mua bánh cuối + COMMIT</text>
+            ${isoCubeSvg(36, 72, 10, 5, 13, 'teal')}
+            <text x="114" y="70" text-anchor="middle" class="arch-title">Giao dịch T1</text>
+            <text x="114" y="92" text-anchor="middle" class="arch-sub">Mua bánh + COMMIT</text>
 
             <rect x="16" y="160" width="180" height="70" rx="10" class="arch-box"/>
-            <text x="106" y="186" text-anchor="middle" class="arch-title">Giao dịch T2</text>
-            <text x="106" y="208" text-anchor="middle" class="arch-sub">${x.lockOn ? 'Chờ khóa T1 hoàn tất' : 'Cùng đọc tồn kho = 1!'}</text>
+            ${isoCubeSvg(36, 188, 10, 5, 13, x.lockOn ? 'amber' : 'err')}
+            <text x="114" y="186" text-anchor="middle" class="arch-title">Giao dịch T2</text>
+            <text x="114" y="208" text-anchor="middle" class="arch-sub">${x.lockOn ? 'Chờ khóa T1 xong' : 'Cùng đọc tồn = 1!'}</text>
 
             <rect x="264" y="26" width="252" height="228" rx="12" class="arch-box ${x.powerOff ? 'err' : (x.lockOn ? 'active' : '')}"/>
-            <text x="390" y="52" text-anchor="middle" class="arch-title">${x.powerOff ? 'Bộ nhớ RAM (Đã sập nguồn!)' : 'Bộ nhớ đệm RAM'}</text>
+            ${isoCubeSvg(284, 42, 9, 4.5, 10, x.powerOff ? 'dark' : 'leaf')}
+            <text x="398" y="52" text-anchor="middle" class="arch-title">${x.powerOff ? 'RAM (Đã sập nguồn!)' : 'Bộ nhớ đệm RAM'}</text>
             ${svgBtn(286, 68, 208, 32, x.lockOn ? 'Khóa hàng: ĐANG BẬT ✓' : 'Khóa hàng: ĐANG TẮT', 'lock', x.lockOn ? 'on' : '')}
             ${svgBtn(286, 110, 208, 32, x.walOn ? 'Ghi nhật ký WAL trước: BẬT' : 'Ghi nhật ký WAL trước: TẮT', 'wal', x.walOn ? 'on' : '')}
             ${svgBtn(286, 160, 208, 40, x.powerOff ? 'Đóng điện khởi động lại' : 'Giật cầu dao mất điện!', 'power', x.powerOff ? 'on' : 'danger')}
@@ -4369,19 +4459,22 @@ WHERE ma = 'TEST100';`,
             ${svgBtn(16, 130, 122, 36, `Phiếu Đọc R = ${x.r}`, 'r', x.r === 2 ? 'on' : 'neutral')}
 
             <rect x="156" y="28" width="196" height="76" rx="11" class="arch-box ${q12Ok ? 'active' : 'err'}"/>
-            <text x="254" y="54" text-anchor="middle" class="arch-title">Quầy 1 (Nhánh 2 máy)</text>
-            <text x="254" y="78" text-anchor="middle" class="arch-sub">${q12Ok ? 'Đủ phiếu → Cho đổi VIP ✓' : `2 máy < W=${x.w} → Từ chối ✕`}</text>
+            ${isoServerSvg(180, 48, 12, 5.8, 24, q12Ok ? 'ok' : 'err')}
+            <text x="270" y="54" text-anchor="middle" class="arch-title">Quầy 1 (2 máy)</text>
+            <text x="270" y="78" text-anchor="middle" class="arch-sub">${q12Ok ? 'Đủ phiếu → Đổi VIP ✓' : `2 < W=${x.w} → Từ chối ✕`}</text>
 
             <rect x="156" y="174" width="196" height="76" rx="11" class="arch-box ${q12Ok ? 'active' : 'err'}"/>
-            <text x="254" y="200" text-anchor="middle" class="arch-title">Quầy 2 (Thông với Quầy 1)</text>
-            <text x="254" y="224" text-anchor="middle" class="arch-sub">Xác nhận phiếu thứ 2/3</text>
+            ${isoServerSvg(180, 194, 12, 5.8, 24, q12Ok ? 'ok' : 'err')}
+            <text x="270" y="200" text-anchor="middle" class="arch-title">Quầy 2 (Thông Q1)</text>
+            <text x="270" y="224" text-anchor="middle" class="arch-sub">Xác nhận phiếu 2/3</text>
 
             ${svgBtn(376, 125, 160, 34, x.cut ? 'Cáp Quầy 3: ĐỨT' : 'Cáp Quầy 3: NỐI', 'cut', x.cut ? 'danger' : 'on')}
 
-            <rect x="558" y="78" width="206" height="124" rx="12" class="arch-box ${doubleRedeem || totalFreeze ? 'err' : 'active'}"/>
-            <text x="661" y="108" text-anchor="middle" class="arch-title">Quầy 3 (${x.cut ? 'Cô lập 1 máy' : 'Thông mạng'})</text>
-            <text x="661" y="134" text-anchor="middle" class="arch-sub">${x.cut ? 'Khách quẹt lại cùng mã VIP' : 'Đồng bộ cùng hệ thống'}</text>
-            <text x="661" y="168" text-anchor="middle" class="arch-mono" style="fill:${doubleRedeem ? 'var(--bad)' : 'var(--green-dark)'}">${!x.cut ? 'Đã đồng bộ ✓' : (q3Ok ? 'LỌT LY THỨ 2! ✕' : `1 phiếu < W=${x.w} → CHẶN ✓`)}</text>
+            <rect x="558" y="62" width="206" height="156" rx="12" class="arch-box ${doubleRedeem || totalFreeze ? 'err' : 'active'}"/>
+            ${isoServerSvg(661, 84, 15, 6.8, 26, (doubleRedeem || totalFreeze) ? 'err' : (x.cut ? 'warn' : 'ok'))}
+            <text x="661" y="138" text-anchor="middle" class="arch-title">Quầy 3 (${x.cut ? 'Cô lập 1 máy' : 'Thông mạng'})</text>
+            <text x="661" y="160" text-anchor="middle" class="arch-sub">${x.cut ? 'Quẹt lại cùng mã VIP' : 'Đồng bộ cùng hệ thống'}</text>
+            <text x="661" y="192" text-anchor="middle" class="arch-mono" style="fill:${doubleRedeem ? 'var(--bad)' : 'var(--green-dark)'}">${!x.cut ? 'Đã đồng bộ ✓' : (q3Ok ? 'LỌT LY THỨ 2! ✕' : `1 < W=${x.w} → CHẶN ✓`)}</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -4489,22 +4582,23 @@ WHERE ma = 'TEST100';`,
 
             <!-- Node Cha: QueryContext (Q) -->
             <rect x="262" y="20" width="288" height="60" rx="10" class="arch-box ${x.resetParent ? 'err' : 'active'}"/>
-            <text x="406" y="44" text-anchor="middle" class="arch-title">Cha · QueryContext (Q)</text>
-            <text x="406" y="66" text-anchor="middle" class="arch-mono" style="fill:${x.resetParent ? 'var(--bad)' : 'var(--muted)'}">${x.resetParent ? 'ĐÃ RESET CHA (XÓA CẢ T &amp; R!) ✕' : 'Quản lý vòng đời 2 context con'}</text>
+            ${isoCubeSvg(286, 42, 11, 5, 13, x.resetParent ? 'err' : 'teal')}
+            <text x="418" y="44" text-anchor="middle" class="arch-title">Cha · QueryContext (Q)</text>
+            <text x="418" y="66" text-anchor="middle" class="arch-mono" style="fill:${x.resetParent ? 'var(--bad)' : 'var(--muted)'}">${x.resetParent ? 'ĐÃ RESET CHA (XÓA CẢ T &amp; R!) ✕' : 'Quản lý vòng đời 2 context con'}</text>
 
-            <!-- Node Con 1: tuple_ctx (T) bên trái -->
+            <!-- Node Con 1: tuple_ctx (T) với chồng phiến RAM 3D co giãn theo Reset(T) -->
             <rect x="262" y="118" width="136" height="140" rx="10" class="arch-box ${x.resetParent || bloat ? 'err' : 'active'}"/>
-            <text x="330" y="142" text-anchor="middle" class="arch-title">Con 1: T</text>
-            <text x="330" y="162" text-anchor="middle" class="arch-sub">tuple_ctx (nháp)</text>
-            <text x="330" y="186" text-anchor="middle" class="arch-mono" style="fill:${bloat ? 'var(--bad)' : 'var(--green-dark)'}">${x.resetParent ? 'Đã xóa ✕' : (bloat ? '12 MB ✕' : '~120 B ✓')}</text>
-            ${svgBtn(272, 206, 116, 36, x.resetT ? 'Reset(T): BẬT ✓' : 'Bật Reset(T)', 'resetT', x.resetT ? 'on' : '')}
+            <text x="330" y="138" text-anchor="middle" class="arch-title">Con 1: T</text>
+            ${x.resetParent ? isoCubeSvg(330, 166, 15, 6, 8, 'dark') : isoStackSvg(330, 178, 17, 5.5, 4.2, bloat ? 4 : 1, bloat ? 'err' : 'leaf')}
+            <text x="330" y="201" text-anchor="middle" class="arch-mono" style="fill:${bloat ? 'var(--bad)' : 'var(--green-dark)'}">${x.resetParent ? 'Đã xóa ✕' : (bloat ? '12 MB ✕' : '~120 B ✓')}</text>
+            ${svgBtn(272, 212, 116, 34, x.resetT ? 'Reset(T): BẬT ✓' : 'Bật Reset(T)', 'resetT', x.resetT ? 'on' : '')}
 
-            <!-- Node Con 2: result_ctx (R) bên phải -->
+            <!-- Node Con 2: result_ctx (R) với khối dữ liệu 3D bản sao -->
             <rect x="414" y="118" width="136" height="140" rx="10" class="arch-box ${dangling ? 'err' : (x.copyR ? 'active' : '')}"/>
-            <text x="482" y="142" text-anchor="middle" class="arch-title">Con 2: R</text>
-            <text x="482" y="162" text-anchor="middle" class="arch-sub">result_ctx (kết quả)</text>
-            <text x="482" y="186" text-anchor="middle" class="arch-mono" style="fill:${dangling ? 'var(--bad)' : 'var(--green-dark)'}">${dangling ? '0xDEAD! ✕' : (x.copyR ? 'Bản sao ✓' : 'saved=tmp')}</text>
-            ${svgBtn(424, 206, 116, 36, x.copyR ? 'Strdup→R: BẬT ✓' : 'Copy sang R', 'copyR', x.copyR ? 'on' : (dangling ? 'danger' : ''))}
+            <text x="482" y="138" text-anchor="middle" class="arch-title">Con 2: R</text>
+            ${isoCubeSvg(482, 162, 16, 6.2, 14, dangling ? 'err' : (x.copyR ? 'teal' : 'amber'))}
+            <text x="482" y="201" text-anchor="middle" class="arch-mono" style="fill:${dangling ? 'var(--bad)' : 'var(--green-dark)'}">${dangling ? '0xDEAD! ✕' : (x.copyR ? 'Bản sao ✓' : 'saved=tmp')}</text>
+            ${svgBtn(424, 212, 116, 34, x.copyR ? 'Strdup→R: BẬT ✓' : 'Copy sang R', 'copyR', x.copyR ? 'on' : (dangling ? 'danger' : ''))}
 
             <!-- Cột phải: Kiểm Tra Con Trỏ -->
             <rect x="584" y="56" width="180" height="176" rx="12" class="arch-box ${allClean ? 'active' : 'err'}"/>
@@ -5227,32 +5321,36 @@ WHERE ma = 'TEST100';`,
             <text x="124" y="198" text-anchor="middle" class="arch-sub">Trạng thái sổ cái:</text>
             <text x="124" y="222" text-anchor="middle" class="arch-mono" style="fill:${ok ? 'var(--green-dark)' : 'var(--bad)'}">${ok ? 'An toàn sổ cái ✓' : 'CHI TIÊU KÉP! ✕'}</text>
 
-            <!-- Hàng trên: Chuỗi 3 Block nối prev_hash -->
+            <!-- Hàng trên: Chuỗi 3 khối lập phương Block 3D nối prev_hash -->
             <rect x="256" y="26" width="146" height="96" rx="10" class="arch-box ${x.checkHash ? 'active' : 'err'}"/>
-            <text x="329" y="50" text-anchor="middle" class="arch-title">Block #1</text>
-            <text x="329" y="74" text-anchor="middle" class="arch-mono">hash: 0xA1F</text>
-            <text x="329" y="98" text-anchor="middle" class="arch-sub">Tạo UTXO #U1 (10)</text>
+            ${isoCubeSvg(276, 44, 9.5, 4.6, 10, x.checkHash ? 'teal' : 'err')}
+            <text x="339" y="50" text-anchor="middle" class="arch-title">Block #1</text>
+            <text x="334" y="74" text-anchor="middle" class="arch-mono">hash: 0xA1F</text>
+            <text x="334" y="98" text-anchor="middle" class="arch-sub">Tạo UTXO #U1 (10)</text>
 
             <rect x="434" y="26" width="144" height="96" rx="10" class="arch-box ${x.checkHash ? 'active' : 'err'}"/>
-            <text x="506" y="50" text-anchor="middle" class="arch-title">Block #2</text>
-            <text x="506" y="74" text-anchor="middle" class="arch-mono">prev: 0xA1F</text>
-            <text x="506" y="98" text-anchor="middle" class="arch-sub">TxA tiêu #U1 ✓</text>
+            ${isoCubeSvg(454, 44, 9.5, 4.6, 10, x.checkHash ? 'teal' : 'err')}
+            <text x="516" y="50" text-anchor="middle" class="arch-title">Block #2</text>
+            <text x="511" y="74" text-anchor="middle" class="arch-mono">prev: 0xA1F</text>
+            <text x="511" y="98" text-anchor="middle" class="arch-sub">TxA tiêu #U1 ✓</text>
 
             <rect x="610" y="26" width="154" height="96" rx="10" class="arch-box ${ok ? 'active' : 'err'}"/>
-            <text x="687" y="50" text-anchor="middle" class="arch-title">Block #3</text>
-            <text x="687" y="74" text-anchor="middle" class="arch-mono">prev: 0xB9C</text>
-            <text x="687" y="98" text-anchor="middle" class="arch-sub">${x.checkUtxo ? 'Loại TxB ✓' : 'Nhận trùng TxB ✕'}</text>
+            ${isoCubeSvg(630, 44, 9.5, 4.6, 10, ok ? 'leaf' : 'err')}
+            <text x="696" y="50" text-anchor="middle" class="arch-title">Block #3</text>
+            <text x="692" y="74" text-anchor="middle" class="arch-mono">prev: 0xB9C</text>
+            <text x="692" y="98" text-anchor="middle" class="arch-sub">${x.checkUtxo ? 'Loại TxB ✓' : 'Nhận trùng TxB ✕'}</text>
 
-            <!-- Hàng dưới: Giao dịch TxB đụng bể UTXO -->
+            <!-- Hàng dưới: Giao dịch TxB đụng bể UTXO 3D -->
             <rect x="256" y="160" width="174" height="92" rx="10" class="arch-box err"/>
             <text x="343" y="186" text-anchor="middle" class="arch-title">TxB (Chi tiêu kép)</text>
             <text x="343" y="210" text-anchor="middle" class="arch-mono">Chữ ký: Hợp lệ ✓</text>
             <text x="343" y="232" text-anchor="middle" class="arch-sub">Đòi tiêu lại #U1!</text>
 
             <rect x="534" y="160" width="230" height="92" rx="10" class="arch-box ${x.checkUtxo ? 'active' : 'err'}"/>
-            <text x="649" y="186" text-anchor="middle" class="arch-title">Bể UTXO Set (Full Node)</text>
-            <text x="649" y="212" text-anchor="middle" class="arch-mono" style="fill:${x.checkUtxo ? 'var(--green-dark)' : 'var(--bad)'}">${x.checkUtxo ? '#U1: SPENT → CHẶN TxB ✓' : 'Bỏ qua UTXO → Lọt TxB ✕'}</text>
-            <text x="649" y="234" text-anchor="middle" class="arch-sub">Chữ ký đúng ≠ Tiền chưa tiêu</text>
+            ${isoCylSvg(558, 186, 12, 4.6, 22, x.checkUtxo ? 'teal' : 'err', 3)}
+            <text x="665" y="186" text-anchor="middle" class="arch-title">Bể UTXO Set</text>
+            <text x="665" y="212" text-anchor="middle" class="arch-mono" style="fill:${x.checkUtxo ? 'var(--green-dark)' : 'var(--bad)'}">${x.checkUtxo ? '#U1: SPENT → CHẶN ✓' : 'Bỏ UTXO → Lọt TxB ✕'}</text>
+            <text x="665" y="234" text-anchor="middle" class="arch-sub">Chữ ký ≠ Tiền chưa tiêu</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -5281,10 +5379,14 @@ WHERE ma = 'TEST100';`,
             x.stratified ? ['add', 'Tính xong toàn bộ tầng 1 trước khi phủ định ở tầng 2 giúp kết quả hội tụ duy nhất.'] : ['del', 'Luật p(X) :- not p(X) tạo vòng lặp phủ định tự thân khiến máy không bao giờ chốt được Fixpoint!']
           ],
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
-            <!-- Khung 2 tầng Stratified -->
-            <rect x="256" y="16" width="508" height="114" rx="12" fill="rgba(47,138,67,0.05)" stroke="${x.stratified ? '#2f8a43' : '#c23b32'}" stroke-dasharray="5 3"/>
-            <text x="272" y="34" style="font:700 10.5px var(--font-mono);fill:${x.stratified ? '#2f8a43' : '#c23b32'}">${x.stratified ? 'TẦNG 1 (Stratum 1 · Không có not)' : 'CHƯA PHÂN TẦNG · Vòng lặp phủ định p ↔ not p'}</text>
-            <rect x="256" y="148" width="508" height="114" rx="12" fill="rgba(76,132,188,0.05)" stroke="var(--line-strong)" stroke-dasharray="5 3"/>
+            <!-- Khung 2 tầng Stratified nổi khối kính 3D (Tầng 1 lơ lửng trên Tầng 2) -->
+            <polygon points="262,130 764,130 770,136 268,136" fill="${x.stratified ? 'rgba(37,135,76,0.22)' : 'rgba(194,59,50,0.22)'}"/>
+            <polygon points="764,22 770,28 770,136 764,130" fill="${x.stratified ? 'rgba(37,135,76,0.16)' : 'rgba(194,59,50,0.16)'}"/>
+            <rect x="256" y="16" width="508" height="114" rx="12" fill="rgba(47,138,67,0.06)" stroke="${x.stratified ? '#25874c' : '#c23b32'}" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <text x="272" y="34" style="font:700 10.5px var(--font-mono);fill:${x.stratified ? '#25874c' : '#c23b32'}">${x.stratified ? 'TẦNG 1 (Stratum 1 · Không có not)' : 'CHƯA PHÂN TẦNG · Vòng lặp phủ định p ↔ not p'}</text>
+            <polygon points="262,262 764,262 770,268 268,268" fill="rgba(76,132,188,0.2)"/>
+            <polygon points="764,154 770,160 770,268 764,262" fill="rgba(76,132,188,0.14)"/>
+            <rect x="256" y="148" width="508" height="114" rx="12" fill="rgba(76,132,188,0.06)" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="5 3"/>
             <text x="272" y="166" style="font:700 10.5px var(--font-mono);fill:var(--muted)">TẦNG 2 (Stratum 2 · Sau khi chốt Tầng 1)</text>
 
             ${x.stratified ? `
@@ -6586,6 +6688,110 @@ WHERE ma = 'TEST100';`,
       if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
     }
 
+    /* ==================== 5C. BỘ DỰNG KHỐI 3D TỰ ĐỘNG CHO TOÀN BỘ 45 SƠ ĐỒ ==================== */
+    function svg3dDefs() {
+      const dark = S.theme === 'dark';
+      return `<defs>
+        <linearGradient id="g3d-card" x1="0" y1="0" x2="0.15" y2="1">
+          <stop offset="0%" stop-color="${dark ? '#2b2f38' : '#ffffff'}"/>
+          <stop offset="100%" stop-color="${dark ? '#20242c' : '#f4f0e8'}"/>
+        </linearGradient>
+        <linearGradient id="g3d-ok" x1="0" y1="0" x2="0.15" y2="1">
+          <stop offset="0%" stop-color="${dark ? '#1e4236' : '#ecf9f2'}"/>
+          <stop offset="100%" stop-color="${dark ? '#153128' : '#d5efe2'}"/>
+        </linearGradient>
+        <linearGradient id="g3d-err" x1="0" y1="0" x2="0.15" y2="1">
+          <stop offset="0%" stop-color="${dark ? '#492423' : '#fff0ee'}"/>
+          <stop offset="100%" stop-color="${dark ? '#381918' : '#fadad6'}"/>
+        </linearGradient>
+        <linearGradient id="g3d-btn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${dark ? '#7e6025' : '#ffe8a8'}"/>
+          <stop offset="100%" stop-color="${dark ? '#5f4619' : '#f4cd6d'}"/>
+        </linearGradient>
+        <linearGradient id="g3d-btn-on" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${dark ? '#2f6342' : '#d2f2b6'}"/>
+          <stop offset="100%" stop-color="${dark ? '#214830' : '#a8dd80'}"/>
+        </linearGradient>
+        <linearGradient id="g3d-btn-err" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${dark ? '#6c2f2c' : '#ffe0db'}"/>
+          <stop offset="100%" stop-color="${dark ? '#51211f' : '#f7bfb7'}"/>
+        </linearGradient>
+        <linearGradient id="g3d-btn-neu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${dark ? '#254a40' : '#f0faf6'}"/>
+          <stop offset="100%" stop-color="${dark ? '#1a3830' : '#d8eee6'}"/>
+        </linearGradient>
+        <radialGradient id="g3d-orb-green" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#e3ffd9"/><stop offset="45%" stop-color="#69c968"/><stop offset="100%" stop-color="#1e6e36"/>
+        </radialGradient>
+        <radialGradient id="g3d-orb-red" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#ffd9d6"/><stop offset="45%" stop-color="#ec5d54"/><stop offset="100%" stop-color="#961e18"/>
+        </radialGradient>
+        <radialGradient id="g3d-orb-amber" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#fff2d6"/><stop offset="45%" stop-color="#f2aa52"/><stop offset="100%" stop-color="#a85b0d"/>
+        </radialGradient>
+        <radialGradient id="g3d-orb-blue" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#e4f3ff"/><stop offset="45%" stop-color="#6fb4ec"/><stop offset="100%" stop-color="#1f5d99"/>
+        </radialGradient>
+        <radialGradient id="g3d-orb-teal" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#dcfff7"/><stop offset="45%" stop-color="#58bfa9"/><stop offset="100%" stop-color="#166958"/>
+        </radialGradient>
+      </defs>`;
+    }
+
+    function enhanceStageTo3D(svgStr) {
+      if (!svgStr) return svgStr;
+      const dark = S.theme === 'dark';
+      let out = svgStr.replace(/<svg\b([^>]*)>/, `<svg$1>${svg3dDefs()}`);
+
+      // 1. Nâng ống dây dẫn .arch-pipe nổi khỏi mặt sàn với bóng đổ mềm
+      out = out.replace(/<path\s+d="([^"]+)"\s+class="(arch-pipe[^"]*)"([^>]*)\/>/g, (m, d, cls, rest) => {
+        return `<path d="${d}" transform="translate(0,4.5)" fill="none" stroke="rgba(16,22,20,${dark ? '0.45' : '0.13'})" stroke-width="3.2" stroke-linecap="round"/>` + m;
+      });
+
+      // 2. Đùn khối 3D (mặt hông phải + mặt đáy + bóng sàn + viền sáng cạnh trên) cho mọi .arch-box
+      out = out.replace(/<rect\b([^>]*class="[^"]*arch-box[^"]*"[^>]*)\/>/g, (m, attrs) => {
+        const g = (k) => { const mm = new RegExp(`\\b${k}="([^"]+)"`).exec(attrs); return mm ? mm[1] : null; };
+        const x = parseFloat(g('x')), y = parseFloat(g('y')), w = parseFloat(g('width')), h = parseFloat(g('height'));
+        if (Number.isNaN(x) || Number.isNaN(y) || Number.isNaN(w) || Number.isNaN(h)) return m;
+        const rx = parseFloat(g('rx') || '10') || 10;
+        const cls = g('class') || '';
+        const isOk = cls.includes('active'), isErr = cls.includes('err');
+        const dx = 5, dy = 5;
+        const rightFill = isErr ? (dark ? '#5c2422' : '#e3a59f') : (isOk ? (dark ? '#1d4d3c' : '#8fd0b2') : (dark ? '#313742' : '#d2cabd'));
+        const botFill   = isErr ? (dark ? '#3e1615' : '#ca847e') : (isOk ? (dark ? '#133529' : '#68b490') : (dark ? '#21252d' : '#b8afa0'));
+        const rimStroke = dark ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.78)';
+        const sh = `<rect x="${(x + 6).toFixed(1)}" y="${(y + 8).toFixed(1)}" width="${w}" height="${h}" rx="${rx}" fill="rgba(14,20,18,${dark ? '0.38' : '0.11'})"/>`;
+        const sideR = `<polygon points="${x + w},${y + 4} ${x + w + dx},${y + dy + 4} ${x + w + dx},${y + h + dy - 2} ${x + w},${y + h - 2}" fill="${rightFill}"/>`;
+        const sideB = `<polygon points="${x + 4},${y + h} ${x + w - 1},${y + h} ${x + w + dx - 1},${y + h + dy} ${x + dx + 4},${y + h + dy}" fill="${botFill}"/>`;
+        const rim = `<line x1="${x + rx}" y1="${y + 1.4}" x2="${x + w - rx}" y2="${y + 1.4}" stroke="${rimStroke}" stroke-width="1.2" stroke-linecap="round"/>`;
+        return sh + sideR + sideB + m + rim;
+      });
+
+      // 3. Biến mọi nút bấm SVG thành phím nổi 3D (có chân phím + mặt phím nhún khi bấm)
+      out = out.replace(/<g class="(svg-hit|svg-locked)"([^>]*)>\s*<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)" class="svg-btn-bg([^"]*)"\/>\s*(<text[^>]*>[\s\S]*?<\/text>)\s*<\/g>/g,
+        (m, gCls, extra, xs, ys, ws, hs, rxs, variant, txtEl) => {
+          const x = +xs, y = +ys, w = +ws, h = +hs, rx = +rxs;
+          const v = variant.trim();
+          const locked = gCls === 'svg-locked';
+          const baseY = y + (locked ? 2 : 3.5);
+          const sh = locked ? '' : `<rect x="${x + 1}" y="${y + 5.5}" width="${w}" height="${h}" rx="${rx}" fill="rgba(14,20,18,${dark ? '0.42' : '0.16'})"/>`;
+          const base = `<rect x="${x}" y="${baseY}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-base ${v}"/>`;
+          const hi = `<line x1="${x + 7}" y1="${y + 1.6}" x2="${x + w - 7}" y2="${y + 1.6}" stroke="rgba(255,255,255,${dark ? '0.24' : '0.68'})" stroke-width="1.2" stroke-linecap="round"/>`;
+          return `<g class="${gCls}"${extra}>${sh}${base}<g class="svg-btn-cap"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-bg ${v}"/>${hi}${txtEl}</g></g>`;
+        });
+
+      return out;
+    }
+
+    function orbGradFor(color) {
+      const c = String(color || '').toLowerCase();
+      if (c.includes('e5534b') || c.includes('c23b32')) return 'url(#g3d-orb-red)';
+      if (c.includes('f3b47f') || c.includes('d4622a')) return 'url(#g3d-orb-amber)';
+      if (c.includes('8cc4f0')) return 'url(#g3d-orb-blue)';
+      if (c.includes('7cc6b8')) return 'url(#g3d-orb-teal)';
+      return 'url(#g3d-orb-green)';
+    }
+
     function firePackets(pktList) {
       stopAnim();
       const sp = pktList || [];
@@ -6602,14 +6808,17 @@ WHERE ma = 'TEST100';`,
           if (local <= p.dur) {
             active = true;
             const [cx, cy] = pointAlong(p.pts, local / p.dur);
-            html += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.8" fill="${p.color}" stroke="#1f1c18" stroke-width="1.4"/>`;
+            const x1 = cx.toFixed(1), y1 = cy.toFixed(1);
+            html += `<ellipse cx="${x1}" cy="${(cy + 6.8).toFixed(1)}" rx="5.4" ry="2.2" fill="rgba(16,22,20,0.24)"/>`;
+            html += `<circle cx="${x1}" cy="${y1}" r="6.2" fill="${orbGradFor(p.color)}" stroke="rgba(25,22,19,0.55)" stroke-width="1.1"/>`;
+            html += `<circle cx="${(cx - 2).toFixed(1)}" cy="${(cy - 2).toFixed(1)}" r="1.8" fill="rgba(255,255,255,0.82)"/>`;
           } else if (p.burstAtEnd && local <= p.dur + 600) {
             active = true;
             const endPt = p.pts[p.pts.length - 1];
             const bf = Math.min(1, (local - p.dur) / 600);
-            const br = (6 + bf * 14).toFixed(1);
+            const br = (6 + bf * 15).toFixed(1);
             const op = Math.max(0, 1 - bf).toFixed(2);
-            html += `<circle cx="${endPt[0].toFixed(1)}" cy="${endPt[1].toFixed(1)}" r="${br}" fill="none" stroke="${p.badBurst ? '#e5534b' : '#389e50'}" stroke-width="2.2" opacity="${op}"/>`;
+            html += `<ellipse cx="${endPt[0].toFixed(1)}" cy="${endPt[1].toFixed(1)}" rx="${br}" ry="${(Number(br) * 0.72).toFixed(1)}" fill="none" stroke="${p.badBurst ? '#e5534b' : '#2ea043'}" stroke-width="2.2" opacity="${op}"/>`;
           }
         });
         layer.innerHTML = html;
@@ -6641,17 +6850,18 @@ WHERE ma = 'TEST100';`,
       const bothOk = st.sqlTodayOk && st.sqlTomorrowOk;
       if (bothOk && !st.done) { st.done = true; save(); }
 
+      document.getElementById('wb-tag').innerHTML = `<span class="live-dot"></span><span>Bước 5 · Thực hành viết SQL trực tiếp</span>`;
+      document.getElementById('focus-prompt').innerHTML = rich(st.sqlLastOut ? (st.sqlLastOut.err ? `Lỗi: **${st.sqlLastOut.err}**` : st.sqlLastOut.msg) : lab.prompt);
       document.getElementById('stage-hud').innerHTML = `
-        <div class="mchip" data-lv="${st.sqlTodayOk ? 'good' : 'warn'}"><small>DỮ LIỆU CƠ BẢN</small><b>${st.sqlTodayOk ? 'Khớp chuẩn ✓' : 'Chưa đạt'}</b></div>
-        <div class="mchip" data-lv="${st.sqlTomorrowOk ? 'good' : 'warn'}"><small>DỮ LIỆU MỞ RỘNG</small><b>${st.sqlTomorrowOk ? 'Vượt qua ✓' : 'Chưa chấm'}</b></div>`;
+        <div class="mchip" data-lv="${st.sqlTodayOk ? 'good' : 'warn'}"><i></i><small>Cơ bản</small><b>${st.sqlTodayOk ? 'Khớp ✓' : 'Chưa đạt'}</b></div>
+        <div class="mchip" data-lv="${st.sqlTomorrowOk ? 'good' : 'warn'}"><i></i><small>Mở rộng</small><b>${st.sqlTomorrowOk ? 'Vượt qua ✓' : 'Chưa chấm'}</b></div>`;
+      document.getElementById('obs-line').innerHTML = bothOk ? 'Hoàn thành xuất sắc cả 2 bộ kiểm thử SQL!' : 'Sửa câu SQL bên trên rồi bấm Chạy thử hoặc Chấm bài.';
+      document.getElementById('obs-line').className = `obs-line ${bothOk ? 'good' : ''}`;
       document.getElementById('stage-tools').innerHTML = `
-        <button class="mini-tool accent" onclick="runSqlLab(false)" title="Chạy thử trên dữ liệu cơ bản để xem bảng kết quả">▶ Chạy thử SQL</button>
-        <button class="mini-tool primary" onclick="runSqlLab(true)" title="Chấm bài trên cả bộ kiểm thử ẩn">✓ Chấm bài</button>
-        <button class="mini-tool" onclick="resetSqlStarter()" title="Khôi phục câu SQL mẫu ban đầu">↺ Câu gốc</button>`;
-      document.getElementById('stage-guide').innerHTML = bothOk
-        ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 5 · XONG</span><span>Hoàn thành xuất sắc cả 2 bộ kiểm thử SQL!</span></div><button class="guide-cta" onclick="nextEpisode()">Sang bài tiếp theo →</button></div>`
-        : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 5 · VIẾT SQL</span><span>Sửa câu SQL trong khung đen bên dưới → bấm <b>▶ Chạy thử SQL</b> xem bảng kết quả → bấm <b>✓ Chấm bài</b>.</span></div></div>`;
-      document.getElementById('stage-bottom').innerHTML = '';
+        <button class="mini-tool accent" onclick="runSqlLab(false)">▶ Chạy thử</button>
+        <button class="mini-tool primary" onclick="runSqlLab(true)">✓ Chấm bài</button>
+        <button class="mini-tool" onclick="resetSqlStarter()">↺ Câu gốc</button>`;
+      document.getElementById('stage-guide').innerHTML = bothOk ? 'BƯỚC 5 · XONG' : 'BƯỚC 5 · VIẾT SQL';
 
       const ledgerHtml = Object.entries(lab.tables).map(([tName, tbl]) => `<div class="sql-box"><h4><span>${esc(tName)}</span><span>${tbl.rows.length} dòng</span></h4>${tableHtml(tbl)}</div>`).join('');
       let outHtml = '';
@@ -6668,7 +6878,7 @@ WHERE ma = 'TEST100';`,
       document.getElementById('stage-canvas').innerHTML = `
         <div class="sql-lab">
           <div class="schema-bar">
-            <span style="color:var(--muted);font-weight:600">Chèn nhanh:</span>
+            <span style="color:var(--muted);font-weight:700">Chèn nhanh:</span>
             ${lab.chips.map((c) => `<button class="schema-chip" onclick="insertSqlToken('${esc(c)}')">${esc(c)}</button>`).join('')}
           </div>
           <details class="ledger-peek"><summary>Xem dữ liệu các bảng (${Object.keys(lab.tables).join(', ')})</summary><div class="mini-tables">${ledgerHtml}</div></details>
@@ -6676,21 +6886,18 @@ WHERE ma = 'TEST100';`,
           ${outHtml}
         </div>`;
       const ta = document.getElementById('sql-textarea');
-      ta.addEventListener('input', () => { st.sqlCode = ta.value; save(); });
+      if (ta && typeof ta.addEventListener === 'function') ta.addEventListener('input', () => { st.sqlCode = ta.value; save(); });
 
-      document.getElementById('rail').innerHTML = `
-        <div class="rcard">
-          <span class="step-kicker">Bước 5 · Thực hành viết SQL</span>
-          ${bubbleHtml('linh', st.sqlLastOut ? (st.sqlLastOut.err ? `Lỗi: **${st.sqlLastOut.err}**` : st.sqlLastOut.msg) : lab.prompt, bothOk ? 'wow' : 'think')}
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="mini-tool hint" onclick="askSqlHint()" ${st.sqlHints >= lab.hints.length ? 'disabled' : ''}>Xem gợi ý (${st.sqlHints}/${lab.hints.length})</button>
-            <button class="mini-tool" onclick="fillSqlSolution()">Điền lời giải mẫu</button>
-          </div>
-          ${lab.hints.slice(0, st.sqlHints).map((hTxt, i) => `<div class="hint-box"><b>Gợi ý ${i + 1}:</b> ${rich(hTxt)}</div>`).join('')}
-          ${bothOk
-            ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Sang bài tiếp theo →</button>`
-            : `<button class="btn-primary" onclick="runSqlLab(true)">✓ Chấm câu SQL của bạn</button>`}
-        </div>`;
+      document.getElementById('stage-bottom').innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+          <button class="mini-tool hint" onclick="askSqlHint()" ${st.sqlHints >= lab.hints.length ? 'disabled' : ''}>Gợi ý (${st.sqlHints}/${lab.hints.length})</button>
+          <button class="mini-tool" onclick="fillSqlSolution()">Điền lời giải mẫu</button>
+        </div>
+        ${lab.hints.slice(0, st.sqlHints).map((hTxt, i) => `<div class="hint-box"><b>Gợi ý ${i + 1}:</b> ${rich(hTxt)}</div>`).join('')}
+        ${bothOk
+          ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Sang bài tiếp theo →</button>`
+          : `<button class="btn-primary" onclick="runSqlLab(true)">✓ Chấm câu SQL của bạn</button>`}`;
+      document.getElementById('rail').innerHTML = document.getElementById('stage-bottom').innerHTML;
     }
 
     window.insertSqlToken = (tok) => {
@@ -6776,20 +6983,34 @@ WHERE ma = 'TEST100';`,
       save(); renderAll();
     };
 
-    /* ==================== 7. RENDER TOÀN MÀN HÌNH ==================== */
+    /* ==================== 7. RENDER TẬP TRUNG KIỂU BRILLIANT + 3D ==================== */
     function renderAll() {
       updateShopHud();
       renderSidebar();
 
       const epId = S.ep, ep = EPISODES[epId], st = runState(epId);
       const phases = phasesFor(ep);
-      const speaker = ep.engineMode ? 'eng' : 'linh';
+      const epIdx = EP_ORDER.indexOf(epId) + 1;
+      const stepIdx = phases.findIndex((p) => p.key === st.phaseKey) + 1;
+      const stepMeta = phases[Math.max(0, stepIdx - 1)];
 
-      document.getElementById('ep-crumb').textContent = ep.crumb;
+      document.getElementById('ep-counter').textContent = `${epIdx}/${EP_ORDER.length}`;
+      document.getElementById('ep-crumb').textContent = `Bài ${epIdx}/${EP_ORDER.length} · ${ep.crumb} · Bước ${stepIdx}/${phases.length}`;
       document.getElementById('ep-title').textContent = ep.title;
+
+      const tiltBtn = document.getElementById('btn-3d-tilt');
+      if (tiltBtn) tiltBtn.classList.toggle('on', !!S.tilt3d);
+
       const wbEl = document.getElementById('workbench');
       wbEl.classList.toggle('engine-mode', !!ep.engineMode);
       wbEl.classList.toggle('needs-touch', st.phaseKey === 'explore' && (st.expTouches || 0) === 0);
+      wbEl.classList.toggle('tilt-idle', !!S.tilt3d && st.phaseKey !== 'sql');
+      if (!S.tilt3d || st.phaseKey === 'sql') {
+        if (wbEl.style && typeof wbEl.style.setProperty === 'function') {
+          wbEl.style.setProperty('--rx', '0deg');
+          wbEl.style.setProperty('--ry', '0deg');
+        }
+      }
 
       document.getElementById('timeline-steps').innerHTML = phases.map((p, idx) => {
         const done = (p.key === 'explore' && st.expTouches >= 2)
@@ -6798,7 +7019,7 @@ WHERE ma = 'TEST100';`,
           || (p.key === 'play' && st.playSolved)
           || (p.key === 'sql' && st.sqlTodayOk && st.sqlTomorrowOk);
         const cls = p.key === st.phaseKey ? 'tl-btn current' : (done ? 'tl-btn done' : 'tl-btn');
-        return `<button class="${cls}" onclick="goPhaseKey('${p.key}')" title="Chuyển sang Bước ${idx + 1}: ${esc(p.name)}"><span class="dot">${done && p.key !== st.phaseKey ? '✓' : idx + 1}</span><span>${esc(p.name)}</span></button>`;
+        return `<button class="${cls}" onclick="goPhaseKey('${p.key}')" title="Bước ${idx + 1}: ${esc(p.name)}"><span class="track"></span><span class="tl-lbl">${idx + 1}. ${esc(p.name)}</span></button>`;
       }).join('');
 
       if (st.phaseKey === 'sql' && ep.sqlLab) {
@@ -6806,70 +7027,69 @@ WHERE ma = 'TEST100';`,
         return;
       }
 
+      const promptBox = document.getElementById('focus-prompt');
+      const wbTag = document.getElementById('wb-tag');
       const hudBox = document.getElementById('stage-hud');
+      const obsBox = document.getElementById('obs-line');
       const toolBox = document.getElementById('stage-tools');
       const guideBox = document.getElementById('stage-guide');
       const canvas = document.getElementById('stage-canvas');
       const bottom = document.getElementById('stage-bottom');
       const rail = document.getElementById('rail');
 
-      /* -------- BƯỚC 1: THỬ NGHIỆM TRỰC TIẾP TRÊN HÌNH -------- */
+      /* -------- BƯỚC 1: THỬ NGHIỆM TRỰC TIẾP TRÊN MÔ HÌNH 3D -------- */
       if (st.phaseKey === 'explore') {
         const ex = buildExploreStage(epId, st.exp);
         const touches = st.expTouches || 0;
         const readyTheory = touches >= 2;
-        hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
-        toolBox.innerHTML = `
-          <button class="mini-tool" onclick="toggleFlow()" title="Bật hoặc tạm dừng chuyển động luồng dữ liệu">${flowing ? '⏸ Tạm dừng luồng' : '▶ Chạy lại luồng'}</button>
-          <button class="mini-tool" onclick="resetExp()" title="Đưa sơ đồ về trạng thái ban đầu">↺ Đặt lại sơ đồ</button>`;
-        guideBox.innerHTML = readyTheory
-          ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">ĐÃ THỬ ${touches}/2 ✓</span><span>Bạn đã quan sát đủ thay đổi trên sơ đồ! Chuyển sang chốt Quy luật cốt lõi.</span></div><button class="guide-cta" onclick="unlockTheory()">Mở Bước 2 · Quy luật →</button></div>`
-          : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 1 · ${touches}/2 LẦN THỬ</span><span>${touches === 0 ? 'Bấm trực tiếp vào các nút nổi màu cam / xanh trên sơ đồ bên dưới để thử thay đổi hệ thống!' : 'Rất tốt! Bấm thêm 1 nút nữa trên sơ đồ để so sánh trước và sau.'}</span></div></div>`;
-        canvas.innerHTML = ex.svg;
-        bottom.innerHTML = '';
+        const firstNote = ex.notes && ex.notes[0] ? ex.notes[0] : ['mod', 'Bấm trực tiếp các nút nổi 3D trên sơ đồ để quan sát.'];
 
-        rail.innerHTML = `
-          <div class="rcard">
-            <span class="step-kicker">Bước 1 · Khám phá trực quan</span>
-            ${bubbleHtml(speaker, ep.storyIntro, 'think')}
-          </div>
-          <div class="rcard">
-            <span class="step-kicker">Quan sát hiện tượng (${touches} lần thử)</span>
-            <div class="chg-list">
-              ${ex.notes.map(([kind, txt]) => `<div class="chg ${kind}"><i>${kind === 'add' ? '+' : (kind === 'del' ? '−' : '~')}</i><span>${esc(txt)}</span></div>`).join('')}
-            </div>
-            ${readyTheory
-              ? `<button class="btn-primary pulse-ready" onclick="unlockTheory()">✓ Đã hiểu · Mở Bước 2: Quy luật cốt lõi →</button>`
-              : `<button class="btn-primary soft" onclick="unlockTheory()">Xem Bước 2: Quy luật cốt lõi (nên thử ${touches}/2 nút trên hình trước) →</button>`}
-          </div>`;
+        wbTag.innerHTML = `<span class="live-dot"></span><span>Bước 1 · Mô hình 3D tương tác</span>`;
+        promptBox.innerHTML = rich(ep.storyIntro);
+        hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><i></i><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
+        obsBox.textContent = firstNote[1];
+        obsBox.className = `obs-line ${firstNote[0] === 'add' ? 'good' : (firstNote[0] === 'del' ? 'bad' : '')}`;
+        toolBox.innerHTML = `
+          <button class="mini-tool" onclick="toggleFlow()">${flowing ? '⏸ Dừng luồng' : '▶ Chạy luồng'}</button>
+          <button class="mini-tool" onclick="resetExp()">↺ Đặt lại</button>`;
+        canvas.innerHTML = enhanceStageTo3D(ex.svg);
+
+        const ctaHtml = readyTheory
+          ? `<div class="touch-pill ready">Đã thử ${touches}/2 nút trên mô hình 3D ✓</div>
+             <button class="btn-primary pulse-ready" onclick="unlockTheory()">Tiếp tục · Đúc kết quy luật →</button>`
+          : `<div class="touch-pill todo">${touches === 0 ? 'Bấm thử các phím nổi 3D trên mô hình (0/2)' : `Tốt lắm! Bấm thêm 1 nút nữa để so sánh (${touches}/2)`}</div>
+             <button class="btn-primary soft" onclick="unlockTheory()">Bỏ qua · Xem quy luật cốt lõi →</button>`;
+        bottom.innerHTML = ctaHtml;
+        guideBox.innerHTML = readyTheory ? `<button class="guide-cta" onclick="unlockTheory()">Mở Bước 2</button>` : `${touches}/2`;
+        rail.innerHTML = ctaHtml;
         firePackets(ex.packets);
         return;
       }
 
-      /* -------- BƯỚC 2: QUY LUẬT & CÔNG THỨC CỐT LÕI (1 DÒNG) -------- */
+      /* -------- BƯỚC 2: QUY LUẬT & CÔNG THỨC CỐT LÕI -------- */
       if (st.phaseKey === 'theory') {
         if (!st.theoryRead) { st.theoryRead = true; save(); }
         const ex = buildExploreStage(epId, st.exp);
-        hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
-        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">← Quay lại Bước 1</button>`;
-        guideBox.innerHTML = `<div class="stage-guide info"><div class="guide-text"><span class="guide-badge">BƯỚC 2 · QUY LUẬT</span><span>Đọc khung Quy luật bên dưới (vẫn có thể bấm thử trên sơ đồ để kiểm chứng lại), rồi sang Trắc nghiệm.</span></div><button class="guide-cta" onclick="goPhaseKey('choice')">Sang Bước 3 · Trắc nghiệm →</button></div>`;
-        canvas.innerHTML = ex.svg;
+        wbTag.innerHTML = `<span class="live-dot"></span><span>Bước 2 · Kiểm chứng trên mô hình 3D</span>`;
+        promptBox.innerHTML = 'Toàn bộ hiện tượng bạn vừa thử nghiệm được gói gọn trong quy luật bên dưới.';
+        hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><i></i><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
+        obsBox.textContent = 'Bạn vẫn có thể bấm thử trực tiếp trên mô hình 3D để kiểm chứng lại quy luật.';
+        obsBox.className = 'obs-line';
+        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">← Bước 1</button>`;
+        canvas.innerHTML = enhanceStageTo3D(ex.svg);
+
         bottom.innerHTML = `
           <div class="law-banner">
-            <div class="law-kicker">Quy luật cốt lõi rút ra từ sơ đồ</div>
+            <div class="law-kicker">Quy luật cốt lõi</div>
             <div class="law-formula">${esc(ep.theory.formula)}</div>
             <p class="law-one-line">${esc(ep.theory.oneLine)}</p>
             <div class="law-vars">
               ${ep.theory.vars.map((v) => `<span class="law-var">${esc(v)}</span>`).join('')}
             </div>
-          </div>`;
-
-        rail.innerHTML = `
-          <div class="rcard">
-            <span class="step-kicker">Bước 2 · Chốt nguyên lý</span>
-            ${bubbleHtml(ep.engineMode ? 'eng' : 'ban', 'Toàn bộ hiện tượng bạn vừa thao tác trên sơ đồ được tóm gọn trong khung quy luật bên cạnh. Bạn vẫn có thể bấm trực tiếp lên sơ đồ để kiểm chứng lại công thức trước khi sang câu hỏi vận dụng.', 'happy')}
-            <button class="btn-primary pulse-ready" onclick="goPhaseKey('choice')">Sang Bước 3 · Trắc nghiệm tình huống →</button>
-          </div>`;
+          </div>
+          <button class="btn-primary pulse-ready" onclick="goPhaseKey('choice')">Tiếp tục · Trắc nghiệm →</button>`;
+        guideBox.innerHTML = 'BƯỚC 2 · QUY LUẬT';
+        rail.innerHTML = bottom.innerHTML;
         firePackets(ex.packets);
         return;
       }
@@ -6878,30 +7098,29 @@ WHERE ma = 'TEST100';`,
       if (st.phaseKey === 'choice') {
         const ev = ep.evalPlay(st.slots);
         const pickedOpt = ep.choice.opts.find((o) => o.k === st.choicePick);
-        hudBox.innerHTML = `<div class="mchip" data-lv="${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn'}"><small>KIỂM TRA VẬN DỤNG</small><b>${pickedOpt ? (pickedOpt.ok ? 'Chính xác ✓' : 'Chưa khớp — xem trên hình ✕') : 'Chọn một phương án'}</b></div>`;
+        wbTag.innerHTML = `<span class="live-dot"></span><span>Bước 3 · Mô phỏng theo đáp án bạn chọn</span>`;
+        promptBox.innerHTML = rich(ep.choice.q);
+        hudBox.innerHTML = `<div class="mchip" data-lv="${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn'}"><i></i><small>Kiểm tra</small><b>${pickedOpt ? (pickedOpt.ok ? 'Chính xác ✓' : 'Chưa khớp ✕') : 'Chọn 1 đáp án bên dưới'}</b></div>`;
+        obsBox.textContent = pickedOpt ? 'Quan sát phản ứng của mô hình 3D với phương án bạn vừa chọn.' : 'Chọn A, B hoặc C bên dưới — mô hình 3D sẽ chạy thử ngay phương án đó.';
+        obsBox.className = `obs-line ${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : ''}`;
         toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>`;
-        guideBox.innerHTML = st.choiceSolved
-          ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 3 · CHÍNH XÁC ✓</span><span>Tuyệt vời! Tiếp tục sang Bước 4 để tự tay lắp ráp cấu hình chuẩn.</span></div><button class="guide-cta" onclick="goPhaseKey('play')">Sang Bước 4 · Lắp mạch →</button></div>`
-          : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 3 · TRẮC NGHIỆM</span><span>Bấm chọn 1 đáp án <b>A / B / C</b> ở cột bên phải — sơ đồ sẽ mô phỏng ngay phương án bạn chọn.</span></div></div>`;
         const pr = buildPracticeStage(epId, ev, st.choiceMode || null);
-        canvas.innerHTML = pr.svg;
-        bottom.innerHTML = '';
+        canvas.innerHTML = enhanceStageTo3D(pr.svg);
 
-        rail.innerHTML = `
-          <div class="rcard">
-            <span class="step-kicker">Bước 3 · Trắc nghiệm tình huống</span>
-            ${bubbleHtml(speaker, pickedOpt ? pickedOpt.reply : ep.choice.q, pickedOpt ? (pickedOpt.ok ? 'wow' : 'worry') : 'think')}
-            <div class="opt-list">
-              ${ep.choice.opts.map((o) => {
-                const on = st.choicePick === o.k;
-                const cls = on ? (o.ok ? 'opt-btn good' : 'opt-btn bad') : 'opt-btn';
-                return `<button class="${cls}" onclick="pickChoice('${o.k}')"><span class="let">${o.k}</span><span>${rich(o.t)}</span></button>`;
-              }).join('')}
-            </div>
-            ${st.choiceSolved
-              ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('play')">✓ Tiếp tục · Bước 4: Lắp mạch hoàn chỉnh →</button>`
-              : `<div class="rail-cue">${pickedOpt ? '↩ Chưa chính xác — xem lỗi trên sơ đồ rồi bấm chọn đáp án khác ở trên' : 'Bấm chọn 1 trong 3 phương án A, B, C ở trên để kiểm tra'}</div>`}
-          </div>`;
+        bottom.innerHTML = `
+          <div class="opt-list">
+            ${ep.choice.opts.map((o) => {
+              const on = st.choicePick === o.k;
+              const cls = on ? (o.ok ? 'opt-btn good' : 'opt-btn bad') : 'opt-btn';
+              return `<button class="${cls}" onclick="pickChoice('${o.k}')"><span class="let">${o.k}</span><span>${rich(o.t)}</span></button>`;
+            }).join('')}
+          </div>
+          ${pickedOpt ? `<div class="verdict-card ${pickedOpt.ok ? 'good' : 'bad'}">${rich(pickedOpt.reply)}</div>` : ''}
+          ${st.choiceSolved
+            ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('play')">Tiếp tục · Lắp mạch hoàn chỉnh →</button>`
+            : `<div class="rail-cue touch-pill ${pickedOpt ? 'todo' : ''}">${pickedOpt ? '↩ Chưa khớp — chọn phương án khác ở trên' : 'Chọn 1 trong 3 phương án A, B, C ở trên'}</div>`}`;
+        guideBox.innerHTML = st.choiceSolved ? 'BƯỚC 3 · CHÍNH XÁC ✓' : 'BƯỚC 3 · TRẮC NGHIỆM';
+        rail.innerHTML = bottom.innerHTML;
         firePackets(pr.packets);
         return;
       }
@@ -6914,26 +7133,29 @@ WHERE ma = 'TEST100';`,
         save();
       }
 
-      hudBox.innerHTML = ev.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
+      wbTag.innerHTML = `<span class="live-dot"></span><span>Bước 4 · Lắp ráp cấu hình 3D</span>`;
+      promptBox.innerHTML = ev.ok
+        ? (ep.sqlLab ? 'Cấu hình đã chạy chuẩn xác! Bước cuối là viết câu lệnh SQL trên dữ liệu thật.' : 'Cấu hình đã hoạt động hoàn hảo — bạn đã hoàn thành bài này!')
+        : 'Chọn đúng 3 linh kiện bên dưới để lắp vào hệ thống (chú ý có 2 phương án gây lỗi lẫn trong khay).';
+      hudBox.innerHTML = ev.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><i></i><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
+      obsBox.textContent = ev.ok ? 'Tất cả mục tiêu kiểm tra đã đạt ✓' : (pickedModId ? 'Đang chọn 1 thẻ — bấm vào ô đích viền xanh bên dưới để đặt vào.' : 'Kéo thẻ thả vào 3 ô bên dưới, hoặc bấm chọn thẻ rồi bấm ô.');
+      obsBox.className = `obs-line ${ev.ok ? 'good' : ''}`;
       toolBox.innerHTML = `
-        <button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>
-        <button class="mini-tool" onclick="clearSlots()">↺ Tháo hết thẻ</button>`;
-      guideBox.innerHTML = ev.ok
-        ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 4 · ĐẠT ✓</span><span>Lắp mạch hoàn hảo! Mọi mục tiêu kiểm tra đã đạt.</span></div>${ep.sqlLab ? `<button class="guide-cta" onclick="goPhaseKey('sql')">Mở Bước 5 · Viết SQL →</button>` : `<button class="guide-cta" onclick="nextEpisode()">Sang bài tiếp theo →</button>`}</div>`
-        : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 4 · LẮP MẠCH</span><span>${pickedModId ? 'Đang cầm 1 thẻ — bấm vào 1 trong 3 ô đích viền xanh bên dưới để đặt vào!' : 'Kéo thẻ ở khay dưới thả vào 3 ô lắp (hoặc bấm 1 thẻ rồi bấm ô đích — chú ý có 2 thẻ bẫy).'}</span></div></div>`;
+        <button class="mini-tool" onclick="goPhaseKey('theory')">Xem quy luật</button>
+        <button class="mini-tool" onclick="clearSlots()">↺ Tháo thẻ</button>`;
       const prPlay = buildPracticeStage(epId, ev, null);
-      canvas.innerHTML = prPlay.svg;
+      canvas.innerHTML = enhanceStageTo3D(prPlay.svg);
 
       const used = new Set(st.slots.filter(Boolean));
       const avail = ep.modules.filter((m) => !used.has(m.id));
       bottom.innerHTML = `
         <div class="wb-dock">
           <div class="dock-label">
-            <span><b>Khay linh kiện:</b> ${pickedModId ? 'Bấm vào ô đích bên dưới để gắn thẻ đang chọn' : 'Kéo thẻ thả vào 3 ô bên dưới (hoặc bấm chọn thẻ → bấm ô)'}</span>
-            <span>${avail.length} thẻ sẵn có</span>
+            <span><b>Khay linh kiện:</b> ${pickedModId ? 'Bấm vào 1 trong 3 ô đích bên dưới' : 'Kéo hoặc chạm để lắp vào 3 vị trí'}</span>
+            <span>${avail.length} thẻ còn lại</span>
           </div>
           <div class="mod-tray">
-            ${avail.map((m) => `<div class="pcard ${pickedModId === m.id ? 'picked' : ''}" draggable="true" data-mid="${m.id}" title="Kéo thẻ này hoặc bấm để chọn rồi đặt vào ô">${esc(m.label)}</div>`).join('')}
+            ${avail.map((m) => `<div class="pcard ${pickedModId === m.id ? 'picked' : ''}" draggable="true" data-mid="${m.id}">${esc(m.label)}</div>`).join('')}
           </div>
           <div class="sockets">
             ${ep.sockets.map((sName, idx) => {
@@ -6942,28 +7164,21 @@ WHERE ma = 'TEST100';`,
               const stateCls = !mod ? (pickedModId ? 'awaiting-drop' : '') : (mod.trap ? 'filled bad' : (ev.ok ? 'filled good' : 'filled'));
               return `<div class="socket ${stateCls}" data-sidx="${idx}">
                 ${mod
-                  ? `<span style="font-weight:600">${esc(mod.label)}</span><button class="socket-rm" onclick="removeSlot(event, ${idx})" title="Tháo thẻ này ra khỏi ô">✕ Gỡ</button>`
-                  : `<span style="color:${pickedModId ? 'var(--brand)' : 'var(--muted)'};font-weight:${pickedModId ? '700' : '500'}">${pickedModId ? `Bấm đặt vào ô ${idx + 1}: ` : `<b>${idx + 1}.</b> `}${esc(sName)}</span>`}
+                  ? `<span style="font-weight:600">${esc(mod.label)}</span><button class="socket-rm" onclick="removeSlot(event, ${idx})">✕ Gỡ</button>`
+                  : `<span style="color:${pickedModId ? 'var(--brand)' : 'var(--muted)'};font-weight:${pickedModId ? '700' : '500'}">${pickedModId ? `Đặt vào ô ${idx + 1}: ` : `<b>${idx + 1}.</b> `}${esc(sName)}</span>`}
               </div>`;
             }).join('')}
           </div>
-        </div>`;
-      bindDragAndDrop(epId);
-
-      rail.innerHTML = `
-        <div class="rcard">
-          <span class="step-kicker">Bước 4 · Lắp ráp cấu hình chuẩn</span>
-          ${bubbleHtml(speaker, ev.ok
-            ? (ep.sqlLab ? 'Cấu hình đã chạy chuẩn xác! Bước cuối là tự tay viết câu lệnh SQL trên dữ liệu thật.' : 'Cấu hình đã hoạt động hoàn hảo, bạn đã hoàn thành bài này!')
-            : 'Chọn đúng 3 thành phần phù hợp với nguyên lý vừa học để hoàn thiện hệ thống (chú ý có 2 phương án gây lỗi lẫn trong khay).', ev.ok ? 'wow' : 'happy')}
         </div>
-        <div class="rcard">
-          <span class="step-kicker">Mục tiêu kiểm tra (${ev.goals.filter((g) => g.ok).length}/${ev.goals.length})</span>
-          ${ev.goals.map((g) => `<div class="goal-item ${g.ok ? 'ok' : ''}"><span class="gcheck">${g.ok ? '✓' : ''}</span><span>${esc(g.text)}</span></div>`).join('')}
-          ${ev.ok ? (ep.sqlLab
-            ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('sql')">✓ Mở Bước 5 · Phòng viết SQL →</button>`
-            : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Hoàn thành · Sang bài tiếp theo →</button>`) : `<div class="rail-cue">Lắp đủ 3 ô đạt mục tiêu ở khay bên trái để mở khóa bước tiếp theo</div>`}
-        </div>`;
+        <div class="goal-row">
+          ${ev.goals.map((g) => `<span class="goal-pill ${g.ok ? 'ok' : ''}">${g.ok ? '✓' : '○'} ${esc(g.text)}</span>`).join('')}
+        </div>
+        ${ev.ok ? (ep.sqlLab
+          ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('sql')">Tiếp tục · Mở phòng viết SQL →</button>`
+          : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Hoàn thành · Sang bài tiếp theo →</button>`) : `<div class="rail-cue touch-pill">Lắp đủ 3 ô đúng để mở khóa bước tiếp theo</div>`}`;
+      guideBox.innerHTML = ev.ok ? 'BƯỚC 4 · ĐẠT ✓' : 'BƯỚC 4 · LẮP MẠCH';
+      rail.innerHTML = bottom.innerHTML;
+      bindDragAndDrop(epId);
       firePackets(prPlay.packets);
     }
 
@@ -7035,6 +7250,32 @@ WHERE ma = 'TEST100';`,
     window.prevEpisode = () => {
       selectEp(EP_ORDER[(EP_ORDER.indexOf(S.ep) - 1 + EP_ORDER.length) % EP_ORDER.length]);
     };
+
+    /* Tương tác nghiêng góc nhìn 3D mượt theo chuột trên bàn mô hình */
+    const shell3d = document.getElementById('stage-3d-shell');
+    if (shell3d && typeof shell3d.addEventListener === 'function') {
+      shell3d.addEventListener('mousemove', (e) => {
+        const wb = document.getElementById('workbench');
+        if (!wb || !S.tilt3d || runState(S.ep).phaseKey === 'sql') return;
+        const r = wb.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        wb.classList.remove('tilt-idle');
+        wb.style.setProperty('--rx', `${(-ny * 5.2).toFixed(2)}deg`);
+        wb.style.setProperty('--ry', `${(nx * 5.2).toFixed(2)}deg`);
+      });
+      shell3d.addEventListener('mouseleave', () => {
+        const wb = document.getElementById('workbench');
+        if (!wb || !S.tilt3d || runState(S.ep).phaseKey === 'sql') return;
+        wb.style.setProperty('--rx', '2.2deg');
+        wb.style.setProperty('--ry', '-1.6deg');
+        wb.classList.add('tilt-idle');
+      });
+    }
+    if (typeof document.addEventListener === 'function') {
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawerOpen) toggleDrawer(false); });
+    }
 
     renderAll();
   </script>
