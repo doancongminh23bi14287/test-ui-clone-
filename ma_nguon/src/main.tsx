@@ -159,12 +159,15 @@ function App() {
               history.replaceState(null, '', location.pathname);
             }}
             style={{
-              background: '#f2ece0',
-              border: '1px solid #d4c8b4',
+              background: '#1d6f5c',
+              color: '#fff',
+              border: '1.5px solid #145042',
+              boxShadow: '0 2px 0 #145042',
               borderRadius: 8,
-              padding: '6px 12px',
+              padding: '6px 13px',
               cursor: 'pointer',
-              fontWeight: 600,
+              fontWeight: 700,
+              fontSize: 12.5,
             }}
           >
             ← Quay lại Khóa ML (28 bài)

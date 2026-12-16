@@ -97,11 +97,14 @@
     .shop-ledger.flash-down { background: var(--bad-soft); color: var(--bad); transform: translateY(1px); }
 
     .ghost-btn {
-      height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line-strong);
-      background: var(--card); font: 600 12px var(--font-body); color: var(--ink-2);
-      display: inline-flex; align-items: center; gap: 5px; transition: background .15s, border-color .15s;
+      height: 32px; padding: 0 11px; border-radius: 8px; border: 1.5px solid var(--line-strong);
+      background: var(--card); font: 700 12px var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 2px 0 var(--line-strong);
+      transition: background .14s, border-color .14s, transform .1s, box-shadow .1s;
     }
-    .ghost-btn:hover { background: var(--card-2); border-color: var(--ink-2); color: var(--ink); }
+    .ghost-btn:hover { background: var(--card-2); border-color: var(--brand); color: var(--ink); transform: translateY(-1px); }
+    .ghost-btn:active { transform: translateY(1px); box-shadow: 0 0 0 var(--line-strong); }
 
     /* ==================== 3-COLUMN WORKSPACE ==================== */
     .classroom { display: grid; grid-template-columns: 256px minmax(0, 1fr) 348px; min-height: 0; overflow: hidden; }
@@ -151,7 +154,17 @@
       display: flex; flex-direction: column; min-height: 0; padding: 14px 16px;
       box-shadow: 0 8px 24px -18px rgba(0,0,0,0.25);
     }
-    .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; flex-wrap: wrap; }
+    .sheet-nav { display: flex; align-items: center; gap: 6px; flex: none; }
+    .nav-ep-btn {
+      height: 30px; padding: 0 10px; border-radius: 8px; border: 1.5px solid var(--line-strong);
+      background: var(--card); font: 700 11.8px var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 4px;
+      box-shadow: 0 2px 0 var(--line-strong);
+      transition: border-color .14s, background .14s, transform .1s;
+    }
+    .nav-ep-btn:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); transform: translateY(-1px); }
+    .nav-ep-btn:active { transform: translateY(1px); box-shadow: none; }
     .crumb { font: 600 11px var(--font-mono); color: var(--muted); letter-spacing: .02em; }
     .sheet-title { font-size: clamp(17.5px, 1.75vw, 21px); font-weight: 800; margin-top: 2px; }
 
@@ -187,25 +200,84 @@
     .mchip[data-lv="bad"] b { color: var(--bad); }
     .mchip[data-lv="good"] b { color: var(--green-dark); }
 
-    .wb-tools { display: flex; gap: 6px; }
+    .wb-tools { display: flex; flex-wrap: wrap; gap: 7px; }
     .mini-tool {
-      height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line-strong);
-      background: var(--card); font: 600 11.5px var(--font-body); color: var(--ink-2);
+      height: 32px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--line-strong);
+      background: var(--card); font: 700 12px var(--font-body); color: var(--ink);
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 2px 0 var(--line-strong);
+      transition: background .14s, border-color .14s, transform .1s, box-shadow .1s;
     }
-    .mini-tool:hover { background: var(--card-2); color: var(--ink); }
+    .mini-tool:hover:not(:disabled) { background: var(--card-2); border-color: var(--brand); transform: translateY(-1px); }
+    .mini-tool:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+    .mini-tool:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
+    .mini-tool.primary { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 60%, #000); }
+    .mini-tool.primary:hover:not(:disabled) { filter: brightness(1.07); background: var(--brand); color: #fff; }
+    .mini-tool.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+    .mini-tool.accent:hover:not(:disabled) { background: var(--accent); color: #fff; }
+    .mini-tool.hint { background: var(--amber); color: var(--ink); border-color: #b88424; box-shadow: 0 2px 0 rgba(148, 93, 6, 0.35); }
 
-    .wb-canvas { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 250px; z-index: 2; margin: 6px 0; }
+    /* Action Guide Bar right above SVG (tells user clearly what to do in this step) */
+    .stage-guide {
+      z-index: 3; margin-top: 8px; padding: 7px 11px; border-radius: 9px;
+      border: 1.5px solid var(--line-strong); background: var(--card);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 12.2px; line-height: 1.4; color: var(--ink);
+      box-shadow: 0 2px 6px -4px rgba(0,0,0,0.16);
+    }
+    .stage-guide.todo { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 55%, var(--card)); }
+    .stage-guide.ready { border-color: #2f8a43; background: color-mix(in srgb, var(--brand-soft) 75%, var(--card)); }
+    .stage-guide.info { border-color: var(--brand); background: color-mix(in srgb, var(--brand-soft) 45%, var(--card)); }
+    .guide-text { display: flex; align-items: center; gap: 7px; font-weight: 600; flex: 1; min-width: 220px; }
+    .guide-badge {
+      flex: none; font: 700 10.5px var(--font-mono); padding: 2px 7px; border-radius: 99px;
+      background: var(--card); border: 1px solid var(--line-strong); color: var(--ink-2);
+    }
+    .stage-guide.todo .guide-badge { border-color: var(--accent); color: var(--accent); }
+    .stage-guide.ready .guide-badge { border-color: #2f8a43; color: var(--green-dark); }
+    .guide-cta {
+      flex: none; height: 29px; padding: 0 12px; border-radius: 8px;
+      background: var(--brand); color: #fff; font: 700 11.8px var(--font-body);
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 60%, #000);
+      transition: filter .14s, transform .1s;
+    }
+    .guide-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .guide-cta:active { transform: translateY(1px); box-shadow: none; }
+
+    .wb-canvas { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 245px; z-index: 2; margin: 6px 0; }
     .stage-svg { width: 100%; max-height: 305px; height: auto; display: block; overflow: visible; font-family: var(--font-body); user-select: none; }
 
-    /* Interactive Controls inside SVG */
-    .svg-hit { cursor: pointer; }
-    .svg-hit:hover rect { filter: brightness(0.96); stroke-width: 2; }
-    .svg-btn-bg { fill: var(--amber); stroke: var(--edge); stroke-width: 1.4; }
-    .svg-btn-bg.on { fill: var(--green); }
-    .svg-btn-bg.danger { fill: var(--bad-soft); stroke: var(--bad); }
-    .svg-btn-bg.neutral { fill: var(--card); }
-    .svg-btn-txt { font: 700 10.5px var(--font-body); fill: #1f1c18; pointer-events: none; }
-    :root[data-theme="dark"] .svg-btn-bg.neutral + .svg-btn-txt { fill: var(--ink); }
+    /* Interactive Controls inside SVG (3D tactile clickable buttons!) */
+    .svg-hit {
+      cursor: pointer;
+      filter: drop-shadow(0 2.5px 0 rgba(31, 28, 24, 0.30));
+      transition: filter .14s ease;
+    }
+    .svg-hit:hover { filter: drop-shadow(0 3.5px 3px rgba(29, 111, 92, 0.35)); }
+    .svg-hit:hover .svg-btn-bg { filter: brightness(0.95); stroke: var(--brand); stroke-width: 2.3; }
+    .svg-hit:active { filter: drop-shadow(0 0.5px 0 rgba(31, 28, 24, 0.32)); }
+    @keyframes svgBtnPulse {
+      0%, 100% { filter: drop-shadow(0 2.5px 0 rgba(31, 28, 24, 0.30)) drop-shadow(0 0 0 rgba(212, 98, 42, 0)); }
+      50%      { filter: drop-shadow(0 2.5px 0 rgba(31, 28, 24, 0.30)) drop-shadow(0 0 7px rgba(212, 98, 42, 0.72)); }
+    }
+    .workbench.needs-touch .svg-hit { animation: svgBtnPulse 1.75s ease-in-out infinite; }
+    .workbench.needs-touch .svg-hit:hover { animation: none; }
+
+    .svg-btn-bg { fill: #f9d887; stroke: #8d5806; stroke-width: 1.8; }
+    .svg-btn-bg.on { fill: #bce697; stroke: #1b5c37; stroke-width: 1.85; }
+    .svg-btn-bg.danger { fill: #fcd2cc; stroke: #c23b32; stroke-width: 1.85; }
+    .svg-btn-bg.neutral { fill: #e6f3ee; stroke: #1d6f5c; stroke-width: 1.8; }
+    .svg-btn-txt { font: 700 10.5px var(--font-body); fill: #1b1815; pointer-events: none; }
+    :root[data-theme="dark"] .svg-btn-bg { fill: #69501e; stroke: #f1c06a; }
+    :root[data-theme="dark"] .svg-btn-bg.on { fill: #254d34; stroke: #6ee09c; }
+    :root[data-theme="dark"] .svg-btn-bg.danger { fill: #5a2623; stroke: #ff8b82; }
+    :root[data-theme="dark"] .svg-btn-bg.neutral { fill: #1d3c34; stroke: #63caa9; }
+    :root[data-theme="dark"] .svg-btn-txt { fill: #f7f1e7; }
+
+    /* Locked SVG controls in Step 3 (MCQ) & Step 4 (Play) look like read-only status badges */
+    .svg-locked { cursor: default; opacity: .9; }
+    .svg-locked .svg-btn-bg { stroke-dasharray: 3 2; stroke-width: 1.25; }
 
     /* Formula Spotlight Card (Step 2) */
     .law-banner {
@@ -229,24 +301,31 @@
     .dock-label { font: 600 11px/1 var(--font-body); color: var(--muted); display: flex; justify-content: space-between; }
     .mod-tray { display: flex; flex-wrap: wrap; gap: 6px; }
     .pcard {
-      display: inline-flex; align-items: center; padding: 6px 10px;
-      background: var(--paper); border: 1px solid var(--line-strong); border-radius: 8px;
-      font: 600 12px var(--font-body); cursor: grab; user-select: none; transition: border-color .15s, transform .1s;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
+      background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 9px;
+      font: 700 12px var(--font-body); cursor: grab; user-select: none;
+      box-shadow: 0 2px 0 var(--line-strong);
+      transition: border-color .14s, transform .1s, background .14s, box-shadow .1s;
     }
-    .pcard:hover { border-color: var(--ink-2); transform: translateY(-1px); }
-    .pcard.picked { outline: 2px solid var(--brand); background: var(--brand-soft); }
+    .pcard::before { content: "⠿"; font-size: 12px; color: var(--muted); }
+    .pcard:hover { border-color: var(--brand); background: var(--card); transform: translateY(-1px); }
+    .pcard.picked { border-color: var(--brand); outline: 2px solid var(--brand); background: var(--brand-soft); color: var(--ink); transform: translateY(-1px); }
 
     .sockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     @media (max-width: 800px) { .sockets { grid-template-columns: 1fr; } }
     .socket {
-      min-height: 42px; border: 1.5px dashed var(--line-strong); border-radius: 8px; padding: 5px 9px;
+      min-height: 44px; border: 1.5px dashed var(--line-strong); border-radius: 9px; padding: 6px 10px;
       background: var(--sheet); display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.8px;
+      transition: border-color .14s, background .14s;
     }
+    .socket.awaiting-drop { border: 2px dashed var(--brand); background: color-mix(in srgb, var(--brand-soft) 65%, var(--sheet)); cursor: pointer; }
+    .socket.awaiting-drop:hover { background: var(--brand-soft); }
     .socket.over { border-style: solid; border-color: var(--brand); background: var(--brand-soft); }
     .socket.filled { border-style: solid; border-color: var(--line-strong); background: var(--paper); }
     .socket.good { border-color: #2f8a43; background: var(--brand-soft); }
     .socket.bad  { border-color: var(--bad); background: var(--bad-soft); }
-    .socket-rm { font: 600 11px var(--font-body); padding: 2px 6px; border-radius: 5px; background: var(--card); border: 1px solid var(--line-strong); color: var(--muted); }
+    .socket-rm { font: 700 11px var(--font-body); padding: 3px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--line-strong); color: var(--ink-2); }
+    .socket-rm:hover { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
 
     /* SQL Lab (Step 5) */
     .sql-lab { width: 100%; display: flex; flex-direction: column; gap: 8px; align-self: stretch; }
@@ -273,20 +352,22 @@
 
     /* Bottom Stepper */
     .timeline { padding-top: 10px; }
-    .tl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 6px; }
+    .tl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 7px; }
     .tl-btn {
-      display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 9px;
-      border: 1px solid var(--line); background: var(--card-2); font-size: 12px; font-weight: 500; color: var(--muted);
-      transition: background .15s;
+      display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px;
+      border: 1.5px solid var(--line-strong); background: var(--card-2); font-size: 12px; font-weight: 600; color: var(--ink-2);
+      box-shadow: 0 2px 0 var(--line);
+      transition: background .14s, border-color .14s, transform .1s;
     }
-    .tl-btn:hover { background: var(--card); color: var(--ink); }
+    .tl-btn:hover { background: var(--card); border-color: var(--brand); color: var(--ink); transform: translateY(-1px); }
+    .tl-btn:active { transform: translateY(1px); box-shadow: none; }
     .tl-btn .dot {
-      width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--card);
-      display: grid; place-items: center; font: 700 10.5px var(--font-mono); color: var(--muted); flex: none;
+      width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: var(--card);
+      display: grid; place-items: center; font: 700 10.5px var(--font-mono); color: var(--ink-2); flex: none;
     }
-    .tl-btn.done { color: var(--ink-2); border-color: var(--line-strong); }
+    .tl-btn.done { color: var(--ink); border-color: color-mix(in srgb, var(--brand) 45%, var(--line-strong)); background: var(--card); }
     .tl-btn.done .dot { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
-    .tl-btn.current { background: var(--card); border: 1.5px solid var(--brand); color: var(--ink); font-weight: 700; }
+    .tl-btn.current { background: var(--card); border: 2px solid var(--brand); color: var(--brand); font-weight: 800; box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 35%, transparent); }
     .tl-btn.current .dot { background: var(--brand); border-color: var(--brand); color: #fff; }
 
     /* 3. RIGHT RAIL (CALM 2-CARD STACK) */
@@ -319,25 +400,44 @@
     .goal-item.ok .gcheck { background: var(--brand); border-color: var(--brand); color: #fff; }
 
     .btn-primary {
-      width: 100%; height: 36px; padding: 0 14px; border-radius: 9px;
-      background: var(--brand); color: #fff; font: 700 12.8px var(--font-body);
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: filter .15s, transform .1s;
+      width: 100%; min-height: 42px; padding: 8px 14px; border-radius: 10px;
+      background: var(--brand); color: #fff; font: 700 13.2px/1.3 var(--font-body);
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-align: center;
+      border: 1.5px solid color-mix(in srgb, var(--brand) 78%, #000);
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 58%, #000), 0 6px 14px -8px rgba(0,0,0,0.35);
+      transition: filter .15s, transform .1s, box-shadow .1s, background .15s;
     }
-    .btn-primary:hover { filter: brightness(1.06); }
-    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--brand) 58%, #000); }
+    .btn-primary.soft {
+      background: var(--card); color: var(--brand); border: 1.5px solid var(--brand);
+      box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 30%, transparent);
+    }
+    .btn-primary.soft:hover { background: var(--brand-soft); filter: none; }
+    @keyframes ctaGlow {
+      0%, 100% { box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 58%, #000), 0 0 0 0 rgba(29, 111, 92, 0.42); }
+      50%      { box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 58%, #000), 0 0 0 6px rgba(29, 111, 92, 0); }
+    }
+    .btn-primary.pulse-ready { animation: ctaGlow 1.9s ease-in-out infinite; }
+    .rail-cue {
+      font-size: 12px; font-weight: 600; color: var(--ink-2); background: var(--paper);
+      border: 1px dashed var(--line-strong); border-radius: 8px; padding: 7px 10px; text-align: center;
+    }
 
-    .opt-list { display: grid; gap: 7px; }
+    .opt-list { display: grid; gap: 8px; }
     .opt-btn {
-      display: flex; gap: 9px; align-items: flex-start; text-align: left; padding: 9px 11px;
-      background: var(--paper); border: 1px solid var(--line-strong); border-radius: 10px;
-      font-size: 12.6px; line-height: 1.45; transition: border-color .15s, background .15s;
+      display: flex; gap: 9px; align-items: flex-start; text-align: left; padding: 10px 12px;
+      background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 10px;
+      font-size: 12.6px; line-height: 1.45;
+      box-shadow: 0 2px 0 var(--line-strong);
+      transition: border-color .14s, background .14s, transform .1s, box-shadow .1s;
     }
-    .opt-btn:hover { border-color: var(--ink-2); background: var(--card-2); }
-    .opt-btn .let { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--card); display: grid; place-items: center; font: 700 11px var(--font-mono); margin-top: 1px; }
-    .opt-btn.good { background: var(--brand-soft); border-color: #2f8a43; }
+    .opt-btn:hover { border-color: var(--brand); background: var(--card); transform: translateY(-1px); }
+    .opt-btn:active { transform: translateY(1px); box-shadow: none; }
+    .opt-btn .let { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--line-strong); background: var(--card); display: grid; place-items: center; font: 800 11.5px var(--font-mono); color: var(--brand); margin-top: 1px; }
+    .opt-btn.good { background: var(--brand-soft); border-color: #2f8a43; box-shadow: 0 2px 0 rgba(47, 138, 67, 0.35); }
     .opt-btn.good .let { background: #2f8a43; border-color: #2f8a43; color: #fff; }
-    .opt-btn.bad  { background: var(--bad-soft); border-color: var(--bad); }
+    .opt-btn.bad  { background: var(--bad-soft); border-color: var(--bad); box-shadow: 0 2px 0 rgba(194, 59, 50, 0.3); }
     .opt-btn.bad .let  { background: var(--bad); border-color: var(--bad); color: #fff; }
 
     .hint-box { background: var(--paper); border-left: 3px solid var(--accent); padding: 7px 10px; border-radius: 6px; font-size: 12.2px; }
@@ -391,9 +491,9 @@
           <span class="dot-sep">·</span>
           <span id="hud-guests">45 khách</span>
         </div>
-        <button class="ghost-btn" onclick="document.getElementById('rm-dialog').showModal()">🗺 Bản đồ 6 chặng</button>
-        <button class="ghost-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">🌓</button>
-        <button class="ghost-btn" onclick="resetAll()" title="Đặt lại tiến độ">↺</button>
+        <button class="ghost-btn" onclick="document.getElementById('rm-dialog').showModal()" title="Xem hướng dẫn cách học và bản đồ 6 chặng">🗺 Cách học &amp; Lộ trình</button>
+        <button class="ghost-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">🌓 Sáng/Tối</button>
+        <button class="ghost-btn" onclick="resetAll()" title="Đặt lại toàn bộ tiến độ về ban đầu">↺ Học lại</button>
       </div>
     </header>
 
@@ -406,6 +506,10 @@
             <div class="crumb" id="ep-crumb"></div>
             <h1 class="sheet-title" id="ep-title"></h1>
           </div>
+          <div class="sheet-nav">
+            <button class="nav-ep-btn" onclick="prevEpisode()" title="Quay về bài trước">← Bài trước</button>
+            <button class="nav-ep-btn" onclick="nextEpisode()" title="Chuyển sang bài tiếp theo">Bài tiếp →</button>
+          </div>
         </div>
 
         <section class="workbench" id="workbench">
@@ -413,6 +517,7 @@
             <div class="hud-chips" id="stage-hud"></div>
             <div class="wb-tools" id="stage-tools"></div>
           </div>
+          <div id="stage-guide"></div>
           <div class="wb-canvas" id="stage-canvas"></div>
           <div id="stage-bottom"></div>
         </section>
@@ -3427,8 +3532,8 @@ WHERE ma = 'TEST100';`,
       return out;
     }
 
-    /* Linh kiện vẽ Tờ Hóa Đơn / Phiếu In Nhiệt có răng cưa xé giấy & con dấu */
-    function receiptSvg(x, y, w, h, title, sub, rows, footer, state = 'good', stamp = '') {
+    /* Linh kiện vẽ Tờ Hóa Đơn / Phiếu In Nhiệt có răng cưa xé giấy & con dấu (chống đè chữ) */
+    function receiptSvg(x, y, w, h, title, sub, rows, footer, state = 'good', stamp = '', leftHead = false) {
       const step = 10, tooth = 4;
       const n = Math.max(4, Math.floor(w / step));
       const dw = w / n;
@@ -3444,33 +3549,40 @@ WHERE ma = 'TEST100';`,
       const stroke = state === 'bad' ? '#c23b32' : (state === 'good' ? '#2f8a43' : 'var(--edge)');
       const fill = state === 'bad' ? 'var(--bad-soft)' : 'var(--card)';
       let s = `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.7"/>`;
-      s += `<text x="${x + w / 2}" y="${y + 23}" text-anchor="middle" style="font:700 11px var(--font-mono);fill:var(--ink)">${title}</text>`;
-      let curY = y + 36;
+      const hx = leftHead ? x + 14 : x + w / 2;
+      const hAnchor = leftHead ? '' : ' text-anchor="middle"';
+      s += `<text x="${hx}" y="${y + 23}"${hAnchor} style="font:700 11px var(--font-mono);fill:var(--ink)">${title}</text>`;
+      let curY = y + 37;
       if (sub) {
-        s += `<text x="${x + w / 2}" y="${curY}" text-anchor="middle" style="font:500 9.5px var(--font-body);fill:var(--muted)">${sub}</text>`;
-        curY += 10;
+        s += `<text x="${hx}" y="${curY}"${hAnchor} style="font:500 9.5px var(--font-body);fill:var(--muted)">${sub}</text>`;
+        curY += 11;
       }
       s += `<line x1="${x + 10}" y1="${curY}" x2="${x + w - 10}" y2="${curY}" stroke="var(--line-strong)" stroke-dasharray="3 3"/>`;
       curY += 17;
-      const rowGap = rows.length > 3 ? 19 : 22;
+      const rowGap = rows.length > 3 ? 19 : 21;
+      let lastRowBottom = curY;
       rows.forEach((r) => {
         const col = r.bad ? 'var(--bad)' : (r.good ? 'var(--green-dark)' : 'var(--ink)');
         s += `<text x="${x + 11}" y="${curY}" style="font:600 10px var(--font-mono);fill:${col}">${r.l}</text>`;
         if (r.r) s += `<text x="${x + w - 11}" y="${curY}" text-anchor="end" style="font:700 10px var(--font-mono);fill:${col}">${r.r}</text>`;
+        lastRowBottom = curY + 4;
         curY += rowGap;
       });
+      const fy = y + h - 24;
       if (footer) {
-        const fy = y + h - 28;
         s += `<line x1="${x + 10}" y1="${fy - 14}" x2="${x + w - 10}" y2="${fy - 14}" stroke="var(--line-strong)" stroke-dasharray="3 3"/>`;
         const fcol = state === 'bad' ? 'var(--bad)' : 'var(--green-dark)';
         s += `<text x="${x + 11}" y="${fy + 3}" style="font:700 10.5px var(--font-mono);fill:${fcol}">${footer.l}</text>`;
         if (footer.r) s += `<text x="${x + w - 11}" y="${fy + 3}" text-anchor="end" style="font:700 11px var(--font-mono);fill:${fcol}">${footer.r}</text>`;
       }
-      if (stamp) {
-        const sx = x + w - 38, sy = y + h - 54;
+      // Chỉ đóng con dấu vào khoảng trống thực sự giữa dòng cuối và dòng footer để KHÔNG bao giờ đè chữ!
+      const spaceTop = lastRowBottom + 12;
+      const spaceBot = footer ? (fy - 26) : (y + h - 20);
+      if (stamp && spaceBot >= spaceTop) {
+        const sx = x + w - 42, sy = Math.round((spaceTop + spaceBot) / 2);
         const sc = state === 'bad' ? '#c23b32' : '#2f8a43';
-        s += `<g transform="translate(${sx},${sy}) rotate(-11)" opacity="0.88">
-          <rect x="-28" y="-11" width="56" height="22" rx="4" fill="var(--card)" stroke="${sc}" stroke-width="1.6"/>
+        s += `<g transform="translate(${sx},${sy}) rotate(-11)" opacity="0.9">
+          <rect x="-28" y="-10" width="56" height="20" rx="4" fill="var(--card)" stroke="${sc}" stroke-width="1.6"/>
           <text x="0" y="3.5" text-anchor="middle" style="font:700 8.5px var(--font-mono);fill:${sc}">${stamp}</text>
         </g>`;
       }
@@ -3798,12 +3910,12 @@ WHERE ma = 'TEST100';`,
             <text x="121" y="234" text-anchor="middle" class="arch-sub">ở khung bên phải →</text>
 
             ${!x.split ? `
-              ${receiptSvg(258, 18, 504, 244, '🧾 HÓA ĐƠN GỘP CHUNG (CHƯA TÁCH 3NF)', 'Ghi lặp tên món & giá tiền vào mọi dòng đơn', [
+              ${receiptSvg(258, 18, 504, 244, '🧾 HÓA ĐƠN GỘP (CHƯA TÁCH 3NF)', 'Lặp tên món & giá vào mọi dòng', [
                 { l: 'Đơn #105 │ Mã 1 · Cà phê muối', r: x.act === 'price' ? '28k (đã sửa)' : '25k' },
                 { l: 'Đơn #106 │ Mã 1 · Cà phê muối', r: priceBad ? '25k ← SÓT DÒNG! ✕' : '25k', bad: priceBad },
                 { l: delBad ? 'Đơn #108 ĐÃ XÓA → Mất món Matcha!' : 'Đơn #108 │ Mã 2 · Matcha (đơn duy nhất)', r: delBad ? 'MẤT MÓN ✕' : '32k', bad: delBad },
                 ...(x.act === 'ghost' ? [{ l: 'Đơn #109 │ Mã 999 · ???', r: 'LỌT MÃ MA! ✕', bad: true }] : [])
-              ], { l: 'TÌNH TRẠNG SỔ', r: (priceBad || delBad || ghostBad) ? 'Dị thường dữ liệu! ✕' : 'Chưa chuẩn 3NF' }, 'bad', (priceBad || delBad || ghostBad) ? 'LỖI SỔ ✕' : '')}
+              ], { l: 'TÌNH TRẠNG SỔ', r: (priceBad || delBad || ghostBad) ? 'Dị thường dữ liệu! ✕' : 'Chưa chuẩn 3NF' }, 'bad', (priceBad || delBad || ghostBad) ? 'LỖI SỔ ✕' : '', true)}
               ${svgBtn(586, 26, 160, 26, '✂ Xé tách thành 2 bảng', 'split', '')}
             ` : `
               <rect x="258" y="20" width="504" height="94" rx="11" class="arch-box active"/>
@@ -4334,14 +4446,17 @@ WHERE ma = 'TEST100';`,
         const dangling = (x.resetT && !x.copyR) || x.resetParent;
         const allClean = x.resetT && x.copyR && !x.resetParent;
         const pkts = [
-          { pts: [[226, 54], [274, 54]], t0: 0, dur: 300, color: x.resetParent ? '#e5534b' : '#8ed081', burstAtEnd: false },
-          { pts: [[401, 88], [401, 104]], t0: 140, dur: 240, color: x.resetParent ? '#e5534b' : (bloat ? '#f3b47f' : '#8ed081'), burstAtEnd: bloat || x.resetParent, badBurst: true }
+          { pts: [[224, 52], [262, 52]], t0: 0, dur: 260, color: x.resetParent ? '#e5534b' : '#8ed081', burstAtEnd: false },
+          { pts: [[406, 80], [406, 98], [330, 98], [330, 118]], t0: 140, dur: 300, color: x.resetParent ? '#e5534b' : (bloat ? '#f3b47f' : '#8ed081'), burstAtEnd: bloat || x.resetParent, badBurst: true }
         ];
-        if (x.copyR && !x.resetParent) {
-          pkts.push({ pts: [[274, 138], [250, 138], [250, 222], [274, 222]], t0: 360, dur: 320, color: '#8ed081', burstAtEnd: false });
-          pkts.push({ pts: [[528, 222], [562, 160]], t0: 690, dur: 260, color: '#8ed081', burstAtEnd: true, badBurst: false });
+        if (x.resetParent) {
+          pkts.push({ pts: [[406, 80], [406, 98], [482, 98], [482, 118]], t0: 140, dur: 300, color: '#e5534b', burstAtEnd: true, badBurst: true });
+        } else if (x.copyR) {
+          // Strdup sao chép ngang từ T (398,186) sang R (414,186), rồi đi thẳng ra Kiểm Tra (550,186)->(584,186)!
+          pkts.push({ pts: [[398, 186], [414, 186]], t0: 440, dur: 220, color: '#8ed081', burstAtEnd: false });
+          pkts.push({ pts: [[550, 186], [584, 186]], t0: 680, dur: 260, color: '#8ed081', burstAtEnd: true, badBurst: false });
         } else {
-          pkts.push({ pts: [[528, 138], [545, 138]], t0: 360, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
+          pkts.push({ pts: [[550, 186], [567, 186]], t0: 460, dur: 240, color: '#e5534b', burstAtEnd: true, badBurst: true });
         }
         return {
           packets: pkts,
@@ -4355,38 +4470,49 @@ WHERE ma = 'TEST100';`,
             dangling && !x.resetParent ? ['del', 'Lỗi AD83: SwitchTo(R) chỉ đổi nơi cấp phát MỚI; gán saved = tmp rồi Reset(T) biến saved thành con trỏ treo (0xDEAD)!'] : (!dangling ? ['add', 'MemoryContextStrdup(R, tmp) chép dữ liệu sang R trước Reset(T) bảo toàn kết quả tới Đầu Ra.'] : ['mod', 'Tắt "Reset cha Q" để giữ nhánh result_ctx (R) tồn tại qua vòng quét.'])
           ],
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
-            <path d="M226 54 L274 54" class="arch-pipe ${x.resetParent ? 'cut' : ''}"/>
-            <path d="M401 88 L401 104" class="arch-pipe ${x.resetParent ? 'cut' : ''}"/>
-            <path d="M528 54 L544 54 L544 222 L528 222" class="arch-pipe ${x.resetParent ? 'cut' : 'dashed'}"/>
-            <path d="M274 138 L250 138 L250 222 L274 222" class="arch-pipe ${x.copyR && !x.resetParent ? '' : 'dashed'}"/>
-            <path d="M528 138 L562 138" class="arch-pipe ${dangling ? 'cut' : 'dashed'}"/>
-            <path d="M528 222 L562 160" class="arch-pipe ${x.copyR && !x.resetParent ? '' : 'cut'}"/>
+            <!-- Cây phân cấp thoáng sạch: Cha Q -> 2 nhánh con T (trái) & R (phải), T -> R -> Kiểm Tra -->
+            <path d="M224 52 L262 52" class="arch-pipe ${x.resetParent ? 'cut' : ''}"/>
+            <path d="M406 80 L406 98 L330 98 L330 118" class="arch-pipe ${x.resetParent ? 'cut' : ''}"/>
+            <path d="M406 80 L406 98 L482 98 L482 118" class="arch-pipe ${x.resetParent ? 'cut' : 'dashed'}"/>
+            <path d="M398 186 L414 186" class="arch-pipe ${x.copyR && !x.resetParent ? '' : 'dashed'}"/>
+            <path d="M550 186 L584 186" class="arch-pipe ${x.copyR && !x.resetParent ? '' : 'cut'}"/>
 
-            <rect x="16" y="22" width="210" height="232" rx="11" class="arch-box"/>
-            <text x="121" y="48" text-anchor="middle" class="arch-title">Luồng 100.000 Hàng</text>
-            <text x="121" y="72" text-anchor="middle" class="arch-mono">120 B/lượt → Tổng 12 MB</text>
-            <text x="121" y="96" text-anchor="middle" class="arch-sub">tmp = pstrdup(T, label)</text>
-            <text x="121" y="124" text-anchor="middle" class="arch-sub">Cẩn thận cây phân cấp cha–con:</text>
-            ${svgBtn(28, 146, 186, 36, x.resetParent ? '💥 Đang Reset cha Query Q!' : 'Thử Reset cha Query Q', 'parent', x.resetParent ? 'danger' : 'neutral')}
-            <text x="121" y="212" text-anchor="middle" class="arch-mono" style="fill:${x.resetParent ? 'var(--bad)' : 'var(--muted)'}">${x.resetParent ? 'Xóa dây chuyền cả T & R!' : 'Q sống lâu hơn T & R'}</text>
+            <!-- Cột trái: Vòng lặp 100k hàng -->
+            <rect x="16" y="20" width="208" height="238" rx="11" class="arch-box"/>
+            <text x="120" y="46" text-anchor="middle" class="arch-title">Luồng 100.000 Hàng</text>
+            <text x="120" y="70" text-anchor="middle" class="arch-mono">120 B/lượt → 12 MB</text>
+            <text x="120" y="96" text-anchor="middle" class="arch-sub">tmp = pstrdup(T, label)</text>
+            ${svgBtn(28, 126, 184, 34, x.resetParent ? '💥 Đang Reset cha Q!' : 'Thử Reset cha Query Q', 'parent', x.resetParent ? 'danger' : 'neutral')}
+            <rect x="28" y="176" width="184" height="64" rx="8" fill="var(--paper)" stroke="${x.resetParent ? '#c23b32' : 'var(--line-strong)'}"/>
+            <text x="120" y="200" text-anchor="middle" class="arch-sub">Cây cha–con Q → (T, R):</text>
+            <text x="120" y="224" text-anchor="middle" class="arch-mono" style="fill:${x.resetParent ? 'var(--bad)' : 'var(--green-dark)'}">${x.resetParent ? 'Xóa dây chuyền T &amp; R!' : 'Q sống lâu hơn T &amp; R ✓'}</text>
 
-            <rect x="274" y="20" width="254" height="68" rx="10" class="arch-box ${x.resetParent ? 'err' : ''}"/>
-            <text x="401" y="44" text-anchor="middle" class="arch-title">Cha: QueryContext (Q)</text>
-            <text x="401" y="68" text-anchor="middle" class="arch-mono">${x.resetParent ? 'ĐÃ RESET CHA (XÓA CON)! ✕' : 'Quản lý các context con'}</text>
+            <!-- Node Cha: QueryContext (Q) -->
+            <rect x="262" y="20" width="288" height="60" rx="10" class="arch-box ${x.resetParent ? 'err' : 'active'}"/>
+            <text x="406" y="44" text-anchor="middle" class="arch-title">Cha · QueryContext (Q)</text>
+            <text x="406" y="66" text-anchor="middle" class="arch-mono" style="fill:${x.resetParent ? 'var(--bad)' : 'var(--muted)'}">${x.resetParent ? 'ĐÃ RESET CHA (XÓA CẢ T &amp; R!) ✕' : 'Quản lý vòng đời 2 context con'}</text>
 
-            <rect x="274" y="104" width="254" height="68" rx="10" class="arch-box ${x.resetParent || bloat ? 'err' : 'active'}"/>
-            <text x="401" y="126" text-anchor="middle" class="arch-title">Con 1: tuple_ctx (T) · ${bloat ? '12 MB' : '~120 B'}</text>
-            ${svgBtn(292, 136, 218, 28, x.resetT ? 'Reset(T) mỗi hàng: BẬT ✓' : 'Bật Reset(T) mỗi hàng', 'resetT', x.resetT ? 'on' : '')}
+            <!-- Node Con 1: tuple_ctx (T) bên trái -->
+            <rect x="262" y="118" width="136" height="140" rx="10" class="arch-box ${x.resetParent || bloat ? 'err' : 'active'}"/>
+            <text x="330" y="142" text-anchor="middle" class="arch-title">Con 1: T</text>
+            <text x="330" y="162" text-anchor="middle" class="arch-sub">tuple_ctx (nháp)</text>
+            <text x="330" y="186" text-anchor="middle" class="arch-mono" style="fill:${bloat ? 'var(--bad)' : 'var(--green-dark)'}">${x.resetParent ? 'Đã xóa ✕' : (bloat ? '12 MB ✕' : '~120 B ✓')}</text>
+            ${svgBtn(272, 206, 116, 36, x.resetT ? 'Reset(T): BẬT ✓' : 'Bật Reset(T)', 'resetT', x.resetT ? 'on' : '')}
 
-            <rect x="274" y="188" width="254" height="68" rx="10" class="arch-box ${dangling ? 'err' : (x.copyR ? 'active' : '')}"/>
-            <text x="401" y="210" text-anchor="middle" class="arch-title">Con 2: result_ctx (R)</text>
-            ${svgBtn(292, 220, 218, 28, x.copyR ? 'Strdup(R, tmp) TRƯỚC Reset ✓' : 'Chưa Strdup (gán saved=tmp)', 'copyR', x.copyR ? 'on' : (dangling ? 'danger' : ''))}
+            <!-- Node Con 2: result_ctx (R) bên phải -->
+            <rect x="414" y="118" width="136" height="140" rx="10" class="arch-box ${dangling ? 'err' : (x.copyR ? 'active' : '')}"/>
+            <text x="482" y="142" text-anchor="middle" class="arch-title">Con 2: R</text>
+            <text x="482" y="162" text-anchor="middle" class="arch-sub">result_ctx (kết quả)</text>
+            <text x="482" y="186" text-anchor="middle" class="arch-mono" style="fill:${dangling ? 'var(--bad)' : 'var(--green-dark)'}">${dangling ? '0xDEAD! ✕' : (x.copyR ? 'Bản sao ✓' : 'saved=tmp')}</text>
+            ${svgBtn(424, 206, 116, 36, x.copyR ? 'Strdup→R: BẬT ✓' : 'Copy sang R', 'copyR', x.copyR ? 'on' : (dangling ? 'danger' : ''))}
 
-            <rect x="562" y="60" width="202" height="156" rx="12" class="arch-box ${allClean ? 'active' : 'err'}"/>
-            <text x="663" y="88" text-anchor="middle" class="arch-title">Kiểm Tra Con Trỏ</text>
-            <line x1="578" y1="100" x2="748" y2="100" stroke="var(--line-strong)"/>
-            <text x="582" y="130" class="arch-mono" style="fill:${bloat ? 'var(--bad)' : 'var(--green-dark)'}">RAM: ${x.resetParent ? 'Đã xóa Q' : (bloat ? '12 MB ✕' : '120 B ✓')}</text>
-            <text x="582" y="162" class="arch-mono" style="fill:${dangling ? 'var(--bad)' : 'var(--green-dark)'}">saved: ${dangling ? '0xDEAD! ✕' : (x.copyR ? '"An" ở R ✓' : 'Mượn tạm T')}</text>
+            <!-- Cột phải: Kiểm Tra Con Trỏ -->
+            <rect x="584" y="56" width="180" height="176" rx="12" class="arch-box ${allClean ? 'active' : 'err'}"/>
+            <text x="674" y="84" text-anchor="middle" class="arch-title">Kiểm Tra Con Trỏ</text>
+            <line x1="598" y1="98" x2="750" y2="98" stroke="var(--line-strong)"/>
+            <text x="674" y="132" text-anchor="middle" class="arch-mono" style="fill:${bloat ? 'var(--bad)' : 'var(--green-dark)'}">RAM: ${x.resetParent ? 'Đã xóa Q' : (bloat ? '12 MB ✕' : '120 B ✓')}</text>
+            <text x="674" y="166" text-anchor="middle" class="arch-mono" style="fill:${dangling ? 'var(--bad)' : 'var(--green-dark)'}">saved: ${dangling ? '0xDEAD! ✕' : (x.copyR ? '"An" ở R ✓' : 'Mượn T')}</text>
+            <text x="674" y="204" text-anchor="middle" class="arch-sub">${allClean ? 'Gọn RAM &amp; An toàn ✓' : 'Bật cả Reset(T) + Copy R'}</text>
             <g id="pkt-layer"></g>
           </svg>`
         };
@@ -4940,7 +5066,7 @@ WHERE ma = 'TEST100';`,
         const ok = x.fencingOn && x.quorumOk;
         const pkts = [
           { pts: [[442, 74], [588, 120]], t0: 0, dur: 380, color: x.quorumOk ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !x.quorumOk },
-          { pts: x.fencingOn ? [[442, 206], [515, 181]] : [[442, 206], [588, 156]], t0: 140, dur: x.fencingOn ? 280 : 420, color: '#e5534b', burstAtEnd: true, badBurst: true }
+          { pts: x.fencingOn ? [[442, 206], [488, 190]] : [[442, 206], [588, 156]], t0: 140, dur: x.fencingOn ? 280 : 420, color: '#e5534b', burstAtEnd: true, badBurst: true }
         ];
         return {
           packets: pkts,
@@ -4954,15 +5080,15 @@ WHERE ma = 'TEST100';`,
           ],
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
             <path d="M442 74 L588 120" class="arch-pipe ${x.quorumOk ? '' : 'cut'}"/>
-            <path d="M442 206 L588 156" class="arch-pipe ${x.fencingOn ? 'dashed' : 'cut'}"/>
-
-            <!-- Khiên Fencing ở giữa đường truyền -->
             ${x.fencingOn ? `
-              <polygon points="516,136 544,146 538,186 516,202 494,186 488,146" fill="rgba(47,138,67,0.18)" stroke="#2f8a43" stroke-width="2.2"/>
-              <text x="516" y="168" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">FENCE</text>
-              <text x="516" y="182" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">t ≥ 2</text>
+              <path d="M442 206 L488 190" class="arch-pipe cut"/>
+              <path d="M542 172 L588 156" class="arch-pipe dashed"/>
+              <polygon points="516,144 544,154 538,194 516,210 494,194 488,154" fill="var(--card)" stroke="#2f8a43" stroke-width="2.2"/>
+              <text x="516" y="176" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">FENCE</text>
+              <text x="516" y="190" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">t ≥ 2</text>
             ` : `
-              <text x="516" y="196" text-anchor="middle" class="arch-sub" style="fill:var(--bad)">(Không có khiên!)</text>
+              <path d="M442 206 L588 156" class="arch-pipe cut"/>
+              <text x="516" y="236" text-anchor="middle" class="arch-sub" style="fill:var(--bad)">(Chưa có khiên Fencing!)</text>
             `}
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
@@ -5138,11 +5264,11 @@ WHERE ma = 'TEST100';`,
         const pkts = x.stratified
           ? [
               { pts: [[372, 92], [448, 92]], t0: 0, dur: 280, color: '#8ed081', burstAtEnd: false },
-              { pts: [[516, 126], [516, 174]], t0: 290, dur: 280, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok },
+              { pts: [[542, 120], [542, 174]], t0: 290, dur: 280, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok },
               { pts: [[584, 210], [634, 210]], t0: 580, dur: 260, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
             ]
           : [
-              { pts: [[448, 80], [584, 80], [584, 146], [448, 146], [448, 80]], t0: 0, dur: 680, color: '#e5534b', burstAtEnd: true, badBurst: true }
+              { pts: [[346, 52], [686, 52], [686, 120], [346, 120], [346, 52]], t0: 0, dur: 760, color: '#e5534b', burstAtEnd: true, badBurst: true }
             ];
         return {
           packets: pkts,
@@ -5159,17 +5285,17 @@ WHERE ma = 'TEST100';`,
             <rect x="256" y="16" width="508" height="114" rx="12" fill="rgba(47,138,67,0.05)" stroke="${x.stratified ? '#2f8a43' : '#c23b32'}" stroke-dasharray="5 3"/>
             <text x="272" y="34" style="font:700 10.5px var(--font-mono);fill:${x.stratified ? '#2f8a43' : '#c23b32'}">${x.stratified ? 'TẦNG 1 (Stratum 1 · Không có not)' : '⚠ CHƯA PHÂN TẦNG · Vòng lặp phủ định p ↔ not p'}</text>
             <rect x="256" y="148" width="508" height="114" rx="12" fill="rgba(76,132,188,0.05)" stroke="var(--line-strong)" stroke-dasharray="5 3"/>
-            <text x="272" y="166" style="font:700 10.5px var(--font-mono);fill:var(--muted)">TẦNG 2 (Stratum 2 · Chỉ chạy sau khi Tầng 1 chốt Fixpoint)</text>
+            <text x="272" y="166" style="font:700 10.5px var(--font-mono);fill:var(--muted)">TẦNG 2 (Stratum 2 · Sau khi chốt Tầng 1)</text>
 
             ${x.stratified ? `
               <path d="M372 92 L448 92" class="arch-pipe"/>
-              <path d="M516 126 L516 174" class="arch-pipe"/>
+              <path d="M542 120 L542 174" class="arch-pipe"/>
               <path d="M584 210 L634 210" class="arch-pipe ${ok ? '' : 'cut'}"/>
-              <text x="548" y="154" class="arch-mono" style="fill:var(--brand)">not p</text>
+              <text x="554" y="143" class="arch-mono" style="fill:var(--brand)">not p</text>
             ` : `
-              <path d="M448 80 L584 80 L584 146 L448 146 L448 80" class="arch-pipe cut"/>
-              <text x="516" y="108" text-anchor="middle" class="arch-mono" style="fill:var(--bad)">p(X) :- not p(X) ⟲</text>
-              <text x="516" y="132" text-anchor="middle" class="arch-sub">Tự mâu thuẫn: True → False → True!</text>
+              <path d="M346 52 L686 52 L686 120 L346 120 L346 52" class="arch-pipe cut"/>
+              <text x="516" y="80" text-anchor="middle" class="arch-mono" style="fill:var(--bad)">p(X) :- not p(X) ⟲</text>
+              <text x="516" y="104" text-anchor="middle" class="arch-sub">Tự mâu thuẫn: True → False → True!</text>
             `}
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
@@ -5330,7 +5456,7 @@ WHERE ma = 'TEST100';`,
         const ok = x.atomicTx && x.tieSafe;
         const pkts = [
           { pts: [[386, 68], [556, 118]], t0: 0, dur: 360, color: '#8ed081', burstAtEnd: true, badBurst: false },
-          { pts: x.atomicTx ? [[386, 198], [471, 173]] : [[386, 198], [556, 148]], t0: 90, dur: x.atomicTx ? 260 : 380, color: '#e5534b', burstAtEnd: true, badBurst: true }
+          { pts: x.atomicTx ? [[386, 198], [444, 181]] : [[386, 198], [556, 148]], t0: 90, dur: x.atomicTx ? 260 : 380, color: '#e5534b', burstAtEnd: true, badBurst: true }
         ];
         return {
           packets: pkts,
@@ -5344,10 +5470,15 @@ WHERE ma = 'TEST100';`,
           ],
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
             <path d="M386 68 L556 118" class="arch-pipe"/>
-            <path d="M386 198 L556 148" class="arch-pipe ${x.atomicTx ? 'dashed' : 'cut'}"/>
-
-            <!-- Cổng khóa bal >= 200 -->
-            ${x.atomicTx ? `<rect x="444" y="138" width="52" height="58" rx="8" fill="rgba(47,138,67,0.16)" stroke="#2f8a43" stroke-width="2"/><text x="470" y="164" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">LOCK</text><text x="470" y="180" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">≥200</text>` : ''}
+            ${x.atomicTx ? `
+              <path d="M386 198 L444 181" class="arch-pipe cut"/>
+              <path d="M496 166 L556 148" class="arch-pipe dashed"/>
+              <rect x="444" y="142" width="52" height="56" rx="8" fill="var(--card)" stroke="#2f8a43" stroke-width="2"/>
+              <text x="470" y="166" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">LOCK</text>
+              <text x="470" y="182" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">≥200</text>
+            ` : `
+              <path d="M386 198 L556 148" class="arch-pipe cut"/>
+            `}
 
             <rect x="16" y="20" width="216" height="240" rx="11" class="arch-box"/>
             <text x="124" y="46" text-anchor="middle" class="arch-title">Chuyển Khoản (AD60)</text>
@@ -5464,7 +5595,7 @@ WHERE ma = 'TEST100';`,
             <path d="M292 224 L430 86" class="arch-pipe"/>
             <path d="M292 224 L${x.useIdf ? '448 124' : '456 208'}" class="arch-pipe ${x.useIdf ? '' : 'cut'}"/>
             <text x="436" y="80" class="arch-mono" style="fill:#286da7">Query</text>
-            <text x="${x.useIdf ? 420 : 410}" y="${x.useIdf ? 144 : 196}" class="arch-mono" style="fill:${x.useIdf ? 'var(--green-dark)' : 'var(--bad)'}">${x.useIdf ? 'Doc đúng (θ nhỏ ✓)' : 'Nhiễu "của" (θ lớn ✕)'}</text>
+            <text x="492" y="${x.useIdf ? 196 : 176}" text-anchor="end" class="arch-mono" style="fill:${x.useIdf ? 'var(--green-dark)' : 'var(--bad)'}">${x.useIdf ? 'Doc đúng (θ nhỏ ✓)' : 'Nhiễu "của" (θ lớn ✕)'}</text>
 
             <!-- Đồ thị 3 nút PageRank -->
             <rect x="524" y="20" width="240" height="240" rx="11" fill="var(--card)" stroke="var(--edge)" stroke-width="1.6"/>
@@ -5673,8 +5804,10 @@ WHERE ma = 'TEST100';`,
         const pts7 = [
           [380, 56], [442, 86], [456, 152], [412, 206], [348, 206], [304, 152], [318, 86]
         ];
+        // Cắt đoạn dây dừng đúng mép hình tròn r=18 để không bao giờ gạch qua chữ N1, N2, N4!
         const pkts = [
-          { pts: [pts7[0], pts7[1], pts7[3]], t0: 0, dur: 460, color: x.bftSafe ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !x.bftSafe },
+          { pts: [[396, 64], [426, 78]], t0: 0, dur: 220, color: x.bftSafe ? '#8ed081' : '#e5534b', burstAtEnd: false },
+          { pts: [[438, 104], [417, 188]], t0: 240, dur: 280, color: x.bftSafe ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !x.bftSafe },
           { pts: [[574, 96], [606, 96]], t0: 140, dur: 260, color: '#8ed081', burstAtEnd: false },
           { pts: [[652, 96], [688, 96]], t0: 410, dur: 260, color: x.waitConfirm ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !x.waitConfirm }
         ];
@@ -5700,7 +5833,8 @@ WHERE ma = 'TEST100';`,
             <!-- Vòng tròn 7 nút mạng BFT -->
             <rect x="256" y="20" width="248" height="240" rx="11" fill="var(--card)" stroke="var(--edge)" stroke-width="1.6"/>
             <text x="380" y="38" text-anchor="middle" class="arch-title">Mạng BFT · 7 Nút</text>
-            <path d="M${pts7[0][0]} ${pts7[0][1]} L${pts7[1][0]} ${pts7[1][1]} L${pts7[3][0]} ${pts7[3][1]}" class="arch-pipe ${x.bftSafe ? '' : 'cut'}"/>
+            <path d="M396 64 L426 78" class="arch-pipe ${x.bftSafe ? '' : 'cut'}"/>
+            <path d="M438 104 L417 188" class="arch-pipe ${x.bftSafe ? '' : 'cut'}"/>
             ${pts7.map((pt, i) => {
               const bad = x.bftSafe ? i >= 5 : i >= 4;
               return `<circle cx="${pt[0]}" cy="${pt[1]}" r="18" fill="${bad ? 'rgba(194,59,50,0.18)' : 'rgba(47,138,67,0.16)'}" stroke="${bad ? '#c23b32' : '#2f8a43'}" stroke-width="2"/>
@@ -5959,8 +6093,8 @@ WHERE ma = 'TEST100';`,
       if (epId === 'ep_parplan') {
         const ok = x.lptOrder && x.idempotentRetry;
         const pkts = [
-          { pts: [[290, 96], [290 + (x.lptOrder ? 330 : 270), 96]], t0: 0, dur: 460, color: '#8ed081', burstAtEnd: false },
-          { pts: [[290, 168], [290 + (x.lptOrder ? 330 : 390), 168]], t0: 60, dur: x.lptOrder ? 460 : 580, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
+          { pts: [[290, 124], [290 + (x.lptOrder ? 330 : 270), 124]], t0: 0, dur: 460, color: '#8ed081', burstAtEnd: false },
+          { pts: [[290, 196], [290 + (x.lptOrder ? 330 : 390), 196]], t0: 60, dur: x.lptOrder ? 460 : 580, color: ok ? '#8ed081' : '#e5534b', burstAtEnd: true, badBurst: !ok }
         ];
         return {
           packets: pkts,
@@ -5989,9 +6123,9 @@ WHERE ma = 'TEST100';`,
             <line x1="620" y1="54" x2="620" y2="218" stroke="#2f8a43" stroke-width="1.8" stroke-dasharray="5 3"/>
             <text x="620" y="232" text-anchor="middle" style="font:700 10px var(--font-mono);fill:#2f8a43">Cận dưới = 11</text>
 
-            <!-- Thanh ray đường chạy gói tin trên từng Worker -->
-            <path d="M290 96 L${290 + (x.lptOrder ? 330 : 270)} 96" class="arch-pipe"/>
-            <path d="M290 168 L${290 + (x.lptOrder ? 330 : 390)} 168" class="arch-pipe ${ok ? '' : 'cut'}"/>
+            <!-- Thanh ray tiến độ chạy ngay dưới từng thanh Gantt (không cắt qua chữ) -->
+            <path d="M290 124 L${290 + (x.lptOrder ? 330 : 270)} 124" class="arch-pipe"/>
+            <path d="M290 196 L${290 + (x.lptOrder ? 330 : 390)} 196" class="arch-pipe ${ok ? '' : 'cut'}"/>
 
             <text x="284" y="100" text-anchor="end" class="arch-mono">W1</text>
             <text x="284" y="172" text-anchor="end" class="arch-mono">W2</text>
@@ -6315,7 +6449,7 @@ WHERE ma = 'TEST100';`,
     }
 
     function lockSvgHits(svgStr) {
-      return svgStr.replace(/class="svg-hit"\s+onclick="[^"]*"/g, '');
+      return svgStr.replace(/class="svg-hit"\s+onclick="[^"]*"/g, 'class="svg-locked"');
     }
 
     function buildPracticeStage(epId, ev, choiceMode) {
@@ -6511,9 +6645,12 @@ WHERE ma = 'TEST100';`,
         <div class="mchip" data-lv="${st.sqlTodayOk ? 'good' : 'warn'}"><small>DỮ LIỆU CƠ BẢN</small><b>${st.sqlTodayOk ? 'Khớp chuẩn ✓' : 'Chưa đạt'}</b></div>
         <div class="mchip" data-lv="${st.sqlTomorrowOk ? 'good' : 'warn'}"><small>DỮ LIỆU MỞ RỘNG</small><b>${st.sqlTomorrowOk ? 'Vượt qua ✓' : 'Chưa chấm'}</b></div>`;
       document.getElementById('stage-tools').innerHTML = `
-        <button class="mini-tool" onclick="runSqlLab(false)">▶ Chạy thử</button>
-        <button class="mini-tool" style="background:var(--brand);color:#fff;border-color:var(--brand)" onclick="runSqlLab(true)">✓ Chấm bài</button>
-        <button class="mini-tool" onclick="resetSqlStarter()">↺ Câu gốc</button>`;
+        <button class="mini-tool accent" onclick="runSqlLab(false)" title="Chạy thử trên dữ liệu cơ bản để xem bảng kết quả">▶ Chạy thử SQL</button>
+        <button class="mini-tool primary" onclick="runSqlLab(true)" title="Chấm bài trên cả bộ kiểm thử ẩn">✓ Chấm bài</button>
+        <button class="mini-tool" onclick="resetSqlStarter()" title="Khôi phục câu SQL mẫu ban đầu">↺ Câu gốc</button>`;
+      document.getElementById('stage-guide').innerHTML = bothOk
+        ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 5 · XONG</span><span>🎉 Hoàn thành xuất sắc cả 2 bộ kiểm thử SQL!</span></div><button class="guide-cta" onclick="nextEpisode()">Sang bài tiếp theo →</button></div>`
+        : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 5 · VIẾT SQL</span><span>⌨️ Sửa câu SQL trong khung đen bên dưới → bấm <b>▶ Chạy thử SQL</b> xem bảng kết quả → bấm <b>✓ Chấm bài</b>.</span></div></div>`;
       document.getElementById('stage-bottom').innerHTML = '';
 
       const ledgerHtml = Object.entries(lab.tables).map(([tName, tbl]) => `<div class="sql-box"><h4><span>${esc(tName)}</span><span>${tbl.rows.length} dòng</span></h4>${tableHtml(tbl)}</div>`).join('');
@@ -6546,11 +6683,13 @@ WHERE ma = 'TEST100';`,
           <span class="step-kicker">Bước 5 · Thực hành viết SQL</span>
           ${bubbleHtml('linh', st.sqlLastOut ? (st.sqlLastOut.err ? `Lỗi: **${st.sqlLastOut.err}**` : st.sqlLastOut.msg) : lab.prompt, bothOk ? 'wow' : 'think')}
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="mini-tool" onclick="askSqlHint()" ${st.sqlHints >= lab.hints.length ? 'disabled' : ''}>💡 Gợi ý (${st.sqlHints}/${lab.hints.length})</button>
-            <button class="mini-tool" onclick="fillSqlSolution()">Xem lời giải mẫu</button>
+            <button class="mini-tool hint" onclick="askSqlHint()" ${st.sqlHints >= lab.hints.length ? 'disabled' : ''}>💡 Xem gợi ý (${st.sqlHints}/${lab.hints.length})</button>
+            <button class="mini-tool" onclick="fillSqlSolution()">📋 Điền lời giải mẫu</button>
           </div>
           ${lab.hints.slice(0, st.sqlHints).map((hTxt, i) => `<div class="hint-box"><b>Gợi ý ${i + 1}:</b> ${rich(hTxt)}</div>`).join('')}
-          ${bothOk ? `<button class="btn-primary" onclick="nextEpisode()">Sang bài tiếp theo →</button>` : `<button class="btn-primary" onclick="runSqlLab(true)">Chấm câu SQL của bạn</button>`}
+          ${bothOk
+            ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">🎉 Sang bài tiếp theo →</button>`
+            : `<button class="btn-primary" onclick="runSqlLab(true)">✓ Chấm câu SQL của bạn</button>`}
         </div>`;
     }
 
@@ -6648,7 +6787,9 @@ WHERE ma = 'TEST100';`,
 
       document.getElementById('ep-crumb').textContent = ep.crumb;
       document.getElementById('ep-title').textContent = ep.title;
-      document.getElementById('workbench').classList.toggle('engine-mode', !!ep.engineMode);
+      const wbEl = document.getElementById('workbench');
+      wbEl.classList.toggle('engine-mode', !!ep.engineMode);
+      wbEl.classList.toggle('needs-touch', st.phaseKey === 'explore' && (st.expTouches || 0) === 0);
 
       document.getElementById('timeline-steps').innerHTML = phases.map((p, idx) => {
         const done = (p.key === 'explore' && st.expTouches >= 2)
@@ -6657,7 +6798,7 @@ WHERE ma = 'TEST100';`,
           || (p.key === 'play' && st.playSolved)
           || (p.key === 'sql' && st.sqlTodayOk && st.sqlTomorrowOk);
         const cls = p.key === st.phaseKey ? 'tl-btn current' : (done ? 'tl-btn done' : 'tl-btn');
-        return `<button class="${cls}" onclick="goPhaseKey('${p.key}')"><span class="dot">${done && p.key !== st.phaseKey ? '✓' : idx + 1}</span><span>${esc(p.name)}</span></button>`;
+        return `<button class="${cls}" onclick="goPhaseKey('${p.key}')" title="Chuyển sang Bước ${idx + 1}: ${esc(p.name)}"><span class="dot">${done && p.key !== st.phaseKey ? '✓' : idx + 1}</span><span>${esc(p.name)}</span></button>`;
       }).join('');
 
       if (st.phaseKey === 'sql' && ep.sqlLab) {
@@ -6667,6 +6808,7 @@ WHERE ma = 'TEST100';`,
 
       const hudBox = document.getElementById('stage-hud');
       const toolBox = document.getElementById('stage-tools');
+      const guideBox = document.getElementById('stage-guide');
       const canvas = document.getElementById('stage-canvas');
       const bottom = document.getElementById('stage-bottom');
       const rail = document.getElementById('rail');
@@ -6674,10 +6816,15 @@ WHERE ma = 'TEST100';`,
       /* -------- BƯỚC 1: THỬ NGHIỆM TRỰC TIẾP TRÊN HÌNH -------- */
       if (st.phaseKey === 'explore') {
         const ex = buildExploreStage(epId, st.exp);
+        const touches = st.expTouches || 0;
+        const readyTheory = touches >= 2;
         hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
         toolBox.innerHTML = `
-          <button class="mini-tool" onclick="toggleFlow()">${flowing ? '⏸ Tạm dừng luồng' : '▶ Chạy luồng'}</button>
-          <button class="mini-tool" onclick="resetExp()">↺ Đặt lại sơ đồ</button>`;
+          <button class="mini-tool" onclick="toggleFlow()" title="Bật hoặc tạm dừng chuyển động luồng dữ liệu">${flowing ? '⏸ Tạm dừng luồng' : '▶ Chạy lại luồng'}</button>
+          <button class="mini-tool" onclick="resetExp()" title="Đưa sơ đồ về trạng thái ban đầu">↺ Đặt lại sơ đồ</button>`;
+        guideBox.innerHTML = readyTheory
+          ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">ĐÃ THỬ ${touches}/2 ✓</span><span>✅ Bạn đã quan sát đủ thay đổi trên sơ đồ! Chuyển sang chốt Quy luật cốt lõi.</span></div><button class="guide-cta" onclick="unlockTheory()">Mở Bước 2 · Quy luật →</button></div>`
+          : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 1 · ${touches}/2 LẦN THỬ</span><span>👆 ${touches === 0 ? 'Bấm trực tiếp vào các nút nổi màu cam / xanh trên sơ đồ bên dưới để thử thay đổi hệ thống!' : 'Rất tốt! Bấm thêm 1 nút nữa trên sơ đồ để so sánh trước và sau.'}</span></div></div>`;
         canvas.innerHTML = ex.svg;
         bottom.innerHTML = '';
 
@@ -6687,11 +6834,13 @@ WHERE ma = 'TEST100';`,
             ${bubbleHtml(speaker, ep.storyIntro, 'think')}
           </div>
           <div class="rcard">
-            <span class="step-kicker">Quan sát hiện tượng (${st.expTouches} lần thử)</span>
+            <span class="step-kicker">Quan sát hiện tượng (${touches} lần thử)</span>
             <div class="chg-list">
               ${ex.notes.map(([kind, txt]) => `<div class="chg ${kind}"><i>${kind === 'add' ? '+' : (kind === 'del' ? '−' : '~')}</i><span>${esc(txt)}</span></div>`).join('')}
             </div>
-            <button class="btn-primary" onclick="unlockTheory()">Đúc kết quy luật cốt lõi →</button>
+            ${readyTheory
+              ? `<button class="btn-primary pulse-ready" onclick="unlockTheory()">✓ Đã hiểu · Mở Bước 2: Quy luật cốt lõi →</button>`
+              : `<button class="btn-primary soft" onclick="unlockTheory()">Xem Bước 2: Quy luật cốt lõi (nên thử ${touches}/2 nút trên hình trước) →</button>`}
           </div>`;
         firePackets(ex.packets);
         return;
@@ -6702,7 +6851,8 @@ WHERE ma = 'TEST100';`,
         if (!st.theoryRead) { st.theoryRead = true; save(); }
         const ex = buildExploreStage(epId, st.exp);
         hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
-        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">← Thử lại sơ đồ</button>`;
+        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">← Quay lại Bước 1</button>`;
+        guideBox.innerHTML = `<div class="stage-guide info"><div class="guide-text"><span class="guide-badge">BƯỚC 2 · QUY LUẬT</span><span>📘 Đọc khung Quy luật bên dưới (vẫn có thể bấm thử trên sơ đồ để kiểm chứng lại), rồi sang Trắc nghiệm.</span></div><button class="guide-cta" onclick="goPhaseKey('choice')">Sang Bước 3 · Trắc nghiệm →</button></div>`;
         canvas.innerHTML = ex.svg;
         bottom.innerHTML = `
           <div class="law-banner">
@@ -6718,7 +6868,7 @@ WHERE ma = 'TEST100';`,
           <div class="rcard">
             <span class="step-kicker">Bước 2 · Chốt nguyên lý</span>
             ${bubbleHtml(ep.engineMode ? 'eng' : 'ban', 'Toàn bộ hiện tượng bạn vừa thao tác trên sơ đồ được tóm gọn trong khung quy luật bên cạnh. Bạn vẫn có thể bấm trực tiếp lên sơ đồ để kiểm chứng lại công thức trước khi sang câu hỏi vận dụng.', 'happy')}
-            <button class="btn-primary" onclick="goPhaseKey('choice')">Sang câu hỏi Trắc nghiệm →</button>
+            <button class="btn-primary pulse-ready" onclick="goPhaseKey('choice')">Sang Bước 3 · Trắc nghiệm tình huống →</button>
           </div>`;
         firePackets(ex.packets);
         return;
@@ -6729,7 +6879,10 @@ WHERE ma = 'TEST100';`,
         const ev = ep.evalPlay(st.slots);
         const pickedOpt = ep.choice.opts.find((o) => o.k === st.choicePick);
         hudBox.innerHTML = `<div class="mchip" data-lv="${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn'}"><small>KIỂM TRA VẬN DỤNG</small><b>${pickedOpt ? (pickedOpt.ok ? 'Chính xác ✓' : 'Chưa khớp — xem trên hình ✕') : 'Chọn một phương án'}</b></div>`;
-        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>`;
+        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">📘 Xem lại quy luật</button>`;
+        guideBox.innerHTML = st.choiceSolved
+          ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 3 · CHÍNH XÁC ✓</span><span>✅ Tuyệt vời! Tiếp tục sang Bước 4 để tự tay lắp ráp cấu hình chuẩn.</span></div><button class="guide-cta" onclick="goPhaseKey('play')">Sang Bước 4 · Lắp mạch →</button></div>`
+          : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 3 · TRẮC NGHIỆM</span><span>🎯 Bấm chọn 1 đáp án <b>A / B / C</b> ở cột bên phải — sơ đồ sẽ mô phỏng ngay phương án bạn chọn.</span></div></div>`;
         const pr = buildPracticeStage(epId, ev, st.choiceMode || null);
         canvas.innerHTML = pr.svg;
         bottom.innerHTML = '';
@@ -6745,7 +6898,9 @@ WHERE ma = 'TEST100';`,
                 return `<button class="${cls}" onclick="pickChoice('${o.k}')"><span class="let">${o.k}</span><span>${rich(o.t)}</span></button>`;
               }).join('')}
             </div>
-            ${st.choiceSolved ? `<button class="btn-primary" onclick="goPhaseKey('play')">Tiếp tục: Lắp mạch hoàn chỉnh →</button>` : ''}
+            ${st.choiceSolved
+              ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('play')">✓ Tiếp tục · Bước 4: Lắp mạch hoàn chỉnh →</button>`
+              : `<div class="rail-cue">${pickedOpt ? '↩ Chưa chính xác — xem lỗi trên sơ đồ rồi bấm chọn đáp án khác ở trên' : '👆 Bấm chọn 1 trong 3 phương án A, B, C ở trên để kiểm tra'}</div>`}
           </div>`;
         firePackets(pr.packets);
         return;
@@ -6761,8 +6916,11 @@ WHERE ma = 'TEST100';`,
 
       hudBox.innerHTML = ev.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></div>`).join('');
       toolBox.innerHTML = `
-        <button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>
-        <button class="mini-tool" onclick="clearSlots()">Tháo hết thẻ</button>`;
+        <button class="mini-tool" onclick="goPhaseKey('theory')">📘 Xem lại quy luật</button>
+        <button class="mini-tool" onclick="clearSlots()">↺ Tháo hết thẻ</button>`;
+      guideBox.innerHTML = ev.ok
+        ? `<div class="stage-guide ready"><div class="guide-text"><span class="guide-badge">BƯỚC 4 · ĐẠT ✓</span><span>✅ Lắp mạch hoàn hảo! Mọi mục tiêu kiểm tra đã đạt.</span></div>${ep.sqlLab ? `<button class="guide-cta" onclick="goPhaseKey('sql')">Mở Bước 5 · Viết SQL →</button>` : `<button class="guide-cta" onclick="nextEpisode()">Sang bài tiếp theo →</button>`}</div>`
+        : `<div class="stage-guide todo"><div class="guide-text"><span class="guide-badge">BƯỚC 4 · LẮP MẠCH</span><span>🧩 ${pickedModId ? 'Đang cầm 1 thẻ — bấm vào 1 trong 3 ô đích viền xanh bên dưới để đặt vào!' : 'Kéo thẻ ở khay dưới thả vào 3 ô lắp (hoặc bấm 1 thẻ rồi bấm ô đích — chú ý có 2 thẻ bẫy).'}</span></div></div>`;
       const prPlay = buildPracticeStage(epId, ev, null);
       canvas.innerHTML = prPlay.svg;
 
@@ -6771,21 +6929,21 @@ WHERE ma = 'TEST100';`,
       bottom.innerHTML = `
         <div class="wb-dock">
           <div class="dock-label">
-            <span>Kéo thẻ lắp vào 3 vị trí bên dưới (hoặc chạm thẻ rồi chạm ô)</span>
+            <span><b>Khay linh kiện:</b> ${pickedModId ? '👉 Bấm vào ô đích bên dưới để gắn thẻ đang chọn' : 'Kéo thẻ thả vào 3 ô bên dưới (hoặc bấm chọn thẻ → bấm ô)'}</span>
             <span>${avail.length} thẻ sẵn có</span>
           </div>
           <div class="mod-tray">
-            ${avail.map((m) => `<div class="pcard ${pickedModId === m.id ? 'picked' : ''}" draggable="true" data-mid="${m.id}">${esc(m.label)}</div>`).join('')}
+            ${avail.map((m) => `<div class="pcard ${pickedModId === m.id ? 'picked' : ''}" draggable="true" data-mid="${m.id}" title="Kéo thẻ này hoặc bấm để chọn rồi đặt vào ô">${esc(m.label)}</div>`).join('')}
           </div>
           <div class="sockets">
             ${ep.sockets.map((sName, idx) => {
               const mid = st.slots[idx];
               const mod = ep.modules.find((x) => x.id === mid);
-              const stateCls = !mod ? '' : (mod.trap ? 'filled bad' : (ev.ok ? 'filled good' : 'filled'));
+              const stateCls = !mod ? (pickedModId ? 'awaiting-drop' : '') : (mod.trap ? 'filled bad' : (ev.ok ? 'filled good' : 'filled'));
               return `<div class="socket ${stateCls}" data-sidx="${idx}">
                 ${mod
-                  ? `<span style="font-weight:600">${esc(mod.label)}</span><button class="socket-rm" onclick="removeSlot(event, ${idx})">Gỡ</button>`
-                  : `<span style="color:var(--muted)"><b>${idx + 1}.</b> ${esc(sName)}</span>`}
+                  ? `<span style="font-weight:600">${esc(mod.label)}</span><button class="socket-rm" onclick="removeSlot(event, ${idx})" title="Tháo thẻ này ra khỏi ô">✕ Gỡ</button>`
+                  : `<span style="color:${pickedModId ? 'var(--brand)' : 'var(--muted)'};font-weight:${pickedModId ? '700' : '500'}">${pickedModId ? `📥 Bấm đặt vào ô ${idx + 1}: ` : `<b>${idx + 1}.</b> `}${esc(sName)}</span>`}
               </div>`;
             }).join('')}
           </div>
@@ -6803,8 +6961,8 @@ WHERE ma = 'TEST100';`,
           <span class="step-kicker">Mục tiêu kiểm tra (${ev.goals.filter((g) => g.ok).length}/${ev.goals.length})</span>
           ${ev.goals.map((g) => `<div class="goal-item ${g.ok ? 'ok' : ''}"><span class="gcheck">${g.ok ? '✓' : ''}</span><span>${esc(g.text)}</span></div>`).join('')}
           ${ev.ok ? (ep.sqlLab
-            ? `<button class="btn-primary" onclick="goPhaseKey('sql')">Mở phòng viết SQL →</button>`
-            : `<button class="btn-primary" onclick="nextEpisode()">Sang bài tiếp theo →</button>`) : ''}
+            ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('sql')">✓ Mở Bước 5 · Phòng viết SQL →</button>`
+            : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">🎉 Hoàn thành · Sang bài tiếp theo →</button>`) : `<div class="rail-cue">🧩 Lắp đủ 3 ô đạt mục tiêu ở khay bên trái để mở khóa bước tiếp theo</div>`}
         </div>`;
       firePackets(prPlay.packets);
     }
@@ -6870,9 +7028,12 @@ WHERE ma = 'TEST100';`,
       save(); renderAll(); updateShopHud(delta);
     };
 
+    const EP_ORDER = ['ep0', 'ep1', 'ep_notin', 'ep_datalog', 'ep_xml', 'ep2', 'ep_olap', 'ep_uni', 'ep_northwind', 'ep5', 'ep_routine', 'ep_backup', 'ep_arch', 'ep_history', 'ep_cloud', 'ep_tuning', 'ep_idx', 'ep_cost', 'ep3', 'ep4', 'ep_pgplan', 'ep_parjoin', 'ep_parplan', 'ep_semijoin', 'ep_kvstore', 'ep_ir', 'ep_classify', 'ep_assoc', 'ep6', 'ep_mvcc', 'ep_deadlock', 'ep_2pc', 'ep_saga', 'ep_shard', 'ep_bigdata', 'ep_paxos', 'ep7', 'ep_merkle', 'ep_chain', 'ep_consensus', 'ep_smart', 'ep_pgfdw', 'ep_pgext', 'ep8', 'ep9'];
     window.nextEpisode = () => {
-      const order = ['ep0', 'ep1', 'ep_notin', 'ep_datalog', 'ep_xml', 'ep2', 'ep_olap', 'ep_uni', 'ep_northwind', 'ep5', 'ep_routine', 'ep_backup', 'ep_arch', 'ep_history', 'ep_cloud', 'ep_tuning', 'ep_idx', 'ep_cost', 'ep3', 'ep4', 'ep_pgplan', 'ep_parjoin', 'ep_parplan', 'ep_semijoin', 'ep_kvstore', 'ep_ir', 'ep_classify', 'ep_assoc', 'ep6', 'ep_mvcc', 'ep_deadlock', 'ep_2pc', 'ep_saga', 'ep_shard', 'ep_bigdata', 'ep_paxos', 'ep7', 'ep_merkle', 'ep_chain', 'ep_consensus', 'ep_smart', 'ep_pgfdw', 'ep_pgext', 'ep8', 'ep9'];
-      selectEp(order[(order.indexOf(S.ep) + 1) % order.length]);
+      selectEp(EP_ORDER[(EP_ORDER.indexOf(S.ep) + 1) % EP_ORDER.length]);
+    };
+    window.prevEpisode = () => {
+      selectEp(EP_ORDER[(EP_ORDER.indexOf(S.ep) - 1 + EP_ORDER.length) % EP_ORDER.length]);
     };
 
     renderAll();

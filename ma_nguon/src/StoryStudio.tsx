@@ -157,6 +157,36 @@ export function StoryCatalog({
           </button>
         </div>
 
+        {onOpenDb && (
+          <div
+            className="qm-capstone-hero"
+            style={{
+              marginTop: 12,
+              background: 'linear-gradient(135deg, #edf7f2 0%, #f9f4ea 100%)',
+              borderColor: '#1d6f5c',
+            }}
+          >
+            <div className="qm-capstone-copy">
+              <span className="qm-eyebrow" style={{ color: '#1d6f5c' }}>
+                🗄️ Phòng Học Trực Quan · 45 Bài Tương Tác Đủ 6 Chặng (SQL → Hệ phân tán → Ruột PostgreSQL)
+              </span>
+              <h2>Khóa Database &amp; Hệ phân tán (Quán Mây Studio)</h2>
+              <p>
+                Học trực tiếp qua sơ đồ sống: <b>1. Bấm thử ngay trên hình</b> → <b>2. Chốt quy luật 1 dòng</b> →{' '}
+                <b>3. Trắc nghiệm mô phỏng</b> → <b>4. Kéo thả lắp mạch</b> → <b>5. Viết &amp; chấm SQL thật</b>!
+              </p>
+            </div>
+            <button
+              type="button"
+              className="qm-btn primary"
+              style={{ background: '#1d6f5c', borderColor: '#155244', boxShadow: '0 3px 0 #12463a' }}
+              onClick={onOpenDb}
+            >
+              🗄️ Vào Khóa Database (45 bài) →
+            </button>
+          </div>
+        )}
+
         <div className="qm-cat-modules">
           {groupedModules.map((mod) => {
             const revId = MODULE_REVIEW_MAP[mod.name];
