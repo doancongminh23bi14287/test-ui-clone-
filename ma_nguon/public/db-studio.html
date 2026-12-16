@@ -3476,37 +3476,33 @@ WHERE ma = 'TEST100';`,
         if (fullChain) sqlPreview += ' → thuc_don m (Lấy được ten_mon!)';
         if (x.selfEmp) sqlPreview = 'Self-JOIN: nhan_vien nv LEFT JOIN nhan_vien ql ON nv.quan_ly_id = ql.nv_id';
 
-        // Gói tin chạy bám khít từng đoạn dây chân chim trên sơ đồ!
+        // Gói tin chạy tuần tự đúng 1 bóng duy nhất bám khít dây chân chim trên sơ đồ!
         const pkts = [];
         if (x.selfEmp) {
-          // Chạy đúng vòng dây tự nối: quan_ly_id (390,238) -> (424,238) -> (424,200) -> *nv_id (390,200)
-          pkts.push({ pts: [[390, 238], [424, 238], [424, 200], [390, 200]], t0: 0, dur: 620, color: '#8ed081', burstAtEnd: true, badBurst: false });
           if (x.selfInnerBug) {
             // Quản lý trưởng có quan_ly_id = NULL bị chặn nổ đỏ ngay tâm vòng tròn 'o' (406, 238)
-            pkts.push({ pts: [[390, 238], [406, 238]], t0: 260, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
+            pkts.push({ pts: [[390, 238], [406, 238]], t0: 0, dur: 320, color: '#e5534b', burstAtEnd: true, badBurst: true });
+          } else {
+            // Chạy đúng 1 bóng dọc vòng dây tự nối: quan_ly_id (390,238) -> (424,238) -> (424,200) -> *nv_id (390,200)
+            pkts.push({ pts: [[390, 238], [424, 238], [424, 200], [390, 200]], t0: 0, dur: 620, color: '#8ed081', burstAtEnd: true, badBurst: false });
           }
         } else {
           // Dây [1]: khach_hang.*khach_id (166,56) -> (195,56) -> (195,94) -> don_hang.khach_id (224,94)
           if (!x.linkKD) {
             pkts.push({ pts: [[166, 56], [195, 56], [195, 75]], t0: 0, dur: 360, color: '#e5534b', burstAtEnd: true, badBurst: true });
+          } else if (!x.leftKD && !x.linkDC && !brokenChain) {
+            // INNER JOIN trên dây [1]: đúng 1 bóng đỏ (Chị Lan · 0 đơn) dừng ngay tâm vòng tròn 'o' ở (208, 94)
+            pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [208, 94]], t0: 0, dur: 460, color: '#e5534b', burstAtEnd: true, badBurst: true });
           } else {
-            pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [224, 94]], t0: 0, dur: 460, color: '#8ed081', burstAtEnd: !x.linkDC && !brokenChain, badBurst: false });
-            // Gói tin thứ 2 đại diện Chị Lan (0 đơn) dừng đúng tâm vòng tròn 'o' ở (208, 94) nếu dùng INNER JOIN!
-            if (!x.leftKD) {
-              pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [208, 94]], t0: 260, dur: 420, color: '#e5534b', burstAtEnd: true, badBurst: true });
-            } else {
-              pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [224, 94]], t0: 260, dur: 460, color: '#7cc6b8', burstAtEnd: !x.linkDC, badBurst: false });
-            }
-            // Dây [2]: don_hang.*don_id (378,56) -> chi_tiet_don.*don_id (434,56)
+            // 1 bóng xanh chạy nối tiếp từng chặng [1] -> [2] -> [3] (không chồng 2 bóng cùng lúc)
+            pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [224, 94]], t0: 0, dur: 440, color: x.leftKD ? '#7cc6b8' : '#8ed081', burstAtEnd: !x.linkDC && !brokenChain, badBurst: false });
             if (x.linkDC) {
-              pkts.push({ pts: [[378, 56], [434, 56]], t0: 480, dur: 340, color: '#8ed081', burstAtEnd: !x.linkCM, badBurst: false });
-              // Dây [3]: chi_tiet_don.*mon_id (588,75) -> (610,75) -> (610,56) -> thuc_don.*mon_id (632,56)
+              pkts.push({ pts: [[378, 56], [434, 56]], t0: 460, dur: 320, color: '#8ed081', burstAtEnd: !x.linkCM, badBurst: false });
               if (x.linkCM) {
-                pkts.push({ pts: [[588, 75], [610, 75], [610, 56], [632, 56]], t0: 840, dur: 420, color: '#8ed081', burstAtEnd: true, badBurst: false });
+                pkts.push({ pts: [[588, 75], [610, 75], [610, 56], [632, 56]], t0: 800, dur: 400, color: '#8ed081', burstAtEnd: true, badBurst: false });
               }
             } else if (brokenChain) {
-              // Chỉ nổ đỏ trên dây [2] khi người dùng cố nhảy cóc nối [3] mà quên nối [2]!
-              pkts.push({ pts: [[378, 56], [406, 56]], t0: 480, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
+              pkts.push({ pts: [[378, 56], [406, 56]], t0: 460, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
             }
           }
         }
