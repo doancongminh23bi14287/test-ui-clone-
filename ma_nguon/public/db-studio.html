@@ -3482,32 +3482,31 @@ WHERE ma = 'TEST100';`,
           // Chạy đúng vòng dây tự nối: quan_ly_id (390,238) -> (424,238) -> (424,200) -> *nv_id (390,200)
           pkts.push({ pts: [[390, 238], [424, 238], [424, 200], [390, 200]], t0: 0, dur: 620, color: '#8ed081', burstAtEnd: true, badBurst: false });
           if (x.selfInnerBug) {
-            // Quản lý trưởng có quan_ly_id = NULL bị chặn nổ đỏ ngay đầu dây |o (408, 238)
-            pkts.push({ pts: [[390, 238], [412, 238]], t0: 260, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
+            // Quản lý trưởng có quan_ly_id = NULL bị chặn nổ đỏ ngay tâm vòng tròn 'o' (406, 238)
+            pkts.push({ pts: [[390, 238], [406, 238]], t0: 260, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
           }
         } else {
           // Dây [1]: khach_hang.*khach_id (166,56) -> (195,56) -> (195,94) -> don_hang.khach_id (224,94)
           if (!x.linkKD) {
             pkts.push({ pts: [[166, 56], [195, 56], [195, 75]], t0: 0, dur: 360, color: '#e5534b', burstAtEnd: true, badBurst: true });
           } else {
-            pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [224, 94]], t0: 0, dur: 460, color: '#8ed081', burstAtEnd: false });
-            // Gói tin thứ 2 đại diện Chị Lan (0 đơn) dừng ngay tại vòng tròn 'o' ở (208, 94) nếu dùng INNER JOIN!
+            pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [224, 94]], t0: 0, dur: 460, color: '#8ed081', burstAtEnd: !x.linkDC && !brokenChain, badBurst: false });
+            // Gói tin thứ 2 đại diện Chị Lan (0 đơn) dừng đúng tâm vòng tròn 'o' ở (208, 94) nếu dùng INNER JOIN!
             if (!x.leftKD) {
-              pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [208, 94]], t0: 220, dur: 420, color: '#e5534b', burstAtEnd: true, badBurst: true });
+              pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [208, 94]], t0: 260, dur: 420, color: '#e5534b', burstAtEnd: true, badBurst: true });
             } else {
-              pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [224, 94]], t0: 220, dur: 460, color: '#7cc6b8', burstAtEnd: true, badBurst: false });
+              pkts.push({ pts: [[166, 56], [195, 56], [195, 94], [224, 94]], t0: 260, dur: 460, color: '#7cc6b8', burstAtEnd: !x.linkDC, badBurst: false });
             }
             // Dây [2]: don_hang.*don_id (378,56) -> chi_tiet_don.*don_id (434,56)
-            if (!x.linkDC) {
-              pkts.push({ pts: [[378, 56], [406, 56]], t0: 480, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
-            } else {
-              pkts.push({ pts: [[378, 56], [434, 56]], t0: 480, dur: 340, color: '#8ed081', burstAtEnd: false });
+            if (x.linkDC) {
+              pkts.push({ pts: [[378, 56], [434, 56]], t0: 480, dur: 340, color: '#8ed081', burstAtEnd: !x.linkCM, badBurst: false });
               // Dây [3]: chi_tiet_don.*mon_id (588,75) -> (610,75) -> (610,56) -> thuc_don.*mon_id (632,56)
-              if (!x.linkCM) {
-                pkts.push({ pts: [[588, 75], [610, 75], [610, 65]], t0: 840, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
-              } else {
+              if (x.linkCM) {
                 pkts.push({ pts: [[588, 75], [610, 75], [610, 56], [632, 56]], t0: 840, dur: 420, color: '#8ed081', burstAtEnd: true, badBurst: false });
               }
+            } else if (brokenChain) {
+              // Chỉ nổ đỏ trên dây [2] khi người dùng cố nhảy cóc nối [3] mà quên nối [2]!
+              pkts.push({ pts: [[378, 56], [406, 56]], t0: 480, dur: 260, color: '#e5534b', burstAtEnd: true, badBurst: true });
             }
           }
         }
@@ -3537,6 +3536,7 @@ WHERE ma = 'TEST100';`,
             <path d="M166 56 L195 56 L195 94 L224 94" fill="none" stroke="${c1}" stroke-width="${x.linkKD ? 2.4 : 1.6}"/>
             ${erMarkOne(166, 56, 'R', c1)}
             ${erMarkOptMany(224, 94, 'L', c1, true)}
+            ${x.linkKD && !x.leftKD && !x.selfEmp ? `<text x="195" y="110" text-anchor="middle" style="font:700 8.8px var(--font-mono);fill:var(--bad)">✕ 0 đơn</text>` : ''}
             ${svgBtn(171, 118, 48, 22, x.linkKD ? '[1] BẬT' : '[1] NỐI', 'kd', x.linkKD ? 'on' : 'neutral')}
 
             <!-- Dây chân chim 2: don_hang.*don_id (y=56) ||---|< chi_tiet_don.*don_id (y=56) -->
@@ -4432,10 +4432,10 @@ WHERE ma = 'TEST100';`,
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
             <!-- Dây chân chim Star Schema -->
             <path d="M148 72 L244 72 L244 108 L292 108" class="arch-pipe"/>
-            ${erMarkOne(148, 72, 1, '#2f8a43')}
-            ${erMarkOptMany(292, 108, -1, '#2f8a43')}
+            ${erMarkOne(148, 72, 'R', '#2f8a43')}
+            ${erMarkOptMany(292, 108, 'L', '#2f8a43')}
             <path d="M148 210 L244 210 L244 152 L292 152" class="arch-pipe ${clean ? 'dashed' : 'cut'}"/>
-            ${erMarkOptMany(292, 152, -1, clean ? '#8b7e6d' : '#c23b32')}
+            ${erMarkOptMany(292, 152, 'L', clean ? '#8b7e6d' : '#c23b32')}
             <path d="M642 86 L642 104" class="arch-pipe"/>
             <path d="M488 128 L556 128" class="arch-pipe ${clean ? '' : 'cut'}"/>
 
@@ -5249,11 +5249,11 @@ WHERE ma = 'TEST100';`,
           svg: `<svg class="stage-svg" viewBox="0 0 780 280">
             <!-- Dây chân chim ||---o< giữa 3 bảng -->
             <path d="M164 62 L234 62" class="arch-pipe"/>
-            ${erMarkOne(164, 62, 1, '#2f8a43')}
-            ${erMarkOptMany(234, 62, -1, '#2f8a43')}
+            ${erMarkOne(164, 62, 'R', '#2f8a43')}
+            ${erMarkOptMany(234, 62, 'L', '#2f8a43')}
             <path d="M516 62 L588 62" class="arch-pipe ${ok ? '' : 'cut'}"/>
-            ${erMarkOptMany(516, 62, 1, ok ? '#2f8a43' : '#c23b32')}
-            ${erMarkOne(588, 62, -1, ok ? '#2f8a43' : '#c23b32')}
+            ${erMarkOptMany(516, 62, 'R', ok ? '#2f8a43' : '#c23b32')}
+            ${erMarkOne(588, 62, 'L', ok ? '#2f8a43' : '#c23b32')}
 
             ${erTableSvg(16, 20, 148, 'student', ['* ID (SV01)', 'name', 'dept_name'], true)}
             ${erTableSvg(234, 16, 282, 'takes (Đăng ký học phần)', [
@@ -6423,7 +6423,10 @@ WHERE ma = 'TEST100';`,
           } else if (p.burstAtEnd && local <= p.dur + 600) {
             active = true;
             const endPt = p.pts[p.pts.length - 1];
-            html += `<circle cx="${endPt[0].toFixed(1)}" cy="${endPt[1].toFixed(1)}" r="9" stroke="${p.badBurst ? '#e5534b' : '#389e50'}" class="burst-ring"/>`;
+            const bf = Math.min(1, (local - p.dur) / 600);
+            const br = (6 + bf * 14).toFixed(1);
+            const op = Math.max(0, 1 - bf).toFixed(2);
+            html += `<circle cx="${endPt[0].toFixed(1)}" cy="${endPt[1].toFixed(1)}" r="${br}" fill="none" stroke="${p.badBurst ? '#e5534b' : '#389e50'}" stroke-width="2.2" opacity="${op}"/>`;
           }
         });
         layer.innerHTML = html;
