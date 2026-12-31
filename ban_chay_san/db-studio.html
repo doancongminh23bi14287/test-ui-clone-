@@ -222,6 +222,7 @@
       display: flex; flex-direction: column; overflow: hidden;
     }
     .focus-stage {
+      --deck-grow: 0;
       flex: 1; min-height: 0; width: 100%;
       display: flex; flex-direction: column; overflow: hidden;
     }
@@ -304,6 +305,91 @@
       font-family: var(--font-body); user-select: none;
     }
     #pkt-layer { pointer-events: none; }
+
+    /* Interactive Bottom-Right Corner Resize Handle (Steps 2, 3, 4) */
+    body.is-resizing, body.is-resizing * {
+      cursor: nwse-resize !important; user-select: none !important;
+    }
+    .stage-resize-handle {
+      display: none; position: absolute; right: 8px; bottom: 8px; z-index: 25;
+      width: 30px; height: 30px; border-radius: 7px;
+      place-items: center;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1.2px solid var(--line-strong);
+      color: var(--ink-2);
+      cursor: nwse-resize; touch-action: none;
+      box-shadow: 0 3px 10px -4px rgba(24, 16, 8, 0.28);
+      transition: border-color .14s, background .14s, color .14s;
+    }
+    .stage-resize-handle svg { width: 15px; height: 15px; pointer-events: none; }
+    .stage-resize-handle:hover,
+    body.is-resizing .stage-resize-handle {
+      border-color: var(--brand); background: var(--brand-soft); color: var(--brand);
+    }
+    .focus-stage.phase-theory .stage-resize-handle,
+    .focus-stage.phase-choice .stage-resize-handle,
+    .focus-stage.phase-play .stage-resize-handle {
+      display: grid;
+    }
+    .focus-stage.has-custom-split .studio-foot {
+      flex: 1 1 0; min-height: 0; overflow-y: auto;
+      justify-content: center;
+      padding: calc(8px + var(--deck-grow) * 12px) calc(16px + var(--deck-grow) * 14px);
+      gap: calc(7px + var(--deck-grow) * 7px);
+    }
+    .focus-stage.has-custom-split .action-deck {
+      flex: 1; justify-content: center;
+      gap: calc(8px + var(--deck-grow) * 8px);
+    }
+    .focus-stage.has-custom-split .law-banner {
+      flex: 1;
+      padding: calc(10px + var(--deck-grow) * 16px) calc(14px + var(--deck-grow) * 14px);
+      gap: calc(14px + var(--deck-grow) * 10px);
+    }
+    .focus-stage.has-custom-split .law-main { gap: calc(6px + var(--deck-grow) * 7px); }
+    .focus-stage.has-custom-split .law-kicker { font-size: calc(13px + var(--deck-grow) * 2.5px); }
+    .focus-stage.has-custom-split .law-formula {
+      font-size: calc(14.5px + var(--deck-grow) * 4px);
+      padding: calc(6px + var(--deck-grow) * 7px) calc(10px + var(--deck-grow) * 6px);
+    }
+    .focus-stage.has-custom-split .law-one-line { font-size: calc(14.5px + var(--deck-grow) * 3.5px); line-height: 1.54; }
+    .focus-stage.has-custom-split .law-var { font-size: calc(13px + var(--deck-grow) * 2.5px); padding: calc(2px + var(--deck-grow) * 3px) calc(8px + var(--deck-grow) * 4px); }
+
+    .focus-stage.has-custom-split .mcq-q { font-size: calc(15.5px + var(--deck-grow) * 4px); line-height: 1.48; }
+    .focus-stage.has-custom-split .mcq-status { font-size: calc(13px + var(--deck-grow) * 2px); }
+    .focus-stage.has-custom-split .opt-list { flex: 1; gap: calc(8px + var(--deck-grow) * 8px); }
+    .focus-stage.has-custom-split .opt-btn {
+      align-items: center;
+      padding: calc(9px + var(--deck-grow) * 14px) calc(12px + var(--deck-grow) * 8px);
+      font-size: calc(14.5px + var(--deck-grow) * 3px);
+      line-height: 1.5;
+    }
+    .focus-stage.has-custom-split .opt-btn .let {
+      width: calc(24px + var(--deck-grow) * 8px);
+      height: calc(24px + var(--deck-grow) * 8px);
+      font-size: calc(13px + var(--deck-grow) * 3px);
+    }
+    .focus-stage.has-custom-split .verdict-card {
+      font-size: calc(14.5px + var(--deck-grow) * 2.5px);
+      padding: calc(7px + var(--deck-grow) * 5px) calc(12px + var(--deck-grow) * 6px);
+    }
+
+    .focus-stage.has-custom-split .wb-dock {
+      flex: 1; justify-content: space-evenly;
+      padding: calc(9px + var(--deck-grow) * 10px) calc(12px + var(--deck-grow) * 8px);
+      gap: calc(7px + var(--deck-grow) * 7px);
+    }
+    .focus-stage.has-custom-split .dock-label { font-size: calc(13px + var(--deck-grow) * 2px); }
+    .focus-stage.has-custom-split .pcard {
+      font-size: calc(13.5px + var(--deck-grow) * 2.5px);
+      padding: calc(5px + var(--deck-grow) * 5px) calc(10px + var(--deck-grow) * 6px);
+    }
+    .focus-stage.has-custom-split .socket {
+      min-height: calc(40px + var(--deck-grow) * 24px);
+      font-size: calc(13.5px + var(--deck-grow) * 2.5px);
+      padding: calc(5px + var(--deck-grow) * 6px) calc(9px + var(--deck-grow) * 5px);
+    }
+    .focus-stage.has-custom-split .goal-pill { font-size: calc(13.5px + var(--deck-grow) * 2px); }
 
     @keyframes pipeStream {
       from { stroke-dashoffset: 36; }
@@ -585,6 +671,7 @@
       .opt-list { grid-template-columns: 1fr; }
       .sockets { grid-template-columns: 1fr; }
       .sql-lab { grid-template-columns: 1fr; }
+      .stage-resize-handle { display: none !important; }
     }
     @media (max-width: 680px) {
       .top-meta { display: none; }
@@ -782,6 +869,12 @@
         <div class="stage-3d-shell" id="stage-3d-shell">
           <section class="workbench" id="workbench">
             <div class="wb-canvas" id="stage-canvas"></div>
+            <div id="stage-resize-handle" class="stage-resize-handle" title="Kéo góc này để chỉnh cỡ sơ đồ (nhấp đúp để đặt lại)" aria-label="Kéo để chỉnh cỡ sơ đồ">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <line x1="14" y1="4.5" x2="4.5" y2="14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="14" y1="9" x2="9" y2="14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
           </section>
         </div>
 
@@ -7539,6 +7632,7 @@ WHERE ma = 'TEST100';`,
 
       const focusStageEl = document.getElementById('focus-stage');
       if (focusStageEl) focusStageEl.className = `focus-stage phase-${st.phaseKey}`;
+      applyStageSplit(st.phaseKey);
 
       const wbEl = document.getElementById('workbench');
       wbEl.classList.toggle('engine-mode', !!ep.engineMode);
@@ -8310,9 +8404,22 @@ WHERE ma = 'TEST100';`,
     function initHoverSummary() {
       if (typeof document.addEventListener !== 'function') return;
       document.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') { hideHoverSummary(); return; }
+        if (isStageResizing || e.pointerType === 'touch') { hideHoverSummary(); return; }
         const target = e.target;
         if (!target || typeof target.closest !== 'function') { hideHoverSummary(); return; }
+
+        // A-1. Di chuột vào góc kéo chỉnh cỡ sơ đồ (Bước 2, 3, 4)
+        if (target.closest('#stage-resize-handle')) {
+          clearHoveredSvgEl();
+          showHoverSummary({
+            kind: 'Chỉnh cỡ sơ đồ',
+            tone: 'info',
+            title: 'Kéo góc phải dưới để thu nhỏ / phóng to hình',
+            body: 'Kéo lên hoặc vào trong để thu gọn sơ đồ về giữa màn hình và mở rộng phần câu hỏi, đáp án bên dưới.',
+            foot: 'Nhấp đúp vào góc này để đưa về tỷ lệ mặc định.'
+          }, e.clientX, e.clientY);
+          return;
+        }
 
         // A. Di chuột vào sơ đồ 3D ở giữa
         if (target.closest('#stage-canvas')) {
@@ -8396,6 +8503,103 @@ WHERE ma = 'TEST100';`,
       }
     }
 
+    /* ==================== 10. KÉO GÓC PHẢI DƯỚI CHỈNH CỠ SƠ ĐỒ (BƯỚC 2, 3, 4) ==================== */
+    let stageSplitRatio = null;
+    let isStageResizing = false;
+
+    function applyStageSplit(phaseKey) {
+      const focusStage = document.getElementById('focus-stage');
+      const shell = document.getElementById('stage-3d-shell');
+      if (!focusStage || !shell) return;
+      const resizable = phaseKey === 'theory' || phaseKey === 'choice' || phaseKey === 'play';
+      const desktop = typeof window.innerWidth === 'number' && window.innerWidth > 960 && window.innerHeight > 580;
+
+      if (!resizable || !desktop || stageSplitRatio === null || typeof focusStage.getBoundingClientRect !== 'function') {
+        shell.style.flex = '';
+        shell.style.height = '';
+        if (focusStage.classList) focusStage.classList.remove('has-custom-split');
+        if (focusStage.style && typeof focusStage.style.setProperty === 'function') {
+          focusStage.style.setProperty('--deck-grow', '0');
+        }
+        return;
+      }
+
+      const totalH = focusStage.getBoundingClientRect().height;
+      if (!totalH || totalH < 320) return;
+      const minStageH = 140;
+      const maxStageH = Math.max(200, totalH - 175);
+      const stageH = Math.round(Math.max(minStageH, Math.min(maxStageH, totalH * stageSplitRatio)));
+      shell.style.flex = `0 0 ${stageH}px`;
+      shell.style.height = `${stageH}px`;
+      if (focusStage.classList) focusStage.classList.add('has-custom-split');
+
+      const ratio = stageH / totalH;
+      const grow = Math.max(0, Math.min(1, (0.58 - ratio) / 0.36));
+      if (focusStage.style && typeof focusStage.style.setProperty === 'function') {
+        focusStage.style.setProperty('--deck-grow', grow.toFixed(3));
+      }
+    }
+
+    function initStageResizer() {
+      const handle = document.getElementById('stage-resize-handle');
+      if (!handle || typeof handle.addEventListener !== 'function') return;
+
+      let startX = 0, startY = 0, startH = 0, totalH = 0, activePtr = null;
+
+      handle.addEventListener('pointerdown', (e) => {
+        const st = runState(S.ep);
+        if (st.phaseKey !== 'theory' && st.phaseKey !== 'choice' && st.phaseKey !== 'play') return;
+        const focusStage = document.getElementById('focus-stage');
+        const shell = document.getElementById('stage-3d-shell');
+        if (!focusStage || !shell || typeof shell.getBoundingClientRect !== 'function') return;
+        e.preventDefault();
+        e.stopPropagation();
+        isStageResizing = true;
+        activePtr = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        startH = shell.getBoundingClientRect().height;
+        totalH = focusStage.getBoundingClientRect().height || 640;
+        hideHoverSummary();
+        if (typeof handle.setPointerCapture === 'function') {
+          try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        if (document.body && document.body.classList) document.body.classList.add('is-resizing');
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!isStageResizing || (activePtr !== null && e.pointerId !== activePtr)) return;
+        const dy = e.clientY - startY;
+        const dx = e.clientX - startX;
+        const delta = dy + dx * 0.38;
+        const nextRatio = Math.max(0.20, Math.min(0.72, (startH + delta) / totalH));
+        stageSplitRatio = nextRatio;
+        applyStageSplit(runState(S.ep).phaseKey);
+      });
+
+      const endResize = (e) => {
+        if (!isStageResizing) return;
+        isStageResizing = false;
+        activePtr = null;
+        if (typeof handle.releasePointerCapture === 'function' && e && e.pointerId != null) {
+          try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        if (document.body && document.body.classList) document.body.classList.remove('is-resizing');
+      };
+      handle.addEventListener('pointerup', endResize);
+      handle.addEventListener('pointercancel', endResize);
+
+      handle.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        stageSplitRatio = null;
+        applyStageSplit(runState(S.ep).phaseKey);
+      });
+
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('resize', () => applyStageSplit(runState(S.ep).phaseKey));
+      }
+    }
+
     if (typeof document.addEventListener === 'function') {
       document.addEventListener('keydown', (e) => {
         const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
@@ -8407,6 +8611,7 @@ WHERE ma = 'TEST100';`,
         }
       });
       initHoverSummary();
+      initStageResizer();
     }
 
     renderAll();
