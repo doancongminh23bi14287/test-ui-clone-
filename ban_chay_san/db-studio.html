@@ -32,9 +32,9 @@
       --bad: #c23b32;
       --bad-soft: #fce0dd;
       --stage-shadow: 0 20px 44px -22px rgba(48, 32, 16, 0.24), 0 4px 12px -4px rgba(48, 32, 16, 0.10);
-      --font-display: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-display: 'Times New Roman', Times, serif;
+      --font-body: 'Times New Roman', Times, serif;
+      --font-mono: 'Times New Roman', Times, serif;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
@@ -67,13 +67,16 @@
 
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
+    html, body, button, input, textarea, select, code, pre, table, th, td, dialog, svg, text, tspan {
+      font-family: 'Times New Roman', Times, serif !important;
+    }
     html, body {
       margin: 0; min-height: 100%; background: var(--paper); color: var(--ink);
-      font: 400 14.5px/1.55 var(--font-body); -webkit-font-smoothing: antialiased;
+      font: 400 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased;
     }
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
-    code { font-family: var(--font-mono); font-size: .88em; background: var(--card-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
-    h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.24; letter-spacing: -0.015em; }
+    code { font-family: var(--font-mono); font-size: .95em; background: var(--card-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.24; letter-spacing: 0; }
     p, ul, ol { margin: 0; padding: 0; list-style: none; }
 
     /* ==================== LOFI CHILL QUÁN MÂY · CAFE BACKDROP & CENTERED STAGE ==================== */
@@ -89,7 +92,8 @@
     .cafe-night-only { opacity: 0; transition: opacity .3s; }
     :root[data-theme="dark"] .cafe-lamp-glow { opacity: .65; }
     :root[data-theme="dark"] .cafe-night-only { opacity: .85; }
-    @media (max-width: 1100px) { .cafe-side { opacity: .28; } }
+    .cafe-side { opacity: .08; }
+    @media (max-width: 1100px) { .cafe-side { opacity: .06; } }
     @media (max-width: 760px)  { .cafe-side { display: none; } }
 
     .app-shell {
@@ -97,15 +101,17 @@
       min-height: 100vh; display: flex; flex-direction: column;
     }
 
-    /* Slim centered top bar — pure breathing room left & right */
+    /* Full-width sticky top bar with centered step progress */
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      border-bottom: 1px solid var(--line);
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     .topbar-inner {
-      max-width: 820px; margin: 0 auto; height: 58px; padding: 0 18px;
-      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
+      width: 100%; max-width: none; margin: 0; height: 50px;
+      padding: 0 12px;
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
     }
     .top-left, .top-right { display: flex; align-items: center; gap: 6px; }
 
@@ -123,7 +129,7 @@
 
     /* Brilliant-style segmented progress bar centered in topbar */
     .tl-steps {
-      display: flex; align-items: center; gap: 6px; width: 100%; max-width: 360px; margin: 0 auto;
+      display: flex; align-items: center; gap: 6px; width: 100%; max-width: 480px; margin: 0 auto;
     }
     .tl-btn {
       flex: 1; height: 30px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
@@ -190,42 +196,45 @@
     .l-item.done .l-icon { color: var(--brand); }
     .drawer-foot { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 
-    /* ==================== SINGLE CENTERED FOCAL STAGE ==================== */
+    /* ==================== FULL-SCREEN WORKBENCH WITH EDGE-TO-EDGE CENTERED DIAGRAM ==================== */
     .focus-wrap {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 10px 18px 40px;
+      flex: 1; width: 100%;
+      display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+      padding: 6px 8px 22px;
     }
     .focus-stage {
-      width: 100%; max-width: 850px; display: flex; flex-direction: column; gap: 13px;
+      width: 100%; max-width: none; flex: 1;
+      display: flex; flex-direction: column; gap: 8px;
     }
 
-    .focus-head { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .focus-head { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
     .crumb {
-      font: 600 12px var(--font-body); color: var(--muted);
-      background: color-mix(in srgb, var(--card) 75%, transparent);
+      font: 600 13px var(--font-body); color: var(--muted);
+      background: color-mix(in srgb, var(--card) 82%, transparent);
       border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px;
     }
-    .sheet-title { font-size: clamp(20px, 2.25vw, 24px); font-weight: 800; color: var(--ink); text-align: center; }
+    .sheet-title { font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; color: var(--ink); text-align: center; }
 
-    /* Khung kể chuyện đóng khu dễ đọc, ấm áp kiểu sổ Quán Mây */
+    /* Khung kể chuyện đóng khu dễ đọc, trải rộng kín bề ngang màn hình */
     .story-box {
       width: 100%; background: var(--card);
       border: 1.5px solid var(--line-strong); border-left: 4.5px solid var(--accent);
-      border-radius: 14px; padding: 13px 18px;
-      font-size: 15px; line-height: 1.66; color: var(--ink);
+      border-radius: 12px; padding: 10px 16px;
+      font-size: 16.5px; line-height: 1.62; color: var(--ink);
       box-shadow: 0 8px 22px -18px rgba(42, 28, 14, 0.22);
     }
     .story-box b { color: var(--brand); font-weight: 700; }
     :root[data-theme="dark"] .story-box b { color: var(--accent); }
 
-    /* Lofi Chill 3D Diorama Workbench */
-    .stage-3d-shell { width: 100%; }
+    /* Lofi Chill 3D Diorama Workbench — Full-Width Edge-to-Edge Diagram */
+    .stage-3d-shell { width: 100%; flex: 1; display: flex; flex-direction: column; }
     .workbench {
-      position: relative; border-radius: 20px; border: 1.8px solid var(--line-strong);
+      position: relative; width: 100%; flex: 1;
+      border-radius: 12px; border: 1.5px solid var(--line-strong);
       background-color: var(--sheet);
-      padding: 12px 16px 14px;
+      padding: 8px 10px 10px;
       box-shadow: var(--stage-shadow);
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 6px;
     }
     .workbench.engine-mode {
       background-color: var(--engine-wb);
@@ -235,22 +244,28 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .wb-tag {
-      font: 600 12px var(--font-body);
-      color: var(--muted); display: inline-flex; align-items: center; gap: 6px;
+      font: 600 13.5px var(--font-body);
+      color: var(--muted); display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     .wb-tag .live-dot {
       width: 7px; height: 7px; border-radius: 50%; background: var(--brand);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
     }
+    .wb-hover-hint {
+      font: 700 12.5px var(--font-body); color: var(--brand);
+      background: color-mix(in srgb, var(--brand-soft) 72%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--brand) 36%, var(--line-strong));
+      border-radius: 99px; padding: 2px 10px;
+    }
     .wb-tools { display: flex; flex-wrap: wrap; gap: 6px; }
     .mini-tool {
-      height: 28px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line-strong);
+      height: 30px; padding: 0 11px; border-radius: 99px; border: 1px solid var(--line-strong);
       background: color-mix(in srgb, var(--card) 92%, transparent);
-      font: 700 11.4px var(--font-body); color: var(--ink-2);
+      font: 700 13px var(--font-body); color: var(--ink-2);
       display: inline-flex; align-items: center; gap: 4px;
-      transition: border-color .14s, color .14s, background .14s, transform .1s;
+      transition: border-color .14s, color .14s, background .14s;
     }
-    .mini-tool:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); background: var(--card); transform: translateY(-1px); }
+    .mini-tool:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); background: var(--card); }
     .mini-tool:disabled { opacity: .45; cursor: not-allowed; }
     .mini-tool.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
     .mini-tool.primary:hover:not(:disabled) { filter: brightness(1.07); color: #fff; }
@@ -258,12 +273,22 @@
     .mini-tool.hint { background: var(--amber); color: var(--ink); border-color: #b88424; }
 
     .wb-canvas {
+      position: relative;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      width: 100%; min-height: 250px;
+      width: 100%; flex: 1; min-height: 0;
+      padding: 2px 2px;
+      border-radius: 10px;
+      background: radial-gradient(var(--workbench-grid) 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
     }
     .stage-svg {
-      width: 100%; max-height: 368px; height: auto; display: block; overflow: visible;
+      width: 100%; max-width: none; max-height: none;
+      height: auto; margin: 0 auto; display: block; overflow: visible;
       font-family: var(--font-body); user-select: none;
+    }
+    @media (max-width: 720px) {
+      .wb-canvas { padding: 2px; }
+      .wb-hover-hint { display: none; }
     }
     @keyframes pipeStream {
       from { stroke-dashoffset: 36; }
@@ -306,21 +331,18 @@
     .obs-line.good { color: var(--green-dark); font-weight: 600; }
     .obs-line.bad  { color: var(--bad); font-weight: 600; }
 
-    /* Clickable 3D ERD Table Blocks & 3D Keycap Controls inside SVG */
-    .svg-erd-hit { cursor: pointer; transition: transform .13s ease, filter .14s ease; }
-    .svg-erd-hit:hover { transform: translateY(-2.2px); filter: drop-shadow(0 5px 8px rgba(38, 108, 85, 0.24)); }
-    .svg-erd-hit:hover rect { stroke: var(--brand); stroke-width: 2.3; }
-    .svg-erd-hit:active { transform: translateY(1px); }
+    /* Hover-only 3D ERD Table Blocks (no accidental toggle on diagram click) */
+    .svg-erd-hit { cursor: help; }
 
-    /* Interactive 3D Keycap Controls inside SVG */
+    /* Interactive 3D Button Controls inside SVG — Exact Pixel Hitbox (zero vertical jump!) */
     .svg-hit { cursor: pointer; }
-    .svg-hit .svg-btn-cap { transition: transform .1s ease, filter .14s ease; }
-    .svg-hit:hover .svg-btn-cap { transform: translateY(-1.2px); filter: brightness(1.03); }
-    .svg-hit:hover .svg-btn-bg { stroke: var(--brand); stroke-width: 2.2; }
-    .svg-hit:active .svg-btn-cap { transform: translateY(2.8px); }
+    .svg-hit .svg-btn-cap { transition: filter .12s ease; }
+    .svg-hit:hover .svg-btn-cap { filter: brightness(1.06); }
+    .svg-hit:hover .svg-btn-bg { stroke: var(--brand); stroke-width: 2.3; }
+    .svg-hit:active .svg-btn-cap { filter: brightness(0.92); }
     @keyframes svgBtnPulse {
       0%, 100% { filter: drop-shadow(0 0 0 rgba(212, 98, 42, 0)); }
-      50%      { filter: drop-shadow(0 0 8px rgba(212, 98, 42, 0.78)); }
+      50%      { filter: drop-shadow(0 0 7px rgba(212, 98, 42, 0.72)); }
     }
     .workbench.needs-touch .svg-hit .svg-btn-cap { animation: svgBtnPulse 1.75s ease-in-out infinite; }
     .workbench.needs-touch .svg-hit:hover .svg-btn-cap { animation: none; }
@@ -401,7 +423,10 @@
     .law-var { font-size: 11.6px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; color: var(--ink-2); }
 
     /* Brilliant-style Choice Cards (Step 3) */
-    .opt-list { width: 100%; display: grid; gap: 9px; }
+    .opt-list { width: 100%; display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 1060px) {
+      .opt-list { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+    }
     .opt-btn {
       display: flex; gap: 11px; align-items: center; text-align: left; padding: 12px 15px;
       background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 13px;
@@ -502,6 +527,70 @@
     .rm-box { background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; }
     .rm-box h3 { font-size: 14px; margin-bottom: 4px; }
     .rm-box p { color: var(--ink-2); line-height: 1.5; }
+
+    /* ==================== QUICK-SUMMARY HOVER POPUP & SVG HIGHLIGHT ==================== */
+    .pipe-hover-hit { cursor: help; }
+    .stage-svg .is-hovered {
+      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 48%, transparent));
+    }
+    .stage-svg .iso-prop[data-htype],
+    .stage-svg .iso-receipt[data-htype] {
+      transition: filter .14s ease;
+    }
+    .mchip { cursor: help; transition: border-color .14s, transform .1s; }
+    .mchip:hover { border-color: var(--brand); transform: translateY(-1px); }
+
+    .hover-summary {
+      position: fixed; top: 0; left: 0; z-index: 999;
+      max-width: 340px; min-width: 215px;
+      padding: 11px 14px 12px; border-radius: 12px;
+      background: color-mix(in srgb, var(--card) 97%, transparent);
+      border: 1.5px solid var(--line-strong);
+      border-top: 3.5px solid var(--brand);
+      color: var(--ink);
+      box-shadow: 0 18px 38px -10px rgba(24, 16, 8, 0.38), 0 4px 14px -4px rgba(24, 16, 8, 0.20);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      opacity: 0; transform: translate3d(0, 4px, 0);
+      transition: opacity .1s ease, transform .1s ease;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .hover-summary.show { opacity: 1; transform: translate3d(0, 0, 0); }
+    .hover-summary[data-tone="good"] { border-top-color: #25874c; }
+    .hover-summary[data-tone="bad"]  { border-top-color: var(--bad); }
+    .hover-summary[data-tone="warn"] { border-top-color: var(--accent); }
+    .hover-summary[data-tone="info"] { border-top-color: var(--brand); }
+
+    .hs-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font: 700 12px var(--font-body); letter-spacing: 0.01em;
+    }
+    .hs-kind {
+      color: var(--brand); background: var(--brand-soft);
+      padding: 1.5px 8px; border-radius: 99px;
+    }
+    .hs-state { color: var(--muted); }
+    .hover-summary[data-tone="good"] .hs-state { color: var(--green-dark); }
+    .hover-summary[data-tone="bad"]  .hs-state { color: var(--bad); }
+    .hover-summary[data-tone="warn"] .hs-state { color: var(--accent); }
+
+    .hs-title {
+      font: 700 15.5px/1.3 var(--font-display); color: var(--ink);
+      word-break: break-word;
+    }
+    .hs-body {
+      font: 400 14px/1.48 var(--font-body); color: var(--ink-2);
+    }
+    .hs-live {
+      font: 600 13px/1.42 var(--font-mono); color: var(--ink);
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 8px; padding: 5px 8px;
+      white-space: normal; word-break: break-word;
+    }
+    .hs-foot {
+      font: 600 12.5px/1.35 var(--font-body); color: var(--brand);
+      padding-top: 3px; border-top: 1px dashed var(--line);
+    }
   </style>
 </head>
 <body>
@@ -633,6 +722,9 @@
   <div id="stage-guide" hidden></div>
   <div id="rail" hidden></div>
   <div id="shop-ledger" hidden><span id="hud-money"></span><span id="hud-rating"></span><span id="hud-guests"></span></div>
+
+  <!-- Hộp tóm tắt nhanh khi chỉ chuột vào sơ đồ hoặc thành phần bài học -->
+  <div id="hover-summary" class="hover-summary" role="tooltip" aria-hidden="true"></div>
 
   <!-- Hộp thoại Bản đồ Lộ trình 6 Chặng -->
   <dialog class="rm-modal" id="rm-dialog">
@@ -1144,7 +1236,7 @@
       ep0: {
         crumb: 'Chặng 1 · Mở sổ & Truy vấn',
         title: 'Bản đồ sổ sách Quán Mây và đường nối giữa các bảng',
-        storyIntro: 'Ở Quán Mây, thông tin không nhồi chung vào một tờ giấy mà chia thành tám cuốn sổ riêng như sổ khách hàng, sổ đơn bán, chi tiết món và thực đơn. Muốn biết vị khách tên Minh vừa uống món gì, máy phải dò theo các **đường dây nối** bắc cầu qua từng cuốn sổ. Bạn hãy bấm trực tiếp vào các khối bảng trên hình để mở đường dẫn dữ liệu và xem chuyện gì xảy ra với vị khách chưa từng gọi món nào.',
+        storyIntro: 'Ở Quán Mây, thông tin không nhồi chung vào một tờ giấy mà chia thành tám cuốn sổ riêng như sổ khách hàng, sổ đơn bán, chi tiết món và thực đơn. Muốn biết vị khách tên Minh vừa uống món gì, máy phải dò theo các **đường dây nối** bắc cầu qua từng cuốn sổ. Bạn hãy bấm các nút công tắc trên hình để mở đường dẫn dữ liệu và chỉ chuột vào từng bảng để xem tóm tắt nhanh.',
         initExp: () => ({ linkKD: true, linkDC: false, linkCM: false, leftKD: false, selfEmp: false }),
         theory: {
           formula: 'Bắc cầu k bảng cần (k − 1) phép JOIN theo dây (*PK = FK)   │   Đầu dây có vòng tròn "o" (0..nhiều) ⇒ Dùng LEFT JOIN nếu muốn giữ dòng gốc',
@@ -1929,7 +2021,7 @@ WHERE ma = 'TEST100';`,
       ep_olap: {
         crumb: 'Chặng 2 · Thiết kế & Chuẩn hóa bảng',
         title: 'Sổ tổng hợp doanh thu và lỗi cộng đúp khi trộn phiếu quẹt thẻ',
-        storyIntro: 'Cuối ngày ở Quán Mây, một vị khách mua phần bánh trà 100 nghìn đồng nhưng chia làm hai lần quẹt thẻ 60 nghìn và 40 nghìn. Vì nhân viên nối thẳng sổ quẹt thẻ vào **bảng doanh thu món** trước khi cộng tổng, máy đếm thành hai dòng 100 nghìn và báo khống doanh thu lên gấp đôi. Bạn hãy bấm trực tiếp vào bảng thanh toán trên hình để tách riêng hai luồng số liệu này.',
+        storyIntro: 'Cuối ngày ở Quán Mây, một vị khách mua phần bánh trà 100 nghìn đồng nhưng chia làm hai lần quẹt thẻ 60 nghìn và 40 nghìn. Vì nhân viên nối thẳng sổ quẹt thẻ vào **bảng doanh thu món** trước khi cộng tổng, máy đếm thành hai dòng 100 nghìn và báo khống doanh thu lên gấp đôi. Bạn hãy bấm nút điều khiển bên dưới sơ đồ để tách riêng hai luồng số liệu này.',
         initExp: () => ({ grainClean: false, rollupOn: true }),
         theory: {
           formula: 'Mỗi bảng Fact chỉ mang 1 Grain duy nhất (order_id, line_id)   │   Khác grain ⇒ Tách bảng Fact hoặc gom trước khi JOIN',
@@ -2514,7 +2606,7 @@ WHERE ma = 'TEST100';`,
       ep_uni: {
         crumb: 'Chặng 2 · Thiết kế & Chuẩn hóa bảng',
         title: 'Sổ đăng ký khóa học pha chế và lỗi chặn học viên thi lại',
-        storyIntro: 'Quán Mây mở thêm lớp dạy pha chế theo từng học kỳ cho nhân viên mới. Vì người thiết kế sổ đăng ký chỉ lấy mã học viên và mã môn làm **khóa nhận diện chính** mà quên mất cột học kỳ, bạn nhân viên trượt kỳ trước đến kỳ này đăng ký học lại liền bị máy báo trùng và từ chối. Bạn hãy bấm vào khối bảng đăng ký trên hình để mở rộng khóa chính cho đúng thực tế.',
+        storyIntro: 'Quán Mây mở thêm lớp dạy pha chế theo từng học kỳ cho nhân viên mới. Vì người thiết kế sổ đăng ký chỉ lấy mã học viên và mã môn làm **khóa nhận diện chính** mà quên mất cột học kỳ, bạn nhân viên trượt kỳ trước đến kỳ này đăng ký học lại liền bị máy báo trùng và từ chối. Bạn hãy bấm nút bên dưới sơ đồ để mở rộng khóa chính cho đúng thực tế.',
         initExp: () => ({ compKey: false, checkPos: true }),
         theory: {
           formula: 'Khóa tự nhiên theo Grain: section(course_id, sec_id, semester, year)   +   FK + CHECK (credits > 0)',
@@ -3419,7 +3511,7 @@ WHERE ma = 'TEST100';`,
                   ${m.lessons.map((l) => {
                     if (l.ep) {
                       const active = S.ep === l.ep, isDone = runState(l.ep).done;
-                      return `<button class="l-item playable ${active ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectEp('${l.ep}');toggleDrawer(false);" title="${esc(l.name)}">
+                      return `<button class="l-item playable ${active ? 'active' : ''} ${isDone ? 'done' : ''}" data-hover-ep="${l.ep}" onclick="selectEp('${l.ep}');toggleDrawer(false);">
                         <span class="l-icon">${isDone ? '✓' : (active ? '●' : '▸')}</span>
                         <span class="l-title">${esc(l.name)}</span>
                       </button>`;
@@ -3619,7 +3711,7 @@ WHERE ma = 'TEST100';`,
       const m = ISO_MAT[matKey] || ISO_MAT.teal;
       const led = state === 'err' ? '#e54840' : (state === 'warn' ? '#e69d24' : (state === 'idle' ? '#8c8173' : '#239b56'));
       const H = platters * platterH;
-      let s = `<g class="iso-prop">`;
+      let s = `<g class="iso-prop" data-htype="hw-db" data-hstate="${state}">`;
       s += `<ellipse cx="${(cx + 4).toFixed(1)}" cy="${(topY + H + 4.5).toFixed(1)}" rx="${(rx + 2).toFixed(1)}" ry="${(ry + 1.4).toFixed(1)}" fill="rgba(32,22,12,0.18)"/>`;
       for (let i = platters - 1; i >= 0; i--) {
         const y0 = topY + i * platterH;
@@ -3645,7 +3737,7 @@ WHERE ma = 'TEST100';`,
       const led = state === 'err' ? '#e54840' : (state === 'warn' ? '#e69d24' : '#239b56');
       const x = cx - w / 2, gap = 2, dx = 7, dy = -5;
       const totalH = blades * bladeH + (blades - 1) * gap;
-      let s = `<g class="iso-prop">`;
+      let s = `<g class="iso-prop" data-htype="hw-rack" data-hstate="${state}">`;
       s += `<rect x="${(x + 5).toFixed(1)}" y="${(topY + 5).toFixed(1)}" width="${(w + dx).toFixed(1)}" height="${totalH.toFixed(1)}" rx="5" fill="rgba(32,22,12,0.16)"/>`;
       for (let i = blades - 1; i >= 0; i--) {
         const by = topY + i * (bladeH + gap);
@@ -3673,7 +3765,7 @@ WHERE ma = 'TEST100';`,
         + `A${9 * scale} ${9 * scale} 0 0 1 ${(cx - 14 * scale).toFixed(1)} ${(topY + 4 * scale).toFixed(1)} `
         + `A${12 * scale} ${11 * scale} 0 0 1 ${(cx + 9 * scale).toFixed(1)} ${(topY + 2 * scale).toFixed(1)} `
         + `A${10 * scale} ${9.5 * scale} 0 0 1 ${(cx + 22 * scale).toFixed(1)} ${(topY + 18 * scale).toFixed(1)} Z`;
-      let s = `<g class="iso-prop">`;
+      let s = `<g class="iso-prop" data-htype="hw-cloud" data-hstate="${state}">`;
       s += `<g transform="translate(${(4 * scale).toFixed(1)},${(-3 * scale).toFixed(1)})"><path d="${cPath}" fill="${m[2]}" stroke="${m[3]}" stroke-width="1.5"/></g>`;
       s += `<path d="${cPath}" fill="${m[0]}" stroke="${m[3]}" stroke-width="1.85" stroke-linejoin="round"/>`;
       s += dbDrum3D(cx + 5 * scale, topY + 13 * scale, 13 * scale, 4.2 * scale, 6.8 * scale, 2, state);
@@ -3720,7 +3812,7 @@ WHERE ma = 'TEST100';`,
       return serverRack3D(cx, topY - 4, Math.max(32, rx * 2.4), Math.max(8.5, h / 2.6), 3, status);
     }
 
-    /* Hộp bảng ERD đứng khối 3D lớn (không gắn sticker góc, bấm tương tác trực tiếp vào cả khối bảng!) */
+    /* Hộp bảng ERD đứng khối 3D lớn (chỉ chuột để xem tóm tắt, không tự bấm bật/tắt công tắc khi chạm vào hình!) */
     function erTableSvg(x, y, w, name, cols, active, clickAct = '') {
       const rowH = 18, headH = 24, h = headH + cols.length * rowH + 7;
       const stroke = active ? '#1f6e49' : 'var(--edge)';
@@ -3728,13 +3820,14 @@ WHERE ma = 'TEST100';`,
       const roofFill = active ? '#b6e6cb' : '#efe5d4';
       const wallFill = active ? '#73b995' : '#cbbba3';
       const dx = 8, dy = -6;
-      let s = clickAct ? `<g class="svg-erd-hit" onclick="expAct('${clickAct}')">` : `<g class="iso-prop">`;
-      s += `<rect x="${x + 6}" y="${y + 6}" width="${w + 4}" height="${h}" rx="5" fill="rgba(34,24,14,0.15)"/>`;
-      s += `<polygon points="${x},${y} ${x + dx},${y + dy} ${x + w + dx},${y + dy} ${x + w},${y}" fill="${roofFill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/>`;
-      s += `<polygon points="${x + w},${y} ${x + w + dx},${y + dy} ${x + w + dx},${y + h + dy} ${x + w},${y + h}" fill="${wallFill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/>`;
+      const hMeta = `data-htype="erd-table" data-htitle="${esc(name)}" data-hstate="${active ? 'ok' : 'idle'}" data-hbox="${x},${y},${w},${h}"`;
+      let s = `<g class="iso-prop" ${hMeta}>`;
+      s += `<rect x="${x + 6}" y="${y + 6}" width="${w + 4}" height="${h}" rx="5" fill="rgba(34,24,14,0.15)" pointer-events="none"/>`;
+      s += `<polygon points="${x},${y} ${x + dx},${y + dy} ${x + w + dx},${y + dy} ${x + w},${y}" fill="${roofFill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round" pointer-events="none"/>`;
+      s += `<polygon points="${x + w},${y} ${x + w + dx},${y + dy} ${x + w + dx},${y + h + dy} ${x + w},${y + h}" fill="${wallFill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round" pointer-events="none"/>`;
       for (let i = 0; i < cols.length; i++) {
         const ny = y + headH + 6 + i * rowH;
-        s += `<line x1="${x + w + 1.5}" y1="${ny}" x2="${x + w + dx - 1.5}" y2="${ny + dy}" stroke="${stroke}" stroke-width="0.9" opacity="0.55"/>`;
+        s += `<line x1="${x + w + 1.5}" y1="${ny}" x2="${x + w + dx - 1.5}" y2="${ny + dy}" stroke="${stroke}" stroke-width="0.9" opacity="0.55" pointer-events="none"/>`;
       }
       s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3.5" fill="url(#g3d-card)" stroke="${stroke}" stroke-width="${active ? 2.1 : 1.8}"/>`;
       s += `<rect x="${x}" y="${y}" width="${w}" height="${headH}" rx="3.5" fill="${headFill}" stroke="${stroke}" stroke-width="${active ? 2.1 : 1.8}"/>`;
@@ -3784,7 +3877,9 @@ WHERE ma = 'TEST100';`,
       d += ' Z';
       const stroke = state === 'bad' ? '#c23b32' : (state === 'good' ? '#25874c' : 'var(--edge)');
       const fill = state === 'bad' ? 'url(#g3d-err)' : 'url(#g3d-card)';
-      let s = `<g transform="translate(5,7)" opacity="0.16"><path d="${d}" fill="#141816"/></g>`;
+      const rState = state === 'bad' ? 'err' : (state === 'good' ? 'ok' : 'idle');
+      let s = `<g class="iso-receipt" data-htype="receipt" data-htitle="${esc(title)}" data-hstate="${rState}" data-hbox="${x},${y},${w},${h}">`;
+      s += `<g transform="translate(5,7)" opacity="0.16"><path d="${d}" fill="#141816"/></g>`;
       s += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.7"/>`;
       const hx = leftHead ? x + 14 : x + w / 2;
       const hAnchor = leftHead ? '' : ' text-anchor="middle"';
@@ -3823,6 +3918,7 @@ WHERE ma = 'TEST100';`,
           <text x="0" y="3.5" text-anchor="middle" style="font:700 8.5px var(--font-mono);fill:${sc}">${stamp}</text>
         </g>`;
       }
+      s += `</g>`;
       return s;
     }
 
@@ -6968,7 +7064,8 @@ WHERE ma = 'TEST100';`,
         const stream = (!isCut && !isDashed)
           ? `<path d="${d}" class="pipe-flow-core" stroke="${core}"/>`
           : '';
-        return sh + tube + m + stream;
+        const hit = `<path d="${d}" fill="none" stroke="transparent" stroke-width="10" class="pipe-hover-hit" data-htype="pipe" data-hstate="${isCut ? 'err' : (isDashed ? 'warn' : 'ok')}" data-hpath="${d}"/>`;
+        return sh + tube + m + stream + hit;
       });
 
       // 2. PHÓNG TO CHÍNH KHỐI PHẦN CỨNG 3D / BẢNG ERD 3D LÀM KHUNG CHỨA NỘI DUNG (tuyệt đối không dán sticker nhỏ ở góc!)
@@ -6979,6 +7076,8 @@ WHERE ma = 'TEST100';`,
         const rx = parseFloat(g('rx') || '10') || 10;
         const cls = g('class') || '';
         const isOk = cls.includes('active'), isErr = cls.includes('err');
+        const hState = isErr ? 'err' : (isOk ? 'ok' : 'idle');
+        const hBox = `${x},${y},${w},${h}`;
         const bodyFill = isErr ? 'url(#g3d-err)' : (isOk ? 'url(#g3d-ok)' : 'url(#g3d-card)');
         const roofFill = isErr ? (dark ? '#5f2624' : '#f7cbc6') : (isOk ? (dark ? '#255844' : '#bfe8d1') : (dark ? '#3d332a' : '#efe3d0'));
         const wallFill = isErr ? (dark ? '#441a18' : '#df9b94') : (isOk ? (dark ? '#183d2e' : '#85c5a3') : (dark ? '#29231d' : '#d3c4ac'));
@@ -6988,7 +7087,7 @@ WHERE ma = 'TEST100';`,
         // Thanh trạng thái dẹt dưới đáy (như thanh kết quả ep0): giữ khối hộp thấp gọn
         if (cls.includes('no-badge') || h < 54 || y > 265) {
           const sh = `<rect x="${(x + 4).toFixed(1)}" y="${(y + 4).toFixed(1)}" width="${(w + 2).toFixed(1)}" height="${h}" rx="${rx}" fill="rgba(28,20,12,${dark ? '0.40' : '0.12'})"/>`;
-          return sh + m;
+          return `<g class="iso-prop flat-bar" data-htype="bar" data-hstate="${hState}" data-hbox="${hBox}">${sh}${m}</g>`;
         }
 
         // KIỂU A: KHỐI TRỤ DATABASE 3 TẦNG KHỔNG LỒ (chứa toàn bộ chữ & nút bấm ngay trong thân trụ 3D!)
@@ -6997,7 +7096,7 @@ WHERE ma = 'TEST100';`,
           const topY = y - 2.5, botY = y + h + 0.5;
           const p1 = (y + h * 0.34).toFixed(1), p2 = (y + h * 0.67).toFixed(1);
           const L = (cx - crx).toFixed(1), R = (cx + crx).toFixed(1);
-          return `<g class="iso-prop giant-drum">`
+          return `<g class="iso-prop giant-drum" data-htype="drum" data-hstate="${hState}" data-hbox="${hBox}">`
             + `<ellipse cx="${(cx + 4).toFixed(1)}" cy="${(botY + 5).toFixed(1)}" rx="${(crx + 1.5).toFixed(1)}" ry="${(cry + 1.5).toFixed(1)}" fill="rgba(28,20,12,${dark ? '0.42' : '0.15'})"/>`
             + `<path d="M${L} ${topY.toFixed(1)} L${L} ${botY.toFixed(1)} A${crx.toFixed(1)} ${cry.toFixed(1)} 0 0 0 ${R} ${botY.toFixed(1)} L${R} ${topY.toFixed(1)} Z" fill="${bodyFill}" stroke="${edgeCol}" stroke-width="2"/>`
             + `<path d="M${(cx + crx - 15).toFixed(1)} ${topY.toFixed(1)} L${(cx + crx - 15).toFixed(1)} ${(botY + 1).toFixed(1)} A${crx.toFixed(1)} ${cry.toFixed(1)} 0 0 0 ${R} ${botY.toFixed(1)} L${R} ${topY.toFixed(1)} Z" fill="${wallFill}" opacity="0.34"/>`
@@ -7034,7 +7133,7 @@ WHERE ma = 'TEST100';`,
               + `<line x1="${x + w - 15}" y1="${topY + 5.5}" x2="${x + w - 8}" y2="${topY + 5.5}" stroke="${edgeCol}" stroke-width="1.8" stroke-linecap="round"/>`
             : `<rect x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="24" rx="4" fill="${roofFill}" opacity="0.46"/>`
               + `<circle cx="${x + 10}" cy="${y + 11}" r="2.1" fill="${ledCol}"/>`;
-          return `<g class="iso-prop giant-rack">`
+          return `<g class="iso-prop giant-rack" data-htype="rack" data-hstate="${hState}" data-hbox="${hBox}">`
             + `<rect x="${(x + 4).toFixed(1)}" y="${shY.toFixed(1)}" width="${(w + 2.5).toFixed(1)}" height="${h}" rx="7" fill="rgba(28,20,12,${dark ? '0.40' : '0.13'})"/>`
             + `<polygon points="${x},${topY} ${x + dx},${topY + dy} ${x + w + dx},${topY + dy} ${x + w},${topY}" fill="${roofFill}" stroke="${edgeCol}" stroke-width="1.5" stroke-linejoin="round"/>`
             + `<polygon points="${x + w},${topY} ${x + w + dx},${topY + dy} ${x + w + dx},${y + h + dy} ${x + w},${y + h}" fill="${wallFill}" stroke="${edgeCol}" stroke-width="1.5" stroke-linejoin="round"/>`
@@ -7052,7 +7151,7 @@ WHERE ma = 'TEST100';`,
         for (let ty = y + headH + 14; ty < y + h - 8; ty += 18) {
           rowTicks += `<line x1="${x + w + 1.4}" y1="${ty}" x2="${x + w + dx - 1.2}" y2="${ty + dy}" stroke="${edgeCol}" stroke-width="1" opacity="0.5"/>`;
         }
-        return `<g class="iso-prop giant-erd">`
+        return `<g class="iso-prop giant-erd" data-htype="erd" data-hstate="${hState}" data-hbox="${hBox}">`
           + `<rect x="${(x + 4).toFixed(1)}" y="${shY.toFixed(1)}" width="${(w + 2.5).toFixed(1)}" height="${h}" rx="6" fill="rgba(28,20,12,${dark ? '0.40' : '0.13'})"/>`
           + `<polygon points="${x},${y} ${x + dx},${y + dy} ${x + w + dx},${y + dy} ${x + w},${y}" fill="${roofFill}" stroke="${edgeCol}" stroke-width="1.5" stroke-linejoin="round"/>`
           + `<polygon points="${x + w},${y} ${x + w + dx},${y + dy} ${x + w + dx},${y + h + dy} ${x + w},${y + h}" fill="${wallFill}" stroke="${edgeCol}" stroke-width="1.5" stroke-linejoin="round"/>`
@@ -7062,17 +7161,17 @@ WHERE ma = 'TEST100';`,
           + `</g>`;
       });
 
-      // 3. Biến mọi nút bấm SVG thành phím cơ nổi 3D (chân phím + mặt phím nhún khi bấm)
+      // 3. Biến mọi nút bấm SVG thành phím cơ nổi 3D với hitbox khớp chính xác 100% khung nút
       out = out.replace(/<g class="(svg-hit|svg-locked)"([^>]*)>\s*<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)" class="svg-btn-bg([^"]*)"\/>\s*(<text[^>]*>[\s\S]*?<\/text>)\s*<\/g>/g,
         (m, gCls, extra, xs, ys, ws, hs, rxs, variant, txtEl) => {
           const x = +xs, y = +ys, w = +ws, h = +hs, rx = +rxs;
           const v = variant.trim();
           const locked = gCls === 'svg-locked';
           const baseY = y + (locked ? 2 : 3.5);
-          const sh = locked ? '' : `<rect x="${x + 1}" y="${y + 5.5}" width="${w}" height="${h}" rx="${rx}" fill="rgba(26,18,10,${dark ? '0.42' : '0.16'})"/>`;
-          const base = `<rect x="${x}" y="${baseY}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-base ${v}"/>`;
-          const hi = `<line x1="${x + 7}" y1="${y + 1.6}" x2="${x + w - 7}" y2="${y + 1.6}" stroke="rgba(255,255,255,${dark ? '0.24' : '0.68'})" stroke-width="1.2" stroke-linecap="round"/>`;
-          return `<g class="${gCls}"${extra}>${sh}${base}<g class="svg-btn-cap"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-bg ${v}"/>${hi}${txtEl}</g></g>`;
+          const sh = locked ? '' : `<rect x="${x + 1}" y="${y + 5.5}" width="${w}" height="${h}" rx="${rx}" fill="rgba(26,18,10,${dark ? '0.42' : '0.16'})" pointer-events="none"/>`;
+          const base = `<rect x="${x}" y="${baseY}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-base ${v}" pointer-events="none"/>`;
+          const hi = `<line x1="${x + 7}" y1="${y + 1.6}" x2="${x + w - 7}" y2="${y + 1.6}" stroke="rgba(255,255,255,${dark ? '0.24' : '0.68'})" stroke-width="1.2" stroke-linecap="round" pointer-events="none"/>`;
+          return `<g class="${gCls}"${extra}>${sh}${base}<g class="svg-btn-cap"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-bg ${v}" pointer-events="all"/>${hi}${txtEl}</g></g>`;
         });
 
       return out;
@@ -7330,6 +7429,8 @@ WHERE ma = 'TEST100';`,
       }).join('');
 
       if (st.phaseKey === 'sql' && ep.sqlLab) {
+        lastStageMeta = { epId, phaseKey: 'sql', hud: [], notes: [] };
+        hideHoverSummary();
         renderSqlPhase(ep, st);
         return;
       }
@@ -7343,21 +7444,24 @@ WHERE ma = 'TEST100';`,
       const canvas = document.getElementById('stage-canvas');
       const bottom = document.getElementById('stage-bottom');
       const rail = document.getElementById('rail');
+      const hoverHintHtml = '<span class="wb-hover-hint">Chỉ chuột vào từng khối để xem tóm tắt nhanh</span>';
 
       /* -------- BƯỚC 1: THỬ NGHIỆM TRỰC TIẾP TRÊN KHỐI 3D & BẢNG ERD -------- */
       if (st.phaseKey === 'explore') {
         const ex = buildExploreStage(epId, st.exp);
         const firstNote = ex.notes && ex.notes[0] ? ex.notes[0] : ['mod', 'Bấm trực tiếp vào các khối bảng hoặc nút trên hình để xem luồng dữ liệu thay đổi.'];
 
-        wbTag.innerHTML = `<span>Bấm thẳng vào các bảng hoặc công tắc trên hình để thử</span>`;
+        wbTag.innerHTML = `<span>Bấm các nút công tắc trên sơ đồ để thử</span>${hoverHintHtml}`;
         promptBox.innerHTML = rich(ep.storyIntro);
-        hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
+        hudBox.innerHTML = ex.hud.map((c, idx) => `<div class="mchip" data-lv="${c.lv}" data-hover-chip="${idx}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
         obsBox.textContent = firstNote[1];
         obsBox.className = `obs-line ${firstNote[0] === 'add' ? 'good' : (firstNote[0] === 'del' ? 'bad' : '')}`;
         toolBox.innerHTML = `
           <button class="mini-tool" onclick="toggleFlow()">${flowing ? 'II Dừng luồng' : '▶ Chạy luồng'}</button>
           <button class="mini-tool" onclick="resetExp()">↺ Đặt lại</button>`;
         canvas.innerHTML = enhanceStageTo3D(ex.svg);
+        lastStageMeta = { epId, phaseKey: 'explore', hud: ex.hud || [], notes: ex.notes || [] };
+        refreshStageHoverIndex();
 
         const ctaHtml = `<button class="btn-primary" onclick="unlockTheory()">Tiếp tục · Đúc kết quy luật →</button>`;
         bottom.innerHTML = ctaHtml;
@@ -7371,13 +7475,15 @@ WHERE ma = 'TEST100';`,
       if (st.phaseKey === 'theory') {
         if (!st.theoryRead) { st.theoryRead = true; save(); }
         const ex = buildExploreStage(epId, st.exp);
-        wbTag.innerHTML = `<span>Bạn vẫn có thể bấm thử trên hình để đối chiếu với quy luật bên dưới</span>`;
+        wbTag.innerHTML = `<span>Bạn vẫn có thể bấm thử trên hình để đối chiếu với quy luật bên dưới</span>${hoverHintHtml}`;
         promptBox.innerHTML = 'Từ câu chuyện và những gì vừa diễn ra trên mô hình, ta rút ra quy luật ngắn gọn sau:';
-        hudBox.innerHTML = ex.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
+        hudBox.innerHTML = ex.hud.map((c, idx) => `<div class="mchip" data-lv="${c.lv}" data-hover-chip="${idx}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
         obsBox.textContent = ex.notes && ex.notes[0] ? ex.notes[0][1] : '';
         obsBox.className = 'obs-line';
         toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">← Quay lại thử hình</button>`;
         canvas.innerHTML = enhanceStageTo3D(ex.svg);
+        lastStageMeta = { epId, phaseKey: 'theory', hud: ex.hud || [], notes: ex.notes || [] };
+        refreshStageHoverIndex();
 
         bottom.innerHTML = `
           <div class="law-banner">
@@ -7399,14 +7505,17 @@ WHERE ma = 'TEST100';`,
       if (st.phaseKey === 'choice') {
         const ev = ep.evalPlay(st.slots);
         const pickedOpt = ep.choice.opts.find((o) => o.k === st.choicePick);
-        wbTag.innerHTML = `<span>Chọn một phương án bên dưới để xem mô hình chạy thử</span>`;
+        wbTag.innerHTML = `<span>Chọn một phương án bên dưới để xem mô hình chạy thử</span>${hoverHintHtml}`;
         promptBox.innerHTML = rich(ep.choice.q);
-        hudBox.innerHTML = `<div class="mchip" data-lv="${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn'}"><i></i><small>Kết quả chọn</small><b>${pickedOpt ? (pickedOpt.ok ? 'Chính xác ✓' : 'Chưa khớp ✕') : 'Đang chờ bạn chọn'}</b></div>`;
+        const choiceHud = [{ label: 'Kết quả chọn', val: pickedOpt ? (pickedOpt.ok ? 'Chính xác ✓' : 'Chưa khớp ✕') : 'Đang chờ bạn chọn', lv: pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn' }];
+        hudBox.innerHTML = `<div class="mchip" data-lv="${choiceHud[0].lv}" data-hover-chip="0"><i></i><small>Kết quả chọn</small><b>${choiceHud[0].val}</b></div>`;
         obsBox.textContent = pickedOpt ? 'Quan sát phản ứng của mô hình với phương án bạn vừa chọn.' : 'Mỗi đáp án A, B, C sẽ làm mô hình bên trên chạy theo một kịch bản khác nhau.';
         obsBox.className = `obs-line ${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : ''}`;
         toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>`;
         const pr = buildPracticeStage(epId, ev, st.choiceMode || null);
         canvas.innerHTML = enhanceStageTo3D(pr.svg);
+        lastStageMeta = { epId, phaseKey: 'choice', hud: choiceHud, notes: pickedOpt ? [[pickedOpt.ok ? 'add' : 'del', pickedOpt.reply.replace(/[`*]/g, '')]] : [] };
+        refreshStageHoverIndex();
 
         bottom.innerHTML = `
           <div class="opt-list">
@@ -7434,11 +7543,11 @@ WHERE ma = 'TEST100';`,
         save();
       }
 
-      wbTag.innerHTML = `<span>Lắp đủ 3 mảnh ghép bên dưới để hoàn thiện mô hình</span>`;
+      wbTag.innerHTML = `<span>Lắp đủ 3 mảnh ghép bên dưới để hoàn thiện mô hình</span>${hoverHintHtml}`;
       promptBox.innerHTML = ev.ok
         ? (ep.sqlLab ? 'Mô hình đã vận hành trơn tru. Bước cuối cùng là tự tay viết câu lệnh SQL trên bộ sổ thật của quán.' : 'Mô hình đã vận hành chuẩn xác, bạn đã hoàn thành trọn vẹn bài này.')
         : 'Kéo 3 mảnh ghép phù hợp vào đúng vị trí bên dưới để giải quyết triệt để sự cố trong câu chuyện (chú ý có 2 mảnh gây lỗi).';
-      hudBox.innerHTML = ev.hud.map((c) => `<div class="mchip" data-lv="${c.lv}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
+      hudBox.innerHTML = ev.hud.map((c, idx) => `<div class="mchip" data-lv="${c.lv}" data-hover-chip="${idx}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
       obsBox.textContent = ev.ok ? 'Tất cả mục tiêu kiểm tra đã đạt ✓' : (pickedModId ? 'Đang chọn 1 thẻ — bấm vào ô đích viền xanh bên dưới để đặt vào.' : 'Kéo thẻ thả vào 3 ô bên dưới, hoặc bấm chọn thẻ rồi bấm ô.');
       obsBox.className = `obs-line ${ev.ok ? 'good' : ''}`;
       toolBox.innerHTML = `
@@ -7446,6 +7555,8 @@ WHERE ma = 'TEST100';`,
         <button class="mini-tool" onclick="clearSlots()">↺ Tháo thẻ</button>`;
       const prPlay = buildPracticeStage(epId, ev, null);
       canvas.innerHTML = enhanceStageTo3D(prPlay.svg);
+      lastStageMeta = { epId, phaseKey: 'play', hud: ev.hud || [], notes: (ev.goals || []).map((g) => [g.ok ? 'add' : 'mod', g.text]) };
+      refreshStageHoverIndex();
 
       const used = new Set(st.slots.filter(Boolean));
       const avail = ep.modules.filter((m) => !used.has(m.id));
@@ -7552,8 +7663,549 @@ WHERE ma = 'TEST100';`,
       selectEp(EP_ORDER[(EP_ORDER.indexOf(S.ep) - 1 + EP_ORDER.length) % EP_ORDER.length]);
     };
 
+    /* ==================== 9. Ô TÓM TẮT NHANH KHI CHỈ CHUỘT VÀO SƠ ĐỒ ==================== */
+    let lastStageMeta = { epId: 'ep0', phaseKey: 'explore', hud: [], notes: [] };
+    let stageHoverIndex = { boxes: [], texts: [], hw: [] };
+    let hoveredSvgEl = null;
+
+    const HOVER_GLOSSARY = [
+      { k: ['khach_hang', 'customers'], desc: 'Sổ lưu danh sách khách hàng của Quán Mây; mỗi khách có một mã định danh duy nhất.' },
+      { k: ['don_hang', 'orders'], desc: 'Sổ ghi nhận từng đơn mua của khách; cột mã khách nối ngược về bảng khách hàng.' },
+      { k: ['chi_tiet_don', 'purchase_lines'], desc: 'Bảng trung gian tách từng dòng món trong một đơn hàng để tránh lặp tên món và giá.' },
+      { k: ['thuc_don'], desc: 'Danh mục món gốc của quán; sửa giá tại một chỗ là toàn bộ hệ thống đồng bộ.' },
+      { k: ['thanh_toan', 'payments'], desc: 'Lịch sử các lần khách trả tiền hoặc quẹt thẻ; một đơn có thể thanh toán nhiều đợt.' },
+      { k: ['chi_nhanh'], desc: 'Danh sách các cơ sở Quán Mây theo thành phố và khu vực quản lý.' },
+      { k: ['nhan_vien'], desc: 'Danh sách nhân viên quán; cột quản lý tự trỏ về chính bảng này để tạo cây cấp bậc.' },
+      { k: ['nhom_mon'], desc: 'Nhóm phân loại món (Trà, Cà phê, Bánh...) nối một-nhiều sang bảng thực đơn.' },
+      { k: ['fact_', 'bang su kien', 'fact sales'], desc: 'Bảng sự kiện trung tâm chứa số liệu đo lường (doanh thu, số lượng) ở độ mịn thấp nhất.' },
+      { k: ['dim_', 'chieu '], desc: 'Bảng chiều cung cấp ngữ cảnh (thời gian, món, chi nhánh) để lọc và gom nhóm báo cáo.' },
+      { k: ['sql server'], desc: 'Máy chủ tiếp nhận truy vấn SQL từ quầy thu ngân và điều phối kế hoạch chạy.' },
+      { k: ['db engine', 'local postgresql', 'backend postgresql'], desc: 'Lõi cơ sở dữ liệu trực tiếp đọc/ghi trang dữ liệu, khóa đồng thời và trả kết quả.' },
+      { k: ['foreign server', 'fdw'], desc: 'Kho dữ liệu từ xa nối qua Foreign Data Wrapper; nên đẩy bộ lọc WHERE xuống nguồn để đỡ kéo thừa qua mạng.' },
+      { k: ['buong ghep du lieu'], desc: 'Nơi ghép dòng từ các bảng phụ; nếu không gom trước về 1 dòng/đơn thì số dòng bị nhân chéo.' },
+      { k: ['hoa don', 'phieu ket qua', 'so ket', 'chi tiet don'], desc: 'Bản kết quả đầu ra cập nhật trực tiếp theo cấu hình công tắc bạn vừa chọn trên sơ đồ.' },
+      { k: ['self-join'], desc: 'Nối một bảng với chính nó bằng hai bí danh khác nhau; nên dùng LEFT JOIN để không mất người đứng đầu.' },
+      { k: ['left join'], desc: 'Giữ nguyên toàn bộ dòng bảng bên trái kể cả khi bảng bên phải không có bản ghi khớp (hiện NULL).' },
+      { k: ['inner join'], desc: 'Chỉ giữ những dòng khớp mã ở cả hai bảng; các dòng chưa có liên kết sẽ bị loại bỏ.' },
+      { k: ['not in'], desc: 'Cẩn thận bẫy logic 3 giá trị: chỉ cần danh sách con chứa một ô NULL là toàn bộ kết quả rỗng.' },
+      { k: ['not exists'], desc: 'Kiểm tra từng dòng một cách an toàn, không bị hỏng kết quả khi bảng phụ có chứa giá trị NULL.' },
+      { k: ['3nf', 'tach thanh 2 bang', 'khoa ngoai', 'fk'], desc: 'Tách thực thể lặp ra bảng riêng và ràng buộc khóa ngoại để chặn mã sai, tránh sửa sót hoặc xóa nhầm.' },
+      { k: ['kiosk', 'sql injection', 'tham so $1', 'ghep chuoi'], desc: 'Truyền dữ liệu qua hộp tham số ($1) tách biệt hoàn toàn dữ liệu khách gõ khỏi cú pháp lệnh SQL.' },
+      { k: ['bloom'], desc: 'Mảng bit siêu gọn nằm trên RAM giúp loại nhanh khóa chắc chắn không tồn tại trước khi đọc ổ đĩa.' },
+      { k: ['b-tree', 'index', 'muc luc'], desc: 'Cấu trúc chỉ mục phân tầng giúp thu hẹp nhanh phạm vi tìm kiếm thay vì quét toàn bộ bảng.' },
+      { k: ['nested loop', 'block', 'khay tam', 'zigzag'], desc: 'Nạp nhiều trang bảng ngoài vào bộ đệm RAM mỗi lượt để giảm mạnh số lần quét bảng trong trên đĩa.' },
+      { k: ['wal', 'nhat ky'], desc: 'Ghi nhật ký xuống đĩa trước khi chốt giao dịch để có thể dựng lại hoặc hoàn tác an toàn khi cúp điện.' },
+      { k: ['mvcc', 'vacuum', 'snapshot'], desc: 'Lưu nhiều phiên bản dòng để người đọc không chặn người ghi; VACUUM dọn phiên bản chết tránh phình bảng.' },
+      { k: ['deadlock', 'khoa cheo'], desc: 'Hai giao dịch giữ khóa chờ chéo nhau; đặt thứ tự khóa thống nhất hoặc hủy bớt một bên để thoát kẹt.' },
+      { k: ['2pc', 'coordinator'], desc: 'Giao thức chốt hai pha đồng bộ nhiều nút; nếu bộ điều phối sập giữa chừng các nút có thể bị kẹt chờ.' },
+      { k: ['saga'], desc: 'Chia giao dịch dài thành chuỗi bước cục bộ kèm bước hoàn tác bù trừ khi chặng sau thất bại.' },
+      { k: ['shard', 'salt', 'phan manh'], desc: 'Chia tải dữ liệu sang nhiều máy; thêm muối (salt) hợp lý giúp tản khóa nóng nhưng cần tính kỹ lúc ghép bảng.' },
+      { k: ['quorum', 'raft', 'paxos', 'fencing'], desc: 'Cần quá bán nút xác nhận để ghi/đọc đồng nhất khi đứt mạng; mã phiên (fencing) chặn nút cũ ghi đè.' },
+      { k: ['merkle'], desc: 'Cây mã băm tóm tắt từng nhánh dữ liệu giúp hai kho đối chiếu nhanh đúng đoạn bị lệch.' },
+      { k: ['utxo', 'nonce', 'replay', 'bft', 'chain'], desc: 'Gắn mã móc xích hoặc số thứ tự giao dịch để chống chi tiêu lặp và phát hiện giả mạo chuỗi sổ.' },
+      { k: ['module_magic', 'ereport', 'pgxs', 'abi'], desc: 'Kiểm khớp phiên bản lõi khi nạp phần mở rộng .so và báo lỗi bằng ereport(ERROR) để rollback sạch.' },
+      { k: ['memorycontext', 'datum', 'slot', 'tupletableslot'], desc: 'Quản lý vòng đời bộ nhớ theo ngữ cảnh và đọc đúng cờ isnull thay vì hiểu nhầm số 0 là NULL.' },
+      { k: ['pushdown', 'immutable', 'volatile'], desc: 'Hàm IMMUTABLE luôn trả kết quả cố định cho cùng đầu vào nên mới được phép lập chỉ mục biểu thức.' },
+      { k: ['semijoin', 'broadcast', 'hash'], desc: 'Tối ưu ghép bảng phân tán bằng cách chỉ gửi cột khóa lọc hoặc nhân bản bảng nhỏ để giảm lưu lượng mạng.' },
+      { k: ['columnar', 'parquet', 'partition'], desc: 'Lưu dữ liệu theo cột và tỉa phân vùng để truy vấn phân tích chỉ đọc đúng vài cột cần tính.' },
+      { k: ['explain', 'analyze', 'visibility map'], desc: 'ANALYZE cập nhật thống kê giúp bộ lập kế hoạch ước lượng đúng số dòng và chọn đúng chỉ mục.' },
+      { k: ['trigger', 'ddl'], desc: 'Tránh để lệnh DDL ẩn tự chốt sớm giao dịch đang mở dở trong luồng xử lý tự động.' },
+      { k: ['p99', 'write'], desc: 'Độ trễ phân vị P99 phản ánh trải nghiệm khách chờ lâu nhất; tạo thừa chỉ mục sẽ làm chậm thao tác ghi.' },
+      { k: ['idf', 'pagerank', 'gini', 'lift'], desc: 'Thước đo phân biệt tín hiệu thật với nhiễu phổ biến khi xếp hạng tìm kiếm hoặc gợi ý món.' }
+    ];
+
+    function normHoverKey(str) {
+      return String(str || '').toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
+    }
+
+    function trimSummary(str, maxLen = 158) {
+      const s = String(str || '').replace(/\s+/g, ' ').trim();
+      if (s.length <= maxLen) return s;
+      const cut = s.slice(0, maxLen);
+      const sp = cut.lastIndexOf(' ');
+      return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut) + '...';
+    }
+
+    function lookupGlossary(text) {
+      const norm = normHoverKey(text);
+      if (!norm) return '';
+      for (const item of HOVER_GLOSSARY) {
+        if (item.k.some((kw) => norm.includes(kw))) return item.desc;
+      }
+      return '';
+    }
+
+    function parseHBox(attr) {
+      if (!attr) return null;
+      const p = attr.split(',').map(Number);
+      if (p.length !== 4 || p.some(Number.isNaN)) return null;
+      return { x: p[0], y: p[1], w: p[2], h: p[3] };
+    }
+
+    function clearHoveredSvgEl() {
+      if (hoveredSvgEl && hoveredSvgEl.classList) hoveredSvgEl.classList.remove('is-hovered');
+      hoveredSvgEl = null;
+    }
+
+    function setHoveredSvgEl(el) {
+      if (hoveredSvgEl === el) return;
+      clearHoveredSvgEl();
+      if (el && el.classList) {
+        el.classList.add('is-hovered');
+        hoveredSvgEl = el;
+      }
+    }
+
+    function hideHoverSummary() {
+      clearHoveredSvgEl();
+      const pop = document.getElementById('hover-summary');
+      if (!pop || !pop.classList) return;
+      pop.classList.remove('show');
+      if (typeof pop.setAttribute === 'function') pop.setAttribute('aria-hidden', 'true');
+    }
+
+    function showHoverSummary(info, clientX, clientY) {
+      const pop = document.getElementById('hover-summary');
+      if (!pop || !info) { hideHoverSummary(); return; }
+      const tone = info.tone || 'info';
+      if (pop.dataset) pop.dataset.tone = tone;
+      pop.innerHTML = `
+        <div class="hs-meta">
+          <span class="hs-kind">${esc(info.kind || 'Tóm tắt nhanh')}</span>
+          ${info.state ? `<span class="hs-state">${esc(info.state)}</span>` : ''}
+        </div>
+        ${info.title ? `<div class="hs-title">${esc(info.title)}</div>` : ''}
+        ${info.body ? `<div class="hs-body">${esc(info.body)}</div>` : ''}
+        ${info.live ? `<div class="hs-live">${esc(info.live)}</div>` : ''}
+        ${info.foot ? `<div class="hs-foot">${esc(info.foot)}</div>` : ''}`;
+      pop.classList.add('show');
+      if (typeof pop.setAttribute === 'function') pop.setAttribute('aria-hidden', 'false');
+
+      if (typeof window.innerWidth === 'number' && typeof pop.getBoundingClientRect === 'function') {
+        const rect = pop.getBoundingClientRect();
+        const pad = 12, gap = 16;
+        let left = clientX + gap;
+        let top = clientY + gap;
+        if (left + rect.width + pad > window.innerWidth) left = clientX - rect.width - gap;
+        if (top + rect.height + pad > window.innerHeight) top = clientY - rect.height - gap;
+        left = Math.max(pad, Math.min(left, window.innerWidth - rect.width - pad));
+        top = Math.max(pad, Math.min(top, window.innerHeight - rect.height - pad));
+        pop.style.left = `${Math.round(left)}px`;
+        pop.style.top = `${Math.round(top)}px`;
+      }
+    }
+
+    function refreshStageHoverIndex() {
+      stageHoverIndex = { boxes: [], texts: [], hw: [], circles: [] };
+      hideHoverSummary();
+      const canvas = document.getElementById('stage-canvas');
+      if (!canvas || typeof canvas.querySelector !== 'function') return;
+      const svg = canvas.querySelector('svg.stage-svg');
+      if (!svg || typeof svg.querySelectorAll !== 'function') return;
+
+      const texts = [];
+      svg.querySelectorAll('text').forEach((tEl) => {
+        if (tEl.closest && (tEl.closest('.svg-hit') || tEl.closest('.svg-locked'))) return;
+        const txt = (tEl.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!txt) return;
+        const tx = parseFloat(tEl.getAttribute('x'));
+        const ty = parseFloat(tEl.getAttribute('y'));
+        if (Number.isNaN(tx) || Number.isNaN(ty)) return;
+        const cls = tEl.getAttribute('class') || '';
+        texts.push({ x: tx, y: ty, text: txt, isTitle: cls.includes('arch-title') });
+      });
+      stageHoverIndex.texts = texts;
+
+      const addBoxEntry = (el, htype, hstate, r, explicitTitle = '') => {
+        const inside = texts
+          .filter((t) => t.x >= r.x - 4 && t.x <= r.x + r.w + 4 && t.y >= r.y - 2 && t.y <= r.y + r.h + 4)
+          .sort((a, b) => a.y - b.y || a.x - b.x);
+        let title = explicitTitle;
+        if (!title) {
+          const tNode = inside.find((t) => t.isTitle) || inside[0];
+          title = tNode ? tNode.text : '';
+        }
+        const lines = [];
+        inside.forEach((t) => {
+          if (t.text !== title && !lines.includes(t.text)) lines.push(t.text);
+        });
+        stageHoverIndex.boxes.push({ el, htype, hstate, rect: r, title, lines, area: r.w * r.h });
+      };
+
+      svg.querySelectorAll('[data-hbox]').forEach((el) => {
+        const r = parseHBox(el.getAttribute('data-hbox'));
+        if (!r) return;
+        addBoxEntry(
+          el,
+          el.getAttribute('data-htype') || 'erd',
+          el.getAttribute('data-hstate') || 'idle',
+          r,
+          (el.getAttribute('data-htitle') || '').trim()
+        );
+      });
+
+      // Bắt thêm khung biểu đồ, ô lưới lưu trữ (Parquet) và thanh Gantt không dùng class arch-box
+      svg.querySelectorAll('rect').forEach((rEl) => {
+        if (rEl.closest && rEl.closest('.iso-floor, .iso-prop, .iso-receipt, .svg-hit, .svg-locked, .svg-erd-hit, clipPath')) return;
+        const x = parseFloat(rEl.getAttribute('x'));
+        const y = parseFloat(rEl.getAttribute('y'));
+        const w = parseFloat(rEl.getAttribute('width'));
+        const h = parseFloat(rEl.getAttribute('height'));
+        if (Number.isNaN(x) || Number.isNaN(y) || Number.isNaN(w) || Number.isNaN(h)) return;
+        if (w < 46 || h < 24) return;
+        const stStr = `${rEl.getAttribute('stroke') || ''} ${rEl.getAttribute('fill') || ''}`.toLowerCase();
+        const hstate = stStr.includes('c23b32') || stStr.includes('194,59,50') ? 'err'
+          : (stStr.includes('2f8a43') || stStr.includes('47,138,67') ? 'ok' : 'idle');
+        const htype = (w >= 140 && h >= 100) ? 'panel' : 'cell';
+        addBoxEntry(rEl, htype, hstate, { x, y, w, h });
+      });
+
+      stageHoverIndex.boxes.sort((a, b) => a.area - b.area);
+
+      // Bắt thêm các nút tròn đồ thị (PageRank, đồng thuận BFT...)
+      svg.querySelectorAll('circle').forEach((cEl) => {
+        if (cEl.closest && cEl.closest('.iso-floor, .iso-prop, .iso-receipt, #pkt-layer')) return;
+        const cx = parseFloat(cEl.getAttribute('cx'));
+        const cy = parseFloat(cEl.getAttribute('cy'));
+        const r = parseFloat(cEl.getAttribute('r'));
+        if (Number.isNaN(cx) || Number.isNaN(cy) || Number.isNaN(r) || r < 16) return;
+        const inside = texts.filter((t) => Math.hypot(t.x - cx, t.y - cy) <= r + 8).map((t) => t.text);
+        const stStr = `${cEl.getAttribute('stroke') || ''} ${cEl.getAttribute('fill') || ''}`.toLowerCase();
+        const hstate = stStr.includes('c23b32') || stStr.includes('194,59,50') ? 'err'
+          : (stStr.includes('2f8a43') || stStr.includes('47,138,67') ? 'ok' : 'idle');
+        stageHoverIndex.circles.push({ el: cEl, cx, cy, r, hstate, title: inside[0] || 'Nút đồ thị', lines: inside.slice(1) });
+      });
+
+      svg.querySelectorAll('[data-htype="hw-rack"], [data-htype="hw-db"], [data-htype="hw-cloud"]').forEach((el) => {
+        if (typeof el.getBBox !== 'function') return;
+        try {
+          const bb = el.getBBox();
+          const cx = bb.x + bb.width / 2, botY = bb.y + bb.height;
+          let label = '';
+          let bestDist = 42;
+          texts.forEach((t) => {
+            const d = Math.hypot(t.x - cx, t.y - (botY + 8));
+            if (d < bestDist) { bestDist = d; label = t.text; }
+          });
+          stageHoverIndex.hw.push({
+            el,
+            htype: el.getAttribute('data-htype'),
+            hstate: el.getAttribute('data-hstate') || 'ok',
+            rect: { x: bb.x, y: bb.y, w: bb.width, h: bb.height },
+            title: label
+          });
+        } catch (err) {}
+      });
+    }
+
+    function clientToSvgPoint(svg, clientX, clientY) {
+      if (!svg || typeof svg.getScreenCTM !== 'function' || typeof svg.createSVGPoint !== 'function') return null;
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return null;
+      const pt = svg.createSVGPoint();
+      pt.x = clientX; pt.y = clientY;
+      return pt.matrixTransform(ctm.inverse());
+    }
+
+    function findNearestNodeName(px, py) {
+      let best = '', bestDist = 56;
+      const all = stageHoverIndex.boxes.concat(stageHoverIndex.hw);
+      for (const b of all) {
+        if (!b.title || b.htype === 'bar') continue;
+        const r = b.rect;
+        const dx = Math.max(r.x - px, 0, px - (r.x + r.w));
+        const dy = Math.max(r.y - py, 0, py - (r.y + r.h));
+        const d = Math.hypot(dx, dy);
+        if (d < bestDist) { bestDist = d; best = b.title; }
+      }
+      return best;
+    }
+
+    function resolveSvgHover(e) {
+      const canvas = document.getElementById('stage-canvas');
+      if (!canvas || typeof canvas.querySelector !== 'function') return null;
+      const svg = canvas.querySelector('svg.stage-svg');
+      if (!svg) return null;
+      const ep = EPISODES[S.ep] || {};
+      const target = e.target;
+      if (!target || typeof target.closest !== 'function') return null;
+
+      // 1. Nút công tắc trên sơ đồ (đang mở hoặc đang khóa)
+      const btnEl = target.closest('.svg-hit, .svg-locked');
+      if (btnEl) {
+        const isLocked = btnEl.classList.contains('svg-locked');
+        const txtEl = btnEl.querySelector('text');
+        const bgEl = btnEl.querySelector('.svg-btn-bg');
+        const label = txtEl ? txtEl.textContent.replace(/\s+/g, ' ').trim() : 'Công tắc thử nghiệm';
+        const bgCls = bgEl ? (bgEl.getAttribute('class') || '') : '';
+        const isDanger = bgCls.includes('danger');
+        const isOn = bgCls.includes('on');
+        const tone = isDanger ? 'bad' : (isOn ? 'good' : 'info');
+        const stateLbl = isLocked ? 'Đang khóa ở bước này' : (isDanger ? 'Trạng thái cảnh báo' : (isOn ? 'Đang bật' : 'Chưa bật'));
+        const desc = lookupGlossary(`${label} ${ep.title || ''}`)
+          || (ep.theory && ep.theory.vars && ep.theory.vars[0])
+          || 'Thay đổi cấu hình trên sơ đồ để quan sát luồng dữ liệu phản ứng ngay lập tức.';
+        return {
+          el: btnEl,
+          info: {
+            kind: isLocked ? 'Trạng thái mô phỏng' : 'Công tắc trên sơ đồ',
+            state: stateLbl,
+            tone,
+            title: label,
+            body: trimSummary(desc, 150),
+            foot: isLocked ? 'Chọn phương án hoặc lắp mảnh ghép bên dưới để đổi sơ đồ.' : 'Bấm trực tiếp để bật/tắt và xem kết quả thay đổi.'
+          }
+        };
+      }
+
+      // 2. Bảng ERD 3D
+      const erdEl = target.closest('[data-htype="erd-table"]');
+      if (erdEl) {
+        const box = stageHoverIndex.boxes.find((b) => b.el === erdEl);
+        const name = erdEl.getAttribute('data-htitle') || (box && box.title) || 'Bảng dữ liệu';
+        const st = erdEl.getAttribute('data-hstate') || 'idle';
+        const cols = (box && box.lines) ? box.lines : [];
+        const pks = cols.filter((c) => c.startsWith('*')).map((c) => c.replace(/^\*\s*/, ''));
+        const desc = lookupGlossary(name) || `Bảng lưu cấu trúc cột dữ liệu của ${name} trên lược đồ quan hệ.`;
+        const liveTxt = cols.length ? `${pks.length ? `Khóa chính: ${pks.join(', ')} · ` : ''}Cột: ${cols.slice(0, 4).join(', ')}` : '';
+        return {
+          el: erdEl,
+          info: {
+            kind: 'Bảng dữ liệu ERD',
+            state: st === 'ok' ? 'Đang nối vào luồng' : 'Chưa kích hoạt',
+            tone: st === 'ok' ? 'good' : 'info',
+            title: name,
+            body: desc,
+            live: trimSummary(liveTxt, 120)
+          }
+        };
+      }
+
+      // 3. Phiếu hóa đơn / bảng đối soát nhiệt
+      const rcEl = target.closest('[data-htype="receipt"]');
+      if (rcEl) {
+        const box = stageHoverIndex.boxes.find((b) => b.el === rcEl);
+        const title = rcEl.getAttribute('data-htitle') || (box && box.title) || 'Phiếu kết quả';
+        const st = rcEl.getAttribute('data-hstate') || 'idle';
+        const lines = (box && box.lines) ? box.lines.slice(0, 4) : [];
+        const liveNote = lastStageMeta.notes && lastStageMeta.notes[0] ? lastStageMeta.notes[0][1] : '';
+        return {
+          el: rcEl,
+          info: {
+            kind: 'Phiếu đối soát kết quả',
+            state: st === 'err' ? 'Đang lệch / Có lỗi' : (st === 'ok' ? 'Khớp chuẩn' : 'Đang theo dõi'),
+            tone: st === 'err' ? 'bad' : (st === 'ok' ? 'good' : 'info'),
+            title,
+            body: trimSummary(liveNote || lookupGlossary(title) || 'Tổng hợp kết quả đầu ra trực tiếp theo trạng thái hiện tại của mô hình.', 150),
+            live: lines.length ? trimSummary(lines.join(' · '), 125) : ''
+          }
+        };
+      }
+
+      // 4. Linh kiện phần cứng 3D độc lập (Tủ Server, Trụ DB, Cloud DB + cả nhãn chữ ngay bên dưới)
+      const pt = clientToSvgPoint(svg, e.clientX, e.clientY);
+      const hwElDirect = target.closest('[data-htype="hw-cloud"]') || target.closest('[data-htype="hw-rack"], [data-htype="hw-db"]');
+      const hwHit = hwElDirect
+        ? stageHoverIndex.hw.find((h) => h.el === hwElDirect)
+        : (pt ? stageHoverIndex.hw.find((h) =>
+            pt.x >= h.rect.x - 10 && pt.x <= h.rect.x + h.rect.w + 10
+            && pt.y >= h.rect.y - 6 && pt.y <= h.rect.y + h.rect.h + 26
+          ) : null);
+      if (hwElDirect || hwHit) {
+        const elUse = hwElDirect || hwHit.el;
+        const ht = elUse.getAttribute('data-htype');
+        const st = elUse.getAttribute('data-hstate') || 'ok';
+        const kindMap = { 'hw-rack': 'Tủ máy chủ', 'hw-db': 'Trụ cơ sở dữ liệu', 'hw-cloud': 'Kho dữ liệu đám mây' };
+        const title = (hwHit && hwHit.title) || kindMap[ht] || 'Khối phần cứng';
+        const desc = lookupGlossary(`${title} ${ep.title || ''}`) || 'Thành phần hạ tầng trực tiếp tiếp nhận, xử lý hoặc lưu trữ luồng dữ liệu trên sơ đồ.';
+        return {
+          el: elUse,
+          info: {
+            kind: kindMap[ht] || 'Hạ tầng 3D',
+            state: st === 'err' ? 'Đang gặp lỗi' : (st === 'warn' ? 'Cần chú ý' : 'Đang hoạt động'),
+            tone: st === 'err' ? 'bad' : (st === 'warn' ? 'warn' : 'good'),
+            title,
+            body: trimSummary(desc, 150)
+          }
+        };
+      }
+
+      // 4b. Nút tròn trên đồ thị (PageRank, đồng thuận BFT...)
+      if (pt && stageHoverIndex.circles && stageHoverIndex.circles.length) {
+        const hitC = stageHoverIndex.circles.find((c) => Math.hypot(pt.x - c.cx, pt.y - c.cy) <= c.r + 3);
+        if (hitC) {
+          const combined = `${hitC.title} ${hitC.lines.join(' ')} ${ep.title || ''}`;
+          const desc = lookupGlossary(combined)
+            || (lastStageMeta.notes && lastStageMeta.notes[0] && lastStageMeta.notes[0][1])
+            || (ep.theory && ep.theory.oneLine)
+            || 'Nút tham gia trao đổi liên kết hoặc đồng thuận trên sơ đồ.';
+          return {
+            el: hitC.el,
+            info: {
+              kind: 'Nút đồ thị',
+              state: hitC.hstate === 'err' ? 'Cảnh báo / Lỗi' : (hitC.hstate === 'ok' ? 'Đang nổi bật' : 'Bình thường'),
+              tone: hitC.hstate === 'err' ? 'bad' : (hitC.hstate === 'ok' ? 'good' : 'info'),
+              title: hitC.title,
+              body: trimSummary(desc, 150),
+              live: hitC.lines.length ? hitC.lines.join(' · ') : ''
+            }
+          };
+        }
+      }
+
+      // 5. Khối hộp 3D, khung biểu đồ, thanh Gantt & ô lưới lưu trữ (tra theo tọa độ SVG)
+      if (pt) {
+        const hitBox = stageHoverIndex.boxes.find((b) =>
+          b.htype !== 'erd-table' && b.htype !== 'receipt'
+          && pt.x >= b.rect.x - 3 && pt.x <= b.rect.x + b.rect.w + 3
+          && pt.y >= b.rect.y - 5 && pt.y <= b.rect.y + b.rect.h + 4
+        );
+        if (hitBox) {
+          const kindMap = {
+            drum: 'Trụ xử lý dữ liệu',
+            rack: 'Khối máy chủ / Điều khiển',
+            erd: 'Khối dữ liệu / Mô-đun',
+            bar: 'Thanh kết quả trực tiếp',
+            panel: 'Khung biểu đồ trực quan',
+            cell: 'Ô dữ liệu / Tác vụ'
+          };
+          const stateMap = { ok: 'Đang chạy ổn định', err: 'Đang lỗi / Nghẽn', idle: 'Khu vực cấu hình' };
+          const tone = hitBox.hstate === 'err' ? 'bad' : (hitBox.hstate === 'ok' ? 'good' : 'info');
+          const combined = `${hitBox.title} ${hitBox.lines.join(' ')} ${ep.title || ''}`;
+          const epFallback = (lastStageMeta.notes && lastStageMeta.notes[0] && lastStageMeta.notes[0][1])
+            || (ep.theory && ep.theory.oneLine)
+            || 'Khối thành phần trực tiếp tham gia xử lý luồng dữ liệu của bài học.';
+          const desc = lookupGlossary(combined) || trimSummary(epFallback, 150);
+          const live = hitBox.lines.slice(0, 3).join(' · ');
+          return {
+            el: hitBox.el,
+            info: {
+              kind: kindMap[hitBox.htype] || 'Thành phần sơ đồ',
+              state: stateMap[hitBox.hstate] || '',
+              tone,
+              title: hitBox.title || (ep.title ? trimSummary(ep.title, 48) : 'Khối sơ đồ'),
+              body: trimSummary(desc, 152),
+              live: live ? trimSummary(live, 125) : ''
+            }
+          };
+        }
+      }
+
+      // 6. Đường ống / dây dẫn luồng dữ liệu
+      const pipeEl = target.closest('.pipe-hover-hit');
+      if (pipeEl) {
+        const st = pipeEl.getAttribute('data-hstate') || 'ok';
+        const dStr = pipeEl.getAttribute('data-hpath') || '';
+        const nums = (dStr.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+        let title = 'Đường dẫn luồng dữ liệu';
+        if (nums.length >= 4) {
+          const src = findNearestNodeName(nums[0], nums[1]);
+          const dst = findNearestNodeName(nums[nums.length - 2], nums[nums.length - 1]);
+          if (src && dst && src !== dst) title = `${src} → ${dst}`;
+          else if (src || dst) title = `Kết nối tại ${src || dst}`;
+        }
+        const tone = st === 'err' ? 'bad' : (st === 'warn' ? 'warn' : 'good');
+        const stateLbl = st === 'err' ? 'Đang bị ngắt / Nghẽn' : (st === 'warn' ? 'Chưa bật / Chờ' : 'Đang chảy thông suốt');
+        const body = st === 'err'
+          ? 'Tuyến này đang bị cắt, chặn dữ liệu hoặc nghẽn lỗi theo cấu hình hiện tại.'
+          : (st === 'warn'
+            ? 'Tuyến kết nối đang ở trạng thái tắt hoặc dự phòng, chưa có luồng chính chạy qua.'
+            : 'Các gói dữ liệu đang di chuyển liên tục và thông suốt dọc theo đường kết nối này.');
+        const note = lastStageMeta.notes && lastStageMeta.notes[0] ? lastStageMeta.notes[0][1] : '';
+        return {
+          el: pipeEl,
+          info: {
+            kind: 'Luồng dữ liệu',
+            state: stateLbl,
+            tone,
+            title,
+            body,
+            live: note ? trimSummary(note, 118) : ''
+          }
+        };
+      }
+      return null;
+    }
+
+    function initHoverSummary() {
+      if (typeof document.addEventListener !== 'function') return;
+      document.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') { hideHoverSummary(); return; }
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') { hideHoverSummary(); return; }
+
+        // A. Di chuột vào sơ đồ 3D ở giữa
+        if (target.closest('#stage-canvas')) {
+          const hit = resolveSvgHover(e);
+          if (hit) {
+            setHoveredSvgEl(hit.el);
+            showHoverSummary(hit.info, e.clientX, e.clientY);
+          } else {
+            hideHoverSummary();
+          }
+          return;
+        }
+
+        clearHoveredSvgEl();
+
+        // B. Di chuột vào chip chỉ số trực tiếp dưới sơ đồ
+        const chipEl = target.closest('.mchip[data-hover-chip]');
+        if (chipEl) {
+          const idx = Number(chipEl.getAttribute('data-hover-chip'));
+          const chip = lastStageMeta.hud && lastStageMeta.hud[idx];
+          const ep = EPISODES[S.ep] || {};
+          const note = (lastStageMeta.notes && (lastStageMeta.notes[idx] || lastStageMeta.notes[0])) || null;
+          if (chip) {
+            showHoverSummary({
+              kind: 'Chỉ số trực tiếp',
+              state: chip.lv === 'good' ? 'Đạt chuẩn' : (chip.lv === 'bad' ? 'Đang có lỗi' : 'Cần theo dõi'),
+              tone: chip.lv === 'good' ? 'good' : (chip.lv === 'bad' ? 'bad' : 'warn'),
+              title: `${humanChipLabel(chip.label)}: ${chip.val}`,
+              body: trimSummary((note && note[1]) || (ep.theory && ep.theory.oneLine) || 'Thông số phản ánh tức thời trạng thái của sơ đồ.', 155)
+            }, e.clientX, e.clientY);
+            return;
+          }
+        }
+
+        // C. Di chuột vào danh sách 45 tập học trong ngăn kéo bên trái
+        const lessonEl = target.closest('.l-item[data-hover-ep]');
+        if (lessonEl) {
+          const epId = lessonEl.getAttribute('data-hover-ep');
+          const ep = EPISODES[epId];
+          if (ep) {
+            const isDone = runState(epId).done;
+            const isCur = S.ep === epId;
+            showHoverSummary({
+              kind: cleanChapterCrumb(ep.crumb),
+              state: isDone ? 'Đã hoàn thành' : (isCur ? 'Đang mở' : 'Chưa học'),
+              tone: isDone ? 'good' : (isCur ? 'info' : 'warn'),
+              title: ep.title,
+              body: trimSummary(ep.theory && ep.theory.oneLine ? ep.theory.oneLine : ep.storyIntro.replace(/\*\*/g, ''), 162),
+              foot: 'Bấm để mở ngay tập này'
+            }, e.clientX, e.clientY);
+            return;
+          }
+        }
+
+        hideHoverSummary();
+      });
+
+      document.addEventListener('pointerdown', hideHoverSummary);
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', hideHoverSummary, true);
+        window.addEventListener('blur', hideHoverSummary);
+      }
+      const canvas = document.getElementById('stage-canvas');
+      if (canvas && typeof canvas.addEventListener === 'function') {
+        canvas.addEventListener('pointerleave', hideHoverSummary);
+      }
+    }
+
     if (typeof document.addEventListener === 'function') {
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawerOpen) toggleDrawer(false); });
+      initHoverSummary();
     }
 
     renderAll();
