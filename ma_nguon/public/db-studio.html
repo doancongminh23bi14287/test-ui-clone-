@@ -664,17 +664,78 @@
     .mini-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 7px; }
     .hint-box { width: 100%; background: var(--card); border-left: 3.5px solid var(--accent); padding: 8px 12px; border-radius: 6px; font-size: 14px; }
 
-    /* Responsive fallback on small/mobile/very short screens so nothing ever clips */
+    /* Mobile Diagram Zoom Toolbar & Docked Tap-to-Inspect Summary (Hidden on Desktop) */
+    .mob-zoom-bar {
+      display: none;
+      align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 10px;
+      background: color-mix(in srgb, var(--sheet) 96%, transparent);
+      border-bottom: 1px solid var(--line);
+      flex: none;
+    }
+    .mob-zoom-hint {
+      font: 400 13px/1.2 var(--font-body); color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+    .mob-zoom-btns {
+      display: inline-flex; align-items: center; gap: 4px; flex: none;
+    }
+    .mob-zbtn {
+      height: 28px; padding: 0 9px; border-radius: 6px;
+      border: 1px solid var(--line-strong); background: var(--card);
+      font: 700 12.8px/1 var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; justify-content: center;
+      white-space: nowrap;
+      transition: border-color .14s, background .14s, color .14s;
+    }
+    .mob-zbtn.sq { width: 28px; padding: 0; font-size: 15px; }
+    .mob-zbtn.on {
+      background: var(--brand); border-color: var(--brand); color: #fff;
+    }
+    .mob-zbtn:disabled { opacity: .4; cursor: not-allowed; }
+    .focus-stage.phase-sql .mob-zoom-bar { display: none !important; }
+
+    .mobile-summary {
+      flex: none; width: 100%;
+      background: var(--card);
+      border-top: 3px solid var(--brand);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 9px 12px 10px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .mobile-summary[data-tone="good"] { border-top-color: #25874c; }
+    .mobile-summary[data-tone="bad"]  { border-top-color: var(--bad); }
+    .mobile-summary[data-tone="warn"] { border-top-color: var(--accent); }
+    .mobile-summary[data-tone="info"] { border-top-color: var(--brand); }
+    .ms-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .ms-meta {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      font: 700 12.5px var(--font-body); min-width: 0;
+    }
+    .ms-close {
+      height: 26px; padding: 0 9px; border-radius: 6px;
+      border: 1px solid var(--line-strong); background: var(--paper);
+      font: 700 12.5px var(--font-body); color: var(--ink-2); flex: none;
+    }
+    .mobile-summary[data-tone="good"] .hs-state { color: var(--green-dark); }
+    .mobile-summary[data-tone="bad"]  .hs-state { color: var(--bad); }
+    .mobile-summary[data-tone="warn"] .hs-state { color: var(--accent); }
+
+    /* Responsive fallback on tablets, phones & short screens so nothing ever clips */
     @media (max-width: 960px), (max-height: 580px) {
-      html, body { height: auto; min-height: 100%; overflow-y: auto; }
-      .app-shell { height: auto; min-height: 100vh; overflow: visible; }
+      html, body { height: auto; min-height: 100%; overflow-y: auto; overflow-x: hidden; }
+      .app-shell { height: auto; min-height: 100vh; min-height: 100dvh; width: 100%; max-width: 100%; overflow: visible; }
       .topbar { position: sticky; top: 0; }
-      .topbar-inner { height: auto; min-height: 46px; padding: 6px 12px; grid-template-columns: 1fr auto; row-gap: 6px; }
+      .topbar-inner { height: auto; min-height: 46px; padding: 6px 12px; grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+      .top-left { overflow: hidden; }
+      .top-right { overflow: visible; flex-wrap: wrap; }
       .tl-steps { grid-column: 1 / -1; order: 3; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
       .tl-btn, .tl-next { width: auto; }
       .tl-spacer { display: none; }
-      .focus-wrap, .focus-stage, .stage-3d-shell, .workbench { overflow: visible; height: auto; }
-      .wb-canvas { min-height: 260px; height: auto; overflow: visible; }
+      .focus-wrap, .focus-stage, .stage-3d-shell, .workbench { overflow: visible; height: auto; max-width: 100%; }
+      .wb-canvas { min-height: 240px; height: auto; overflow: visible; }
       .stage-svg { height: auto; max-height: none; }
       .focus-stage.phase-explore .studio-foot { flex-direction: column; align-items: stretch; }
       .focus-stage.phase-explore .action-deck { width: 100%; }
@@ -684,11 +745,108 @@
       .sql-lab { grid-template-columns: 1fr; }
       .stage-resize-handle { display: none !important; }
     }
-    @media (max-width: 680px) {
-      .top-meta { display: none; }
+
+    /* Portrait Phone & Narrow Mobile Optimization Layer */
+    @media (max-width: 760px) {
+      .topbar { position: static; }
+      .topbar-inner { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 7px 10px; }
+      .top-left { width: 100%; gap: 5px; overflow: hidden; }
+      .top-meta { display: flex; flex: 1; min-width: 0; margin-left: 2px; }
+      .sheet-title { font-size: 14.5px; }
+      .tl-steps {
+        order: 2; width: 100%;
+        display: flex; flex-wrap: nowrap; justify-content: flex-start;
+        overflow-x: auto; -webkit-overflow-scrolling: touch;
+        gap: 5px; padding-bottom: 1px; scrollbar-width: none;
+      }
+      .tl-steps::-webkit-scrollbar { display: none; }
+      .tl-btn, .tl-next { flex: none; height: 32px; padding: 0 9px; font-size: 13px; }
+      .top-right { order: 3; width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 5px; }
+      .top-right > .icon-pill:last-child { margin-left: auto; }
+      .icon-pill, .mini-tool, .wb-guide-tip { height: 31px; padding: 0 9px; font-size: 13px; }
+      .story-strip { padding: 8px 10px; }
+      .story-box { font-size: 14.8px; line-height: 1.46; padding-left: 10px; }
+      .mob-zoom-bar { display: flex; }
+      .workbench { overflow: hidden; }
+      .wb-canvas { min-height: 0; padding: 8px 10px 12px; }
+      .workbench.mob-zoom-clear .wb-canvas {
+        display: block; overflow-x: auto; overflow-y: hidden;
+        -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+      }
+      .workbench.mob-zoom-clear .stage-svg {
+        width: var(--mob-svg-w, 680px); min-width: var(--mob-svg-w, 680px);
+        max-width: none; height: auto; margin: 0 auto;
+      }
+      .workbench.mob-zoom-fit .wb-canvas {
+        display: flex; justify-content: center; align-items: center; overflow: hidden;
+      }
+      .workbench.mob-zoom-fit .stage-svg {
+        width: 100%; min-width: 0; max-width: 100%; height: auto;
+      }
+      .focus-stage.phase-sql .wb-canvas {
+        display: flex; overflow-x: visible; overflow-y: visible; touch-action: auto; padding: 10px;
+      }
+      .svg-hit, .mob-zbtn { -webkit-tap-highlight-color: transparent; }
+      .studio-foot { padding: 10px 10px max(16px, env(safe-area-inset-bottom)); gap: 8px; }
       .hud-chips { grid-template-columns: 1fr; }
-      .mchip { border-right: 0; border-bottom: 1px solid var(--line); }
+      .mchip { border-right: 0; border-bottom: 1px solid var(--line); padding: 7px 11px; }
       .mchip:last-child { border-bottom: 0; }
+      .mcq-head { gap: 6px; }
+      .mcq-q { min-width: 0; width: 100%; font-size: 15.8px; }
+      .mcq-status { width: 100%; text-align: left; }
+      .opt-btn { min-height: 46px; padding: 11px 12px; font-size: 15px; line-height: 1.44; align-items: center; }
+      .verdict-card { min-width: 0; width: 100%; font-size: 14.8px; }
+      .goal-row { min-width: 0; width: 100%; }
+      .pcard { min-height: 38px; padding: 7px 12px; font-size: 14.2px; }
+      .socket { min-height: 46px; padding: 8px 10px; font-size: 14.2px; }
+      .socket-rm { min-height: 30px; padding: 3px 10px; }
+      .btn-primary { width: 100%; min-width: 0; min-height: 44px; font-size: 15.5px; }
+      .touch-pill { width: 100%; justify-content: center; text-align: center; }
+      .schema-chip { min-height: 34px; padding: 5px 10px; font-size: 14px; }
+      .sql-editor { font-size: 16px; min-height: 175px; line-height: 1.5; }
+      .hover-summary { display: none !important; }
+      .cafe-side { opacity: .07; }
+    }
+    @media (max-width: 400px) {
+      .icon-pill, .mini-tool, .wb-guide-tip { padding: 0 7px; font-size: 12.5px; }
+      .mob-zbtn { padding: 0 7px; font-size: 12.2px; }
+      .mob-zbtn.sq { width: 26px; }
+    }
+
+    /* Landscape Phone Optimization (Full-Bleed Wide Diagram Fit) */
+    @media (orientation: landscape) and (max-height: 540px) {
+      .topbar { position: static; }
+      .topbar-inner { padding: 4px 10px; row-gap: 4px; }
+      .icon-pill, .mini-tool, .wb-guide-tip, .tl-btn, .tl-next { height: 28px; font-size: 12.5px; padding: 0 8px; }
+      .story-strip { padding: 5px 12px; }
+      .story-box { font-size: 14px; line-height: 1.38; }
+      .studio-foot { padding: 6px 12px max(10px, env(safe-area-inset-bottom)); gap: 6px; }
+      .btn-primary { min-height: 36px; font-size: 14.2px; }
+      .sql-editor { font-size: 16px; min-height: 130px; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) {
+      .topbar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 4px; }
+      .top-left { width: auto; }
+      .top-right { order: 2; width: auto; justify-content: flex-end; }
+      .top-right > .icon-pill:last-child { margin-left: 0; }
+      .tl-steps { grid-column: 1 / -1; order: 3; justify-content: center; flex-wrap: wrap; overflow: visible; }
+      .mob-zoom-bar { display: none !important; }
+      .focus-stage:not(.phase-sql) .workbench.mob-zoom-clear .wb-canvas,
+      .focus-stage:not(.phase-sql) .workbench.mob-zoom-fit .wb-canvas {
+        display: flex; justify-content: center; align-items: center;
+        overflow: visible; min-height: 0; padding: 4px 10px;
+      }
+      .focus-stage:not(.phase-sql) .workbench.mob-zoom-clear .stage-svg,
+      .focus-stage:not(.phase-sql) .workbench.mob-zoom-fit .stage-svg {
+        width: 100%; min-width: 0; max-width: 100%;
+        max-height: calc(100dvh - 70px); height: auto;
+      }
+      .hud-chips { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+      .mchip { border-right: 1px solid var(--line); border-bottom: 0; }
+      .mchip:last-child { border-right: 0; }
+      .opt-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sockets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .btn-primary { width: auto; }
     }
 
     /* Roadmap Modal */
@@ -879,7 +1037,17 @@
 
         <div class="stage-3d-shell" id="stage-3d-shell">
           <section class="workbench" id="workbench">
+            <div class="mob-zoom-bar" id="mob-zoom-bar" aria-label="Điều chỉnh cỡ xem sơ đồ trên điện thoại">
+              <span class="mob-zoom-hint" id="mob-zoom-hint">Vuốt ngang sơ đồ</span>
+              <div class="mob-zoom-btns">
+                <button type="button" class="mob-zbtn on" id="mob-z-clear" onclick="setMobileZoomMode('clear')">Phóng rõ</button>
+                <button type="button" class="mob-zbtn" id="mob-z-fit" onclick="setMobileZoomMode('fit')">Vừa màn</button>
+                <button type="button" class="mob-zbtn sq" id="mob-z-out" onclick="stepMobileZoom(-1)" aria-label="Thu nhỏ sơ đồ">-</button>
+                <button type="button" class="mob-zbtn sq" id="mob-z-in" onclick="stepMobileZoom(1)" aria-label="Phóng to sơ đồ">+</button>
+              </div>
+            </div>
             <div class="wb-canvas" id="stage-canvas"></div>
+            <div id="mobile-summary" class="mobile-summary" hidden aria-live="polite"></div>
             <div id="stage-resize-handle" class="stage-resize-handle" title="Kéo góc này để chỉnh cỡ sơ đồ (nhấp đúp để đặt lại)" aria-label="Kéo để chỉnh cỡ sơ đồ">
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 <line x1="14" y1="4.5" x2="4.5" y2="14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -7668,13 +7836,18 @@ WHERE ma = 'TEST100';`,
       }).join('');
       const slot5Filler = phases.length < 5 ? '<span class="tl-spacer" aria-hidden="true"></span>' : '';
       document.getElementById('timeline-steps').innerHTML = stepBtnsHtml + slot5Filler + topNextBtn;
+      scrollActiveStepIntoView();
 
       if (st.phaseKey === 'sql' && ep.sqlLab) {
+        wbEl.classList.remove('mob-zoom-clear', 'mob-zoom-fit');
         lastStageMeta = { epId, phaseKey: 'sql', hud: [], notes: [] };
+        lastMobScrollKey = `${epId}:sql`;
         hideHoverSummary();
+        hideMobileSummary();
         renderSqlPhase(ep, st);
         return;
       }
+      applyMobileZoomUI();
 
       const stripEl = document.getElementById('story-strip');
       const promptBox = document.getElementById('focus-prompt');
@@ -7689,6 +7862,13 @@ WHERE ma = 'TEST100';`,
       const ep1GuideHtml = (epId === 'ep0' && st.phaseKey === 'explore')
         ? '<button type="button" class="wb-guide-tip" data-hover-guide="1">Hướng dẫn</button>'
         : '';
+      const curScrollKey = `${epId}:${st.phaseKey}`;
+      const savedScrollLeft = (lastMobScrollKey === curScrollKey && typeof canvas.scrollLeft === 'number') ? canvas.scrollLeft : 0;
+      const setStageSvg = (rawSvg) => {
+        canvas.innerHTML = enhanceStageTo3D(rawSvg);
+        lastMobScrollKey = curScrollKey;
+        if (typeof canvas.scrollLeft === 'number') canvas.scrollLeft = savedScrollLeft;
+      };
 
       /* -------- BƯỚC 1: MÀN TO MẶC ĐỊNH — THỬ NGHIỆM TRỰC TIẾP TRÊN SƠ ĐỒ -------- */
       if (st.phaseKey === 'explore') {
@@ -7705,7 +7885,7 @@ WHERE ma = 'TEST100';`,
           <button class="mini-tool ${!storyHidden ? 'on' : ''}" onclick="toggleStory()" title="${storyHidden ? 'Hiện đoạn bối cảnh' : 'Ẩn đoạn bối cảnh cho sơ đồ rộng hơn'}">Bối cảnh</button>
           <button class="mini-tool" onclick="toggleFlow()">${flowing ? 'Dừng luồng' : 'Chạy luồng'}</button>
           <button class="mini-tool" onclick="resetExp()">Đặt lại</button>`;
-        canvas.innerHTML = enhanceStageTo3D(ex.svg);
+        setStageSvg(ex.svg);
         lastStageMeta = { epId, phaseKey: 'explore', hud: ex.hud || [], notes: ex.notes || [] };
         refreshStageHoverIndex();
 
@@ -7730,7 +7910,7 @@ WHERE ma = 'TEST100';`,
         toolBox.innerHTML = `
           <button class="mini-tool" onclick="toggleFlow()">${flowing ? 'Dừng luồng' : 'Chạy luồng'}</button>
           <button class="mini-tool" onclick="goPhaseKey('explore')">Quay lại thử hình</button>`;
-        canvas.innerHTML = enhanceStageTo3D(ex.svg);
+        setStageSvg(ex.svg);
         lastStageMeta = { epId, phaseKey: 'theory', hud: ex.hud || [], notes: ex.notes || [] };
         refreshStageHoverIndex();
 
@@ -7767,7 +7947,7 @@ WHERE ma = 'TEST100';`,
         obsBox.className = `obs-line ${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : ''}`;
         toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>`;
         const pr = buildPracticeStage(epId, ev, st.choiceMode || null);
-        canvas.innerHTML = enhanceStageTo3D(pr.svg);
+        setStageSvg(pr.svg);
         lastStageMeta = { epId, phaseKey: 'choice', hud: choiceHud, notes: pickedOpt ? [[pickedOpt.ok ? 'add' : 'del', pickedOpt.reply.replace(/[`*]/g, '')]] : [] };
         refreshStageHoverIndex();
 
@@ -7824,7 +8004,7 @@ WHERE ma = 'TEST100';`,
         <button class="mini-tool" onclick="goPhaseKey('theory')">Xem quy luật</button>
         <button class="mini-tool" onclick="clearSlots()">Tháo thẻ</button>`;
       const prPlay = buildPracticeStage(epId, ev, null);
-      canvas.innerHTML = enhanceStageTo3D(prPlay.svg);
+      setStageSvg(prPlay.svg);
       lastStageMeta = { epId, phaseKey: 'play', hud: ev.hud || [], notes: (ev.goals || []).map((g) => [g.ok ? 'add' : 'mod', g.text]) };
       refreshStageHoverIndex();
 
@@ -8085,6 +8265,7 @@ WHERE ma = 'TEST100';`,
     function refreshStageHoverIndex() {
       stageHoverIndex = { boxes: [], texts: [], hw: [], circles: [] };
       hideHoverSummary();
+      hideMobileSummary();
       const canvas = document.getElementById('stage-canvas');
       if (!canvas || typeof canvas.querySelector !== 'function') return;
       const svg = canvas.querySelector('svg.stage-svg');
@@ -8609,8 +8790,193 @@ WHERE ma = 'TEST100';`,
       });
 
       if (typeof window.addEventListener === 'function') {
-        window.addEventListener('resize', () => applyStageSplit(runState(S.ep).phaseKey));
+        window.addEventListener('resize', () => {
+          applyStageSplit(runState(S.ep).phaseKey);
+          if (typeof window.innerWidth === 'number' && window.innerWidth > 760) hideMobileSummary();
+        });
       }
+    }
+
+    /* ==================== 11. TỐI ƯU SƠ ĐỒ & CHẠM XEM TÓM TẮT TRÊN ĐIỆN THOẠI ==================== */
+    let mobZoomMode = 'clear';
+    let mobZoomWidth = 680;
+    const MOB_ZOOM_MIN = 480;
+    const MOB_ZOOM_MAX = 1160;
+    const MOB_ZOOM_STEP = 140;
+    let lastMobScrollKey = '';
+
+    function applyMobileZoomUI() {
+      const wb = document.getElementById('workbench');
+      const hint = document.getElementById('mob-zoom-hint');
+      const bClear = document.getElementById('mob-z-clear');
+      const bFit = document.getElementById('mob-z-fit');
+      const bOut = document.getElementById('mob-z-out');
+      const bIn = document.getElementById('mob-z-in');
+      if (!wb || !wb.classList) return;
+
+      const isClear = mobZoomMode === 'clear';
+      wb.classList.toggle('mob-zoom-clear', isClear);
+      wb.classList.toggle('mob-zoom-fit', !isClear);
+      if (wb.style && typeof wb.style.setProperty === 'function') {
+        wb.style.setProperty('--mob-svg-w', `${mobZoomWidth}px`);
+      }
+      if (bClear && bClear.classList) bClear.classList.toggle('on', isClear);
+      if (bFit && bFit.classList) bFit.classList.toggle('on', !isClear);
+      if (bOut) bOut.disabled = !isClear;
+      if (bIn) bIn.disabled = isClear && mobZoomWidth >= MOB_ZOOM_MAX;
+      if (hint) {
+        if (!isClear) {
+          hint.textContent = 'Toàn cảnh sơ đồ';
+        } else {
+          const pct = Math.round((mobZoomWidth / 680) * 100);
+          hint.textContent = pct === 100 ? 'Vuốt ngang sơ đồ' : `Vuốt ngang · ${pct}%`;
+        }
+      }
+    }
+
+    function scrollActiveStepIntoView() {
+      const nav = document.getElementById('timeline-steps');
+      if (!nav || typeof nav.querySelector !== 'function' || typeof window.innerWidth !== 'number' || window.innerWidth > 760) return;
+      const cur = nav.querySelector('.tl-btn.current');
+      if (!cur) return;
+      const targetLeft = Math.max(0, (cur.offsetLeft || 0) - Math.round(((nav.clientWidth || 0) - (cur.offsetWidth || 0)) / 2));
+      if (typeof nav.scrollLeft === 'number') nav.scrollLeft = targetLeft;
+    }
+
+    window.setMobileZoomMode = (mode) => {
+      mobZoomMode = mode === 'fit' ? 'fit' : 'clear';
+      if (mobZoomMode === 'clear' && mobZoomWidth < 680) mobZoomWidth = 680;
+      applyMobileZoomUI();
+      const canvas = document.getElementById('stage-canvas');
+      if (canvas && mobZoomMode === 'fit' && typeof canvas.scrollLeft === 'number') {
+        canvas.scrollLeft = 0;
+      }
+    };
+
+    window.stepMobileZoom = (dir) => {
+      if (dir > 0) {
+        if (mobZoomMode === 'fit') {
+          mobZoomMode = 'clear';
+          mobZoomWidth = 680;
+        } else {
+          mobZoomWidth = Math.min(MOB_ZOOM_MAX, mobZoomWidth + MOB_ZOOM_STEP);
+        }
+      } else if (dir < 0 && mobZoomMode === 'clear') {
+        const nextW = mobZoomWidth - MOB_ZOOM_STEP;
+        if (nextW < MOB_ZOOM_MIN) {
+          mobZoomMode = 'fit';
+        } else {
+          mobZoomWidth = nextW;
+        }
+      }
+      applyMobileZoomUI();
+    };
+
+    function hideMobileSummary() {
+      clearHoveredSvgEl();
+      const box = document.getElementById('mobile-summary');
+      if (!box) return;
+      box.hidden = true;
+      box.innerHTML = '';
+    }
+    window.hideMobileSummary = hideMobileSummary;
+
+    function showMobileSummary(info) {
+      const box = document.getElementById('mobile-summary');
+      if (!box || !info) { hideMobileSummary(); return; }
+      const tone = info.tone || 'info';
+      if (box.dataset) box.dataset.tone = tone;
+      box.innerHTML = `
+        <div class="ms-head">
+          <div class="ms-meta">
+            <span class="hs-kind">${esc(stripSymbols(info.kind || 'Tóm tắt nhanh'))}</span>
+            ${info.state ? `<span class="hs-state">${esc(stripSymbols(info.state))}</span>` : ''}
+          </div>
+          <button type="button" class="ms-close" onclick="hideMobileSummary()">Đóng</button>
+        </div>
+        ${info.title ? `<div class="hs-title">${esc(stripSymbols(info.title))}</div>` : ''}
+        ${info.body ? `<div class="hs-body">${esc(stripSymbols(info.body))}</div>` : ''}
+        ${info.live ? `<div class="hs-live">${esc(stripSymbols(info.live))}</div>` : ''}
+        ${info.foot ? `<div class="hs-foot">${esc(stripSymbols(info.foot))}</div>` : ''}`;
+      box.hidden = false;
+    }
+
+    function initMobileTouchInspect() {
+      if (typeof document.addEventListener !== 'function') return;
+      let tapStart = null;
+
+      const isMobileInspectContext = (e) => {
+        if (e && (e.pointerType === 'touch' || e.pointerType === 'pen')) return true;
+        return typeof window.innerWidth === 'number' && window.innerWidth <= 760;
+      };
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!isMobileInspectContext(e)) { tapStart = null; return; }
+        tapStart = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          t: Date.now()
+        };
+      }, true);
+
+      document.addEventListener('pointerup', (e) => {
+        if (!tapStart || (e.pointerId != null && e.pointerId !== tapStart.id)) return;
+        const dx = Math.abs(e.clientX - tapStart.x);
+        const dy = Math.abs(e.clientY - tapStart.y);
+        const dt = Date.now() - tapStart.t;
+        tapStart = null;
+        if (dx > 10 || dy > 10 || dt > 600) return;
+        if (!isMobileInspectContext(e)) return;
+
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+        if (target.closest('#mobile-summary')) return;
+
+        if (target.closest('[data-hover-guide]')) {
+          clearHoveredSvgEl();
+          showMobileSummary({
+            kind: 'Hướng dẫn nhanh',
+            tone: 'info',
+            title: 'Cách tương tác trên điện thoại',
+            body: 'Bấm trực tiếp các nút công tắc trên sơ đồ để đổi trạng thái. Vuốt ngang để xem rõ từng phần sơ đồ, hoặc bấm Vừa màn để xem toàn cảnh. Chạm vào bảng, khối hay đường nối để đọc tóm tắt.',
+            foot: 'Xoay ngang điện thoại nếu muốn xem toàn bộ sơ đồ rộng hơn.'
+          });
+          return;
+        }
+
+        const chipEl = target.closest('.mchip[data-hover-chip]');
+        if (chipEl) {
+          const idx = Number(chipEl.getAttribute('data-hover-chip'));
+          const chip = lastStageMeta.hud && lastStageMeta.hud[idx];
+          const ep = EPISODES[S.ep] || {};
+          const note = (lastStageMeta.notes && (lastStageMeta.notes[idx] || lastStageMeta.notes[0])) || null;
+          if (chip) {
+            clearHoveredSvgEl();
+            showMobileSummary({
+              kind: 'Chỉ số trực tiếp',
+              state: chip.lv === 'good' ? 'Đạt chuẩn' : (chip.lv === 'bad' ? 'Đang có lỗi' : 'Cần theo dõi'),
+              tone: chip.lv === 'good' ? 'good' : (chip.lv === 'bad' ? 'bad' : 'warn'),
+              title: `${humanChipLabel(chip.label)}: ${stripSymbols(chip.val)}`,
+              body: trimSummary(stripSymbols((note && note[1]) || (ep.theory && ep.theory.oneLine) || 'Thông số phản ánh tức thời trạng thái của sơ đồ.'), 165)
+            });
+            return;
+          }
+        }
+
+        if (target.closest('#stage-canvas')) {
+          if (target.closest('.svg-hit')) return;
+          const hit = resolveSvgHover(e);
+          if (hit) {
+            setHoveredSvgEl(hit.el);
+            showMobileSummary(hit.info);
+          } else {
+            hideMobileSummary();
+          }
+        }
+      });
+
+      document.addEventListener('pointercancel', () => { tapStart = null; });
     }
 
     if (typeof document.addEventListener === 'function') {
@@ -8618,6 +8984,7 @@ WHERE ma = 'TEST100';`,
         const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
         if (e.key === 'Escape') {
           if (drawerOpen) toggleDrawer(false);
+          hideMobileSummary();
         } else if (!drawerOpen && tag !== 'TEXTAREA' && tag !== 'INPUT') {
           if (e.key === 'ArrowLeft') { e.preventDefault(); prevEpisode(); }
           else if (e.key === 'ArrowRight') { e.preventDefault(); nextEpisode(); }
@@ -8625,6 +8992,7 @@ WHERE ma = 'TEST100';`,
       });
       initHoverSummary();
       initStageResizer();
+      initMobileTouchInspect();
     }
 
     renderAll();
