@@ -108,8 +108,8 @@
       border-bottom: 1px solid var(--line-strong);
     }
     .topbar-inner {
-      width: 100%; height: 44px; padding: 0 12px;
-      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px;
+      width: 100%; height: 48px; padding: 0 12px;
+      display: grid; grid-template-columns: minmax(180px, 1fr) auto auto; align-items: center; gap: 10px;
     }
     .top-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .top-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
@@ -134,22 +134,41 @@
     .icon-pill.on { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
     .icon-pill.sq { padding: 0 9px; font-weight: 700; }
 
-    /* Inline Named Step Switcher Centered in Studio Header */
+    /* Prominent 4-Box Step Switcher + Quick Next Button in Topbar (Quán Mây Style) */
     .tl-steps {
-      display: inline-flex; align-items: center; gap: 3px;
-      background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 2px;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .tl-btn {
-      height: 26px; padding: 0 10px; border-radius: 6px;
-      display: inline-flex; align-items: center; gap: 5px;
+      height: 32px; padding: 0 11px; border-radius: 7px;
+      border: 1px solid var(--line-strong); background: var(--card);
+      display: inline-flex; align-items: center; gap: 6px;
       font: 400 13.5px var(--font-body); color: var(--ink-2);
-      white-space: nowrap; transition: background .14s, color .14s;
+      white-space: nowrap; transition: border-color .14s, background .14s, color .14s;
     }
-    .tl-btn:hover { background: var(--card); color: var(--ink); }
-    .tl-btn.done { color: var(--green-dark); }
-    .tl-btn.current { background: var(--brand); color: #fff; font-weight: 700; }
+    .tl-btn:hover { border-color: var(--brand); background: var(--card-2); color: var(--ink); }
+    .tl-btn.done { background: color-mix(in srgb, var(--brand-soft) 58%, var(--card)); border-color: color-mix(in srgb, var(--brand) 55%, var(--line-strong)); color: var(--green-dark); }
+    .tl-btn.current { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+    .tl-btn .tl-num {
+      width: 18px; height: 18px; border-radius: 4px;
+      display: inline-grid; place-items: center;
+      font: 700 12px var(--font-body);
+      background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); flex: none;
+    }
+    .tl-btn.done .tl-num { background: var(--card); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); color: var(--green-dark); }
+    .tl-btn.current .tl-num { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.36); color: #fff; }
     .tl-btn .track { display: none; }
     .tl-btn .tl-lbl { position: static; opacity: 1; background: none; border: 0; padding: 0; color: inherit; font: inherit; transform: none; }
+    .tl-next {
+      height: 32px; padding: 0 12px; border-radius: 7px;
+      background: var(--brand); border: 1px solid color-mix(in srgb, var(--brand) 78%, #000);
+      color: #fff; font: 700 13.5px var(--font-body); white-space: nowrap;
+      margin-left: 2px; transition: filter .14s;
+    }
+    .tl-next:hover { filter: brightness(1.08); }
+    @media (max-width: 1180px) {
+      .tl-btn { padding: 0 8px; font-size: 13px; }
+      .tl-next { padding: 0 9px; font-size: 13px; }
+    }
 
     /* ==================== SLIDE-OVER COURSE DRAWER (OUT OF THE WAY) ==================== */
     .drawer-backdrop {
@@ -3495,7 +3514,7 @@ WHERE ma = 'TEST100';`,
 
     function phasesFor(ep) {
       const base = [
-        { key: 'explore', name: 'Thử 3D' },
+        { key: 'explore', name: 'Thử hình' },
         { key: 'theory',  name: 'Quy luật' },
         { key: 'choice',  name: 'Trắc nghiệm' },
         { key: 'play',    name: 'Lắp mạch' }
@@ -7527,6 +7546,12 @@ WHERE ma = 'TEST100';`,
       wbEl.classList.toggle('flow-paused', !flowing);
       wbEl.classList.remove('sim-bad', 'sim-good');
 
+      const curStepIdx = phases.findIndex((p) => p.key === st.phaseKey);
+      const nextPhase = curStepIdx >= 0 && curStepIdx + 1 < phases.length ? phases[curStepIdx + 1] : null;
+      const topNextBtn = nextPhase
+        ? `<button class="tl-next" onclick="nextStepOrEpisode()" title="Chuyển nhanh sang ${esc(nextPhase.name)}">Bước tiếp</button>`
+        : `<button class="tl-next" onclick="nextStepOrEpisode()" title="Chuyển sang bài tiếp theo">Bài tiếp</button>`;
+
       document.getElementById('timeline-steps').innerHTML = phases.map((p, idx) => {
         const done = (p.key === 'explore' && (st.expTouches >= 1 || st.theoryRead))
           || (p.key === 'theory' && st.theoryRead)
@@ -7534,8 +7559,8 @@ WHERE ma = 'TEST100';`,
           || (p.key === 'play' && st.playSolved)
           || (p.key === 'sql' && st.sqlTodayOk && st.sqlTomorrowOk);
         const cls = p.key === st.phaseKey ? 'tl-btn current' : (done ? 'tl-btn done' : 'tl-btn');
-        return `<button class="${cls}" onclick="goPhaseKey('${p.key}')" title="Bước ${idx + 1}: ${esc(p.name)}"><span class="track"></span><span class="tl-lbl">${idx + 1}. ${esc(p.name)}</span></button>`;
-      }).join('');
+        return `<button class="${cls}" onclick="goPhaseKey('${p.key}')" title="Bước ${idx + 1}: ${esc(p.name)}"><span class="track"></span><span class="tl-num">${idx + 1}</span><span class="tl-lbl">${esc(p.name)}</span></button>`;
+      }).join('') + topNextBtn;
 
       if (st.phaseKey === 'sql' && ep.sqlLab) {
         lastStageMeta = { epId, phaseKey: 'sql', hud: [], notes: [] };
@@ -7737,6 +7762,17 @@ WHERE ma = 'TEST100';`,
     /* ==================== 8. SỰ KIỆN TƯƠNG TÁC ==================== */
     let storyHidden = false;
     window.toggleStory = () => { storyHidden = !storyHidden; renderAll(); };
+    window.nextStepOrEpisode = () => {
+      const ep = EPISODES[S.ep], st = runState(S.ep);
+      const phases = phasesFor(ep);
+      const idx = phases.findIndex((p) => p.key === st.phaseKey);
+      if (idx >= 0 && idx + 1 < phases.length) {
+        if (st.phaseKey === 'explore') st.theoryRead = true;
+        goPhaseKey(phases[idx + 1].key);
+      } else {
+        nextEpisode();
+      }
+    };
     window.resetExp = () => { const st = runState(S.ep); st.exp = EPISODES[S.ep].initExp(); save(); renderAll(); };
     window.unlockTheory = () => { const st = runState(S.ep); st.theoryRead = true; st.phaseKey = 'theory'; save(); renderAll(); };
     window.goPhaseKey = (k) => { stopAnim(); pickedModId = null; const st = runState(S.ep); st.phaseKey = k; save(); renderAll(); };
