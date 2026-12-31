@@ -71,84 +71,85 @@
       font-family: 'Times New Roman', Times, serif !important;
     }
     html, body {
-      margin: 0; min-height: 100%; background: var(--paper); color: var(--ink);
-      font: 400 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased;
+      margin: 0; height: 100%; width: 100%; background: var(--paper); color: var(--ink);
+      font: 400 16px/1.5 var(--font-body); -webkit-font-smoothing: antialiased;
+      overflow: hidden;
     }
     button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
-    code { font-family: var(--font-mono); font-size: .95em; background: var(--card-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+    code { font-family: var(--font-mono); font-size: .95em; background: var(--card-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
     h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.24; letter-spacing: 0; }
     p, ul, ol { margin: 0; padding: 0; list-style: none; }
 
-    /* ==================== LOFI CHILL QUÁN MÂY · CAFE BACKDROP & CENTERED STAGE ==================== */
+    /* ==================== FULL-SCREEN-FIRST QUÁN MÂY STUDIO SHELL ==================== */
     .cafe-backdrop {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: .22;
     }
     .cafe-backdrop svg { width: 100%; height: 100%; display: block; }
-    .cafe-ink { stroke: color-mix(in srgb, var(--ink) 26%, transparent); fill: none; }
-    .cafe-fill { fill: color-mix(in srgb, var(--line-strong) 34%, transparent); stroke: color-mix(in srgb, var(--ink) 22%, transparent); }
-    .cafe-wood { fill: color-mix(in srgb, var(--accent) 16%, var(--paper-2)); stroke: color-mix(in srgb, var(--ink) 24%, transparent); }
-    .cafe-leaf { fill: color-mix(in srgb, var(--brand) 24%, var(--paper-2)); stroke: color-mix(in srgb, var(--brand) 42%, transparent); }
-    .cafe-lamp-glow { opacity: .34; }
+    .cafe-ink { stroke: color-mix(in srgb, var(--ink) 18%, transparent); fill: none; }
+    .cafe-fill { fill: color-mix(in srgb, var(--line-strong) 22%, transparent); stroke: color-mix(in srgb, var(--ink) 14%, transparent); }
+    .cafe-wood { fill: color-mix(in srgb, var(--accent) 12%, var(--paper-2)); stroke: color-mix(in srgb, var(--ink) 16%, transparent); }
+    .cafe-leaf { fill: color-mix(in srgb, var(--brand) 16%, var(--paper-2)); stroke: color-mix(in srgb, var(--brand) 28%, transparent); }
+    .cafe-lamp-glow { opacity: .22; }
     .cafe-night-only { opacity: 0; transition: opacity .3s; }
-    :root[data-theme="dark"] .cafe-lamp-glow { opacity: .65; }
-    :root[data-theme="dark"] .cafe-night-only { opacity: .85; }
-    .cafe-side { opacity: .08; }
-    @media (max-width: 1100px) { .cafe-side { opacity: .06; } }
-    @media (max-width: 760px)  { .cafe-side { display: none; } }
+    :root[data-theme="dark"] .cafe-lamp-glow { opacity: .45; }
+    :root[data-theme="dark"] .cafe-night-only { opacity: .65; }
+    .cafe-side { opacity: .16; }
 
     .app-shell {
       position: relative; z-index: 1;
-      min-height: 100vh; display: flex; flex-direction: column;
+      height: 100vh; height: 100dvh; width: 100vw; overflow: hidden;
+      display: flex; flex-direction: column;
     }
 
-    /* Full-width sticky top bar with centered step progress */
+    /* Unified Single Slim Full-Width Studio Header (44px) */
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: color-mix(in srgb, var(--paper) 92%, transparent);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      flex: none; z-index: 30;
+      background: var(--sheet);
+      border-bottom: 1px solid var(--line-strong);
     }
     .topbar-inner {
-      width: 100%; max-width: 1120px; margin: 0 auto; height: 52px;
-      padding: 0 18px;
-      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+      width: 100%; height: 44px; padding: 0 12px;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px;
     }
-    .top-left, .top-right { display: flex; align-items: center; gap: 6px; }
+    .top-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .top-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+
+    .top-meta {
+      display: flex; align-items: baseline; gap: 8px; min-width: 0; margin-left: 4px;
+      overflow: hidden;
+    }
+    .crumb { display: none; }
+    .sheet-title {
+      font: 700 16px/1.2 var(--font-display); color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     .icon-pill {
-      height: 34px; padding: 0 12px; border-radius: 99px; border: 1.5px solid var(--line-strong);
-      background: var(--card); font: 700 12.2px var(--font-body); color: var(--ink-2);
-      display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 2px 0 var(--line);
-      transition: border-color .14s, color .14s, background .14s, transform .1s;
+      height: 30px; padding: 0 11px; border-radius: 7px; border: 1px solid var(--line-strong);
+      background: var(--card); font: 700 13.5px var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 6px; flex: none;
+      transition: border-color .14s, color .14s, background .14s;
     }
-    .icon-pill:hover { border-color: var(--brand); color: var(--ink); transform: translateY(-1px); }
-    .icon-pill:active { transform: translateY(1px); box-shadow: none; }
+    .icon-pill:hover { border-color: var(--brand); color: var(--ink); background: var(--card-2); }
     .icon-pill.on { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
-    .icon-pill.sq { width: 34px; padding: 0; justify-content: center; font-size: 14px; }
+    .icon-pill.sq { padding: 0 9px; font-weight: 700; }
 
-    /* Brilliant-style segmented progress bar centered in topbar */
+    /* Inline Named Step Switcher Centered in Studio Header */
     .tl-steps {
-      display: flex; align-items: center; gap: 6px; width: 100%; max-width: 480px; margin: 0 auto;
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 2px;
     }
     .tl-btn {
-      flex: 1; height: 30px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
-      position: relative; padding: 0 2px;
+      height: 26px; padding: 0 10px; border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font: 400 13.5px var(--font-body); color: var(--ink-2);
+      white-space: nowrap; transition: background .14s, color .14s;
     }
-    .tl-btn .track {
-      display: block; width: 100%; height: 7px; border-radius: 99px;
-      background: var(--line); transition: background .2s, transform .15s;
-    }
-    .tl-btn:hover .track { background: var(--line-strong); transform: scaleY(1.25); }
-    .tl-btn.done .track { background: color-mix(in srgb, var(--brand) 65%, var(--brand-soft)); }
-    .tl-btn.current .track { background: var(--brand); height: 8px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
-    .tl-btn .tl-lbl {
-      position: absolute; top: 27px; left: 50%; transform: translateX(-50%);
-      white-space: nowrap; font: 700 10px var(--font-mono); color: var(--muted);
-      opacity: 0; pointer-events: none; transition: opacity .15s;
-      background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; padding: 1px 6px;
-    }
-    .tl-btn:hover .tl-lbl { opacity: 1; }
+    .tl-btn:hover { background: var(--card); color: var(--ink); }
+    .tl-btn.done { color: var(--green-dark); }
+    .tl-btn.current { background: var(--brand); color: #fff; font-weight: 700; }
+    .tl-btn .track { display: none; }
+    .tl-btn .tl-lbl { position: static; opacity: 1; background: none; border: 0; padding: 0; color: inherit; font: inherit; transform: none; }
 
     /* ==================== SLIDE-OVER COURSE DRAWER (OUT OF THE WAY) ==================== */
     .drawer-backdrop {
@@ -196,112 +197,73 @@
     .l-item.done .l-icon { color: var(--brand); }
     .drawer-foot { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 
-    /* ==================== BALANCED NORMAL STAGE + FULL-SCREEN CIRCUIT FOCUS MODE ==================== */
+    /* ==================== FULL-SCREEN STUDIO WORKSPACE (DEFAULT 100vw x 100vh) ==================== */
     .focus-wrap {
-      flex: 1; width: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-      padding: 10px 18px 28px;
+      flex: 1; min-height: 0; width: 100%;
+      display: flex; flex-direction: column; overflow: hidden;
     }
     .focus-stage {
-      width: 100%; max-width: 1120px;
-      display: flex; flex-direction: column; gap: 10px;
+      flex: 1; min-height: 0; width: 100%;
+      display: flex; flex-direction: column; overflow: hidden;
     }
 
-    .focus-head { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
-    .crumb {
-      font: 600 13px var(--font-body); color: var(--muted);
-      background: color-mix(in srgb, var(--card) 82%, transparent);
-      border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px;
+    /* Slim editorial context / story ribbon docked under header */
+    .story-strip {
+      flex: none; width: 100%;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 7px 18px;
     }
-    .sheet-title { font-size: clamp(22px, 2.2vw, 27px); font-weight: 700; color: var(--ink); text-align: center; }
-
-    /* Khung kể chuyện đóng khu dễ đọc, không in đậm lốm đốm giữa câu */
+    .story-strip.collapsed { display: none; }
     .story-box {
-      width: 100%; background: var(--card);
-      border: 1.5px solid var(--line-strong); border-left: 4px solid var(--accent);
-      border-radius: 10px; padding: 10px 16px;
-      font-size: 16.5px; line-height: 1.6; color: var(--ink);
-      box-shadow: 0 8px 22px -18px rgba(42, 28, 14, 0.2);
+      width: 100%; margin: 0;
+      border-left: 3.5px solid var(--accent);
+      padding: 1px 0 1px 12px;
+      font-size: 15.5px; line-height: 1.48; color: var(--ink);
     }
     .story-box b, .obs-line b, .verdict-card b, .law-one-line b, .opt-btn b {
       color: inherit; font-weight: inherit;
     }
 
-    /* Lofi Chill 3D Diorama Workbench + Dedicated Full-Screen Circuit Mode */
-    .stage-3d-shell { width: 100%; display: flex; flex-direction: column; }
+    /* HERO FULL-SCREEN CIRCUIT WORKBENCH */
+    .stage-3d-shell {
+      flex: 1; min-height: 0; width: 100%;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
     .workbench {
-      position: relative; width: 100%;
-      border-radius: 16px; border: 1.6px solid var(--line-strong);
-      background-color: var(--sheet);
-      padding: 10px 14px 12px;
-      box-shadow: var(--stage-shadow);
-      display: flex; flex-direction: column; gap: 8px;
+      position: relative; flex: 1; min-height: 0; width: 100%;
+      background-color: color-mix(in srgb, var(--sheet) 92%, transparent);
+      display: flex; flex-direction: column; overflow: hidden;
     }
     .workbench.engine-mode {
-      background-color: var(--engine-wb);
+      background-color: color-mix(in srgb, var(--engine-wb) 94%, transparent);
     }
-    body.stage-fullscreen { overflow: hidden; }
-    .workbench.is-fullscreen {
-      position: fixed; inset: 0; z-index: 80;
-      width: 100vw; height: 100vh; max-width: none;
-      border-radius: 0; border: 0;
-      padding: 10px 16px 12px;
-      box-shadow: none;
-      display: flex; flex-direction: column; gap: 8px;
+    .workbench.sim-bad {
+      box-shadow: inset 0 3px 0 var(--bad);
     }
-    .workbench.is-fullscreen .wb-canvas {
-      flex: 1; min-height: 0; width: 100%; height: 100%;
-      padding: 4px 6px; overflow: hidden;
-    }
-    .workbench.is-fullscreen .stage-svg {
-      width: 100%; height: 100%; max-width: none; max-height: none;
-    }
-    .workbench.is-fullscreen .stage-readout {
-      flex: none; padding-top: 6px;
+    .workbench.sim-good {
+      box-shadow: inset 0 3px 0 #25874c;
     }
 
-    .wb-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      min-height: 30px;
-    }
     .wb-tag {
-      font: 400 14px var(--font-body);
-      color: var(--muted); display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      min-width: 0; flex: 1;
+      display: inline-flex; align-items: center; gap: 6px; flex: none;
     }
     .wb-guide-tip {
+      height: 30px; padding: 0 10px; border-radius: 7px;
+      border: 1px dashed var(--line-strong); background: var(--card);
       font: 400 13.5px var(--font-body); color: var(--ink-2);
-      border-bottom: 1px dashed var(--line-strong); padding: 1px 2px;
       cursor: help; transition: color .14s, border-color .14s;
     }
     .wb-guide-tip:hover { color: var(--brand); border-color: var(--brand); }
-    .fs-nav-bar {
-      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0;
-    }
-    .fs-title {
-      font: 700 15.5px var(--font-display); color: var(--ink);
-      margin-left: 4px; max-width: 34vw;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .fs-steps {
-      display: inline-flex; align-items: center; gap: 4px; margin-left: 4px;
-    }
-    .fs-step-btn {
-      height: 26px; padding: 0 9px; border-radius: 6px;
-      border: 1px solid var(--line-strong); background: var(--card);
-      font: 400 13px var(--font-body); color: var(--ink-2);
-    }
-    .fs-step-btn:hover { border-color: var(--brand); color: var(--ink); }
-    .fs-step-btn.current { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
-    .wb-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+    .wb-tools { display: inline-flex; align-items: center; gap: 6px; flex: none; }
     .mini-tool {
-      height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+      height: 30px; padding: 0 11px; border-radius: 7px; border: 1px solid var(--line-strong);
       background: var(--card);
       font: 700 13.5px var(--font-body); color: var(--ink-2);
-      display: inline-flex; align-items: center; gap: 4px;
+      display: inline-flex; align-items: center; gap: 4px; flex: none;
       transition: border-color .14s, color .14s, background .14s;
     }
-    .mini-tool:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); }
+    .mini-tool:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); background: var(--card-2); }
     .mini-tool:disabled { opacity: .45; cursor: not-allowed; }
     .mini-tool.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
     .mini-tool.primary:hover:not(:disabled) { filter: brightness(1.07); color: #fff; }
@@ -310,24 +272,20 @@
 
     .wb-canvas {
       position: relative;
+      flex: 1; min-height: 0; width: 100%; height: 100%;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      width: 100%; min-height: 260px;
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: 6px 14px;
       background: radial-gradient(var(--workbench-grid) 1.1px, transparent 1.1px);
-      background-size: 22px 22px;
+      background-size: 24px 24px;
+      overflow: hidden;
     }
     .stage-svg {
-      width: 100%; max-width: 1040px; max-height: clamp(320px, 52vh, 480px);
-      height: auto; margin: 0 auto; display: block; overflow: visible;
+      width: 100%; height: 100%; max-width: none; max-height: none;
+      margin: 0 auto; display: block; overflow: visible;
       font-family: var(--font-body); user-select: none;
     }
     #pkt-layer { pointer-events: none; }
-    @media (max-width: 720px) {
-      .focus-wrap { padding: 8px 10px 24px; }
-      .wb-canvas { min-height: 210px; padding: 2px; }
-      .fs-title, .fs-steps { display: none; }
-    }
+
     @keyframes pipeStream {
       from { stroke-dashoffset: 36; }
       to   { stroke-dashoffset: 0; }
@@ -342,19 +300,41 @@
       animation-play-state: paused;
     }
 
-    /* Clean Editorial Status Readout Strip (book-style table + quiet note, zero pill-dot clutter) */
+    /* Unified Studio Footer Dock (Readout + Interactive Controls — Zero-Scroll 100vh Fit) */
+    .studio-foot {
+      flex: none; width: 100%;
+      background: var(--sheet);
+      border-top: 1px solid var(--line-strong);
+      padding: 7px 14px 8px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .focus-stage.phase-explore .studio-foot {
+      flex-direction: row; align-items: center; gap: 12px;
+      padding: 7px 14px;
+    }
+    .focus-stage.phase-explore .stage-readout { flex: 1; min-width: 0; }
+    .focus-stage.phase-explore .action-deck { width: auto; flex: none; }
+    .focus-stage.phase-theory .stage-readout,
+    .focus-stage.phase-choice .stage-readout,
+    .focus-stage.phase-sql .stage-readout { display: none; }
+    .focus-stage.phase-play .obs-line { display: none; }
+    .focus-stage.phase-sql .wb-canvas {
+      align-items: stretch; justify-content: flex-start;
+      padding: 10px 14px; overflow-y: auto;
+    }
+
+    /* Clean Editorial Status Readout Strip */
     .stage-readout {
-      display: flex; flex-direction: column; gap: 8px; padding-top: 8px;
-      border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 5px; width: 100%;
     }
     .hud-chips {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      background: var(--card); border: 1px solid var(--line); border-radius: 7px;
       overflow: hidden;
     }
     .mchip {
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 8px 13px; border-right: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 1px;
+      padding: 5px 11px; border-right: 1px solid var(--line);
       border-left: 3px solid transparent;
       background: transparent; cursor: help;
       transition: background .12s ease;
@@ -365,21 +345,16 @@
     .mchip[data-lv="good"] { border-left-color: #25874c; }
     .mchip[data-lv="warn"] { border-left-color: #c88624; }
     .mchip[data-lv="bad"]  { border-left-color: var(--bad); }
-    .mchip small { font: 400 13px/1.3 var(--font-body); color: var(--muted); }
-    .mchip b { font: 700 14.5px/1.35 var(--font-body); color: var(--ink); }
+    .mchip small { font: 400 12.5px/1.25 var(--font-body); color: var(--muted); }
+    .mchip b { font: 700 14px/1.3 var(--font-body); color: var(--ink); }
     .mchip[data-lv="bad"] b { color: var(--bad); }
     .mchip[data-lv="good"] b { color: var(--green-dark); }
-    @media (max-width: 720px) {
-      .hud-chips { grid-template-columns: 1fr; }
-      .mchip { border-right: 0; border-bottom: 1px solid var(--line); }
-      .mchip:last-child { border-bottom: 0; }
-    }
 
     .obs-line {
-      text-align: left; font: 400 15px/1.52 var(--font-body); color: var(--ink-2);
-      padding: 6px 12px; border-left: 3px solid var(--line-strong);
+      text-align: left; font: 400 14.5px/1.42 var(--font-body); color: var(--ink-2);
+      padding: 3px 10px; border-left: 3px solid var(--line-strong);
       background: color-mix(in srgb, var(--card) 75%, transparent);
-      border-radius: 0 6px 6px 0;
+      border-radius: 0 5px 5px 0;
     }
     .obs-line.good { color: var(--ink); border-left-color: #25874c; }
     .obs-line.bad  { color: var(--bad); border-left-color: var(--bad); }
@@ -420,107 +395,112 @@
     .arch-sub { font: 500 10.8px var(--font-body); fill: var(--muted); }
     .arch-mono { font: 600 10.6px var(--font-mono); fill: var(--ink); }
 
-    /* ==================== FOCUSED ACTION DECK (DIRECTLY BELOW 3D STAGE) ==================== */
+    /* ==================== COMPACT BOTTOM ACTION DECK FOR 100vh STUDIO ==================== */
     .action-deck {
-      display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%;
+      display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%;
+    }
+    .deck-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; width: 100%;
     }
     .touch-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 99px;
-      font: 600 12.4px var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 7px;
+      font: 400 14px var(--font-body); color: var(--ink-2);
       background: var(--card); border: 1px solid var(--line-strong);
     }
     .touch-pill.todo { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 55%, var(--card)); }
     .touch-pill.ready { border-color: #25874c; color: var(--green-dark); background: var(--brand-soft); }
 
     .btn-primary {
-      min-width: 240px; max-width: 100%; min-height: 46px; padding: 10px 26px; border-radius: 99px;
-      background: var(--brand); color: #fff; font: 700 14px/1.25 var(--font-body);
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-width: 196px; max-width: 100%; min-height: 40px; padding: 8px 20px; border-radius: 8px;
+      background: var(--brand); color: #fff; font: 700 15px/1.25 var(--font-body);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none;
       border: 1.5px solid color-mix(in srgb, var(--brand) 78%, #000);
-      box-shadow: 0 4px 0 color-mix(in srgb, var(--brand) 55%, #000), 0 10px 22px -10px rgba(0,0,0,0.32);
-      transition: filter .14s, transform .1s, box-shadow .1s, background .14s;
+      box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 55%, #000);
+      transition: filter .14s, background .14s;
     }
-    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
-    .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--brand) 55%, #000); }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-primary:active { filter: brightness(0.94); }
     .btn-primary.soft {
       background: var(--card); color: var(--brand); border: 1.5px solid var(--brand);
-      box-shadow: 0 3px 0 color-mix(in srgb, var(--brand) 28%, transparent);
+      box-shadow: none;
     }
     .btn-primary.soft:hover { background: var(--brand-soft); filter: none; }
-    @keyframes ctaGlow {
-      0%, 100% { box-shadow: 0 4px 0 color-mix(in srgb, var(--brand) 55%, #000), 0 0 0 0 rgba(24, 121, 95, 0.42); }
-      50%      { box-shadow: 0 4px 0 color-mix(in srgb, var(--brand) 55%, #000), 0 0 0 8px rgba(24, 121, 95, 0); }
-    }
-    .btn-primary.pulse-ready { animation: ctaGlow 1.9s ease-in-out infinite; }
+    .btn-primary.pulse-ready { box-shadow: 0 2px 0 color-mix(in srgb, var(--brand) 55%, #000), 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); }
 
-    /* Formula Spotlight Card (Step 2) */
+    /* Compact Horizontal Formula Band (Step 2) */
     .law-banner {
-      width: 100%; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 16px;
-      padding: 16px 18px; box-shadow: 0 10px 28px -18px rgba(0,0,0,0.18);
-      display: flex; flex-direction: column; gap: 9px;
+      width: 100%; background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px;
+      padding: 10px 14px;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px;
     }
-    .law-kicker { font: 700 12px var(--font-body); color: var(--brand); text-align: center; }
+    .law-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .law-kicker { font: 700 13px var(--font-body); color: var(--brand); }
     .law-formula {
-      background: var(--card-2); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px;
-      padding: 10px 14px; font: 700 13.8px/1.45 var(--font-mono); text-align: center;
+      background: var(--card-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+      padding: 6px 10px; font: 700 14.5px/1.38 var(--font-mono);
     }
-    .law-one-line { font-size: 13.6px; color: var(--ink-2); line-height: 1.55; text-align: center; }
-    .law-vars { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 2px; }
-    .law-var { font-size: 11.6px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; color: var(--ink-2); }
+    .law-one-line { font-size: 14.5px; color: var(--ink-2); line-height: 1.44; }
+    .law-vars { display: flex; flex-wrap: wrap; gap: 6px; }
+    .law-var { font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--ink-2); }
 
-    /* Brilliant-style Choice Cards (Step 3) */
-    .opt-list { width: 100%; display: grid; gap: 10px; grid-template-columns: 1fr; }
-    @media (min-width: 1060px) {
-      .opt-list { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+    /* Compact 3-Column Choice Cards Below Diagram (Step 3 MCQ) */
+    .mcq-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
+    .mcq-q {
+      flex: 1; min-width: 260px; font: 700 15.5px/1.44 var(--font-body); color: var(--ink);
+    }
+    .mcq-q b { font-weight: 700; color: inherit; }
+    .mcq-status {
+      flex: none; font: 700 13px var(--font-body); padding: 2px 10px; border-radius: 6px;
+      border: 1px solid var(--line-strong); background: var(--card); color: var(--muted);
+    }
+    .mcq-status.good { border-color: #25874c; background: var(--brand-soft); color: var(--green-dark); }
+    .mcq-status.bad  { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+    .opt-list { width: 100%; display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
     .opt-btn {
-      display: flex; gap: 11px; align-items: center; text-align: left; padding: 12px 15px;
-      background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 13px;
-      font-size: 13.6px; line-height: 1.48;
-      box-shadow: 0 3px 0 var(--line);
-      transition: border-color .14s, background .14s, transform .1s, box-shadow .1s;
+      display: flex; gap: 9px; align-items: flex-start; text-align: left; padding: 9px 12px;
+      background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 9px;
+      font-size: 14.5px; line-height: 1.4;
+      transition: border-color .14s, background .14s;
     }
-    .opt-btn:hover { border-color: var(--brand); transform: translateY(-1px); }
-    .opt-btn:active { transform: translateY(2px); box-shadow: none; }
+    .opt-btn:hover { border-color: var(--brand); background: var(--card-2); }
     .opt-btn .let {
-      flex: none; width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--line-strong);
-      background: var(--paper); display: grid; place-items: center; font: 800 12px var(--font-mono); color: var(--brand);
+      flex: none; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line-strong);
+      background: var(--paper); display: grid; place-items: center; font: 700 13px var(--font-mono); color: var(--brand);
     }
-    .opt-btn.good { background: var(--brand-soft); border-color: #25874c; box-shadow: 0 3px 0 rgba(37, 135, 76, 0.3); }
+    .opt-btn.good { background: var(--brand-soft); border-color: #25874c; }
     .opt-btn.good .let { background: #25874c; border-color: #25874c; color: #fff; }
-    .opt-btn.bad  { background: var(--bad-soft); border-color: var(--bad); box-shadow: 0 3px 0 rgba(198, 56, 48, 0.28); }
+    .opt-btn.bad  { background: var(--bad-soft); border-color: var(--bad); }
     .opt-btn.bad .let  { background: var(--bad); border-color: var(--bad); color: #fff; }
     .verdict-card {
-      width: 100%; padding: 11px 15px; border-radius: 12px; font-size: 13.2px; line-height: 1.5;
-      border: 1.5px solid var(--line-strong); background: var(--card); text-align: center;
+      flex: 1; min-width: 240px; padding: 7px 12px; border-radius: 8px; font-size: 14.5px; line-height: 1.42;
+      border: 1px solid var(--line-strong); background: var(--card); text-align: left;
     }
     .verdict-card.good { border-color: #25874c; background: var(--brand-soft); color: var(--green-dark); }
     .verdict-card.bad  { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
 
-    /* Drag & Drop Dock (Step 4) */
+    /* Compact Horizontal Drag & Drop Dock (Step 4) */
     .wb-dock {
-      width: 100%; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 16px;
-      padding: 13px 15px; display: flex; flex-direction: column; gap: 10px;
-      box-shadow: 0 8px 22px -16px rgba(0,0,0,0.16);
+      width: 100%; background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px;
+      padding: 9px 12px; display: flex; flex-direction: column; gap: 7px;
     }
-    .dock-label { font: 600 11.8px/1.3 var(--font-body); color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .mod-tray { display: flex; flex-wrap: wrap; gap: 7px; }
+    .dock-label { font: 400 13px/1.25 var(--font-body); color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mod-tray { display: flex; flex-wrap: wrap; gap: 6px; }
     .pcard {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
-      background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 10px;
-      font: 700 12.4px var(--font-body); cursor: grab; user-select: none;
-      box-shadow: 0 2.5px 0 var(--line-strong);
-      transition: border-color .14s, transform .1s, background .14s;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: 7px;
+      font: 700 13.5px var(--font-body); cursor: grab; user-select: none;
+      transition: border-color .14s, background .14s;
     }
     .pcard::before { content: ""; display: none; }
-    .pcard:hover { border-color: var(--brand); background: var(--card); transform: translateY(-1px); }
-    .pcard.picked { border-color: var(--brand); outline: 2px solid var(--brand); background: var(--brand-soft); transform: translateY(-1px); }
+    .pcard:hover { border-color: var(--brand); background: var(--card); }
+    .pcard.picked { border-color: var(--brand); outline: 2px solid var(--brand); background: var(--brand-soft); }
 
-    .sockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-    @media (max-width: 720px) { .sockets { grid-template-columns: 1fr; } }
+    .sockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .socket {
-      min-height: 48px; border: 1.5px dashed var(--line-strong); border-radius: 10px; padding: 7px 10px;
-      background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.2px;
+      min-height: 40px; border: 1.5px dashed var(--line-strong); border-radius: 8px; padding: 5px 9px;
+      background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13.5px;
       transition: border-color .14s, background .14s;
     }
     .socket.awaiting-drop { border: 2px dashed var(--brand); background: color-mix(in srgb, var(--brand-soft) 65%, var(--paper)); cursor: pointer; }
@@ -528,39 +508,71 @@
     .socket.filled { border-style: solid; border-color: var(--line-strong); background: var(--card); }
     .socket.good { border-color: #25874c; background: var(--brand-soft); }
     .socket.bad  { border-color: var(--bad); background: var(--bad-soft); }
-    .socket-rm { font: 700 11px var(--font-body); padding: 3px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--line-strong); color: var(--ink-2); flex: none; }
+    .socket-rm { font: 700 12.5px var(--font-body); padding: 2px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--line-strong); color: var(--ink-2); flex: none; }
     .socket-rm:hover { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
 
-    .goal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; width: 100%; }
+    .goal-row { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 240px; }
     .goal-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px;
-      background: var(--card); border: 1px solid var(--line-strong); font-size: 12px; color: var(--muted);
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 6px;
+      background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line-strong);
+      font-size: 13.5px; color: var(--muted);
     }
-    .goal-pill.ok { background: var(--brand-soft); border-color: #25874c; color: var(--green-dark); font-weight: 700; }
+    .goal-pill.ok { background: var(--brand-soft); border-color: #25874c; border-left-color: #25874c; color: var(--green-dark); font-weight: 700; }
 
-    /* SQL Lab (Step 5) */
-    .sql-lab { width: 100%; display: flex; flex-direction: column; gap: 9px; align-self: stretch; }
-    .schema-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px 11px; }
-    .schema-chip { font: 600 11px var(--font-mono); padding: 3px 9px; border-radius: 7px; background: var(--paper); border: 1px solid var(--line-strong); cursor: pointer; }
+    /* Full-Screen 2-Column SQL IDE (Step 5) */
+    .sql-lab {
+      width: 100%; flex: 1; min-height: 0;
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 14px;
+      align-items: stretch;
+    }
+    .sql-col-left, .sql-col-right {
+      display: flex; flex-direction: column; gap: 9px; min-height: 0; overflow-y: auto;
+    }
+    .schema-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 10px; }
+    .schema-chip { font: 700 13px var(--font-mono); padding: 3px 9px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line-strong); cursor: pointer; }
     .schema-chip:hover { border-color: var(--brand); background: var(--brand-soft); }
     .sql-editor {
-      width: 100%; min-height: 130px; resize: vertical; padding: 12px 14px;
-      border-radius: 12px; border: 1.5px solid var(--edge); background: #181a1f; color: #f6efe3;
-      font: 500 13px/1.55 var(--font-mono); outline: none;
+      width: 100%; flex: 1; min-height: 200px; resize: none; padding: 12px 14px;
+      border-radius: 10px; border: 1.5px solid var(--edge); background: #181a1f; color: #f6efe3;
+      font: 400 15px/1.55 var(--font-mono); outline: none;
     }
     .sql-editor:focus { box-shadow: 0 0 0 2.5px var(--brand); }
-    .sql-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
-    .sql-box { background: var(--card); border: 1px solid var(--line-strong); border-radius: 11px; padding: 9px 11px; overflow-x: auto; }
-    .sql-box h4 { font: 700 11.5px var(--font-body); color: var(--muted); margin: 0 0 6px; display: flex; justify-content: space-between; }
-    table.kq { width: 100%; border-collapse: collapse; font: 500 12px var(--font-mono); }
-    table.kq th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line-strong); color: var(--muted); font-size: 10.8px; }
+    .sql-out { display: flex; flex-direction: column; gap: 9px; }
+    .sql-box { background: var(--card); border: 1px solid var(--line-strong); border-radius: 9px; padding: 9px 11px; overflow-x: auto; }
+    .sql-box h4 { font: 700 13.5px var(--font-body); color: var(--muted); margin: 0 0 6px; display: flex; justify-content: space-between; }
+    table.kq { width: 100%; border-collapse: collapse; font: 400 14px var(--font-mono); }
+    table.kq th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line-strong); color: var(--muted); font-size: 13px; }
     table.kq td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
     table.kq td.null-v { color: var(--muted); font-style: italic; }
     table.kq td.bad-v { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
-    details.ledger-peek { background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px 11px; font-size: 12.2px; }
+    details.ledger-peek { background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 11px; font-size: 13.5px; }
     details.ledger-peek summary { cursor: pointer; font-weight: 700; color: var(--ink-2); }
     .mini-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 7px; }
-    .hint-box { width: 100%; background: var(--card); border-left: 3.5px solid var(--accent); padding: 8px 12px; border-radius: 8px; font-size: 12.6px; }
+    .hint-box { width: 100%; background: var(--card); border-left: 3.5px solid var(--accent); padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+
+    /* Responsive fallback on small/mobile/very short screens so nothing ever clips */
+    @media (max-width: 960px), (max-height: 580px) {
+      html, body { height: auto; min-height: 100%; overflow-y: auto; }
+      .app-shell { height: auto; min-height: 100vh; overflow: visible; }
+      .topbar { position: sticky; top: 0; }
+      .topbar-inner { height: auto; min-height: 46px; padding: 6px 12px; grid-template-columns: 1fr auto; row-gap: 6px; }
+      .tl-steps { grid-column: 1 / -1; order: 3; justify-content: center; overflow-x: auto; max-width: 100%; }
+      .focus-wrap, .focus-stage, .stage-3d-shell, .workbench { overflow: visible; height: auto; }
+      .wb-canvas { min-height: 260px; height: auto; overflow: visible; }
+      .stage-svg { height: auto; max-height: none; }
+      .focus-stage.phase-explore .studio-foot { flex-direction: column; align-items: stretch; }
+      .focus-stage.phase-explore .action-deck { width: 100%; }
+      .law-banner { grid-template-columns: 1fr; }
+      .opt-list { grid-template-columns: 1fr; }
+      .sockets { grid-template-columns: 1fr; }
+      .sql-lab { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .top-meta { display: none; }
+      .hud-chips { grid-template-columns: 1fr; }
+      .mchip { border-right: 0; border-bottom: 1px solid var(--line); }
+      .mchip:last-child { border-bottom: 0; }
+    }
 
     /* Roadmap Modal */
     dialog.rm-modal {
@@ -724,41 +736,43 @@
             <span style="opacity:.45">·</span>
             <span id="ep-counter">1/45</span>
           </button>
+          <button class="icon-pill sq" onclick="prevEpisode()" title="Bài trước (Phím mũi tên trái)">Trước</button>
+          <button class="icon-pill sq" onclick="nextEpisode()" title="Bài tiếp theo (Phím mũi tên phải)">Sau</button>
+          <div class="top-meta">
+            <span class="crumb" id="ep-crumb"></span>
+            <h1 class="sheet-title" id="ep-title"></h1>
+          </div>
         </div>
 
         <nav class="tl-steps" id="timeline-steps" aria-label="Tiến độ các bước trong bài"></nav>
 
         <div class="top-right">
-          <button class="icon-pill sq" onclick="prevEpisode()" title="Bài trước">‹</button>
-          <button class="icon-pill sq" onclick="nextEpisode()" title="Bài tiếp theo">›</button>
+          <div class="wb-tag" id="wb-tag"></div>
+          <div class="wb-tools" id="stage-tools"></div>
           <button class="icon-pill" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">Sáng/Tối</button>
         </div>
       </div>
     </header>
 
     <main class="focus-wrap">
-      <div class="focus-stage">
-        <div class="focus-head">
-          <div class="crumb" id="ep-crumb"></div>
-          <h1 class="sheet-title" id="ep-title"></h1>
+      <div class="focus-stage" id="focus-stage">
+        <div class="story-strip" id="story-strip">
           <div class="story-box" id="focus-prompt"></div>
         </div>
 
         <div class="stage-3d-shell" id="stage-3d-shell">
           <section class="workbench" id="workbench">
-            <div class="wb-bar">
-              <div class="wb-tag" id="wb-tag"></div>
-              <div class="wb-tools" id="stage-tools"></div>
-            </div>
             <div class="wb-canvas" id="stage-canvas"></div>
-            <div class="stage-readout" id="stage-readout">
-              <div class="hud-chips" id="stage-hud"></div>
-              <div class="obs-line" id="obs-line"></div>
-            </div>
           </section>
         </div>
 
-        <div class="action-deck" id="stage-bottom"></div>
+        <div class="studio-foot" id="studio-foot">
+          <div class="stage-readout" id="stage-readout">
+            <div class="hud-chips" id="stage-hud"></div>
+            <div class="obs-line" id="obs-line"></div>
+          </div>
+          <div class="action-deck" id="stage-bottom"></div>
+        </div>
       </div>
     </main>
   </div>
@@ -7300,7 +7314,14 @@ WHERE ma = 'TEST100';`,
       const bothOk = st.sqlTodayOk && st.sqlTomorrowOk;
       if (bothOk && !st.done) { st.done = true; save(); }
 
-      document.getElementById('wb-tag').innerHTML = `<span>Thực hành viết câu lệnh SQL</span>`;
+      const focusStageEl = document.getElementById('focus-stage');
+      if (focusStageEl && focusStageEl.classList) {
+        focusStageEl.className = 'focus-stage phase-sql';
+      }
+      const stripEl = document.getElementById('story-strip');
+      if (stripEl && stripEl.classList) stripEl.classList.remove('collapsed');
+
+      document.getElementById('wb-tag').innerHTML = '';
       document.getElementById('focus-prompt').innerHTML = rich(st.sqlLastOut ? (st.sqlLastOut.err ? `Lỗi: ${st.sqlLastOut.err}` : st.sqlLastOut.msg) : lab.prompt);
       document.getElementById('stage-hud').innerHTML = `
         <div class="mchip" data-lv="${st.sqlTodayOk ? 'good' : 'warn'}"><small>Dữ liệu cơ bản</small><b>${st.sqlTodayOk ? 'Khớp' : 'Chưa đạt'}</b></div>
@@ -7318,35 +7339,49 @@ WHERE ma = 'TEST100';`,
       if (st.sqlLastOut) {
         const o = st.sqlLastOut;
         outHtml = o.err
-          ? `<div class="sql-box" style="border-color:var(--bad)"><h4 style="color:var(--bad)">Lỗi cú pháp</h4><p style="font-size:13.5px;color:var(--bad)">${esc(o.err)}</p></div>`
+          ? `<div class="sql-box" style="border-color:var(--bad)"><h4 style="color:var(--bad)">Lỗi cú pháp</h4><p style="font-size:14px;color:var(--bad)">${esc(o.err)}</p></div>`
           : `<div class="sql-out">
               <div class="sql-box"><h4><span>Dữ liệu cơ bản</span><span>${o.todayOk ? 'Khớp' : 'Lệch'}</span></h4>${tableHtml(o.todayTbl, o.badTodayFn)}</div>
               ${o.tomorrowTbl ? `<div class="sql-box"><h4><span>Dữ liệu mở rộng (ẩn)</span><span>${o.tomorrowOk ? 'Đạt' : 'Lệch'}</span></h4>${tableHtml(o.tomorrowTbl, o.badTomorrowFn)}</div>` : ''}
             </div>`;
+      } else {
+        outHtml = `<div class="sql-box"><h4><span>Kết quả chạy truy vấn</span><span>Chưa chạy</span></h4><p style="font-size:14.5px;color:var(--muted)">Bấm Chạy thử hoặc Chấm bài ở thanh trên cùng để xem bảng kết quả đối chiếu tại đây.</p></div>`;
       }
+
+      const hintsHtml = lab.hints.slice(0, st.sqlHints).map((hTxt, i) => `<div class="hint-box"><b>Gợi ý ${i + 1}:</b> ${rich(hTxt)}</div>`).join('');
 
       document.getElementById('stage-canvas').innerHTML = `
         <div class="sql-lab">
-          <div class="schema-bar">
-            <span style="color:var(--muted);font-weight:700">Chèn nhanh:</span>
-            ${lab.chips.map((c) => `<button class="schema-chip" onclick="insertSqlToken('${esc(c)}')">${esc(c)}</button>`).join('')}
+          <div class="sql-col-left">
+            <div class="schema-bar">
+              <span style="color:var(--muted);font-weight:700">Chèn nhanh:</span>
+              ${lab.chips.map((c) => `<button class="schema-chip" onclick="insertSqlToken('${esc(c)}')">${esc(c)}</button>`).join('')}
+            </div>
+            <details class="ledger-peek"><summary>Xem dữ liệu các bảng (${Object.keys(lab.tables).join(', ')})</summary><div class="mini-tables">${ledgerHtml}</div></details>
+            <textarea id="sql-textarea" class="sql-editor" spellcheck="false">${esc(st.sqlCode)}</textarea>
           </div>
-          <details class="ledger-peek"><summary>Xem dữ liệu các bảng (${Object.keys(lab.tables).join(', ')})</summary><div class="mini-tables">${ledgerHtml}</div></details>
-          <textarea id="sql-textarea" class="sql-editor" spellcheck="false">${esc(st.sqlCode)}</textarea>
-          ${outHtml}
+          <div class="sql-col-right">
+            <div class="hud-chips">
+              <div class="mchip" data-lv="${st.sqlTodayOk ? 'good' : 'warn'}"><small>Dữ liệu cơ bản</small><b>${st.sqlTodayOk ? 'Khớp' : 'Chưa đạt'}</b></div>
+              <div class="mchip" data-lv="${st.sqlTomorrowOk ? 'good' : 'warn'}"><small>Dữ liệu mở rộng</small><b>${st.sqlTomorrowOk ? 'Vượt qua' : 'Chưa chấm'}</b></div>
+            </div>
+            ${outHtml}
+            ${hintsHtml}
+          </div>
         </div>`;
       const ta = document.getElementById('sql-textarea');
       if (ta && typeof ta.addEventListener === 'function') ta.addEventListener('input', () => { st.sqlCode = ta.value; save(); });
 
       document.getElementById('stage-bottom').innerHTML = `
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-          <button class="mini-tool hint" onclick="askSqlHint()" ${st.sqlHints >= lab.hints.length ? 'disabled' : ''}>Gợi ý (${st.sqlHints}/${lab.hints.length})</button>
-          <button class="mini-tool" onclick="fillSqlSolution()">Điền lời giải mẫu</button>
-        </div>
-        ${lab.hints.slice(0, st.sqlHints).map((hTxt, i) => `<div class="hint-box"><b>Gợi ý ${i + 1}:</b> ${rich(hTxt)}</div>`).join('')}
-        ${bothOk
-          ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Sang bài tiếp theo</button>`
-          : `<button class="btn-primary" onclick="runSqlLab(true)">Chấm câu SQL của bạn</button>`}`;
+        <div class="deck-row">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="mini-tool hint" onclick="askSqlHint()" ${st.sqlHints >= lab.hints.length ? 'disabled' : ''}>Gợi ý (${st.sqlHints}/${lab.hints.length})</button>
+            <button class="mini-tool" onclick="fillSqlSolution()">Điền lời giải mẫu</button>
+          </div>
+          ${bothOk
+            ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Sang bài tiếp theo</button>`
+            : `<button class="btn-primary" onclick="runSqlLab(true)">Chấm câu SQL của bạn</button>`}
+        </div>`;
       document.getElementById('rail').innerHTML = document.getElementById('stage-bottom').innerHTML;
     }
 
@@ -7467,7 +7502,7 @@ WHERE ma = 'TEST100';`,
         .trim();
     }
 
-    /* ==================== 7. RENDER GIAO DIỆN QUÁN MÂY LOFI + KHỐI 3D ==================== */
+    /* ==================== 7. RENDER GIAO DIỆN QUÁN MÂY FULL-SCREEN STUDIO ==================== */
     function renderAll() {
       updateShopHud();
       renderSidebar();
@@ -7477,33 +7512,20 @@ WHERE ma = 'TEST100';`,
       const epIdx = EP_ORDER.indexOf(epId) + 1;
 
       document.getElementById('ep-counter').textContent = `${epIdx}/${EP_ORDER.length}`;
-      document.getElementById('ep-crumb').textContent = cleanChapterCrumb(ep.crumb);
-      document.getElementById('ep-title').textContent = ep.title;
+      const crumbTxt = cleanChapterCrumb(ep.crumb);
+      document.getElementById('ep-crumb').textContent = crumbTxt;
+      const titleEl = document.getElementById('ep-title');
+      titleEl.textContent = ep.title;
+      titleEl.title = `${crumbTxt} — ${ep.title}`;
+
+      const focusStageEl = document.getElementById('focus-stage');
+      if (focusStageEl) focusStageEl.className = `focus-stage phase-${st.phaseKey}`;
 
       const wbEl = document.getElementById('workbench');
       wbEl.classList.toggle('engine-mode', !!ep.engineMode);
       wbEl.classList.toggle('needs-touch', st.phaseKey === 'explore' && (st.expTouches || 0) === 0);
       wbEl.classList.toggle('flow-paused', !flowing);
-      if (st.phaseKey === 'sql' && stageFullscreen) {
-        stageFullscreen = false;
-        if (typeof document.body === 'object' && document.body && document.body.classList) {
-          document.body.classList.remove('stage-fullscreen');
-        }
-      }
-      wbEl.classList.toggle('is-fullscreen', stageFullscreen && st.phaseKey !== 'sql');
-      const fsBtnHtml = `<button class="mini-tool ${stageFullscreen ? 'primary' : ''}" onclick="toggleStageFullscreen()" title="${stageFullscreen ? 'Thoát chế độ toàn màn (Esc)' : 'Phóng to toàn màn hình vào mạch sơ đồ'}">${stageFullscreen ? 'Thu gọn' : 'Toàn màn'}</button>`;
-      const fsThemeBtn = stageFullscreen ? `<button class="mini-tool" onclick="toggleTheme()">Sáng/Tối</button>` : '';
-      const fsNavHtml = stageFullscreen
-        ? `<div class="fs-nav-bar">
-            <button class="mini-tool" onclick="toggleDrawer(true)" title="Mở danh sách 45 bài học">Bài ${epIdx}/${EP_ORDER.length}</button>
-            <button class="mini-tool" onclick="prevEpisode()" title="Bài trước (Phím mũi tên trái)">Trước</button>
-            <button class="mini-tool" onclick="nextEpisode()" title="Bài sau (Phím mũi tên phải)">Sau</button>
-            <div class="fs-steps">
-              ${phases.map((p, idx) => `<button class="fs-step-btn ${p.key === st.phaseKey ? 'current' : ''}" onclick="goPhaseFromFs('${p.key}')">${idx + 1}. ${esc(p.name)}</button>`).join('')}
-            </div>
-            <span class="fs-title" title="${esc(ep.title)}">${esc(ep.title)}</span>
-          </div>`
-        : '';
+      wbEl.classList.remove('sim-bad', 'sim-good');
 
       document.getElementById('timeline-steps').innerHTML = phases.map((p, idx) => {
         const done = (p.key === 'explore' && (st.expTouches >= 1 || st.theoryRead))
@@ -7522,6 +7544,7 @@ WHERE ma = 'TEST100';`,
         return;
       }
 
+      const stripEl = document.getElementById('story-strip');
       const promptBox = document.getElementById('focus-prompt');
       const wbTag = document.getElementById('wb-tag');
       const hudBox = document.getElementById('stage-hud');
@@ -7532,23 +7555,24 @@ WHERE ma = 'TEST100';`,
       const bottom = document.getElementById('stage-bottom');
       const rail = document.getElementById('rail');
       const ep1GuideHtml = (epId === 'ep0' && st.phaseKey === 'explore')
-        ? '<button type="button" class="wb-guide-tip" data-hover-guide="1">Hướng dẫn nhanh</button>'
+        ? '<button type="button" class="wb-guide-tip" data-hover-guide="1">Hướng dẫn</button>'
         : '';
 
-      /* -------- BƯỚC 1: THỬ NGHIỆM TRỰC TIẾP TRÊN KHỐI 3D & BẢNG ERD -------- */
+      /* -------- BƯỚC 1: MÀN TO MẶC ĐỊNH — THỬ NGHIỆM TRỰC TIẾP TRÊN SƠ ĐỒ -------- */
       if (st.phaseKey === 'explore') {
         const ex = buildExploreStage(epId, st.exp);
         const firstNote = ex.notes && ex.notes[0] ? ex.notes[0] : ['mod', 'Bấm các nút công tắc trên sơ đồ để xem luồng dữ liệu thay đổi.'];
 
-        wbTag.innerHTML = stageFullscreen ? fsNavHtml : ep1GuideHtml;
+        if (stripEl && stripEl.classList) stripEl.classList.toggle('collapsed', !!storyHidden);
+        wbTag.innerHTML = ep1GuideHtml;
         promptBox.innerHTML = rich(ep.storyIntro);
         hudBox.innerHTML = renderHudChips(ex.hud);
         obsBox.textContent = stripSymbols(firstNote[1]);
         obsBox.className = `obs-line ${firstNote[0] === 'add' ? 'good' : (firstNote[0] === 'del' ? 'bad' : '')}`;
         toolBox.innerHTML = `
+          <button class="mini-tool" onclick="toggleStory()">${storyHidden ? 'Hiện bối cảnh' : 'Ẩn bối cảnh'}</button>
           <button class="mini-tool" onclick="toggleFlow()">${flowing ? 'Dừng luồng' : 'Chạy luồng'}</button>
-          <button class="mini-tool" onclick="resetExp()">Đặt lại</button>
-          ${fsThemeBtn}${fsBtnHtml}`;
+          <button class="mini-tool" onclick="resetExp()">Đặt lại</button>`;
         canvas.innerHTML = enhanceStageTo3D(ex.svg);
         lastStageMeta = { epId, phaseKey: 'explore', hud: ex.hud || [], notes: ex.notes || [] };
         refreshStageHoverIndex();
@@ -7561,53 +7585,72 @@ WHERE ma = 'TEST100';`,
         return;
       }
 
-      /* -------- BƯỚC 2: QUY LUẬT & CÔNG THỨC CỐT LÕI -------- */
+      /* -------- BƯỚC 2: QUY LUẬT & CÔNG THỨC CỐT LÕI (HÌNH TRÊN, QUY LUẬT DƯỚI) -------- */
       if (st.phaseKey === 'theory') {
         if (!st.theoryRead) { st.theoryRead = true; save(); }
         const ex = buildExploreStage(epId, st.exp);
-        wbTag.innerHTML = stageFullscreen ? fsNavHtml : '';
-        promptBox.innerHTML = 'Từ câu chuyện và những gì vừa diễn ra trên mô hình, ta rút ra quy luật ngắn gọn sau:';
+        if (stripEl && stripEl.classList) stripEl.classList.add('collapsed');
+        wbTag.innerHTML = '';
+        promptBox.innerHTML = '';
         hudBox.innerHTML = renderHudChips(ex.hud);
         obsBox.textContent = stripSymbols(ex.notes && ex.notes[0] ? ex.notes[0][1] : '');
         obsBox.className = 'obs-line';
-        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">Quay lại thử hình</button>${fsThemeBtn}${fsBtnHtml}`;
+        toolBox.innerHTML = `
+          <button class="mini-tool" onclick="toggleFlow()">${flowing ? 'Dừng luồng' : 'Chạy luồng'}</button>
+          <button class="mini-tool" onclick="goPhaseKey('explore')">Quay lại thử hình</button>`;
         canvas.innerHTML = enhanceStageTo3D(ex.svg);
         lastStageMeta = { epId, phaseKey: 'theory', hud: ex.hud || [], notes: ex.notes || [] };
         refreshStageHoverIndex();
 
         bottom.innerHTML = `
           <div class="law-banner">
-            <div class="law-kicker">Quy luật cốt lõi rút ra</div>
-            <div class="law-formula">${esc(stripSymbols(ep.theory.formula))}</div>
-            <p class="law-one-line">${esc(stripSymbols(ep.theory.oneLine))}</p>
-            <div class="law-vars">
-              ${ep.theory.vars.map((v) => `<span class="law-var">${esc(stripSymbols(v))}</span>`).join('')}
+            <div class="law-main">
+              <div class="law-kicker">Quy luật cốt lõi rút ra</div>
+              <div class="law-formula">${esc(stripSymbols(ep.theory.formula))}</div>
+              <p class="law-one-line">${esc(stripSymbols(ep.theory.oneLine))}</p>
+              <div class="law-vars">
+                ${ep.theory.vars.map((v) => `<span class="law-var">${esc(stripSymbols(v))}</span>`).join('')}
+              </div>
             </div>
-          </div>
-          <button class="btn-primary pulse-ready" onclick="goPhaseKey('choice')">Tiếp tục — Câu hỏi tình huống</button>`;
+            <button class="btn-primary pulse-ready" onclick="goPhaseKey('choice')">Tiếp tục — Câu hỏi tình huống</button>
+          </div>`;
         guideBox.innerHTML = 'BƯỚC 2';
         rail.innerHTML = bottom.innerHTML;
         firePackets(ex.packets);
         return;
       }
 
-      /* -------- BƯỚC 3: TRẮC NGHIỆM TÌNH HUỐNG -------- */
+      /* -------- BƯỚC 3: TRẮC NGHIỆM MCQ (HÌNH MÔ PHỎNG Ở TRÊN, CÂU HỎI & 3 OPTION Ở DƯỚI) -------- */
       if (st.phaseKey === 'choice') {
         const ev = ep.evalPlay(st.slots);
         const pickedOpt = ep.choice.opts.find((o) => o.k === st.choicePick);
-        wbTag.innerHTML = stageFullscreen ? fsNavHtml : '';
+        if (stripEl && stripEl.classList) stripEl.classList.add('collapsed');
+        wbTag.innerHTML = '';
         promptBox.innerHTML = rich(ep.choice.q);
+        if (pickedOpt) wbEl.classList.add(pickedOpt.ok ? 'sim-good' : 'sim-bad');
+
         const choiceHud = [{ label: 'Kết quả chọn', val: pickedOpt ? (pickedOpt.ok ? 'Chính xác' : 'Chưa khớp') : 'Đang chờ bạn chọn', lv: pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn' }];
         hudBox.innerHTML = renderHudChips(choiceHud);
         obsBox.textContent = pickedOpt ? 'Quan sát phản ứng của mô hình với phương án bạn vừa chọn.' : 'Mỗi đáp án A, B, C sẽ làm mô hình bên trên chạy theo một kịch bản khác nhau.';
         obsBox.className = `obs-line ${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : ''}`;
-        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>${fsThemeBtn}${fsBtnHtml}`;
+        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>`;
         const pr = buildPracticeStage(epId, ev, st.choiceMode || null);
         canvas.innerHTML = enhanceStageTo3D(pr.svg);
         lastStageMeta = { epId, phaseKey: 'choice', hud: choiceHud, notes: pickedOpt ? [[pickedOpt.ok ? 'add' : 'del', pickedOpt.reply.replace(/[`*]/g, '')]] : [] };
         refreshStageHoverIndex();
 
+        const simStatusCls = pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : '';
+        const simStatusTxt = pickedOpt
+          ? (pickedOpt.ok
+            ? `Đang mô phỏng phương án ${pickedOpt.k}: Sơ đồ vận hành chuẩn`
+            : `Đang mô phỏng phương án ${pickedOpt.k}: Phát sinh lỗi trên sơ đồ`)
+          : 'Chọn A, B hoặc C để xem sơ đồ mô phỏng ngay phía trên';
+
         bottom.innerHTML = `
+          <div class="mcq-head">
+            <div class="mcq-q">${rich(ep.choice.q)}</div>
+            <span class="mcq-status ${simStatusCls}">${esc(simStatusTxt)}</span>
+          </div>
           <div class="opt-list">
             ${ep.choice.opts.map((o) => {
               const on = st.choicePick === o.k;
@@ -7615,17 +7658,21 @@ WHERE ma = 'TEST100';`,
               return `<button class="${cls}" onclick="pickChoice('${o.k}')"><span class="let">${o.k}</span><span>${rich(o.t)}</span></button>`;
             }).join('')}
           </div>
-          ${pickedOpt ? `<div class="verdict-card ${pickedOpt.ok ? 'good' : 'bad'}">${rich(pickedOpt.reply)}</div>` : ''}
-          ${st.choiceSolved
-            ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('play')">Tiếp tục — Lắp mạch hoàn chỉnh</button>`
-            : `<div class="rail-cue touch-pill ${pickedOpt ? 'todo' : ''}">${pickedOpt ? 'Chưa khớp — thử chọn phương án khác ở trên' : 'Chọn 1 trong 3 phương án A, B, C ở trên'}</div>`}`;
-        guideBox.innerHTML = st.choiceSolved ? 'BƯỚC 3' : 'BƯỚC 3';
+          <div class="deck-row">
+            ${pickedOpt
+              ? `<div class="verdict-card ${pickedOpt.ok ? 'good' : 'bad'}">${rich(pickedOpt.reply)}</div>`
+              : `<div class="rail-cue touch-pill">Chọn 1 trong 3 phương án A, B, C ở trên để kiểm chứng trực tiếp trên hình</div>`}
+            ${st.choiceSolved
+              ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('play')">Tiếp tục — Lắp mạch hoàn chỉnh</button>`
+              : (pickedOpt ? `<div class="rail-cue touch-pill todo">Thử chọn phương án khác để xem sơ đồ sửa lỗi</div>` : '')}
+          </div>`;
+        guideBox.innerHTML = 'BƯỚC 3';
         rail.innerHTML = bottom.innerHTML;
         firePackets(pr.packets);
         return;
       }
 
-      /* -------- BƯỚC 4: KÉO THẢ LẮP MẠCH -------- */
+      /* -------- BƯỚC 4: KÉO THẢ LẮP MẠCH (HÌNH TRÊN, KHAY LINH KIỆN & 3 Ô ĐÍCH DƯỚI) -------- */
       const ev = ep.evalPlay(st.slots);
       if (ev.ok && !st.playSolved) {
         st.playSolved = true;
@@ -7633,7 +7680,8 @@ WHERE ma = 'TEST100';`,
         save();
       }
 
-      wbTag.innerHTML = stageFullscreen ? fsNavHtml : '';
+      if (stripEl && stripEl.classList) stripEl.classList.add('collapsed');
+      wbTag.innerHTML = '';
       promptBox.innerHTML = ev.ok
         ? (ep.sqlLab ? 'Mô hình đã vận hành trơn tru. Bước cuối cùng là tự tay viết câu lệnh SQL trên bộ sổ thật của quán.' : 'Mô hình đã vận hành chuẩn xác, bạn đã hoàn thành trọn vẹn bài này.')
         : 'Kéo 3 mảnh ghép phù hợp vào đúng vị trí bên dưới để giải quyết triệt để sự cố trong câu chuyện (chú ý có 2 mảnh gây lỗi).';
@@ -7642,8 +7690,7 @@ WHERE ma = 'TEST100';`,
       obsBox.className = `obs-line ${ev.ok ? 'good' : ''}`;
       toolBox.innerHTML = `
         <button class="mini-tool" onclick="goPhaseKey('theory')">Xem quy luật</button>
-        <button class="mini-tool" onclick="clearSlots()">Tháo thẻ</button>
-        ${fsThemeBtn}${fsBtnHtml}`;
+        <button class="mini-tool" onclick="clearSlots()">Tháo thẻ</button>`;
       const prPlay = buildPracticeStage(epId, ev, null);
       canvas.innerHTML = enhanceStageTo3D(prPlay.svg);
       lastStageMeta = { epId, phaseKey: 'play', hud: ev.hud || [], notes: (ev.goals || []).map((g) => [g.ok ? 'add' : 'mod', g.text]) };
@@ -7654,7 +7701,7 @@ WHERE ma = 'TEST100';`,
       bottom.innerHTML = `
         <div class="wb-dock">
           <div class="dock-label">
-            <span><b>Khay linh kiện:</b> ${pickedModId ? 'Bấm vào 1 trong 3 ô đích bên dưới' : 'Kéo hoặc chạm để lắp vào 3 vị trí'}</span>
+            <span><b>Khay linh kiện:</b> ${pickedModId ? 'Bấm vào 1 trong 3 ô đích bên dưới' : 'Kéo hoặc chạm để lắp 3 mảnh ghép đúng vào 3 vị trí (chú ý có 2 mảnh gây lỗi)'}</span>
             <span>${avail.length} thẻ còn lại</span>
           </div>
           <div class="mod-tray">
@@ -7673,12 +7720,14 @@ WHERE ma = 'TEST100';`,
             }).join('')}
           </div>
         </div>
-        <div class="goal-row">
-          ${ev.goals.map((g) => `<span class="goal-pill ${g.ok ? 'ok' : ''}">${esc(stripSymbols(g.text))}</span>`).join('')}
-        </div>
-        ${ev.ok ? (ep.sqlLab
-          ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('sql')">Tiếp tục — Mở phòng viết SQL</button>`
-          : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Hoàn thành — Sang bài tiếp theo</button>`) : `<div class="rail-cue touch-pill">Lắp đủ 3 ô đúng để mở khóa bước tiếp theo</div>`}`;
+        <div class="deck-row">
+          <div class="goal-row">
+            ${ev.goals.map((g) => `<span class="goal-pill ${g.ok ? 'ok' : ''}">${esc(stripSymbols(g.text))}</span>`).join('')}
+          </div>
+          ${ev.ok ? (ep.sqlLab
+            ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('sql')">Tiếp tục — Mở phòng viết SQL</button>`
+            : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Hoàn thành — Sang bài tiếp theo</button>`) : `<div class="rail-cue touch-pill">Lắp đủ 3 ô đúng để mở khóa bước tiếp theo</div>`}
+        </div>`;
       guideBox.innerHTML = ev.ok ? 'BƯỚC 4 · ĐẠT' : 'BƯỚC 4 · LẮP MẠCH';
       rail.innerHTML = bottom.innerHTML;
       bindDragAndDrop(epId);
@@ -7686,24 +7735,8 @@ WHERE ma = 'TEST100';`,
     }
 
     /* ==================== 8. SỰ KIỆN TƯƠNG TÁC ==================== */
-    let stageFullscreen = false;
-    window.toggleStageFullscreen = (force) => {
-      stageFullscreen = typeof force === 'boolean' ? force : !stageFullscreen;
-      hideHoverSummary();
-      if (typeof document.body === 'object' && document.body && document.body.classList) {
-        document.body.classList.toggle('stage-fullscreen', stageFullscreen);
-      }
-      renderAll();
-    };
-    window.goPhaseFromFs = (k) => {
-      if (k !== 'explore' && stageFullscreen) {
-        stageFullscreen = false;
-        if (typeof document.body === 'object' && document.body && document.body.classList) {
-          document.body.classList.remove('stage-fullscreen');
-        }
-      }
-      goPhaseKey(k);
-    };
+    let storyHidden = false;
+    window.toggleStory = () => { storyHidden = !storyHidden; renderAll(); };
     window.resetExp = () => { const st = runState(S.ep); st.exp = EPISODES[S.ep].initExp(); save(); renderAll(); };
     window.unlockTheory = () => { const st = runState(S.ep); st.theoryRead = true; st.phaseKey = 'theory'; save(); renderAll(); };
     window.goPhaseKey = (k) => { stopAnim(); pickedModId = null; const st = runState(S.ep); st.phaseKey = k; save(); renderAll(); };
@@ -8259,14 +8292,14 @@ WHERE ma = 'TEST100';`,
 
         clearHoveredSvgEl();
 
-        // A0. Di chuột vào lời nhắc Hướng dẫn nhanh (chỉ có ở bài 1)
+        // A0. Di chuột vào lời nhắc Hướng dẫn (chỉ có ở bài 1)
         if (target.closest('[data-hover-guide]')) {
           showHoverSummary({
             kind: 'Hướng dẫn nhanh',
             tone: 'info',
             title: 'Cách tương tác với sơ đồ',
             body: 'Bấm các nút công tắc trên sơ đồ để thay đổi trạng thái mô phỏng. Chỉ chuột vào từng bảng, khối hoặc đường nối để xem tóm tắt nhanh.',
-            foot: 'Bạn có thể bấm Toàn màn để phóng lớn sơ đồ và chuyển bài ngay bên trong.'
+            foot: 'Dùng nút Trước/Sau hoặc phím mũi tên trái/phải để đổi bài nhanh.'
           }, e.clientX, e.clientY);
           return;
         }
@@ -8332,8 +8365,7 @@ WHERE ma = 'TEST100';`,
         const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
         if (e.key === 'Escape') {
           if (drawerOpen) toggleDrawer(false);
-          else if (stageFullscreen) toggleStageFullscreen(false);
-        } else if (stageFullscreen && !drawerOpen && tag !== 'TEXTAREA' && tag !== 'INPUT') {
+        } else if (!drawerOpen && tag !== 'TEXTAREA' && tag !== 'INPUT') {
           if (e.key === 'ArrowLeft') { e.preventDefault(); prevEpisode(); }
           else if (e.key === 'ArrowRight') { e.preventDefault(); nextEpisode(); }
         }
