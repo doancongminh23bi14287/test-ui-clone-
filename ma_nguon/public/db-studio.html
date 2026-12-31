@@ -152,12 +152,12 @@
 
     /* ==================== SLIDE-OVER COURSE DRAWER (OUT OF THE WAY) ==================== */
     .drawer-backdrop {
-      position: fixed; inset: 0; z-index: 60; background: rgba(12, 13, 16, 0.44);
+      position: fixed; inset: 0; z-index: 110; background: rgba(12, 13, 16, 0.44);
       opacity: 0; pointer-events: none; transition: opacity .2s ease;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .sidebar {
-      position: fixed; top: 0; left: 0; bottom: 0; z-index: 70; width: min(320px, 88vw);
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 120; width: min(320px, 88vw);
       background: var(--sheet); border-right: 1px solid var(--line-strong);
       display: flex; flex-direction: column; padding: 16px 14px; gap: 10px; overflow-y: auto;
       transform: translateX(-104%); transition: transform .24s cubic-bezier(.22, 1, .36, 1);
@@ -215,16 +215,17 @@
     }
     .sheet-title { font-size: clamp(22px, 2.2vw, 27px); font-weight: 700; color: var(--ink); text-align: center; }
 
-    /* Khung kể chuyện đóng khu dễ đọc */
+    /* Khung kể chuyện đóng khu dễ đọc, không in đậm lốm đốm giữa câu */
     .story-box {
       width: 100%; background: var(--card);
-      border: 1.5px solid var(--line-strong); border-left: 4.5px solid var(--accent);
-      border-radius: 12px; padding: 10px 16px;
+      border: 1.5px solid var(--line-strong); border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 10px 16px;
       font-size: 16.5px; line-height: 1.6; color: var(--ink);
-      box-shadow: 0 8px 22px -18px rgba(42, 28, 14, 0.22);
+      box-shadow: 0 8px 22px -18px rgba(42, 28, 14, 0.2);
     }
-    .story-box b { color: var(--brand); font-weight: 700; }
-    :root[data-theme="dark"] .story-box b { color: var(--accent); }
+    .story-box b, .obs-line b, .verdict-card b, .law-one-line b, .opt-btn b {
+      color: inherit; font-weight: inherit;
+    }
 
     /* Lofi Chill 3D Diorama Workbench + Dedicated Full-Screen Circuit Mode */
     .stage-3d-shell { width: 100%; display: flex; flex-direction: column; }
@@ -260,31 +261,47 @@
     }
 
     .wb-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      min-height: 30px;
     }
     .wb-tag {
-      font: 600 13.5px var(--font-body);
+      font: 400 14px var(--font-body);
       color: var(--muted); display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      min-width: 0; flex: 1;
     }
-    .wb-tag .live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--brand);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
+    .wb-guide-tip {
+      font: 400 13.5px var(--font-body); color: var(--ink-2);
+      border-bottom: 1px dashed var(--line-strong); padding: 1px 2px;
+      cursor: help; transition: color .14s, border-color .14s;
     }
-    .wb-hover-hint {
-      font: 700 12.5px var(--font-body); color: var(--brand);
-      background: color-mix(in srgb, var(--brand-soft) 72%, var(--card));
-      border: 1px solid color-mix(in srgb, var(--brand) 36%, var(--line-strong));
-      border-radius: 99px; padding: 2px 10px;
+    .wb-guide-tip:hover { color: var(--brand); border-color: var(--brand); }
+    .fs-nav-bar {
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0;
     }
-    .wb-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fs-title {
+      font: 700 15.5px var(--font-display); color: var(--ink);
+      margin-left: 4px; max-width: 34vw;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .fs-steps {
+      display: inline-flex; align-items: center; gap: 4px; margin-left: 4px;
+    }
+    .fs-step-btn {
+      height: 26px; padding: 0 9px; border-radius: 6px;
+      border: 1px solid var(--line-strong); background: var(--card);
+      font: 400 13px var(--font-body); color: var(--ink-2);
+    }
+    .fs-step-btn:hover { border-color: var(--brand); color: var(--ink); }
+    .fs-step-btn.current { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+    .wb-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
     .mini-tool {
-      height: 30px; padding: 0 11px; border-radius: 99px; border: 1px solid var(--line-strong);
-      background: color-mix(in srgb, var(--card) 92%, transparent);
-      font: 700 13px var(--font-body); color: var(--ink-2);
+      height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+      background: var(--card);
+      font: 700 13.5px var(--font-body); color: var(--ink-2);
       display: inline-flex; align-items: center; gap: 4px;
       transition: border-color .14s, color .14s, background .14s;
     }
-    .mini-tool:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); background: var(--card); }
+    .mini-tool:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); }
     .mini-tool:disabled { opacity: .45; cursor: not-allowed; }
     .mini-tool.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
     .mini-tool.primary:hover:not(:disabled) { filter: brightness(1.07); color: #fff; }
@@ -309,7 +326,7 @@
     @media (max-width: 720px) {
       .focus-wrap { padding: 8px 10px 24px; }
       .wb-canvas { min-height: 210px; padding: 2px; }
-      .wb-hover-hint { display: none; }
+      .fs-title, .fs-steps { display: none; }
     }
     @keyframes pipeStream {
       from { stroke-dashoffset: 36; }
@@ -325,32 +342,47 @@
       animation-play-state: paused;
     }
 
-    /* Compact Live Readout Strip right at bottom of 3D Stage */
+    /* Clean Editorial Status Readout Strip (book-style table + quiet note, zero pill-dot clutter) */
     .stage-readout {
       display: flex; flex-direction: column; gap: 8px; padding-top: 8px;
-      border-top: 1px dashed var(--line-strong);
+      border-top: 1px solid var(--line);
     }
-    .hud-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .hud-chips {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+      overflow: hidden;
+    }
     .mchip {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--card); border: 1px solid var(--line-strong); border-radius: 99px;
-      padding: 4px 11px; font-size: 11.6px;
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 8px 13px; border-right: 1px solid var(--line);
+      border-left: 3px solid transparent;
+      background: transparent; cursor: help;
+      transition: background .12s ease;
     }
-    .mchip i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
-    .mchip[data-lv="good"] i { background: #2f9a4b; }
-    .mchip[data-lv="warn"] i { background: #df9222; }
-    .mchip[data-lv="bad"] i  { background: #d64037; }
-    .mchip small { font: 600 11px var(--font-body); color: var(--muted); }
-    .mchip b { font: 700 11.8px var(--font-mono); color: var(--ink); }
+    .mchip:last-child { border-right: 0; }
+    .mchip:hover { background: var(--card-2); }
+    .mchip i { display: none; }
+    .mchip[data-lv="good"] { border-left-color: #25874c; }
+    .mchip[data-lv="warn"] { border-left-color: #c88624; }
+    .mchip[data-lv="bad"]  { border-left-color: var(--bad); }
+    .mchip small { font: 400 13px/1.3 var(--font-body); color: var(--muted); }
+    .mchip b { font: 700 14.5px/1.35 var(--font-body); color: var(--ink); }
     .mchip[data-lv="bad"] b { color: var(--bad); }
     .mchip[data-lv="good"] b { color: var(--green-dark); }
+    @media (max-width: 720px) {
+      .hud-chips { grid-template-columns: 1fr; }
+      .mchip { border-right: 0; border-bottom: 1px solid var(--line); }
+      .mchip:last-child { border-bottom: 0; }
+    }
 
     .obs-line {
-      text-align: center; font-size: 13.2px; line-height: 1.5; color: var(--ink-2);
-      padding: 0 6px;
+      text-align: left; font: 400 15px/1.52 var(--font-body); color: var(--ink-2);
+      padding: 6px 12px; border-left: 3px solid var(--line-strong);
+      background: color-mix(in srgb, var(--card) 75%, transparent);
+      border-radius: 0 6px 6px 0;
     }
-    .obs-line.good { color: var(--green-dark); font-weight: 600; }
-    .obs-line.bad  { color: var(--bad); font-weight: 600; }
+    .obs-line.good { color: var(--ink); border-left-color: #25874c; }
+    .obs-line.bad  { color: var(--bad); border-left-color: var(--bad); }
 
     /* Hover-only 3D ERD Table Blocks (no accidental toggle on diagram click) */
     .svg-erd-hit { cursor: help; }
@@ -480,7 +512,7 @@
       box-shadow: 0 2.5px 0 var(--line-strong);
       transition: border-color .14s, transform .1s, background .14s;
     }
-    .pcard::before { content: "⠿"; font-size: 12px; color: var(--muted); }
+    .pcard::before { content: ""; display: none; }
     .pcard:hover { border-color: var(--brand); background: var(--card); transform: translateY(-1px); }
     .pcard.picked { border-color: var(--brand); outline: 2px solid var(--brand); background: var(--brand-soft); transform: translateY(-1px); }
 
@@ -551,8 +583,6 @@
     .stage-svg .iso-receipt[data-htype] {
       transition: filter .14s ease;
     }
-    .mchip { cursor: help; transition: border-color .14s, transform .1s; }
-    .mchip:hover { border-color: var(--brand); transform: translateY(-1px); }
 
     .hover-summary {
       position: fixed; top: 0; left: 0; z-index: 999;
@@ -744,7 +774,7 @@
   <dialog class="rm-modal" id="rm-dialog">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
       <h2>Bản đồ 6 chặng Cơ sở dữ liệu — Từ Sổ Quán đến Ruột Engine</h2>
-      <button class="ghost-btn" onclick="document.getElementById('rm-dialog').close()">Đóng ✕</button>
+      <button class="ghost-btn" onclick="document.getElementById('rm-dialog').close()">Đóng</button>
     </div>
     <div class="rm-grid">
       <div class="rm-box" style="grid-column: 1 / -1; background: var(--brand-soft)">
@@ -3507,7 +3537,7 @@ WHERE ma = 'TEST100';`,
             </svg>
             <span>Quán Mây 3D</span>
           </div>
-          <button class="icon-pill sq" onclick="toggleDrawer(false)" title="Đóng danh sách">✕</button>
+          <button class="icon-pill" onclick="toggleDrawer(false)" title="Đóng danh sách">Đóng</button>
         </div>
         <div class="tree-head"><span>Lộ trình 6 chặng</span><small>${doneCount}/${totalEps} hoàn thành</small></div>
         <div class="prog-bar"><i style="width:${Math.max(4, pct)}%"></i></div>
@@ -3526,7 +3556,7 @@ WHERE ma = 'TEST100';`,
                     if (l.ep) {
                       const active = S.ep === l.ep, isDone = runState(l.ep).done;
                       return `<button class="l-item playable ${active ? 'active' : ''} ${isDone ? 'done' : ''}" data-hover-ep="${l.ep}" onclick="selectEp('${l.ep}');toggleDrawer(false);">
-                        <span class="l-icon">${isDone ? '✓' : (active ? '●' : '▸')}</span>
+                        <span class="l-icon">${isDone ? '•' : (active ? '•' : '·')}</span>
                         <span class="l-title">${esc(l.name)}</span>
                       </button>`;
                     }
@@ -3538,7 +3568,7 @@ WHERE ma = 'TEST100';`,
         </div>
         <div class="drawer-foot">
           <button class="mini-tool" style="flex:1;justify-content:center" onclick="toggleDrawer(false);document.getElementById('rm-dialog').showModal()">Cách học</button>
-          <button class="mini-tool" style="flex:1;justify-content:center" onclick="resetAll()">↺ Học lại</button>
+          <button class="mini-tool" style="flex:1;justify-content:center" onclick="resetAll()">Học lại</button>
         </div>`;
     }
     window.toggleMod = (id) => { S.openMods[id] = !S.openMods[id]; save(); renderSidebar(); };
@@ -3834,7 +3864,7 @@ WHERE ma = 'TEST100';`,
       const roofFill = active ? '#b6e6cb' : '#efe5d4';
       const wallFill = active ? '#73b995' : '#cbbba3';
       const dx = 8, dy = -6;
-      const hMeta = `data-htype="erd-table" data-htitle="${esc(name)}" data-hstate="${active ? 'ok' : 'idle'}" data-hbox="${x},${y},${w},${h}"`;
+      const hMeta = `data-htype="erd-table" data-htitle="${esc(stripSymbols(name))}" data-hstate="${active ? 'ok' : 'idle'}" data-hbox="${x},${y},${w},${h}"`;
       let s = `<g class="iso-prop" ${hMeta}>`;
       s += `<rect x="${x + 6}" y="${y + 6}" width="${w + 4}" height="${h}" rx="5" fill="rgba(34,24,14,0.15)" pointer-events="none"/>`;
       s += `<polygon points="${x},${y} ${x + dx},${y + dy} ${x + w + dx},${y + dy} ${x + w},${y}" fill="${roofFill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round" pointer-events="none"/>`;
@@ -3892,7 +3922,7 @@ WHERE ma = 'TEST100';`,
       const stroke = state === 'bad' ? '#c23b32' : (state === 'good' ? '#25874c' : 'var(--edge)');
       const fill = state === 'bad' ? 'url(#g3d-err)' : 'url(#g3d-card)';
       const rState = state === 'bad' ? 'err' : (state === 'good' ? 'ok' : 'idle');
-      let s = `<g class="iso-receipt" data-htype="receipt" data-htitle="${esc(title)}" data-hstate="${rState}" data-hbox="${x},${y},${w},${h}">`;
+      let s = `<g class="iso-receipt" data-htype="receipt" data-htitle="${esc(stripSymbols(title))}" data-hstate="${rState}" data-hbox="${x},${y},${w},${h}">`;
       s += `<g transform="translate(5,7)" opacity="0.16"><path d="${d}" fill="#141816"/></g>`;
       s += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.7"/>`;
       const hx = leftHead ? x + 14 : x + w / 2;
@@ -7188,6 +7218,9 @@ WHERE ma = 'TEST100';`,
           return `<g class="${gCls}"${extra}>${sh}${base}<g class="svg-btn-cap"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="svg-btn-bg ${v}" pointer-events="all"/>${hi}${txtEl}</g></g>`;
         });
 
+      // 4. Lọc sạch các ký hiệu tích/chéo/ngôi sao thừa khỏi chữ trong sơ đồ cho đồng bộ font Times New Roman
+      out = out.replace(/(<text\b[^>]*>)([\s\S]*?)(<\/text>)/g, (m, open, body, close) => `${open}${stripSymbols(body)}${close}`);
+
       return out;
     }
 
@@ -7268,16 +7301,16 @@ WHERE ma = 'TEST100';`,
       if (bothOk && !st.done) { st.done = true; save(); }
 
       document.getElementById('wb-tag').innerHTML = `<span>Thực hành viết câu lệnh SQL</span>`;
-      document.getElementById('focus-prompt').innerHTML = rich(st.sqlLastOut ? (st.sqlLastOut.err ? `Lỗi: **${st.sqlLastOut.err}**` : st.sqlLastOut.msg) : lab.prompt);
+      document.getElementById('focus-prompt').innerHTML = rich(st.sqlLastOut ? (st.sqlLastOut.err ? `Lỗi: ${st.sqlLastOut.err}` : st.sqlLastOut.msg) : lab.prompt);
       document.getElementById('stage-hud').innerHTML = `
-        <div class="mchip" data-lv="${st.sqlTodayOk ? 'good' : 'warn'}"><i></i><small>Cơ bản</small><b>${st.sqlTodayOk ? 'Khớp ✓' : 'Chưa đạt'}</b></div>
-        <div class="mchip" data-lv="${st.sqlTomorrowOk ? 'good' : 'warn'}"><i></i><small>Mở rộng</small><b>${st.sqlTomorrowOk ? 'Vượt qua ✓' : 'Chưa chấm'}</b></div>`;
-      document.getElementById('obs-line').innerHTML = bothOk ? 'Hoàn thành xuất sắc cả 2 bộ kiểm thử SQL!' : 'Sửa câu SQL bên trên rồi bấm Chạy thử hoặc Chấm bài.';
+        <div class="mchip" data-lv="${st.sqlTodayOk ? 'good' : 'warn'}"><small>Dữ liệu cơ bản</small><b>${st.sqlTodayOk ? 'Khớp' : 'Chưa đạt'}</b></div>
+        <div class="mchip" data-lv="${st.sqlTomorrowOk ? 'good' : 'warn'}"><small>Dữ liệu mở rộng</small><b>${st.sqlTomorrowOk ? 'Vượt qua' : 'Chưa chấm'}</b></div>`;
+      document.getElementById('obs-line').innerHTML = bothOk ? 'Hoàn thành xuất sắc cả hai bộ kiểm thử SQL.' : 'Sửa câu SQL bên trên rồi bấm Chạy thử hoặc Chấm bài.';
       document.getElementById('obs-line').className = `obs-line ${bothOk ? 'good' : ''}`;
       document.getElementById('stage-tools').innerHTML = `
-        <button class="mini-tool accent" onclick="runSqlLab(false)">▶ Chạy thử</button>
-        <button class="mini-tool primary" onclick="runSqlLab(true)">✓ Chấm bài</button>
-        <button class="mini-tool" onclick="resetSqlStarter()">↺ Câu gốc</button>`;
+        <button class="mini-tool accent" onclick="runSqlLab(false)">Chạy thử</button>
+        <button class="mini-tool primary" onclick="runSqlLab(true)">Chấm bài</button>
+        <button class="mini-tool" onclick="resetSqlStarter()">Câu gốc</button>`;
       document.getElementById('stage-guide').innerHTML = bothOk ? 'BƯỚC 5 · XONG' : 'BƯỚC 5 · VIẾT SQL';
 
       const ledgerHtml = Object.entries(lab.tables).map(([tName, tbl]) => `<div class="sql-box"><h4><span>${esc(tName)}</span><span>${tbl.rows.length} dòng</span></h4>${tableHtml(tbl)}</div>`).join('');
@@ -7285,10 +7318,10 @@ WHERE ma = 'TEST100';`,
       if (st.sqlLastOut) {
         const o = st.sqlLastOut;
         outHtml = o.err
-          ? `<div class="sql-box" style="border-color:var(--bad)"><h4 style="color:var(--bad)">Lỗi cú pháp</h4><p style="font-size:12.2px;color:var(--bad)">${esc(o.err)}</p></div>`
+          ? `<div class="sql-box" style="border-color:var(--bad)"><h4 style="color:var(--bad)">Lỗi cú pháp</h4><p style="font-size:13.5px;color:var(--bad)">${esc(o.err)}</p></div>`
           : `<div class="sql-out">
-              <div class="sql-box"><h4><span>Dữ liệu cơ bản</span><span>${o.todayOk ? '✓ Khớp' : '✕ Lệch'}</span></h4>${tableHtml(o.todayTbl, o.badTodayFn)}</div>
-              ${o.tomorrowTbl ? `<div class="sql-box"><h4><span>Dữ liệu mở rộng (ẩn)</span><span>${o.tomorrowOk ? '✓ Đạt' : '✕ Lệch'}</span></h4>${tableHtml(o.tomorrowTbl, o.badTomorrowFn)}</div>` : ''}
+              <div class="sql-box"><h4><span>Dữ liệu cơ bản</span><span>${o.todayOk ? 'Khớp' : 'Lệch'}</span></h4>${tableHtml(o.todayTbl, o.badTodayFn)}</div>
+              ${o.tomorrowTbl ? `<div class="sql-box"><h4><span>Dữ liệu mở rộng (ẩn)</span><span>${o.tomorrowOk ? 'Đạt' : 'Lệch'}</span></h4>${tableHtml(o.tomorrowTbl, o.badTomorrowFn)}</div>` : ''}
             </div>`;
       }
 
@@ -7312,8 +7345,8 @@ WHERE ma = 'TEST100';`,
         </div>
         ${lab.hints.slice(0, st.sqlHints).map((hTxt, i) => `<div class="hint-box"><b>Gợi ý ${i + 1}:</b> ${rich(hTxt)}</div>`).join('')}
         ${bothOk
-          ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Sang bài tiếp theo →</button>`
-          : `<button class="btn-primary" onclick="runSqlLab(true)">✓ Chấm câu SQL của bạn</button>`}`;
+          ? `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Sang bài tiếp theo</button>`
+          : `<button class="btn-primary" onclick="runSqlLab(true)">Chấm câu SQL của bạn</button>`}`;
       document.getElementById('rail').innerHTML = document.getElementById('stage-bottom').innerHTML;
     }
 
@@ -7400,11 +7433,31 @@ WHERE ma = 'TEST100';`,
       save(); renderAll();
     };
 
+    function stripSymbols(str) {
+      return String(str || '')
+        .replace(/[✓✕★⤢↺▶↩⠿]/g, '')
+        .replace(/\s+([.,!?:;)])/g, '$1')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     function humanChipLabel(lbl) {
-      const s = String(lbl || '').trim();
+      const s = stripSymbols(lbl);
       if (!s) return '';
       const low = s.toLocaleLowerCase('vi-VN');
-      return low.charAt(0).toLocaleUpperCase('vi-VN') + low.slice(1);
+      let out = low.charAt(0).toLocaleUpperCase('vi-VN') + low.slice(1);
+      const keepUpper = ['SQL', 'NULL', 'ID', 'JOIN', 'LEFT', 'INNER', 'NOT IN', 'NOT EXISTS', 'FK', 'PK', 'WAL', 'MVCC', 'VACUUM', 'FDW', 'ERD', 'OLAP', 'DDL', 'DML', 'BFT', 'UTXO', 'P99', 'IDF', 'RAM', 'WAN', 'CPU', 'ABI', 'PG', '3NF', '3VL', 'CTE', 'LPT', 'CSV', '2PC', 'XSD', 'XML', 'JSONB', 'GIN', 'PGXS', 'CAS', 'DF', 'MV', 'TX'];
+      for (const kw of keepUpper) {
+        const re = new RegExp(`\\b${kw.toLowerCase()}\\b`, 'g');
+        out = out.replace(re, kw);
+      }
+      return out;
+    }
+
+    function renderHudChips(list) {
+      return (list || []).map((c, idx) =>
+        `<div class="mchip" data-lv="${c.lv}" data-hover-chip="${idx}"><small>${esc(humanChipLabel(c.label))}</small><b>${esc(stripSymbols(c.val))}</b></div>`
+      ).join('');
     }
 
     function cleanChapterCrumb(raw) {
@@ -7438,7 +7491,19 @@ WHERE ma = 'TEST100';`,
         }
       }
       wbEl.classList.toggle('is-fullscreen', stageFullscreen && st.phaseKey !== 'sql');
-      const fsBtnHtml = `<button class="mini-tool ${stageFullscreen ? 'primary' : ''}" onclick="toggleStageFullscreen()" title="${stageFullscreen ? 'Thoát chế độ toàn màn (Esc)' : 'Phóng to toàn màn hình vào mạch sơ đồ'}">${stageFullscreen ? '✕ Thu gọn' : '⤢ Toàn màn'}</button>`;
+      const fsBtnHtml = `<button class="mini-tool ${stageFullscreen ? 'primary' : ''}" onclick="toggleStageFullscreen()" title="${stageFullscreen ? 'Thoát chế độ toàn màn (Esc)' : 'Phóng to toàn màn hình vào mạch sơ đồ'}">${stageFullscreen ? 'Thu gọn' : 'Toàn màn'}</button>`;
+      const fsThemeBtn = stageFullscreen ? `<button class="mini-tool" onclick="toggleTheme()">Sáng/Tối</button>` : '';
+      const fsNavHtml = stageFullscreen
+        ? `<div class="fs-nav-bar">
+            <button class="mini-tool" onclick="toggleDrawer(true)" title="Mở danh sách 45 bài học">Bài ${epIdx}/${EP_ORDER.length}</button>
+            <button class="mini-tool" onclick="prevEpisode()" title="Bài trước (Phím mũi tên trái)">Trước</button>
+            <button class="mini-tool" onclick="nextEpisode()" title="Bài sau (Phím mũi tên phải)">Sau</button>
+            <div class="fs-steps">
+              ${phases.map((p, idx) => `<button class="fs-step-btn ${p.key === st.phaseKey ? 'current' : ''}" onclick="goPhaseFromFs('${p.key}')">${idx + 1}. ${esc(p.name)}</button>`).join('')}
+            </div>
+            <span class="fs-title" title="${esc(ep.title)}">${esc(ep.title)}</span>
+          </div>`
+        : '';
 
       document.getElementById('timeline-steps').innerHTML = phases.map((p, idx) => {
         const done = (p.key === 'explore' && (st.expTouches >= 1 || st.theoryRead))
@@ -7466,27 +7531,29 @@ WHERE ma = 'TEST100';`,
       const canvas = document.getElementById('stage-canvas');
       const bottom = document.getElementById('stage-bottom');
       const rail = document.getElementById('rail');
-      const hoverHintHtml = '<span class="wb-hover-hint">Chỉ chuột vào từng khối để xem tóm tắt nhanh</span>';
+      const ep1GuideHtml = (epId === 'ep0' && st.phaseKey === 'explore')
+        ? '<button type="button" class="wb-guide-tip" data-hover-guide="1">Hướng dẫn nhanh</button>'
+        : '';
 
       /* -------- BƯỚC 1: THỬ NGHIỆM TRỰC TIẾP TRÊN KHỐI 3D & BẢNG ERD -------- */
       if (st.phaseKey === 'explore') {
         const ex = buildExploreStage(epId, st.exp);
-        const firstNote = ex.notes && ex.notes[0] ? ex.notes[0] : ['mod', 'Bấm trực tiếp vào các khối bảng hoặc nút trên hình để xem luồng dữ liệu thay đổi.'];
+        const firstNote = ex.notes && ex.notes[0] ? ex.notes[0] : ['mod', 'Bấm các nút công tắc trên sơ đồ để xem luồng dữ liệu thay đổi.'];
 
-        wbTag.innerHTML = `<span>Bấm các nút công tắc trên sơ đồ để thử</span>${hoverHintHtml}`;
+        wbTag.innerHTML = stageFullscreen ? fsNavHtml : ep1GuideHtml;
         promptBox.innerHTML = rich(ep.storyIntro);
-        hudBox.innerHTML = ex.hud.map((c, idx) => `<div class="mchip" data-lv="${c.lv}" data-hover-chip="${idx}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
-        obsBox.textContent = firstNote[1];
+        hudBox.innerHTML = renderHudChips(ex.hud);
+        obsBox.textContent = stripSymbols(firstNote[1]);
         obsBox.className = `obs-line ${firstNote[0] === 'add' ? 'good' : (firstNote[0] === 'del' ? 'bad' : '')}`;
         toolBox.innerHTML = `
-          <button class="mini-tool" onclick="toggleFlow()">${flowing ? 'II Dừng luồng' : '▶ Chạy luồng'}</button>
-          <button class="mini-tool" onclick="resetExp()">↺ Đặt lại</button>
-          ${fsBtnHtml}`;
+          <button class="mini-tool" onclick="toggleFlow()">${flowing ? 'Dừng luồng' : 'Chạy luồng'}</button>
+          <button class="mini-tool" onclick="resetExp()">Đặt lại</button>
+          ${fsThemeBtn}${fsBtnHtml}`;
         canvas.innerHTML = enhanceStageTo3D(ex.svg);
         lastStageMeta = { epId, phaseKey: 'explore', hud: ex.hud || [], notes: ex.notes || [] };
         refreshStageHoverIndex();
 
-        const ctaHtml = `<button class="btn-primary" onclick="unlockTheory()">Tiếp tục · Đúc kết quy luật →</button>`;
+        const ctaHtml = `<button class="btn-primary" onclick="unlockTheory()">Tiếp tục — Đúc kết quy luật</button>`;
         bottom.innerHTML = ctaHtml;
         guideBox.innerHTML = ctaHtml;
         rail.innerHTML = ctaHtml;
@@ -7498,12 +7565,12 @@ WHERE ma = 'TEST100';`,
       if (st.phaseKey === 'theory') {
         if (!st.theoryRead) { st.theoryRead = true; save(); }
         const ex = buildExploreStage(epId, st.exp);
-        wbTag.innerHTML = `<span>Bạn vẫn có thể bấm thử trên hình để đối chiếu với quy luật bên dưới</span>${hoverHintHtml}`;
+        wbTag.innerHTML = stageFullscreen ? fsNavHtml : '';
         promptBox.innerHTML = 'Từ câu chuyện và những gì vừa diễn ra trên mô hình, ta rút ra quy luật ngắn gọn sau:';
-        hudBox.innerHTML = ex.hud.map((c, idx) => `<div class="mchip" data-lv="${c.lv}" data-hover-chip="${idx}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
-        obsBox.textContent = ex.notes && ex.notes[0] ? ex.notes[0][1] : '';
+        hudBox.innerHTML = renderHudChips(ex.hud);
+        obsBox.textContent = stripSymbols(ex.notes && ex.notes[0] ? ex.notes[0][1] : '');
         obsBox.className = 'obs-line';
-        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">← Quay lại thử hình</button>${fsBtnHtml}`;
+        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('explore')">Quay lại thử hình</button>${fsThemeBtn}${fsBtnHtml}`;
         canvas.innerHTML = enhanceStageTo3D(ex.svg);
         lastStageMeta = { epId, phaseKey: 'theory', hud: ex.hud || [], notes: ex.notes || [] };
         refreshStageHoverIndex();
@@ -7511,13 +7578,13 @@ WHERE ma = 'TEST100';`,
         bottom.innerHTML = `
           <div class="law-banner">
             <div class="law-kicker">Quy luật cốt lõi rút ra</div>
-            <div class="law-formula">${esc(ep.theory.formula)}</div>
-            <p class="law-one-line">${esc(ep.theory.oneLine)}</p>
+            <div class="law-formula">${esc(stripSymbols(ep.theory.formula))}</div>
+            <p class="law-one-line">${esc(stripSymbols(ep.theory.oneLine))}</p>
             <div class="law-vars">
-              ${ep.theory.vars.map((v) => `<span class="law-var">${esc(v)}</span>`).join('')}
+              ${ep.theory.vars.map((v) => `<span class="law-var">${esc(stripSymbols(v))}</span>`).join('')}
             </div>
           </div>
-          <button class="btn-primary pulse-ready" onclick="goPhaseKey('choice')">Tiếp tục · Câu hỏi tình huống →</button>`;
+          <button class="btn-primary pulse-ready" onclick="goPhaseKey('choice')">Tiếp tục — Câu hỏi tình huống</button>`;
         guideBox.innerHTML = 'BƯỚC 2';
         rail.innerHTML = bottom.innerHTML;
         firePackets(ex.packets);
@@ -7528,13 +7595,13 @@ WHERE ma = 'TEST100';`,
       if (st.phaseKey === 'choice') {
         const ev = ep.evalPlay(st.slots);
         const pickedOpt = ep.choice.opts.find((o) => o.k === st.choicePick);
-        wbTag.innerHTML = `<span>Chọn một phương án bên dưới để xem mô hình chạy thử</span>${hoverHintHtml}`;
+        wbTag.innerHTML = stageFullscreen ? fsNavHtml : '';
         promptBox.innerHTML = rich(ep.choice.q);
-        const choiceHud = [{ label: 'Kết quả chọn', val: pickedOpt ? (pickedOpt.ok ? 'Chính xác ✓' : 'Chưa khớp ✕') : 'Đang chờ bạn chọn', lv: pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn' }];
-        hudBox.innerHTML = `<div class="mchip" data-lv="${choiceHud[0].lv}" data-hover-chip="0"><i></i><small>Kết quả chọn</small><b>${choiceHud[0].val}</b></div>`;
+        const choiceHud = [{ label: 'Kết quả chọn', val: pickedOpt ? (pickedOpt.ok ? 'Chính xác' : 'Chưa khớp') : 'Đang chờ bạn chọn', lv: pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : 'warn' }];
+        hudBox.innerHTML = renderHudChips(choiceHud);
         obsBox.textContent = pickedOpt ? 'Quan sát phản ứng của mô hình với phương án bạn vừa chọn.' : 'Mỗi đáp án A, B, C sẽ làm mô hình bên trên chạy theo một kịch bản khác nhau.';
         obsBox.className = `obs-line ${pickedOpt ? (pickedOpt.ok ? 'good' : 'bad') : ''}`;
-        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>${fsBtnHtml}`;
+        toolBox.innerHTML = `<button class="mini-tool" onclick="goPhaseKey('theory')">Xem lại quy luật</button>${fsThemeBtn}${fsBtnHtml}`;
         const pr = buildPracticeStage(epId, ev, st.choiceMode || null);
         canvas.innerHTML = enhanceStageTo3D(pr.svg);
         lastStageMeta = { epId, phaseKey: 'choice', hud: choiceHud, notes: pickedOpt ? [[pickedOpt.ok ? 'add' : 'del', pickedOpt.reply.replace(/[`*]/g, '')]] : [] };
@@ -7550,9 +7617,9 @@ WHERE ma = 'TEST100';`,
           </div>
           ${pickedOpt ? `<div class="verdict-card ${pickedOpt.ok ? 'good' : 'bad'}">${rich(pickedOpt.reply)}</div>` : ''}
           ${st.choiceSolved
-            ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('play')">Tiếp tục · Lắp mạch hoàn chỉnh →</button>`
-            : `<div class="rail-cue touch-pill ${pickedOpt ? 'todo' : ''}">${pickedOpt ? '↩ Chưa khớp — thử chọn phương án khác ở trên' : 'Chọn 1 trong 3 phương án A, B, C ở trên'}</div>`}`;
-        guideBox.innerHTML = st.choiceSolved ? 'BƯỚC 3 ✓' : 'BƯỚC 3';
+            ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('play')">Tiếp tục — Lắp mạch hoàn chỉnh</button>`
+            : `<div class="rail-cue touch-pill ${pickedOpt ? 'todo' : ''}">${pickedOpt ? 'Chưa khớp — thử chọn phương án khác ở trên' : 'Chọn 1 trong 3 phương án A, B, C ở trên'}</div>`}`;
+        guideBox.innerHTML = st.choiceSolved ? 'BƯỚC 3' : 'BƯỚC 3';
         rail.innerHTML = bottom.innerHTML;
         firePackets(pr.packets);
         return;
@@ -7566,17 +7633,17 @@ WHERE ma = 'TEST100';`,
         save();
       }
 
-      wbTag.innerHTML = `<span>Lắp đủ 3 mảnh ghép bên dưới để hoàn thiện mô hình</span>${hoverHintHtml}`;
+      wbTag.innerHTML = stageFullscreen ? fsNavHtml : '';
       promptBox.innerHTML = ev.ok
         ? (ep.sqlLab ? 'Mô hình đã vận hành trơn tru. Bước cuối cùng là tự tay viết câu lệnh SQL trên bộ sổ thật của quán.' : 'Mô hình đã vận hành chuẩn xác, bạn đã hoàn thành trọn vẹn bài này.')
         : 'Kéo 3 mảnh ghép phù hợp vào đúng vị trí bên dưới để giải quyết triệt để sự cố trong câu chuyện (chú ý có 2 mảnh gây lỗi).';
-      hudBox.innerHTML = ev.hud.map((c, idx) => `<div class="mchip" data-lv="${c.lv}" data-hover-chip="${idx}"><i></i><small>${esc(humanChipLabel(c.label))}</small><b>${esc(c.val)}</b></div>`).join('');
-      obsBox.textContent = ev.ok ? 'Tất cả mục tiêu kiểm tra đã đạt ✓' : (pickedModId ? 'Đang chọn 1 thẻ — bấm vào ô đích viền xanh bên dưới để đặt vào.' : 'Kéo thẻ thả vào 3 ô bên dưới, hoặc bấm chọn thẻ rồi bấm ô.');
+      hudBox.innerHTML = renderHudChips(ev.hud);
+      obsBox.textContent = ev.ok ? 'Tất cả mục tiêu kiểm tra đã đạt.' : (pickedModId ? 'Đang chọn 1 thẻ — bấm vào ô đích viền xanh bên dưới để đặt vào.' : 'Kéo thẻ thả vào 3 ô bên dưới, hoặc bấm chọn thẻ rồi bấm ô.');
       obsBox.className = `obs-line ${ev.ok ? 'good' : ''}`;
       toolBox.innerHTML = `
         <button class="mini-tool" onclick="goPhaseKey('theory')">Xem quy luật</button>
-        <button class="mini-tool" onclick="clearSlots()">↺ Tháo thẻ</button>
-        ${fsBtnHtml}`;
+        <button class="mini-tool" onclick="clearSlots()">Tháo thẻ</button>
+        ${fsThemeBtn}${fsBtnHtml}`;
       const prPlay = buildPracticeStage(epId, ev, null);
       canvas.innerHTML = enhanceStageTo3D(prPlay.svg);
       lastStageMeta = { epId, phaseKey: 'play', hud: ev.hud || [], notes: (ev.goals || []).map((g) => [g.ok ? 'add' : 'mod', g.text]) };
@@ -7591,7 +7658,7 @@ WHERE ma = 'TEST100';`,
             <span>${avail.length} thẻ còn lại</span>
           </div>
           <div class="mod-tray">
-            ${avail.map((m) => `<div class="pcard ${pickedModId === m.id ? 'picked' : ''}" draggable="true" data-mid="${m.id}">${esc(m.label)}</div>`).join('')}
+            ${avail.map((m) => `<div class="pcard ${pickedModId === m.id ? 'picked' : ''}" draggable="true" data-mid="${m.id}">${esc(stripSymbols(m.label))}</div>`).join('')}
           </div>
           <div class="sockets">
             ${ep.sockets.map((sName, idx) => {
@@ -7600,19 +7667,19 @@ WHERE ma = 'TEST100';`,
               const stateCls = !mod ? (pickedModId ? 'awaiting-drop' : '') : (mod.trap ? 'filled bad' : (ev.ok ? 'filled good' : 'filled'));
               return `<div class="socket ${stateCls}" data-sidx="${idx}">
                 ${mod
-                  ? `<span style="font-weight:600">${esc(mod.label)}</span><button class="socket-rm" onclick="removeSlot(event, ${idx})">✕ Gỡ</button>`
-                  : `<span style="color:${pickedModId ? 'var(--brand)' : 'var(--muted)'};font-weight:${pickedModId ? '700' : '500'}">${pickedModId ? `Đặt vào ô ${idx + 1}: ` : `<b>${idx + 1}.</b> `}${esc(sName)}</span>`}
+                  ? `<span style="font-weight:700">${esc(stripSymbols(mod.label))}</span><button class="socket-rm" onclick="removeSlot(event, ${idx})">Gỡ</button>`
+                  : `<span style="color:${pickedModId ? 'var(--brand)' : 'var(--muted)'};font-weight:${pickedModId ? '700' : '400'}">${pickedModId ? `Đặt vào ô ${idx + 1}: ` : `<b>${idx + 1}.</b> `}${esc(sName)}</span>`}
               </div>`;
             }).join('')}
           </div>
         </div>
         <div class="goal-row">
-          ${ev.goals.map((g) => `<span class="goal-pill ${g.ok ? 'ok' : ''}">${g.ok ? '✓' : '○'} ${esc(g.text)}</span>`).join('')}
+          ${ev.goals.map((g) => `<span class="goal-pill ${g.ok ? 'ok' : ''}">${esc(stripSymbols(g.text))}</span>`).join('')}
         </div>
         ${ev.ok ? (ep.sqlLab
-          ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('sql')">Tiếp tục · Mở phòng viết SQL →</button>`
-          : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Hoàn thành · Sang bài tiếp theo →</button>`) : `<div class="rail-cue touch-pill">Lắp đủ 3 ô đúng để mở khóa bước tiếp theo</div>`}`;
-      guideBox.innerHTML = ev.ok ? 'BƯỚC 4 · ĐẠT ✓' : 'BƯỚC 4 · LẮP MẠCH';
+          ? `<button class="btn-primary pulse-ready" onclick="goPhaseKey('sql')">Tiếp tục — Mở phòng viết SQL</button>`
+          : `<button class="btn-primary pulse-ready" onclick="nextEpisode()">Hoàn thành — Sang bài tiếp theo</button>`) : `<div class="rail-cue touch-pill">Lắp đủ 3 ô đúng để mở khóa bước tiếp theo</div>`}`;
+      guideBox.innerHTML = ev.ok ? 'BƯỚC 4 · ĐẠT' : 'BƯỚC 4 · LẮP MẠCH';
       rail.innerHTML = bottom.innerHTML;
       bindDragAndDrop(epId);
       firePackets(prPlay.packets);
@@ -7627,6 +7694,15 @@ WHERE ma = 'TEST100';`,
         document.body.classList.toggle('stage-fullscreen', stageFullscreen);
       }
       renderAll();
+    };
+    window.goPhaseFromFs = (k) => {
+      if (k !== 'explore' && stageFullscreen) {
+        stageFullscreen = false;
+        if (typeof document.body === 'object' && document.body && document.body.classList) {
+          document.body.classList.remove('stage-fullscreen');
+        }
+      }
+      goPhaseKey(k);
     };
     window.resetExp = () => { const st = runState(S.ep); st.exp = EPISODES[S.ep].initExp(); save(); renderAll(); };
     window.unlockTheory = () => { const st = runState(S.ep); st.theoryRead = true; st.phaseKey = 'theory'; save(); renderAll(); };
@@ -7806,13 +7882,13 @@ WHERE ma = 'TEST100';`,
       if (pop.dataset) pop.dataset.tone = tone;
       pop.innerHTML = `
         <div class="hs-meta">
-          <span class="hs-kind">${esc(info.kind || 'Tóm tắt nhanh')}</span>
-          ${info.state ? `<span class="hs-state">${esc(info.state)}</span>` : ''}
+          <span class="hs-kind">${esc(stripSymbols(info.kind || 'Tóm tắt nhanh'))}</span>
+          ${info.state ? `<span class="hs-state">${esc(stripSymbols(info.state))}</span>` : ''}
         </div>
-        ${info.title ? `<div class="hs-title">${esc(info.title)}</div>` : ''}
-        ${info.body ? `<div class="hs-body">${esc(info.body)}</div>` : ''}
-        ${info.live ? `<div class="hs-live">${esc(info.live)}</div>` : ''}
-        ${info.foot ? `<div class="hs-foot">${esc(info.foot)}</div>` : ''}`;
+        ${info.title ? `<div class="hs-title">${esc(stripSymbols(info.title))}</div>` : ''}
+        ${info.body ? `<div class="hs-body">${esc(stripSymbols(info.body))}</div>` : ''}
+        ${info.live ? `<div class="hs-live">${esc(stripSymbols(info.live))}</div>` : ''}
+        ${info.foot ? `<div class="hs-foot">${esc(stripSymbols(info.foot))}</div>` : ''}`;
       pop.classList.add('show');
       if (typeof pop.setAttribute === 'function') pop.setAttribute('aria-hidden', 'false');
 
@@ -8183,6 +8259,18 @@ WHERE ma = 'TEST100';`,
 
         clearHoveredSvgEl();
 
+        // A0. Di chuột vào lời nhắc Hướng dẫn nhanh (chỉ có ở bài 1)
+        if (target.closest('[data-hover-guide]')) {
+          showHoverSummary({
+            kind: 'Hướng dẫn nhanh',
+            tone: 'info',
+            title: 'Cách tương tác với sơ đồ',
+            body: 'Bấm các nút công tắc trên sơ đồ để thay đổi trạng thái mô phỏng. Chỉ chuột vào từng bảng, khối hoặc đường nối để xem tóm tắt nhanh.',
+            foot: 'Bạn có thể bấm Toàn màn để phóng lớn sơ đồ và chuyển bài ngay bên trong.'
+          }, e.clientX, e.clientY);
+          return;
+        }
+
         // B. Di chuột vào chip chỉ số trực tiếp dưới sơ đồ
         const chipEl = target.closest('.mchip[data-hover-chip]');
         if (chipEl) {
@@ -8195,8 +8283,8 @@ WHERE ma = 'TEST100';`,
               kind: 'Chỉ số trực tiếp',
               state: chip.lv === 'good' ? 'Đạt chuẩn' : (chip.lv === 'bad' ? 'Đang có lỗi' : 'Cần theo dõi'),
               tone: chip.lv === 'good' ? 'good' : (chip.lv === 'bad' ? 'bad' : 'warn'),
-              title: `${humanChipLabel(chip.label)}: ${chip.val}`,
-              body: trimSummary((note && note[1]) || (ep.theory && ep.theory.oneLine) || 'Thông số phản ánh tức thời trạng thái của sơ đồ.', 155)
+              title: `${humanChipLabel(chip.label)}: ${stripSymbols(chip.val)}`,
+              body: trimSummary(stripSymbols((note && note[1]) || (ep.theory && ep.theory.oneLine) || 'Thông số phản ánh tức thời trạng thái của sơ đồ.'), 155)
             }, e.clientX, e.clientY);
             return;
           }
@@ -8241,9 +8329,13 @@ WHERE ma = 'TEST100';`,
 
     if (typeof document.addEventListener === 'function') {
       document.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
         if (e.key === 'Escape') {
-          if (stageFullscreen) toggleStageFullscreen(false);
-          else if (drawerOpen) toggleDrawer(false);
+          if (drawerOpen) toggleDrawer(false);
+          else if (stageFullscreen) toggleStageFullscreen(false);
+        } else if (stageFullscreen && !drawerOpen && tag !== 'TEXTAREA' && tag !== 'INPUT') {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); prevEpisode(); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); nextEpisode(); }
         }
       });
       initHoverSummary();
