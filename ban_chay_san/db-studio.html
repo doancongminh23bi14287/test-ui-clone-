@@ -109,10 +109,10 @@
     }
     .topbar-inner {
       width: 100%; height: 48px; padding: 0 12px;
-      display: grid; grid-template-columns: minmax(180px, 1fr) auto auto; align-items: center; gap: 10px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 625px minmax(0, 1fr); align-items: center; gap: 10px;
     }
-    .top-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .top-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+    .top-left { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; }
+    .top-right { display: flex; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; overflow: hidden; }
 
     .top-meta {
       display: flex; align-items: baseline; gap: 8px; min-width: 0; margin-left: 4px;
@@ -120,54 +120,62 @@
     }
     .crumb { display: none; }
     .sheet-title {
-      font: 700 16px/1.2 var(--font-display); color: var(--ink);
+      font: 700 15.5px/1.2 var(--font-display); color: var(--ink);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .icon-pill {
-      height: 30px; padding: 0 11px; border-radius: 7px; border: 1px solid var(--line-strong);
-      background: var(--card); font: 700 13.5px var(--font-body); color: var(--ink-2);
-      display: inline-flex; align-items: center; gap: 6px; flex: none;
+      height: 30px; padding: 0 9px; border-radius: 7px; border: 1px solid var(--line-strong);
+      background: var(--card); font: 700 13px var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 5px; flex: none; white-space: nowrap;
       transition: border-color .14s, color .14s, background .14s;
     }
     .icon-pill:hover { border-color: var(--brand); color: var(--ink); background: var(--card-2); }
     .icon-pill.on { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
-    .icon-pill.sq { padding: 0 9px; font-weight: 700; }
+    .icon-pill.sq { padding: 0 8px; font-weight: 700; }
 
-    /* Prominent 4-Box Step Switcher + Quick Next Button in Topbar (Quán Mây Style) */
+    /* Fixed-Position 5-Box Step Switcher + Quick Next Button (Zero Horizontal Shift!) */
     .tl-steps {
-      display: inline-flex; align-items: center; gap: 5px;
+      width: 625px;
+      display: grid;
+      grid-template-columns: 96px 96px 116px 104px 96px 92px;
+      align-items: center; gap: 5px;
     }
     .tl-btn {
-      height: 32px; padding: 0 11px; border-radius: 7px;
+      width: 100%; height: 32px; padding: 0 7px; border-radius: 7px;
       border: 1px solid var(--line-strong); background: var(--card);
-      display: inline-flex; align-items: center; gap: 6px;
-      font: 400 13.5px var(--font-body); color: var(--ink-2);
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      font: 400 13.2px var(--font-body); color: var(--ink-2);
       white-space: nowrap; transition: border-color .14s, background .14s, color .14s;
     }
     .tl-btn:hover { border-color: var(--brand); background: var(--card-2); color: var(--ink); }
     .tl-btn.done { background: color-mix(in srgb, var(--brand-soft) 58%, var(--card)); border-color: color-mix(in srgb, var(--brand) 55%, var(--line-strong)); color: var(--green-dark); }
     .tl-btn.current { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
     .tl-btn .tl-num {
-      width: 18px; height: 18px; border-radius: 4px;
+      width: 17px; height: 17px; border-radius: 4px;
       display: inline-grid; place-items: center;
-      font: 700 12px var(--font-body);
+      font: 700 11.5px var(--font-body);
       background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); flex: none;
     }
     .tl-btn.done .tl-num { background: var(--card); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); color: var(--green-dark); }
     .tl-btn.current .tl-num { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.36); color: #fff; }
     .tl-btn .track { display: none; }
     .tl-btn .tl-lbl { position: static; opacity: 1; background: none; border: 0; padding: 0; color: inherit; font: inherit; transform: none; }
+    .tl-spacer { width: 100%; height: 32px; visibility: hidden; pointer-events: none; }
     .tl-next {
-      height: 32px; padding: 0 12px; border-radius: 7px;
+      width: 100%; height: 32px; padding: 0 8px; border-radius: 7px;
       background: var(--brand); border: 1px solid color-mix(in srgb, var(--brand) 78%, #000);
-      color: #fff; font: 700 13.5px var(--font-body); white-space: nowrap;
-      margin-left: 2px; transition: filter .14s;
+      color: #fff; font: 700 13.2px var(--font-body); white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: filter .14s;
     }
     .tl-next:hover { filter: brightness(1.08); }
-    @media (max-width: 1180px) {
-      .tl-btn { padding: 0 8px; font-size: 13px; }
-      .tl-next { padding: 0 9px; font-size: 13px; }
+    @media (max-width: 1320px) {
+      .topbar-inner { grid-template-columns: minmax(0, 1fr) 557px minmax(0, 1fr); gap: 8px; }
+      .tl-steps { width: 557px; grid-template-columns: 84px 84px 104px 92px 86px 82px; gap: 5px; }
+      .tl-btn { padding: 0 5px; font-size: 12.5px; gap: 4px; }
+      .tl-next { padding: 0 6px; font-size: 12.5px; }
+      .mini-tool, .icon-pill { padding: 0 8px; font-size: 12.5px; }
     }
 
     /* ==================== SLIDE-OVER COURSE DRAWER (OUT OF THE WAY) ==================== */
@@ -285,6 +293,7 @@
     }
     .mini-tool:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); background: var(--card-2); }
     .mini-tool:disabled { opacity: .45; cursor: not-allowed; }
+    .mini-tool.on { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
     .mini-tool.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
     .mini-tool.primary:hover:not(:disabled) { filter: brightness(1.07); color: #fff; }
     .mini-tool.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
@@ -661,7 +670,9 @@
       .app-shell { height: auto; min-height: 100vh; overflow: visible; }
       .topbar { position: sticky; top: 0; }
       .topbar-inner { height: auto; min-height: 46px; padding: 6px 12px; grid-template-columns: 1fr auto; row-gap: 6px; }
-      .tl-steps { grid-column: 1 / -1; order: 3; justify-content: center; overflow-x: auto; max-width: 100%; }
+      .tl-steps { grid-column: 1 / -1; order: 3; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+      .tl-btn, .tl-next { width: auto; }
+      .tl-spacer { display: none; }
       .focus-wrap, .focus-stage, .stage-3d-shell, .workbench { overflow: visible; height: auto; }
       .wb-canvas { min-height: 260px; height: auto; overflow: visible; }
       .stage-svg { height: auto; max-height: none; }
@@ -7646,7 +7657,7 @@ WHERE ma = 'TEST100';`,
         ? `<button class="tl-next" onclick="nextStepOrEpisode()" title="Chuyển nhanh sang ${esc(nextPhase.name)}">Bước tiếp</button>`
         : `<button class="tl-next" onclick="nextStepOrEpisode()" title="Chuyển sang bài tiếp theo">Bài tiếp</button>`;
 
-      document.getElementById('timeline-steps').innerHTML = phases.map((p, idx) => {
+      const stepBtnsHtml = phases.map((p, idx) => {
         const done = (p.key === 'explore' && (st.expTouches >= 1 || st.theoryRead))
           || (p.key === 'theory' && st.theoryRead)
           || (p.key === 'choice' && st.choiceSolved)
@@ -7654,7 +7665,9 @@ WHERE ma = 'TEST100';`,
           || (p.key === 'sql' && st.sqlTodayOk && st.sqlTomorrowOk);
         const cls = p.key === st.phaseKey ? 'tl-btn current' : (done ? 'tl-btn done' : 'tl-btn');
         return `<button class="${cls}" onclick="goPhaseKey('${p.key}')" title="Bước ${idx + 1}: ${esc(p.name)}"><span class="track"></span><span class="tl-num">${idx + 1}</span><span class="tl-lbl">${esc(p.name)}</span></button>`;
-      }).join('') + topNextBtn;
+      }).join('');
+      const slot5Filler = phases.length < 5 ? '<span class="tl-spacer" aria-hidden="true"></span>' : '';
+      document.getElementById('timeline-steps').innerHTML = stepBtnsHtml + slot5Filler + topNextBtn;
 
       if (st.phaseKey === 'sql' && ep.sqlLab) {
         lastStageMeta = { epId, phaseKey: 'sql', hud: [], notes: [] };
@@ -7689,7 +7702,7 @@ WHERE ma = 'TEST100';`,
         obsBox.textContent = stripSymbols(firstNote[1]);
         obsBox.className = `obs-line ${firstNote[0] === 'add' ? 'good' : (firstNote[0] === 'del' ? 'bad' : '')}`;
         toolBox.innerHTML = `
-          <button class="mini-tool" onclick="toggleStory()">${storyHidden ? 'Hiện bối cảnh' : 'Ẩn bối cảnh'}</button>
+          <button class="mini-tool ${!storyHidden ? 'on' : ''}" onclick="toggleStory()" title="${storyHidden ? 'Hiện đoạn bối cảnh' : 'Ẩn đoạn bối cảnh cho sơ đồ rộng hơn'}">Bối cảnh</button>
           <button class="mini-tool" onclick="toggleFlow()">${flowing ? 'Dừng luồng' : 'Chạy luồng'}</button>
           <button class="mini-tool" onclick="resetExp()">Đặt lại</button>`;
         canvas.innerHTML = enhanceStageTo3D(ex.svg);
